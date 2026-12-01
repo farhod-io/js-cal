@@ -1,4 +1,4 @@
-const CACHE_NAME = 'js-daftar-cache-v19';
+const CACHE_NAME = 'js-daftar-cache-v26';
 
 const STATIC_ASSETS = [
   './',

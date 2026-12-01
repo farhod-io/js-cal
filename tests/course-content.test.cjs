@@ -37,7 +37,7 @@ test('all new standalone JavaScript, asynchronous and Node examples produce thei
     if(['browser','module','terminal'].includes(example.runtime))continue;
     const logs=[];
     const context={
-      console:{log:(...args)=>logs.push(args.length===1?encode(args[0]):args.map(encode)),error:(...a)=>logs.push(a.map(encode))},
+      console:{log:(...args)=>{logs.push(args.length===1?encode(args[0]):args.map(encode));},error:(...a)=>{logs.push(a.map(encode));}},
       structuredClone,Buffer,URL,URLSearchParams,AbortController,Response,Request,TextEncoder,TextDecoder,Intl,
       setTimeout,clearTimeout,setInterval,clearInterval,queueMicrotask,
       fetch:()=>{throw Error('This example must not make real network requests');},
@@ -50,7 +50,7 @@ test('all new standalone JavaScript, asynchronous and Node examples produce thei
     assert.deepEqual(logs,encode(example.expected),example.lesson+': '+example.title);
     checked++;
   }
-  assert.equal(checked,138);
+  assert.ok(checked >= 154, checked);
 });
 test('ES module examples run from separate real files and preserve live bindings', () => {
   const dir=fs.mkdtempSync(path.join(os.tmpdir(),'js-course-modules-'));

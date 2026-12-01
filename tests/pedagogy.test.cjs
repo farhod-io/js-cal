@@ -10,7 +10,7 @@ vm.runInContext(fs.readFileSync('data.js','utf8'),ctx);
 vm.runInContext(fs.readFileSync('app.js','utf8').replace(/render\(\);\s*if \(location\.hash\) scrollContentToTop\(\);\s*$/,'')+'\nglobalThis.steps=buildLessonSteps;',ctx);
 const lessons=ctx.window.lessons;
 const normalize=v=>JSON.parse(JSON.stringify(v));
-test('all 76 lessons have earlier prerequisites, plain glossary and three graduated exercises',()=>{
+test('all lessons have earlier prerequisites, plain glossary and three graduated exercises',()=>{
  for(const [i,l] of lessons.entries()){
   const g=l.learningGuide,p=l.learningPractice;
   assert.ok(g.goal && g.terms.length>=2,l.id);
@@ -33,7 +33,7 @@ test('corrected exercises and prerequisite warmups produce documented results',a
   for(const e of examples){
    if(['browser','terminal','module'].includes(e.runtime))continue;
    const out=[];
-   const result=vm.runInNewContext(e.code,{console:{log:(...a)=>out.push(normalize(a.length===1?a[0]:a))},URL,Response,Buffer,setTimeout,clearTimeout,queueMicrotask,require:name=>{assert.ok(['node:events','node:assert/strict'].includes(name));return require(name);},process:{argv:['node','demo.cjs','Ali']}},{timeout:1000});
+   const result=vm.runInNewContext(e.code,{console:{log:(...a)=>{out.push(normalize(a.length===1?a[0]:a));}},structuredClone,URL,Response,Buffer,setTimeout,clearTimeout,queueMicrotask,require:name=>{assert.ok(['node:events','node:assert/strict'].includes(name));return require(name);},process:{argv:['node','demo.cjs','Ali']}},{timeout:1000});
    if(result&&typeof result.then==='function')await result;
    else if(e.runtime==='async')await new Promise(r=>setTimeout(r,25));
    assert.deepEqual(out,normalize(e.expectedOutput),l.id);

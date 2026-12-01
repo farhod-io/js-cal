@@ -1,106 +1,213 @@
-# JS daftar — Intervyuga tayyorgarlik
+# CallJS (`JS daftar`) — O‘zbek tilidagi JavaScript o‘quv platformasi
 
-JavaScript intervyusiga 0 dan tayyorlaydigan o‘quv sayti. Asosiy maqsad: kodni ko‘rib, nima qilishini tushunish va A/B/C/D variantlar ichidan to‘g‘risini tanlash.
+CallJS — JavaScript sintaksisini tanish, kod bajarilish tartibini kuzatish, xatolarni topib tuzatish va mustaqil kod yozish ko‘nikmasini shakllantirish uchun yaratilgan statik veb-ilova (Vanilla HTML, CSS, JavaScript + PWA).
 
-Ochish: `index.html` faylini brauzerda oching. O‘rnatish talab qilinmaydi.
+## Joriy qamrov
 
-## Bo‘limlar
+- **87 ta dars** (13 bosqichga ajratilgan; 1–12 asosiy yo‘l = 64 ta dars, 13-bosqich = 23 ta ixtiyoriy advanced va Node.js/MDN mavzusi)
+- **268 ta intervyu va tekshiruv savoli** (har birida kod, 4 variant, to‘g‘ri/noto‘g‘ri variant izohi va qadam-baqadam tahlil)
+- **33 ta kod o‘qish laboratoriyasi** (avval natijani taxmin qilish, satrma-satr izoh, keyin kichik o‘zgartirish mashqi)
+- **Interaktiv demolar:** Scope/Hoisting (`scope-demo.js`), Truthy/Falsy (`truthy-demo.js`)
+- **AI test generatori:** Faqat foydalanuvchi o‘qilgan deb belgilagan darslar asosida qo‘shimcha test yaratadi (Gemini, DeepSeek yoki OpenAI-mos API kaliti bilan)
 
-- **Darslar** — 86 dars: tushuncha, kod misoli, natija, xulosa va mashq. Hamma narsa 0 dan tushuntirilgan. Har darsda **"O‘qilgan deb belgilash"** tugmasi bor.
-- **🧠 AI test** — faqat o‘qilgan deb belgilagan darslaring bo‘yicha savol beradi. Xato javob bergan darslardan ko‘proq savol keladi (adaptiv). Shuningdek Gemini yoki DeepSeek API kaliti bilan o‘qilgan darslardan 1, 5 yoki 10 ta yangi savol yaratish mumkin. OpenAI-mos xizmatlar ham saqlangan.
-- **Intervyu testlari** — 116 ta A/B/C/D savol (barcha 86 dars to‘liq qamrab olingan, mavzu va daraja filtri bilan); javobdan keyin tushuntirish va kodni qadam-baqadam tahlil qilish.
-- **Kod o‘qish laboratoriyasi** — 24 ta misol, kod satr-ma-satr izohlangan.
-- **Yo‘l xaritasi** — 13 bosqich va o‘zlashtirish belgilari.
+## O‘quv bosqichlari (`window.lessonStages`)
 
-## Saqlanish (localStorage)
+1. **1-bosqich: Console, qiymatlar, o‘zgaruvchilar va turlar** (6 dars)
+2. **2-bosqich: Operatorlar, expression/statement, shartlar va tsikllar** (6 dars)
+3. **3-bosqich: Funksiyalar, bajarilish tartibi va funksiya qiymat sifatida** (4 dars)
+4. **4-bosqich: Obyekt va massiv asoslari, reference va destructuring** (6 dars)
+5. **5-bosqich: Callback, map/filter/reduce va massiv metodlari** (2 dars)
+6. **6-bosqich: Scope, hoisting, TDZ, call stack, lexical environment va closure** (6 dars)
+7. **7-bosqich: this, call/apply/bind, arrow va strict mode** (2 dars)
+8. **8-bosqich: Error handling, debugger va modullar** (5 dars)
+9. **9-bosqich: Brauzer, DOM, eventlar, formalar va storage** (7 dars)
+10. **10-bosqich: Timer, Promise, async/await, event loop va Fetch** (7 dars)
+11. **11-bosqich: Prototype, class va property descriptorlar** (4 dars)
+12. **12-bosqich: Amaliy patternlar, testlar, vositalar va Core tahlil** (9 dars)
+13. **13-bosqich: Ixtiyoriy chuqur mavzular, Node.js va MDN standartlari** (23 dars, *Ixtiyoriy Advanced*)
 
-Barcha natijalar brauzerning `localStorage` idasida `jsdaftar_progress_v1` kaliti ostida saqlanadi:
+## Fayl tuzilmasi
 
-- **O‘qilgan darslar** — darsni belgilaganda yashil belgi paydo bo‘ladi va sahifa qayta yuklanganda ham saqlanadi.
-- **Test javoblari** — har bir savolga berilgan javob va ko‘rsatilgan tushuntirish.
-- **AI sozlamalari** — tanlangan xizmat va har bir xizmat uchun alohida model hamda API kalit (faqat shu brauzerda saqlanadi). Gemini kaliti Google API’ga, DeepSeek kaliti DeepSeek API’ga yuboriladi.
+- `data.js` — `window.lessons`, `window.lessonStages`, `window.interviewQuestions` va `window.codeLabs` yagona ma’lumot manbai.
+- `app.js` — navigatsiya, roadmap, qadamma-qadam/to‘liq dars ko‘rinishi, testlar, laboratoriyalar, AI test va `localStorage` (`jsdaftar_progress_v1`) boshqaruvi.
+- `index.html`, `style.css`, `theme.js` — sahifa tuzilishi, dizayn (yorug‘/qorong‘i rejim) va PWA ulanishi.
+- `scope-demo.js`, `truthy-demo.js` — darslar ichidagi jonli interaktiv demolar.
+- `sw.js`, `manifest.webmanifest` — oflayn kesh va PWA konfiguratsiyasi.
+- `tests/` — `node:test` asosidagi avtomatik tekshiruvlar.
 
-AI kalit kiritilmasa ham adaptiv test ishlayveradi — u saytning o‘z 66 savolidan, faqat o‘qigan darslaring bo‘yicha tanlaydi.
+## Ishga tushirish: `file://` va `localhost` farqi
 
-Darslar qamrovi: o‘zgaruvchilar, scope, hoisting, turlar, funksiyalar, `this`, array metodlari, Promise/async, event loop, DOM, sonlar, stringlar, obyektlar, JSON, xatolar, modullar, closure, prototype, class, callback, iterator, Map/Set, regex, Date, Fetch, eventlar, storage, Web API, Proxy, rekursiya, debounce/throttle, currying, memoization, Symbol/BigInt, WeakMap, descriptorlar, dynamic import, Promise kombinatorlari, Node.js, design patternlar va testing.
+- **To‘g‘ridan-to‘g‘ri fayl (`file://`):** `index.html` faylini brauzerda ikki marta bosib ochish mumkin. Barcha 87 dars, 268 savol, 33 laboratoriya va `localStorage` progressi ishlaydi.
+- **Lokal HTTP server (`localhost` / HTTPS):** PWA o‘rnatish, `sw.js` Service Worker orqali oflayn keshlash hamda ES modullar / Web Workers / Atomics misollarini brauzerda tekshirish uchun lokal serverdan ochish kerak:
 
-## Progressive Web App (PWA) va oflayn ishlash
+```bash
+python3 -m http.server 8080
+# keyin brauzerda http://localhost:8080 ni oching
+```
 
-Sayt to‘liq **Progressive Web App (PWA)** standartiga moslashtirilgan:
-- **Oflayn ishlash** — Service Worker (`sw.js`) barcha darslar, interfeys, testlar va laboratoriyalarni keshda saqlaydi. Internet bo‘lmaganda ham sayt to‘liq ishlaydi.
-- **Ilova sifatida o‘rnatish** — Brauzerda (Chrome, Edge, Safari, Android va iOS) "Ilovani o‘rnatish" yoki "Bosh ekranga qo‘shish" tugmasi orqali mustaqil dastur ko‘rinishida o‘rnatish mumkin.
-- **Manifest va ikonalar** — `manifest.webmanifest` va moslashuvchan (maskable) yuqori sifatli ikonalar bilan ta’minlangan.
+> Eslatma: **AI Test** bo‘limi tashqi AI provayderiga HTTP so‘rov yuboradi, shuning uchun u oflayn rejimda ishlamaydi va foydalanuvchining o‘z API kalitini talab qiladi (kalitlar faqat brauzeringizdagi `localStorage` da saqlanadi).
 
-## Fayllar
+## Avtomatik testlar
 
-Tuzilma ataylab oddiy: barcha o‘quv ma’lumotlari bitta faylda, interfeys bitta faylda.
+Node.js (`node:test`) orqali barcha tekshiruvlarni ishga tushirish:
 
-- `index.html` — sahifa tuzilmasi.
-- `style.css` — moslashuvchan dizayn.
-- `data.js` — **barcha ma’lumotlar bitta faylda**: 76 dars, 106 test, 24 kod labi. Darslar 0 dan oxirigacha tartib bilan joylashgan.
-- `scope-demo.js`, `truthy-demo.js` — interaktiv demolar.
-- `app.js` — sahifalar, test mexanikasi, yo‘l xaritasi, localStorage progressi, adaptiv va AI test, navigatsiya.
-- `manifest.webmanifest` — PWA ilova konfiguratsiyasi va o‘rnatish parametrlari.
-- `sw.js` — Service Worker oflayn kesh strategiyasi.
-- `icons/` — PWA va brauzer ikonkalari (SVG, PNG, maskable va Apple touch).
+```bash
+node --test tests/*.test.cjs
+```
 
-## Ma’lumot qo‘shish
+Test to‘plamlari (`tests/`):
+- `ai.test.cjs` — AI test generatsiyasi, provayderlar izolyatsiyasi, bekor qilish va retry mantiqi.
+- `core-reading.test.cjs` — Core tahlil darslari va bajariladigan misollar.
+- `course-content.test.cjs` — asosiy/async/Node/ES module darslari va kutilgan konsol natijalari.
+- `curriculum-qa.test.cjs` — 87 dars, 13 bosqich, 268 savol, 33 lab, siklsiz prerequisite zanjiri, faktik tuzatishlar va UI/progress mosligi.
+- `lessons.test.cjs` — dars bosqichlari, qadamma-qadam ko‘rinish va `localStorage` tiklanishi.
+- `offline-update.test.cjs` — Service Worker onlayn yangilash va oflayn kesh fallback mantiqi.
+- `pedagogy.test.cjs` — `learningGuide`, `learningPractice` va tuzatilgan debug/warmup kodlari.
+- `pwa.test.cjs` — `manifest.webmanifest`, `sw.js` va `index.html` PWA tekshiruvlari.
+- `strings.test.cjs` — String darsi misollari va yakuniy mashqlar.
+- `theme.test.cjs` — yorug‘/qorong‘i tema saqlanishi va tablararo sinxronlash.
 
-`data.js` faylida uchta massiv bor:
+## Mazmun va regressiya tekshiruvi (2026-12-01)
 
-- `window.lessons` — darslar. Yangi dars qo‘shganda uning `id` sini `app.js` dagi yo‘l xaritasi (`window.lessonStages`) ro‘yxatiga ham qo‘shing.
-- `window.interviewQuestions` — testlar. `lessonId` darsning `id` siga mos bo‘lishi shart.
-- `window.codeLabs` — kod o‘qish misollari.
+Savol kodlaridagi kommentga yashiringan chaqiruvlar, constructor chaqiruvi,
+Intl timezone misoli va non-strict string sharti aniqlashtirildi. Lablarning
+prediction/modify vazifalari bajariladigan kodga moslashtirildi. Xotira
+boshqaruvi va path.join izohlaridagi ortiqcha kafolatlar olib tashlandi.
 
-Har bir massiv element qo‘shganda interfeys ularni avtomatik ko‘rsatadi.
+Variantlar savol ID siga bog‘liq barqaror tartibda ko‘rsatiladi; qayta ochishda
+joylashuv o‘zgarmaydi. Saqlangan javoblar asl variant indeksiga bog‘langanicha
+qoladi. Feedbackdagi harflar ham ekrandagi tartibga mos. A/B/C/D kod yorliqlariga
+bevosita murojaat qiladigan savollar asl tartibda qoladi.
 
-## Gemini yoki DeepSeek bilan AI test
+Avtomatik tekshiruv: **41 ta test o‘tdi**. Yangi regressiyalar savol kodining
+kutilgan xatosi, lab yechimlari, variantlar tartibi va eski progress bilan
+moslikni tekshiradi. Advanced kontent tekshiruvi endi `javascript` runtime
+misollarini ham bajaradi. PWA kesh versiyasi: `js-daftar-cache-v21`.
 
-1. Darsni o‘qib, **O‘qilgan deb belgilash** tugmasini bosing. Belgilar `localStorage` da saqlanadi.
-2. **AI test** bo‘limida Gemini yoki DeepSeek’ni tanlab, shu xizmatning API kalitini kiriting.
-3. Barcha o‘qilgan darslar yoki ulardan bittasini va 1, 5 yoki 10 ta savolni tanlang.
-4. **Yangi test yaratish** tugmasi sozlamalarni saqlaydi va faqat tanlangan o‘qilgan darslarning materiallarini yuboradi.
-5. AI qaytargan savollarning dars ID’lari, variantlari, javobi va tushuntirishlari tekshiriladi. O‘qilmagan dars ID’si yoki noto‘g‘ri format qaytsa, test ochilmaydi.
+### Alohida haqiqiy brauzer sinovi
 
-Kalitlar xizmatlar orasida alohida saqlanadi; **Saqlangan kalitni o‘chirish** tanlangan xizmat kalitini o‘chiradi. Eski OpenAI-mos sozlamalar saqlanib qoladi. Model nomini hisobingizda mavjud modelga almashtirishingiz mumkin. Kalitsiz mashq qilish ham ishlaydi.
+`tests/browser-smoke.cjs` — ixtiyoriy integratsiya sinovi. Playwright va uning
+Chromium brauzeri oldindan mavjud bo‘lishi kerak. So‘ng:
 
-API formatlari: [Gemini generateContent](https://ai.google.dev/api/generate-content), [DeepSeek JSON Output](https://api-docs.deepseek.com/guides/json_mode/).
+```sh
+node tests/browser-smoke.cjs
+```
 
-## Mavzularni ketma-ket o‘rganish
+`PLAYWRIGHT_MODULE` orqali mavjud Playwright modulining yo‘lini, `CHROME_PATH`
+orqali mavjud Chrome executable yo‘lini berish mumkin. Oddiy unit testlar
+bu qo‘shimcha paketga bog‘liq emas; skript paket o‘rnatmaydi.
 
-Har bir mavzu alohida qadamlar bilan ochiladi: tanishish, kichik bo‘limlar (tushuntirish va kod), mavjud interaktiv mashqlar, xulosa va mustaqil mashq. **Keyingi qadam** / **Oldingi qadam** bilan yurish yoki **Mavzu rejasi** orqali kerakli bo‘limni ochish mumkin. Oxirgi ochilgan qadam `lessonSteps` sifatida mavjud progress ichida saqlanadi. Yakuniy **O‘qilgan deb belgilash va keyingi mavzu** tugmasi mavzuni AI testga qo‘shadi va navbatdagisini ochadi. Qadamlar orasida yurishning o‘zi mavzuni o‘qilgan deb belgilamaydi.
+Skript faqat loopback HTTP server va alohida test browser contextidan
+foydalanadi. 375/1280px da 14 sahifa holati, haqiqiy oflayn reload, saqlangan
+quiz javobi, darsdagi Workerning success/error holati, ArrayBuffer transferi
+va ikki Worker bilan atomar hisobni tekshiradi. Skrinshotlar vaqtinchalik
+papkaga yoziladi; ular avtomatik layout tekshiruvining o‘rniga vizual ko‘rik
+bajarildi degani emas. COOP/COEP headerlari faqat test serverida yoqiladi.
 
-## 10 bosqichli o‘quv tartibi
+### Haqiqiy brauzer natijalari (2026-12-01)
 
-1. Boshlash — 11 mavzu.
-2. Ma’lumot tuzilmalari — 7 mavzu.
-3. Funksiyalar va scope — 8 mavzu.
-4. Xatolar va modullar — 4 mavzu.
-5. Brauzer va DOM — 7 mavzu.
-6. Asinxron JavaScript — 7 mavzu.
-7. OOP — 4 mavzu.
-8. Chuqur mavzular — 7 mavzu.
-9. Node.js — 4 mavzu.
-10. Patternlar va test — 3 mavzu.
+Foydalanuvchi lokal HTTP serverni ishga tushirgach Chrome orqali tekshirildi:
+- Dars va bosh sahifa ochildi; desktop ko‘rinishi skrinshotda ko‘rildi.
+- 375px da reference darsi, test, laboratoriya va roadmap tekshirildi;
+  o‘lchangan sahifalarda document scrollWidth 375px bo‘lib qoldi.
+- To‘g‘ri javob, noto‘g‘ri javob izohi va variant harflari mosligi tekshirildi.
+- Javob va uning izohi reload dan keyin saqlandi.
+- Laboratoriyada 66 ta practice blok (33 lab) ko‘rindi.
+- O‘qilgan dars bo‘lmaganda AI sahifasi test yaratishga o‘tkazmaydi.
+- `tests/browser-check.html` sahifasida darsdagi Worker kodi bilan
+  21 → 42, xatoni onerror orqali ushlash va cleanup sinovlari o‘tdi.
+- Haqiqiy Workerga ArrayBuffer uzatish: yuboruvchida 0 bayt,
+  Workerda 16 bayt va boshlang‘ich 42 qiymati saqlandi.
 
-`window.lessonStages` tartibi sidebar, yo‘l xaritasi va oldingi/keyingi mavzu tugmalari uchun yagona manba. Mavjud mavzu ID’lari o‘zgarmagan, shuning uchun o‘qilgan belgilar va test natijalari saqlanadi. Yangi 10 mavzuning har birida tushuntirish, kodlar, mashq, qo‘shimcha manbalar va kamida bitta tayyor test bor. Har bosqich uchun mini-loyiha taklifi yo‘l xaritasida ko‘rsatiladi.
+Worker sinovlarini qaytarish uchun lokal serverda
+`/tests/browser-check.html` sahifasini ochib tugmani bosing. Test yordamchilari
+asosiy ilovaga ulanmagan va PWA kesh ro‘yxatiga kiritilmagan.
 
-## 7–62-darslarning kengaytirilgan mazmuni
+**Hali tasdiqlanmagan:** tarmoq uzilgan holda haqiqiy reload;
+SharedArrayBuffer/Atomics brauzer sinovi (Python serverda
+crossOriginIsolated=false, COOP/COEP headerlari yo‘q); jonli AI API so‘rovi.
+`browser-smoke.cjs` hali bajarilmadi, sintaksisi tekshirildi.
+Brauzer logida ad-blocker kengaytmasidan JSON parse xatosi kuzatildi;
+u CallJS skriptidan kelmagan. Vizual ko‘rik barcha sahifa va barcha
+brauzerlarning to‘liq accessibility auditi emas.
 
-Qolgan 56 mavzuda boshlang‘ich izoh, satrma-satr tahlilli mustaqil misol, asosiy qoida va istisnolar, ko‘p uchraydigan xatolar, kichik amaliy loyiha va javobi ochiladigan mashq mavjud. Ular to‘liq matn bilan ochiladi; **Qadam-baqadam o‘rganish** orqali bitta bo‘limni alohida o‘qish ham mumkin. Eski mavzu ID’lari saqlangan.
 
-Misolning muhiti matnda ko‘rsatiladi: brauzer DOM, Node.js, ES modul yoki terminal. Modul namunalari nomi ko‘rsatilgan alohida fayllarga yoziladi. DOM misollarini Node.js konsolida bajarish mo‘ljallanmagan. Terminal buyruqlarining natijasi loyiha holatiga bog‘liq; mashq javoblari ularning vazifasini tushuntiradi.
+### JS Core darslarini chuqurlashtirish
 
-Darslardagi yangi mustaqil JavaScript/Node misollarining kutilgan natijalari `expectedOutput`, yakuniy mashqlarniki `exerciseExpected` bilan tekshiriladi. Bu tekshiruv ma’lumotlari foydalanuvchi interfeysida ko‘rsatilmaydi. Tekshirish: `node --test tests/*.test.cjs`.
+20 ta mavjud darsga qo‘shimcha tushuntirish, ishlaydigan kod, bajarilish
+jadvali, taqqoslovchi izoh va javobi dastlab yopiq mustaqil kod tahlili
+qo‘shildi. Mavzular: funksiyalar, massiv metodlari, scope, TDZ, closures,
+this, Promise, event loop, reference/mutatsiya, coercion, evaluation order,
+destructuring/spread, prototype, xatolar, modullar, debugger, descriptorlar,
+iterator/generator, Proxy/Reflect va xotira boshqaruvi.
 
-## Har bir darsdagi o‘rganish yo‘li
+Mavjud dars va savol IDlari, 13 bosqichli tartib saqlandi. Darslar soni
+87 bo‘lib qoladi; yangi material shu darslarning ichida ko‘rinadi.
+`tests/core-expansion.test.cjs` 38 ta oddiy/asinxron misolni, ikkita haqiqiy
+ko‘p faylli modul misolini va javoblarning yopiq renderini tekshiradi.
+Bu qo‘shimchalar uchun alohida haqiqiy brauzer ko‘rigi hali bajarilmagan.
 
-70 mavzuning barchasida aniq maqsad, faqat oldingi darslarga havolali tayyorgarlik va oddiy tildagi atamalar lug‘ati bor. Keyinroq o‘tiladigan tushuncha zarur joylarda qisqa kirish misoli beriladi: tsikllardan oldin massiv, map/filter dan oldin callback va return, async iteratsiyadan oldin generator. DOM uchun HTML tayyorgarligi tanlash misollaridan oldin keladi.
 
-Yakuniy mashqlar uch bosqichli: natijani taxmin qilish, xato kodni tuzatish va mezonlari berilgan mustaqil loyiha. Javoblar va yordam dastlab yopiq. Tuzatish mashqlari va tayyorgarlik misollarining natijalari ham avtomatik tekshiriladi.
+### Mustaqil tahlil bo‘limi
 
-## 11-bosqich: JS core — kodni tushunish
+`#practice` menyusida 18 ta mashq bor: 13 bosqich yakuniy mashqi (13-bosqich
+uchun ixtiyoriy), 3 ta aralash kod tahlili, 4 faylli savat loyihasi va
+Debugger bilan amaliy mashq. Roadmap har bosqichdan mos mashqqa olib boradi.
+Har mashqda natija/sabab yozish maydoni, kodni o‘zgartirish topshirig‘i,
+yopiq yechim, o‘zini tekshirish mezonlari va tegishli darsga havola mavjud.
 
-Asosiy 62 mavzuning tartibi saqlanib, 8 ta mustaqil dars qo‘shildi: expression/statement, execution context/call stack, lexical environment, ifoda bajarilishi/short-circuit, funksiya qiymat sifatida, strict mode/ASI, object-to-primitive va debugger. Har birida bajarilish jadvali, izohli misollar, uch darajali mashq, tayyor test va Kod o‘qish lab uchun satrli izohlar mavjud. Sidebar, yo‘l xaritasi va oldingi/keyingi navigatsiyada 70 dars bor.
+Matn avtomatik baholanmaydi; belgilangan mezonlar o‘zini tekshirish uchun.
+Javoblar va belgilar `jsdaftar_reading_practice_v1` kalitida saqlanadi;
+mavjud dars progressi o‘zgartirilmaydi. Saqlash bloklansa foydalanuvchiga
+xabar ko‘rsatiladi. Ilova foydalanuvchi kiritgan kodni bajarmaydi.
 
-Kodni o‘qish usuli: kirish qiymati/turi → nomni qidirish → chaqirish → qaytgan qiymat → keyingi qadam. Darslardagi misol va mashqlarni `tests/core-reading.test.cjs` ham bajarib tekshiradi. Debugger mashqi DevTools ochiq holda foydalanuvchi tomonidan bajariladi; saytdagi kod bloklari avtomatik ishlamaydi.
+`tests/integrated-practice.test.cjs` barcha 17 bir faylli misol natijasini,
+haqiqiy 4 faylli modul loyihasini va uning o‘zgartirilgan natijasini,
+bosqich/dars havolalarini, yopiq javoblarni, draft tiklanishini va HTML
+escapingni tekshiradi. To‘liq `node --test tests/*.test.cjs`: 48/48 o‘tdi.
+Yangi bo‘limning haqiqiy brauzerda mobil/desktop vizual ko‘rigi hali qilinmagan.
+
+### Telegram @javascript masalalari — birinchi to‘plam
+
+`#practice/telegram` sahifasiga ochiq kanalning 9 ta kodli posti qo‘shildi:
+3616, 3618, 3621, 3623, 3625, 3627, 3629, 3631, 3633.
+Bu butun kanal arxivi emas: ko‘rilgan oxirgi sahifadagi kodli masalalar.
+So‘rovnoma ovozlari to‘g‘ri javob manbasi sifatida ishlatilmadi.
+Har masalada asl post havolasi, daraja, yopiq o‘zbekcha qadamli tahlil,
+o‘zgartirish mashqi va tegishli darsga havola mavjud.
+
+3618 dagi `export {}` saqlandi; 3625 dagi arrow `this` masalasi aniq ES
+modul muhitida tekshirildi va oddiy browser scriptidan farqi yozildi.
+`undefined` natija nullga aylantirilmasdan ko‘rsatiladi.
+`tests/telegram-challenges.test.cjs` barcha 9 kod natijasini (ikkitasini
+haqiqiy .mjs fayllarda), manba havolalarini va alohida bo‘lim renderini
+tekshiradi. To‘liq test to‘plami: 51/51 o‘tdi. Yangi bo‘lim uchun haqiqiy
+brauzer vizual tekshiruvi hali bajarilmagan.
+
+### Telegram — ikkinchi to‘plam
+
+Yana 10 ta post qo‘shildi: 3596, 3598, 3600, 3602, 3604, 3606, 3608,
+3610, 3612, 3614. Jami 19 ta Telegram masalasi mavjud. Har biri original
+kod, manba, o‘zbekcha qadamli tahlil va o‘zgartirish mashqi bilan berilgan.
+3612 dagi block function uchun ES modul muhiti aniq belgilangan.
+Barcha 19 ta kod natijasi avtomatik bajarib tekshirildi; umumiy testlar 51/51.
+
+Davom ettirish nuqtasi: https://t.me/s/javascript?before=3595 .
+3595 so‘rovnomasining oldingi kodli posti hali olinmagan. 3596–3634 oralig‘idagi
+ko‘rilgan kodli challenge postlari kiritilgan; so‘rovnomalar bir masalaning
+ikkinchi nusxasi sifatida qo‘shilmadi, yangilik postlari esa mashq emas.
+Undan oldingi arxiv hali ko‘rib chiqilmagan, qolgan masalalarning aniq soni
+hozircha noma’lum. Yangi bo‘limning mobil/desktop vizual ko‘rigi ham qolgan.
+
+### Darajaga mos Telegram mashqlari
+
+`#practice/current-level` — 7 ta yangi tanlangan mashq: 3586, 3563, 3589,
+3569, 3575, 3557, 3565. Tartib: string/tenglik → nullish/shart → coercion →
+obyekt kalitlari → reduce yo‘nalishi → this/bind → allSettled.
+Har birida ochiladigan yordamchi ishora mavjud. Bu tanlov suhbatdagi
+mustahkamlash ehtiyojiga asoslangan, avtomatik diagnostika natijasi emas.
+Telegramdagi jami masalalar: 26. Testlar: 52/52 o‘tdi; async misol ham
+haqiqiy Promise va timer bilan bajarildi.
+3555–3594 sahifalari tanlab ko‘rildi: generator, Proxy, private class va
+boshqa murakkab postlarning barchasi import qilinmadi. Eski arxiv uchun
+navbatdagi sahifa: https://t.me/s/javascript?before=3555 .

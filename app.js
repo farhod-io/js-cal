@@ -3,8 +3,26 @@ const topNav = document.querySelector('#top-nav');
 const content = document.querySelector('#content');
 const search = document.querySelector('#search');
 const escapeHtml = (value = '') => String(value).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const lessons = window.lessons || [];
-const lessonStages = window.lessonStages || [{ title: 'Darslar', ids: lessons.map(l => l.id) }];
+const rawLessons = window.lessons || [];
+const lessonStages = window.lessonStages || [{ title: 'Darslar', ids: rawLessons.map(l => l.id) }];
+const lessons = (() => {
+  const byId = new Map(rawLessons.map(l => [l.id, l]));
+  const ordered = [];
+  const seen = new Set();
+  for (const stage of lessonStages) {
+    for (const id of (stage.ids || [])) {
+      const item = byId.get(id);
+      if (item && !seen.has(id)) {
+        ordered.push(item);
+        seen.add(id);
+      }
+    }
+  }
+  for (const item of rawLessons) {
+    if (!seen.has(item.id)) ordered.push(item);
+  }
+  return ordered;
+})();
 const questions = window.interviewQuestions || [];
 const labs = window.codeLabs || [];
 let interviewTopicFilter = "";
@@ -91,10 +109,11 @@ const doneLessons = () => lessons.filter(l => isDone(l.id));
 // ============================================================
 function route() {
   const raw = decodeURIComponent(location.hash.slice(1));
-  const known = ['interview', 'lab', 'roadmap', 'ai'];
+  const known = ['interview', 'lab', 'roadmap', 'ai', 'practice'];
   const first = raw.split('/')[0];
   const [prefix, value] = known.includes(first) ? [first, raw.slice(first.length + (raw.includes('/') ? 1 : 0))] : ['lesson', raw];
   if (prefix === 'interview') return { view: 'interview', id: value };
+  if (prefix === 'practice') return { view: 'practice', id: value };
   if (prefix === 'lab') return { view: 'lab', id: value };
   if (prefix === 'roadmap') return { view: 'roadmap' };
   if (prefix === 'ai') return { view: 'ai' };
@@ -119,7 +138,8 @@ function renderNav() {
     ['#roadmap', '🗺  Yo‘l xaritasi', r.view === 'roadmap'],
     ['#ai', '🧠  AI test', r.view === 'ai'],
     ['#interview', '🎯  Intervyu testlari', r.view === 'interview'],
-    ['#lab', '🔍  Kod o‘qish lab', r.view === 'lab']
+    ['#lab', '🔍  Kod o‘qish lab', r.view === 'lab'],
+    ['#practice', '✍  Mustaqil tahlil', r.view === 'practice']
   ];
   modes.forEach(([hash, label, active]) => {
     const b = document.createElement('button');
@@ -185,7 +205,7 @@ function renderHome() {
     ${done ? `<p class="note">AI test senga faqat o‘qigan ${done} darsing bo‘yicha savol beradi.</p>` : '<p class="note">Birinchi darsni ochib, o‘qib bo‘lgach “O‘qilgan deb belgilash” tugmasini bos.</p>'}
   </section>
   <section class="card core-reading-intro"><h2 style="margin-top:0">Kodni ko‘rib tushunishni mashq qil</h2>
-  <p>11-bosqichdagi 8 ta JS core darsida qiymat, o‘zgaruvchi, funksiya chaqirishi va bajarilish tartibini kuzatasan. Har birida kodning bajarilish jadvali, uch bosqichli mashq va kod laboratoriyasida izohli misol bor.</p>
+  <p>Asosiy darslardagi JS core bo‘limlarida qiymat, o‘zgaruvchi, funksiya chaqirishi va bajarilish tartibini kuzatasan. Har birida kodning bajarilish jadvali, uch bosqichli mashq va kod laboratoriyasida izohli misol bor.</p>
   <p>Kod kelganda shu tartibda o‘qi: kirish qiymati va turi → qaysi nom o‘qiladi → qaysi funksiya chaqiriladi → nima qaytadi → qaysi qator davom etadi. Avval taxmin qil, keyin debugger bilan tekshir.</p>
   <a class="cta" href="#expressions-statements">JS core: kodni tushunish</a></section>
   <section class="card"><h2 style="margin-top:0">Nega bu sayt?</h2>
@@ -198,7 +218,7 @@ function renderHome() {
 // ============================================================
 function renderRoadmap() {
   const groups = lessonStages;
-  const html = groups.map(g => `<section class="card"><h2 style="margin-top:0">${g.title}</h2><p>${g.desc}</p><ol class="roadmap-list" start="${lessons.findIndex(l => l.id === g.ids[0]) + 1}">${g.ids.map(id => {
+  const html = groups.map((g, stageIndex) => `<section class="card"><h2 style="margin-top:0">${escapeHtml(g.title)}${g.optionalAdvanced ? ' <span class="badge">Ixtiyoriy (Advanced)</span>' : ''}</h2><p>${escapeHtml(g.desc)}</p><ol class="roadmap-list" start="${lessons.findIndex(l => l.id === g.ids[0]) + 1}">${g.ids.map(id => {
     const l = lessons.find(x => x.id === id);
     if (!l) return '';
     const qs = questions.filter(q => q.lessonId === id);
@@ -206,7 +226,7 @@ function renderRoadmap() {
     const read = isDone(id);
     const badge = read && quizDone ? '✓ o‘qilgan + test' : read ? '✓ o‘qilgan' : `${qs.length} test`;
     return `<li class="${read ? 'done' : ''}"><a href="#${encodeURIComponent(id)}">${escapeHtml(l.title)}</a> <span class="badge ${read || quizDone ? 'ok' : ''}">${badge}</span></li>`;
-  }).join('')}</ol>${g.project ? `<div class="stage-project"><b>Mini-loyiha</b><p>${escapeHtml(g.project)}</p></div>` : ''}</section>`).join('');
+  }).join('')}</ol><p><a class="cta" href="#practice/stage-${stageIndex + 1}">Bosqich yakuniy mashqi</a></p>${g.project ? `<div class="stage-project"><b>Mini-loyiha</b><p>${escapeHtml(g.project)}</p></div>` : ''}</section>`).join('');
   content.innerHTML = `<span class="eyebrow">O‘QUV YO‘LI</span><h1>Bosqichma-bosqich.</h1>
   <p class="lead">${lessons.length} mavzu, ${groups.length} bosqich: oddiydan murakkabga. Har bosqich oxirida mini-loyiha qiling. O‘qilgan belgilar asosida AI test yaratiladi.</p>${html}`;
 }
@@ -234,12 +254,18 @@ function renderLessonPractice(lesson) {
   const prediction = lesson.exerciseAnswer?.split('\n\nLoyihani yechish yo‘li:')[0];
   const practice = lesson.learningPractice;
   if (!practice) return `<h3>Endi o‘zingiz sinab ko‘ring</h3>${paragraph(lesson.exercise || 'Kod natijasini taxmin qiling va tekshiring.')}${lesson.exerciseCode ? code(lesson.exerciseCode) : ''}${lesson.exerciseAnswer ? `<details class="exercise-answer"><summary>Javob va tushuntirishni ko‘rish</summary>${paragraph(lesson.exerciseAnswer)}</details>` : ''}`;
+  const predictPrompt = typeof practice.predictPrompt === 'string' && practice.predictPrompt.trim()
+    ? practice.predictPrompt
+    : 'Kod natijasini avval taxmin qiling va har bir qator sababini tushuntiring.';
+  const debugTask = typeof practice.debug?.task === 'string' && practice.debug.task.trim()
+    ? practice.debug.task
+    : 'Quyidagi xato kodni topib, kutilgan natijani chiqaradigan qilib tuzating.';
   return `<div class="practice-level" data-level="1"><h3>1. Natijani toping</h3>
-    ${paragraph(practice.predictPrompt)}${lesson.exerciseCode ? code(lesson.exerciseCode) : paragraph(lesson.exercise)}
+    ${paragraph(predictPrompt)}${lesson.exerciseCode ? code(lesson.exerciseCode) : paragraph(lesson.exercise)}
     ${prediction ? `<details class="exercise-answer"><summary>Natija va sababini ko‘rish</summary>${paragraph(prediction)}</details>` : ''}
   </div>
   <div class="practice-level" data-level="2"><h3>2. Xatoni topib tuzating</h3>
-    ${paragraph(practice.debug.task)}${code(practice.debug.brokenCode)}
+    ${paragraph(debugTask)}${code(practice.debug.brokenCode)}
     <details class="exercise-answer debug-answer"><summary>Tuzatilgan kod va izoh</summary>${code(practice.debug.fixedCode)}${paragraph(practice.debug.explanation)}</details>
   </div>
   <div class="practice-level" data-level="3"><h3>3. Kodni mustaqil yozing</h3>
@@ -249,13 +275,33 @@ function renderLessonPractice(lesson) {
   </div>`;
 }
 
+function formatRuntimeBadge(runtime, isAdvanced) {
+  const labels = {
+    javascript: 'Muhit: Browser Console / JS',
+    async: 'Muhit: Asinxron JS (Console / Node)',
+    browser: 'Muhit: Browser DOM (HTML + JS)',
+    module: 'Muhit: ES Module (.mjs)',
+    node: 'Muhit: Node.js',
+    terminal: 'Muhit: Terminal (CLI)'
+  };
+  const label = labels[runtime];
+  if (!label) return '';
+  return `<p class="runtime-row"><span class="badge runtime-badge">${escapeHtml(label)}</span>${isAdvanced ? ' <span class="badge">Ixtiyoriy (Advanced)</span>' : ''}</p>`;
+}
+
+function renderReadingPractice(practice) {
+  if (!practice) return '';
+  const output = practice.expectedOutput.map(value => JSON.stringify(value)).join('\n');
+  return `<div class="card reading-practice"><h3>Mustaqil kod tahlili</h3><p class="lesson-text">${escapeHtml(practice.prompt)}</p>${formatRuntimeBadge(practice.runtime)}<pre><code>${escapeHtml(practice.code)}</code></pre><details class="exercise-answer"><summary>Natija va tahlilni ochish</summary><pre><code>${escapeHtml(output)}</code></pre><p class="lesson-text">${escapeHtml(practice.answer)}</p></details></div>`;
+}
+
 function buildLessonSteps(lesson) {
   const text = value => `<p class="lesson-text">${escapeHtml(value)}</p>`;
   const code = value => `<pre><code>${escapeHtml(value)}</code></pre>`;
   const steps = [{ title: 'Mavzu bilan tanishish', html: `<div class="card"><b>Bu mavzuda nimani o‘rganamiz?</b>${text(lesson.question)}</div>${renderLearningGuide(lesson)}${text(lesson.explanation || '')}` }];
   (lesson.sections || []).forEach(s => steps.push({
     title: s.title,
-    html: `${s.text ? text(s.text) : ''}${s.table ? `<div class="table-wrap"><table><thead><tr>${s.table.headers.map(h => `<th scope="col">${escapeHtml(h)}</th>`).join('')}</tr></thead><tbody>${s.table.rows.map(row => `<tr>${row.map(cell => `<td>${escapeHtml(cell)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>` : ''}${s.code ? `<h3>Kodni o‘qing</h3>${code(s.code)}` : ''}${s.diagram ? `<figure class="lesson-diagram"><figcaption>Bitta obyektga ishoralar</figcaption><pre>${escapeHtml(s.diagram)}</pre></figure>` : ''}${s.note ? `<div class="card"><b>Izoh va eslatma</b>${text(s.note)}</div>` : ''}`
+    html: `${s.text ? text(s.text) : ''}${s.table ? `<div class="table-wrap"><table><thead><tr>${s.table.headers.map(h => `<th scope="col">${escapeHtml(h)}</th>`).join('')}</tr></thead><tbody>${s.table.rows.map(row => `<tr>${row.map(cell => `<td>${escapeHtml(cell)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>` : ''}${s.code ? `<h3>Kodni o‘qing</h3>${formatRuntimeBadge(s.exampleRuntime, lesson.mdnAdvanced)}${code(s.code)}` : ''}${s.readingPractice ? renderReadingPractice(s.readingPractice) : ''}${s.diagram ? `<figure class="lesson-diagram"><figcaption>Bitta obyektga ishoralar</figcaption><pre>${escapeHtml(s.diagram)}</pre></figure>` : ''}${s.note ? `<div class="card"><b>Izoh va eslatma</b>${text(s.note)}</div>` : ''}`
   }));
   if (lesson.code) steps.push({ title: 'Kod misolini tahlil qilish', html: `${code(lesson.code)}${lesson.result ? `<h3>Natija</h3>${text(lesson.result)}` : ''}` });
   else if (lesson.result) steps.push({ title: 'Natijani tushunish', html: text(lesson.result) });
@@ -282,7 +328,7 @@ function renderLesson(lesson) {
   const qs = questions.filter(q => q.lessonId === lesson.id);
   const read = isDone(lesson.id);
   const stage = lessonStages.find(group => group.ids.includes(lesson.id));
-  content.innerHTML = `<span class="eyebrow">${index + 1} / ${lessons.length} MAVZU${stage ? ` · ${escapeHtml(stage.title)}` : ''}</span><h1>${escapeHtml(lesson.title)}</h1>
+  content.innerHTML = `<span class="eyebrow">${index + 1} / ${lessons.length} MAVZU${stage ? ` · ${escapeHtml(stage.title)}` : ''}${stage?.optionalAdvanced || lesson.mdnAdvanced ? ' · IXTIYORIY (ADVANCED)' : ''}</span><h1>${escapeHtml(lesson.title)}</h1>
   <div class="read-bar ${read ? 'is-done' : ''}">
     <button id="mark-done" class="mark-btn">${read ? '✓ O‘qilgan' : '○ O‘qilgan deb belgilash'}</button>
     <span>${read ? 'Bu mavzu AI testda ishtirok etadi.' : 'Qadamlarni o‘rganing. O‘qilgan deb belgilasangiz, mavzu AI testga qo‘shiladi.'}</span>
@@ -356,6 +402,21 @@ function showLessonStorageError() {
 // ============================================================
 // 6. INTERVIEW TESTLARI (natijalar localStorage ga saqlanadi)
 // ============================================================
+// Display order is stable per question; saved answers always use the original index.
+function questionOptionOrder(question) {
+  const order = question.options.map((_, index) => index);
+  // Letter-based choices refer to labels in the code, so keep their order.
+  if (question.options.every(option => /^[A-D]$/.test(option))) return order;
+  let seed = 2166136261;
+  for (const char of question.id) seed = Math.imul(seed ^ char.charCodeAt(0), 16777619) >>> 0;
+  for (let i = order.length - 1; i > 0; i--) {
+    seed ^= seed << 13; seed ^= seed >>> 17; seed ^= seed << 5;
+    const j = (seed >>> 0) % (i + 1);
+    [order[i], order[j]] = [order[j], order[i]];
+  }
+  return order;
+}
+
 function renderInterview(filterId) {
   let listQs;
   let heading = 'Kodni o‘qi,<br>variantni tanla.';
@@ -381,21 +442,30 @@ function renderInterview(filterId) {
     const chosen = progress.answers[q.id];
     const revealed = progress.revealed[q.id];
     const isCorrect = chosen === q.answer;
-    const options = q.options.map((opt, oi) => {
+    const order = questionOptionOrder(q);
+    const displayLetter = originalIndex => "ABCD"[order.indexOf(originalIndex)];
+    const options = order.map(oi => {
+      const opt = q.options[oi];
       let cls = 'option';
       if (chosen === oi) cls += ' chosen';
       if (revealed && oi === q.answer) cls += ' correct';
       if (revealed && chosen === oi && !isCorrect) cls += ' wrong';
-      return '<button class="' + cls + '" data-q="' + q.id + '" data-o="' + oi + '"><span class="opt-letter">' + 'ABCD'[oi] + '</span><span>' + escapeHtml(opt) + '</span></button>';
+      return '<button class="' + cls + '" data-q="' + q.id + '" data-o="' + oi + '"><span class="opt-letter">' + displayLetter(oi) + '</span><span>' + escapeHtml(opt) + '</span></button>';
     }).join('');
+    const wrongList = q.wrongReasons
+      ? '<div class="wrong-reasons"><b>Noto‘g‘ri variantlar nega xato?</b><ul>' +
+        order.map(oi => oi !== q.answer && q.wrongReasons[oi] ? '<li><b>' + displayLetter(oi) + ':</b> ' + escapeHtml(q.wrongReasons[oi]) + '</li>' : '').join('') +
+        '</ul></div>'
+      : '';
     return '<section class="card question" id="' + q.id + '">' +
-      '<div class="q-head"><span class="q-num">' + (i + 1) + '/' + listQs.length + '</span><span class="badge">' + escapeHtml(q.topic) + '</span><span class="badge level">' + escapeHtml(q.level) + '</span></div>' +
+      '<div class="q-head"><span class="q-num">' + (i + 1) + '/' + listQs.length + '</span><span class="badge">' + escapeHtml(q.topic || q.title || q.lessonId) + '</span><span class="badge level">' + escapeHtml(q.level || 'o‘rta') + '</span></div>' +
       '<h3>' + escapeHtml(q.question) + '</h3>' +
       (q.code ? '<pre><code>' + escapeHtml(q.code) + '</code></pre>' : '') +
       '<div class="options">' + options + '</div>' +
       (revealed ? '<div class="feedback ' + (isCorrect ? 'good' : 'bad') + '">' +
-        '<b>' + (isCorrect ? '✓ To‘g‘ri!' : '✕ Noto‘g‘ri. To‘g‘ri javob: ' + 'ABCD'[q.answer]) + '</b>' +
+        '<b>' + (isCorrect ? '✓ To‘g‘ri!' : '✕ Noto‘g‘ri. To‘g‘ri javob: ' + displayLetter(q.answer)) + '</b>' +
         '<p>' + escapeHtml(q.explain) + '</p>' +
+        wrongList +
         '<div class="walkthrough"><b>Kodni o‘qish bosqichlari:</b><ol>' + (q.walkthrough || []).map(w => '<li>' + escapeHtml(w) + '</li>').join('') + '</ol></div>' +
       '</div>' : '') +
     '</section>';
@@ -476,14 +546,16 @@ function renderInterview(filterId) {
 
 function renderLab(filterId) {
   const labsList = filterId ? labs.filter(l => l.id === filterId) : labs;
-  const cards = labsList.map(lab => `<section class="card lab">
+  const cards = labsList.map(lab => `<section class="card lab" id="${escapeHtml(lab.id)}">
     <h2 style="margin-top:0">${escapeHtml(lab.title)}</h2>
     <p class="hint">💡 ${escapeHtml(lab.hint)}</p>
+    ${lab.predict ? `<div class="lab-practice"><b>1. Avval taxmin qil:</b><p class="lesson-text">${escapeHtml(lab.predict.prompt)}</p><details class="exercise-answer"><summary>Taxminni tekshirish</summary><p class="lesson-text">${escapeHtml(lab.predict.answer)}</p></details></div>` : ''}
     <div class="lab-code">${lab.lines.map(line => `<div class="lab-line"><code>${escapeHtml(line.code) || '&nbsp;'}</code><span>${escapeHtml(line.note)}</span></div>`).join('')}</div>
     <div class="takeaway"><b>Esda saqla:</b> ${escapeHtml(lab.takeaway)}</div>
+    ${lab.modify ? `<div class="lab-practice"><b>2. Kichik o‘zgartirish vazifasi:</b><p class="lesson-text">${escapeHtml(lab.modify.task)}</p><details class="exercise-answer"><summary>O‘zgartirish yechimi va izoh</summary><pre><code>${escapeHtml(lab.modify.solution)}</code></pre><p class="lesson-text">${escapeHtml(lab.modify.explanation)}</p></details></div>` : ''}
   </section>`).join('');
   content.innerHTML = `<span class="eyebrow">KOD O‘QISH LABORATORIYASI</span><h1>Satr-ma-satr<br>tahlil qil.</h1>
-  <p class="lead">Chapda kod, o‘ngda nima bo‘layotgani. Intervyuda aynan shunday o‘qish kerak.</p>${cards}`;
+  <p class="lead">Chapda kod, o‘ngda nima bo‘layotgani. Avval natijani taxmin qiling, keyin tahlilni o‘qing va kichik o‘zgartirishni bajaring.</p>${cards}`;
 }
 
 // ============================================================
@@ -789,11 +861,71 @@ DARS MATERIALLARI:\n${JSON.stringify(materials)}`;
 // ============================================================
 // 9. RENDER
 // ============================================================
+const readingChallenges = [...(window.readingChallenges || []), ...(window.telegramChallenges || [])];
+const challengeStorageKey = 'jsdaftar_reading_practice_v1';
+function loadChallengeDrafts() {
+  try {
+    const value = JSON.parse(localStorage.getItem(challengeStorageKey) || '{}');
+    return value && typeof value === 'object' && !Array.isArray(value) ? value : {};
+  } catch (_) { return {}; }
+}
+const challengeDrafts = loadChallengeDrafts();
+function formatChallengeValue(value) {
+  if (value && typeof value === 'object' && value.$undefined === true) return 'undefined';
+  if (Array.isArray(value)) return '[' + value.map(formatChallengeValue).join(', ') + ']';
+  return JSON.stringify(value);
+}
+function challengeCard(task) {
+  const saved = challengeDrafts[task.id] || {};
+  const output = task.expected.map(formatChallengeValue).join('\n');
+  const source = task.files ? task.files.map(f => `<h3>${escapeHtml(f.name)}</h3><pre><code>${escapeHtml(f.code)}</code></pre>`).join('') : `<pre><code>${escapeHtml(task.code)}</code></pre>`;
+  return `<section class="card challenge-card" data-challenge="${escapeHtml(task.id)}">
+    <span class="badge">${task.stage}-bosqich${task.stage === 13 ? ' · Ixtiyoriy' : ''}</span>
+    <h2>${escapeHtml(task.title)}</h2>${task.source ? `<p><span class="badge">${escapeHtml(task.level)}</span> · Manba: <a href="${escapeHtml(task.source.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(task.source.name)} — asl masala</a></p>` : ''}${task.environment ? `<p class="note">${escapeHtml(task.environment)}</p>` : ''}<p>${escapeHtml(task.prompt)}</p>${formatRuntimeBadge(task.runtime)}${source}
+    ${task.debugSteps ? `<h3>Debugger bilan tekshirish</h3><ol>${task.debugSteps.map(s => `<li>${escapeHtml(s)}</li>`).join('')}</ol>` : ''}
+    ${task.hint ? `<details><summary>Yordamchi ishora</summary><p>${escapeHtml(task.hint)}</p></details>` : ''}<p><b>O‘zgartirib ko‘ring:</b> ${escapeHtml(task.modify)}</p>
+    <label for="draft-${escapeHtml(task.id)}">Natija, sabab va o‘zgartirish javobingiz</label>
+    <textarea id="draft-${escapeHtml(task.id)}" data-draft="${escapeHtml(task.id)}" rows="6" placeholder="1. Natija… 2. Sababi… 3. O‘zgartirilganda…">${escapeHtml(typeof saved.answer === 'string' ? saved.answer : '')}</textarea>
+    <p class="note" data-save-status role="status">Javob shu brauzerda saqlanadi. Matn avtomatik baholanmaydi.</p>
+    <details class="exercise-answer"><summary>Javob, tahlil va tekshirish mezonlari</summary>
+      <pre><code>${escapeHtml(output)}</code></pre>${task.walkthrough ? `<ol>${task.walkthrough.map(step => `<li>${escapeHtml(step)}</li>`).join('')}</ol>` : `<p>${escapeHtml(task.explain)}</p>`}
+      <p><b>O‘zgartirish yechimi:</b> ${escapeHtml(task.modifyAnswer)}</p>
+      <p>Javobingizni solishtiring. Bajargan mezonlaringizni belgilang; qiynalsangiz yonidagi darsni takrorlang.</p>
+      ${task.checks.map((check,i) => `<div class="challenge-check"><label><input type="checkbox" data-check="${i}" ${Array.isArray(saved.checks) && saved.checks.includes(i) ? 'checked' : ''}> ${escapeHtml(check.text)}</label> <a href="#${encodeURIComponent(check.lesson)}">Darsni takrorlash</a></div>`).join('')}
+    </details></section>`;
+}
+function renderChallenges(id) {
+  const selected = readingChallenges.find(t => t.id === id);
+  const tasks = selected ? [selected] : id === 'current-level' ? readingChallenges.filter(t => t.currentLevel) : id === 'telegram' ? readingChallenges.filter(t => t.kind === 'telegram') : readingChallenges;
+  content.innerHTML = `<span class="eyebrow">MUSTAQIL KOD TAHLILI</span><h1>${id === 'current-level' ? 'Asoslarni mustahkamlash: 7 mashq' : id === 'telegram' ? 'Telegramdan JS masalalar' : 'Kodni tushunish mashqlari'}</h1><p><a class="cta" href="#practice/current-level">Hozirgi darajamga mos</a> <a class="cta" href="#practice/telegram">@javascript masalalari</a> <a href="#practice">Barcha mashqlar</a></p>
+    <p class="lead">Avval natijani taxmin qiling, sababini yozing, keyin kodni o‘zgartiring. Javobni shundan keyin oching. Belgilar o‘zingizni tekshirish uchun; ular avtomatik imtihon bahosi emas.</p>
+    <p>Natija blokida har satr bitta console.log chaqiruvini bildiradi. Bir nechta argument bitta massiv ko‘rinishida beriladi.</p>
+    ${selected ? '<p><a href="#practice">← Barcha mashqlar</a></p>' : `<nav aria-label="Mashqlar ro‘yxati"><ol>${tasks.map(t=>`<li><a href="#practice/${encodeURIComponent(t.id)}">${escapeHtml(t.title)}</a></li>`).join('')}</ol></nav>`}
+    ${tasks.map(challengeCard).join('')}`;
+  content.querySelectorAll('[data-challenge]').forEach(card => {
+    const taskId = card.dataset.challenge;
+    const draft = card.querySelector('[data-draft]');
+    const save = () => {
+      challengeDrafts[taskId] = {answer: draft.value, checks: Array.from(card.querySelectorAll('[data-check]:checked')).map(el => Number(el.dataset.check))};
+      const status = card.querySelector('[data-save-status]');
+      try {
+        localStorage.setItem(challengeStorageKey, JSON.stringify(challengeDrafts));
+        status.textContent = 'Saqlandi. Javobni ochib mezonlar bilan solishtiring.';
+      } catch (_) {
+        status.textContent = 'Brauzerga saqlanmadi. Sahifani yopishdan oldin javobingizni nusxalang.';
+      }
+    };
+    draft.addEventListener('input', save);
+    card.querySelectorAll('[data-check]').forEach(el => el.addEventListener('change', save));
+  });
+}
+
 function render() {
   renderNav();
   const r = route();
   if (r.view === 'interview') return renderInterview(r.id || null);
   if (r.view === 'lab') return renderLab(r.id || null);
+  if (r.view === 'practice') return renderChallenges(r.id || null);
   if (r.view === 'roadmap') return renderRoadmap();
   if (r.view === 'ai') return renderAI();
   const lesson = lessons.find(l => l.id === r.id);

@@ -1,6 +1,3 @@
-// Barcha o'quv ma'lumotlari bitta faylda: 86 dars, 116 test, 24 kod labi.
-// Tartib: darslar 0 dan boshlab bosqichma-bosqich joylashtirilgan.
-
 window.lessons = [
   {
     "id": "js-intro",
@@ -1012,6 +1009,159 @@ window.lessons = [
     }
   },
   {
+    "id": "expressions-statements",
+    "title": "Expression va statement: kod qiymati va amali",
+    "question": "Ifoda (expression) bilan buyruq (statement) farqi nimada va console.log nimani qaytaradi?",
+    "explanation": "Kodni o‘qishda birinchi savol: bu bo‘lak qiymat hisoblayaptimi (expression) yoki bajariladigan buyruqni tashkil qilyaptimi (statement)? 2 + 3 — ifoda (qiymati 5), const n = 2 + 3; esa deklaratsiya (o‘zgaruvchi bog‘lash buyrug‘i). console.log(5) ekranga 5 chiqarsa ham, uning o‘zi qiymat sifatida undefined qaytaradi.\n\nHar bir misol mustaqil: Console ga bittadan joylang yoki alohida .js faylda bajaring. Avval natijani yozing, so‘ng ishga tushirib solishtiring.",
+    "fullTextDefault": true,
+    "coreReading": true,
+    "codeLabId": "lab-expressions-statements",
+    "sections": [
+      {
+        "title": "1. Birinchi misol: avval natijani taxmin qiling",
+        "text": "1-satrda 2 + 3 ifoda bo‘lib 5 qiymatini beradi va n ga saqlanadi. 2-satrda console.log(n) konsolga 5 chiqaradi, lekin console.log chaqiruvi qiymat sifatida undefined qaytaradi va qaytgan o‘zgaruvchisiga yoziladi. 3-satrda qaytgan qiymati undefined chiqadi.",
+        "code": "const n = 2 + 3;\nconst qaytgan = console.log(n);\nconsole.log(qaytgan);",
+        "expectedOutput": [
+          5,
+          {
+            "$undefined": true
+          }
+        ],
+        "exampleRuntime": "javascript"
+      },
+      {
+        "title": "2. Bajarilish yo‘li: satrma-satr kuzatamiz",
+        "text": "Har bir satrda qaysi qism qiymat (expression) va qaysi qism buyruq (statement) ekanini quyidagi jadvalda kuzating.",
+        "table": {
+          "headers": [
+            "Qadam / kod",
+            "Qiymat yoki holat",
+            "Keyingi ish / sabab"
+          ],
+          "rows": [
+            [
+              "2 + 3",
+              "5 (ifoda qiymati)",
+              "const n = ... buyrug‘i n ga 5 yozadi."
+            ],
+            [
+              "console.log(n)",
+              "Konsolda 5",
+              "Chaqirish konsolga yozadi, natijasi undefined."
+            ],
+            [
+              "const qaytgan = ...",
+              "qaytgan = undefined",
+              "console.log qaytargan undefined saqlandi."
+            ],
+            [
+              "console.log(qaytgan)",
+              "Konsolda undefined",
+              "Ekranda chiqish va qaytgan qiymat bir xil emas."
+            ]
+          ]
+        }
+      },
+      {
+        "title": "3. Ifoda qayerlarda ishlatiladi?",
+        "text": "O‘ng tomon (= dan keyin), console.log(...) argumenti va shart (?) oldida ifoda yoziladi. if (...) { ... } esa statement: uni qiymat kutayotgan joyga (const x = if (...) ...) qo‘yib bo‘lmaydi. Qiymat kerak joyda ternary (shart ? a : b) ishlatiladi.",
+        "code": "const n = 2 + 3;\nconst matn = n > 3 ? \"katta\" : \"kichik\";\nconsole.log(matn);",
+        "expectedOutput": [
+          "katta"
+        ],
+        "exampleRuntime": "javascript"
+      },
+      {
+        "title": "4. Blok { } bilan obyekt literalini ajrating",
+        "text": "Alohida turgan { const temp = 1; } — bu blok statement (qavs ichida alohida amal bajaradi va qiymat bermaydi). Tenglikdan o‘ngda yoki qavs ichida turgan { ism: \"Ali\" } esa obyekt ifodasi (object literal) bo‘ladi.",
+        "code": "{\n  const vaqtincha = \"blok\";\n  console.log(vaqtincha);\n}\nconst user = { ism: \"Ali\" };\nconsole.log(user.ism);",
+        "expectedOutput": [
+          "blok",
+          "Ali"
+        ],
+        "exampleRuntime": "javascript"
+      },
+      {
+        "title": "5. Expression statement va tayinlash (assignment)",
+        "text": "Har bir ifodadan keyin ; qo‘yilsa, u expression statement bo‘ladi (masalan, hisob + 10;). Tayinlash (x = 7) ham ifoda bo‘lib, o‘zi 7 qiymatini beradi va bir vaqtda x ni o‘zgartiradi; shuning uchun uni shart ichida (if (x = 7)) yozishdan ehtiyot bo‘ling.",
+        "code": "let x = 2;\nconst y = (x = x + 3) * 2;\nconsole.log(x);\nconsole.log(y);",
+        "expectedOutput": [
+          5,
+          10
+        ],
+        "exampleRuntime": "javascript"
+      },
+      {
+        "title": "6. Ko‘p uchraydigan xatolar",
+        "text": "const a = if (true) { 1 }; kabi statement ni qiymat o‘rniga yozish (SyntaxError); console.log natijasini keyingi hisoblashda ishlatish mumkin deb o‘ylash; blok { } bilan obyekt { kalit: qiymat } ni adashtirish."
+      },
+      {
+        "title": "7. Kichik amaliy loyiha",
+        "text": "Narx va chegirma o‘zgaruvchilarini oching. Ternary ifoda orqali 100 dan katta narxga 'chegirmali', aks holda 'oddiy' holatini hisoblang. Blok ichida vaqtincha hisob qilib, tashqarida natijani chiqaring."
+      }
+    ],
+    "takeaway": "Expression (ifoda) qiymat hisoblaydi; statement (buyruq) kod tuzilishi va bajarilishini tashkil qiladi. console.log ekranga yozadi, lekin undefined qaytaradi.",
+    "exercise": "Natijani yozing. Har bir qiymat qayerdan kelganini va keyingi qadamni tushuntiring.",
+    "exerciseCode": "const son = 4 + 6;\nconst holat = son >= 10 ? \"yetarli\" : \"kam\";\nconst logNatija = console.log(holat);\nconsole.log(logNatija);",
+    "exerciseExpected": [
+      "yetarli",
+      {
+        "$undefined": true
+      }
+    ],
+    "exerciseRuntime": "javascript",
+    "exerciseAnswer": "1. \"yetarli\" — 4 + 6 = 10, 10 >= 10 true bo‘lgani uchun ternary \"yetarli\" ni beradi va console.log uni chiqaradi.\n2. undefined — console.log(holat) chaqiruvi qiymat sifatida undefined qaytaradi.",
+    "resources": [
+      {
+        "title": "Rasmiy qo‘llanma va chuqurroq izoh",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Expressions_and_operators"
+      }
+    ],
+    "learningGuide": {
+      "goal": "Ifoda (expression) bilan buyruq (statement) farqini ajratib, ternary, blok va console.log qaytargan qiymatni to‘g‘ri o‘qiysiz.",
+      "prerequisites": [
+        "operators",
+        "var-let-const"
+      ],
+      "terms": [
+        {
+          "term": "Expression — ifoda",
+          "meaning": "Hisoblanib qiymat beradigan kod bo‘lagi: 2 + 3, ism yoki a > b ? 1 : 0."
+        },
+        {
+          "term": "Statement — buyruq",
+          "meaning": "Dasturda harakat yoki tuzilma belgilaydigan sintaksis: if, for, let/const deklaratsiyasi."
+        },
+        {
+          "term": "Expression statement",
+          "meaning": "Ifodaning alohida buyruq satri sifatida bajarilishi, masalan: console.log(5);."
+        }
+      ]
+    },
+    "learningPractice": {
+      "predictPrompt": "Kod ishlashidan oldin har bir console.log natijasini tartib bilan yozing. Qaysi qism expression va qaysi qism statement ekanini ajrating.",
+      "debug": {
+        "task": "Kutilgan xulq: ball >= 60 bo‘lsa natija 'O‘tdi', aks holda 'Qoldi' bo‘lsin (if ni expression o‘rnida ishlatib bo‘lmaydi).",
+        "brokenCode": "const ball = 75;\nconst natija = (ball >= 60) && console.log(\"O‘tdi\") ? \"O‘tdi\" : \"Qoldi\";\n// Muammo: console.log undefined qaytaradi, shuning uchun natija 'Qoldi' chiqib ketdi\nconsole.log(natija);",
+        "fixedCode": "const ball = 75;\nconst natija = ball >= 60 ? \"O‘tdi\" : \"Qoldi\";\nconsole.log(natija);",
+        "expectedOutput": [
+          "O‘tdi"
+        ],
+        "runtime": "javascript",
+        "explanation": "console.log(\"O‘tdi\") ekranga chiqarsa ham undefined qaytaradi (falsy). Ternary shartida bevosita ball >= 60 ifodasi tekshirilsa to‘g‘ri \"O‘tdi\" qaytadi."
+      },
+      "write": {
+        "task": "Narx va chegirma o‘zgaruvchilarini oching. Ternary ifoda orqali 100 dan katta narxga 'chegirmali', aks holda 'oddiy' holatini hisoblang. Blok ichida vaqtincha hisob qilib, tashqarida natijani chiqaring.",
+        "criteria": [
+          "Ternary ifoda to‘g‘ri qiymat qaytaradi.",
+          "Blok { } tashqarisiga ortiqcha o‘zgaruvchi chiqmaydi.",
+          "console.log ning o‘zi qiymat hisoblash uchun ishlatilmaydi."
+        ],
+        "hint": "const narx = 120; const holat = narx > 100 ? 'chegirmali' : 'oddiy'; let yakuniy = narx; { const chegirma = 20; yakuniy = narx - chegirma; } console.log(holat, yakuniy);"
+      }
+    }
+  },
+  {
     "id": "coercion-equality",
     "title": "Type coercion, == va === qoidalari",
     "question": "Avtomatik tur o‘zgartirish qanday ishlaydi? Ikki teng va uch teng farqi, batafsil qoidalari qanday?",
@@ -1085,6 +1235,53 @@ window.lessons = [
       {
         "title": "12. Kichik amaliy loyiha",
         "text": "Yosh qabul qiladigan funksiya yozing: bo‘sh matnni rad etsin, qolganini Number bilan aylantirsin va chekli, manfiy bo‘lmagan son ekanini tekshirsin."
+      },
+      {
+        "title": "Chuqurlashtirish: Bir xil qiymat turli operatorlarda",
+        "text": "Coercion — operator talabiga qarab turni o‘zgartirish. + operandlardan biri string bo‘lsa birlashtiradi; - esa sonli hisoblash qiladi. == ning qoidasi truthy/falsy tekshiruvi bilan bir xil emas.",
+        "code": "console.log('5' + 2);\nconsole.log('5' - 2);\nconsole.log(Boolean('0'));\nconsole.log('0' == false);",
+        "expectedOutput": [
+          "52",
+          3,
+          true,
+          true
+        ],
+        "exampleRuntime": "javascript",
+        "table": {
+          "headers": [
+            "Qadam",
+            "Nima bajariladi?",
+            "Natija / holat"
+          ],
+          "rows": [
+            [
+              "+",
+              "String birlashtirish",
+              "52 (string)"
+            ],
+            [
+              "-",
+              "Sonli hisob",
+              "3 (number)"
+            ],
+            [
+              "==",
+              "false→0, string 0→0",
+              "true"
+            ]
+          ]
+        },
+        "note": "Boolean(\"0\") true bo‘lsa ham \"0\" == false true. Bular boshqa algoritmlar.",
+        "readingPractice": {
+          "prompt": "Avval kodni bajarmasdan natijani va sababini yozing. Keyin bir qiymatni o‘zgartirib, yangi natijani izohlang.",
+          "code": "console.log('' == 0);\nconsole.log('' === 0);",
+          "answer": "== stringni songa aylantiradi: 0==0. === da string va number turlari turlicha.",
+          "expectedOutput": [
+            true,
+            false
+          ],
+          "runtime": "javascript"
+        }
       }
     ],
     "takeaway": "Conversion — tur o‘zgartirish.\nBoolean(\"0\") true bo‘lsa ham \"0\" == false true chiqishi mumkin: boolean baholash bilan tenglik algoritmi boshqa.",
@@ -1306,7 +1503,7 @@ window.lessons = [
       {
         "title": "1. Birinchi misolni satrma-satr o‘qiymiz",
         "text": "17 >= 18 false. Shuning uchun if tanasi o‘tkaziladi, else ichidagi matn chiqadi. Sonni 18 ga o‘zgartirib, natija nega almashganini ayting.",
-        "code": "const yosh = 17;\nif (yosh >= 18) {\n  console.log(\"Kirish mumkin\");\n} else {\n  console.log(\"Hali erta\");\n}",
+        "code": "const yosh = 17; // yosh nomida 17 saqlanadi.\nif (yosh >= 18) { // 17 >= 18 → false; bu blok bajarilmaydi.\n  console.log(\"Kirish mumkin\"); // Tanlanmagan tarmoq: konsolga chiqmaydi.\n} else { // Shart false bo‘lgani uchun bajarilish shu blokka o‘tadi.\n  console.log(\"Hali erta\"); // Konsolga Hali erta chiqadi.\n}\n// if/else tugadi. Dastur undan keyingi buyruqdan davom etadi.",
         "expectedOutput": [
           "Hali erta"
         ],
@@ -1316,38 +1513,64 @@ window.lessons = [
       {
         "title": "2. if va else",
         "text": "if (shart) truthy bo‘lsa, keyingi block bajariladi. else esa shart falsy bo‘lganda ishlaydi. Faqat bitta tarmoq tanlanadi.",
-        "code": "const yosh = 18;\nif (yosh >= 18) {\n  console.log(\"Kattaman\");\n} else {\n  console.log(\"Yoshman\");\n}\n// Natija: Kattaman"
+        "code": "const yosh = 18; // Tekshiriladigan qiymat: 18.\nif (yosh >= 18) { // 18 >= 18 → true; if bloki tanlanadi.\n  console.log(\"Kattaman\"); // Tanlangan blok bajariladi: Kattaman chiqadi.\n} else { // if ishlagani uchun else bloki o‘tkazib yuboriladi.\n  console.log(\"Yoshman\"); // Bu chaqirish bajarilmaydi.\n}\n// Bajarilish if/else dan keyin davom etadi."
       },
       {
         "title": "3. else if zanjiri",
         "text": "Bir nechta shartni ketma-ket tekshirish uchun else if ishlatiladi. Birinchi mos kelgan tarmoq bajarilib, qolganlari tekshirilmaydi. Shuning uchun shartlar tartibi muhim.",
-        "code": "const ball = 85;\nif (ball >= 90) {\n  console.log(\"A\");\n} else if (ball >= 70) {\n  console.log(\"B\");\n} else {\n  console.log(\"C\");\n}\n// Natija: B"
+        "code": "const ball = 85; // Shartlar shu qiymat bilan yuqoridan pastga tekshiriladi.\nif (ball >= 90) { // 85 >= 90 → false; keyingi shartga o‘tiladi.\n  console.log(\"A\"); // Bu blok bajarilmaydi.\n} else if (ball >= 70) { // 85 >= 70 → true; shu tarmoq tanlanadi.\n  console.log(\"B\"); // B chiqadi; zanjirdagi boshqa tarmoqlar bajarilmaydi.\n} else { // Oldingi shart true bo‘lgani uchun bu blok o‘tkaziladi.\n  console.log(\"C\");\n}\n// Birinchi mos shart tanlandi; bajarilish zanjirdan keyin davom etadi."
       },
       {
         "title": "4. Truthy/falsy shart",
-        "text": "if shartni boolean baholaydi. Oddiy qiymatlardan false, 0, -0, 0n, \"\", null, undefined va NaN falsy. Qolgan oddiy qiymatlar truthy; brauzer document.all tarixiy istisno. Massivda element borligini length bilan alohida tekshiring.",
-        "code": "const items = [];\nif (items) {\n  console.log(\"truthy\"); // bu chiqadi\n}\n\nif (items.length > 0) {\n  console.log(\"element bor\"); // bu chiqmaydi\n} else {\n  console.log(\"bo'sh\"); // bu chiqadi\n}",
-        "note": "Bo‘sh massiv truthy. Element borligini tekshirish uchun items.length > 0 kerak."
+        "text": "Truthy — shart o‘rnida true kabi, falsy esa false kabi baholanadigan qiymat. if (qiymat) yozganda qiymat aynan true ga tengmi deb tekshirilmaydi: u shart sifatida baholanadi. Oddiy qiymatlardan false, 0, -0, 0n, \"\", null, undefined va NaN falsy. \"0\", \"false\", [] va {} esa truthy. Brauzerdagi document.all tarixiy istisno. Massiv truthy bo‘lishi unda element borligini bildirmaydi; element soni length orqali tekshiriladi.",
+        "code": "const items = []; // Bo‘sh massiv: elementlar soni 0.\n// 1-qadam: if items qiymatini shart sifatida baholaydi.\n// [] — obyekt, shuning uchun bo‘sh bo‘lsa ham truthy.\nif (items) {\n  console.log(\"truthy\"); // 2-qadam: blok ishlaydi, truthy chiqadi.\n}\n// items o‘zgarmadi: u hali ham bo‘sh massiv.\n\n// Bu yangi, alohida if; yuqoridagi if dan mustaqil tekshiriladi.\nif (items.length > 0) { // 3-qadam: 0 > 0 → false.\n  console.log(\"element bor\"); // false sabab bu blok o‘tkaziladi.\n} else {\n  console.log(\"bo'sh\"); // 4-qadam: else ishlaydi, bo'sh chiqadi.\n}\n\nconst son = 0;\nif (son) { // 0 falsy: bu blok bajarilmaydi.\n  console.log(\"Son truthy\");\n} else {\n  console.log(\"Son falsy\"); // Shu blok ishlaydi.\n}\n\nconst matn = \"0\";\nif (matn) { // \"0\" bo‘sh matn emas → truthy; ichidagi raqam hisoblanmaydi.\n  console.log(\"Matn truthy\");\n}",
+        "note": "Natija tartibi: truthy → bo'sh → Son falsy → Matn truthy. if (items) massivni shart sifatida baholaydi; if (items.length > 0) uning elementlar sonini tekshiradi. if sharti qiymatning o‘zini true yoki false ga almashtirib qo‘ymaydi.",
+        "expectedOutput": [
+          "truthy",
+          "bo'sh",
+          "Son falsy",
+          "Matn truthy"
+        ],
+        "exampleRuntime": "javascript"
       },
       {
         "title": "5. switch",
-        "text": "switch qiymatni bir nechta holat (case) bilan solishtiradi. Solishtirish === bilan qilinadi (qat’iy tenglik). break bo‘lmasa, keyingi case ga \"tushib qoladi\" (fall-through).",
-        "code": "const kun = \"dushanba\";\nswitch (kun) {\n  case \"dushanba\":\n    console.log(\"Birinchi kun\");\n    break;\n  case \"juma\":\n    console.log(\"Oxirgi ish kuni\");\n    break;\n  default:\n    console.log(\"Boshqa kun\");\n}\n// Natija: Birinchi kun"
+        "text": "switch (qiymat) bitta qiymat uchun mos yo‘lni tanlaydi. case — solishtiriladigan variant, default — hech bir variant mos kelmaganda boshlanadigan qism. Avval switch ichidagi ifoda bir marta baholanadi. Keyin case qiymatlari yozilgan tartibda qat’iy tenglik (===) qoidasi bilan tekshiriladi; masalan, 1 va \"1\" mos kelmaydi. Mos case topilgach, uning buyruqlari ishlaydi. break bajarilishni switch dan tashqariga olib chiqadi.",
+        "code": "const kun = \"dushanba\";\n// 1-qadam: kun dan \"dushanba\" qiymati olinadi.\nswitch (kun) {\n  case \"dushanba\": // 2-qadam: \"dushanba\" === \"dushanba\" → true.\n    console.log(\"Birinchi kun\"); // 3-qadam: mos case ning buyrug‘i ishlaydi.\n    break; // 4-qadam: switch dan chiqiladi.\n  case \"juma\": // Bu misolda bu case tekshirilmaydi: yuqorida moslik topildi.\n    console.log(\"Oxirgi ish kuni\"); // Yuqoridagi break sabab bajarilmaydi.\n    break;\n  default: // Mos case topilmaganida shu yerdan bajarish boshlanadi.\n    console.log(\"Boshqa kun\"); // Bu misolda bajarilmaydi.\n}\n// 5-qadam: dastur switch dan keyingi buyruqdan davom etadi.",
+        "note": "kun ni \"juma\" qilsangiz: birinchi case mos kelmaydi, ikkinchisi mos kelib Oxirgi ish kuni chiqadi. \"shanba\" qilsangiz: ikkala case ham mos kelmaydi, default dan Boshqa kun chiqadi. Har bir qiymatni alohida sinang.",
+        "expectedOutput": [
+          "Birinchi kun"
+        ],
+        "exampleRuntime": "javascript"
       },
       {
         "title": "6. break unutish tuzog‘i",
-        "text": "Agar case ichida break yo‘q bo‘lsa, bajarilish keyingi case ga davom etadi. Bu ba’zan foydali, lekin ko‘pincha xato bo‘ladi.",
-        "code": "const x = 1;\nswitch (x) {\n  case 1:\n    console.log(\"bir\");\n  case 2:\n    console.log(\"ikki\");\n    break;\n  default:\n    console.log(\"boshqa\");\n}\n// Natija: bir, ikki (break yo'q edi)"
+        "text": "switch mos case ni topgach, undan boshlab buyruqlarni ketma-ket bajaradi. Keyingi case yozuvi bajarilishni o‘zi to‘xtatmaydi va yangi shart kabi qayta tekshirilmaydi. break bo‘lmasa, kod keyingi case ichiga davom etadi: bu fall-through deyiladi. Quyida x = 1 bo‘lsa ham ikki ta xabar chiqadi, chunki birinchi console.log dan keyin chiqish buyrug‘i yo‘q.",
+        "code": "const x = 1; // switch uchun qiymat: 1.\nswitch (x) {\n  case 1: // 1 === 1 → true; bajarilish shu yerdan boshlanadi.\n    console.log(\"bir\"); // Avval bir chiqadi.\n    // break yo‘q: bajarilish keyingi case ichiga davom etadi.\n  case 2: // Endi x === 2 qayta tekshirilmaydi; kod ketma-ket bajariladi.\n    console.log(\"ikki\"); // Shu sabab x = 1 bo‘lsa ham ikki chiqadi.\n    break; // switch tugaydi; default ga o‘tilmaydi.\n  default:\n    console.log(\"boshqa\"); // break tufayli bajarilmaydi.\n}\n// Natija tartibi: bir, keyin ikki.",
+        "note": "Bajarilish yo‘li: x = 1 → case 1 mos → bir chiqadi → break yo‘q → ikki chiqadi → break → switch tugaydi. Faqat bir chiqishi uchun console.log(\"bir\"); dan keyin break; qo‘shing. break x qiymatini o‘zgartirmaydi, faqat switch dan chiqaradi.",
+        "expectedOutput": [
+          "bir",
+          "ikki"
+        ],
+        "exampleRuntime": "javascript"
       },
       {
         "title": "7. Ternary va qisqa baholash",
-        "text": "Oddiy shartni ternary bilan qisqa yozish mumkin. Bir nechta shartni zanjirlab ham yozish mumkin, lekin o‘qilishi qiyinlashadi. && va || ham shart sifatida ishlatiladi.",
-        "code": "const yosh = 20;\nconst xabar = yosh >= 18 ? \"katta\" : \"yosh\";\nconsole.log(xabar); // katta\n\n// qisqa baholash bilan:\nconst nom = xabar && xabar.toUpperCase();\nconsole.log(nom); // KATTA"
+        "text": "Ternary uch qismdan iborat: shart ? true bo‘lgandagi qiymat : false bo‘lgandagi qiymat. Avval shart baholanadi, keyin ikki tarmoqdan faqat tanlangani baholanib, uning qiymati qaytariladi. Natijani o‘zgaruvchiga saqlash mumkin. Qisqa baholashda esa && yoki || chapdagi qiymatdan natija ma’lum bo‘lsa, o‘ngdagi ifodani bajarmaydi. && chap falsy bo‘lsa chapni, aks holda o‘ngni qaytaradi; || chap truthy bo‘lsa chapni, aks holda o‘ngni qaytaradi.",
+        "code": "const yosh = 20;\n// 1-qadam: 20 >= 18 → true.\n// 2-qadam: ? dan keyingi \"katta\" tanlanadi; \"yosh\" tarmog‘i baholanmaydi.\nconst xabar = yosh >= 18 ? \"katta\" : \"yosh\";\nconsole.log(xabar); // 3-qadam: xabar ga yozilgan katta chiqadi.\n\n// &&: chapdagi \"katta\" truthy → o‘ngdagi metod chaqiriladi.\n// toUpperCase() matnning katta harfli nusxasini qaytaradi.\nconst nom = xabar && xabar.toUpperCase();\nconsole.log(nom); // KATTA; xabar ning o‘zi esa hali ham \"katta\".\n\nconst bosh = \"\";\n// &&: chapdagi \"\" falsy → shu qiymat qaytariladi.\n// O‘ngdagi bosh.toUpperCase() umuman chaqirilmaydi.\nconst natija = bosh && bosh.toUpperCase();\nconsole.log(natija === \"\"); // true: natija — bo‘sh matn, false emas.\n\n// ||: chapdagi \"\" falsy → o‘ngdagi \"Mehmon\" olinadi.\nconst ism = bosh || \"Mehmon\";\nconsole.log(ism); // Mehmon.\n// Chapda \"Ali\" bo‘lganida || \"Ali\" ni qaytarardi; o‘ng tomon baholanmasdi.",
+        "note": "Ternary uchun yosh ni 16 qilib ko‘ring: shart false bo‘lib, \"yosh\" tanlanadi. && va || doim true/false qaytarmaydi; misolda ular matn qaytaryapti. || 0 ni ham falsy deb hisoblaydi; 0 ni saqlash kerak bo‘lgan holat uchun 9-bo‘limdagi ?? bilan solishtiring.",
+        "expectedOutput": [
+          "katta",
+          "KATTA",
+          true,
+          "Mehmon"
+        ],
+        "exampleRuntime": "javascript"
       },
       {
         "title": "8. Erta qaytish: xato holatini oldin ajratish",
         "text": "Guard clause keraksiz ichma-ich if larni kamaytiradi. Funksiya ichidagi return shu funksiyani tugatadi.",
-        "code": "function kirish(yosh) {\n  if (!Number.isFinite(yosh) || yosh < 0) return \"Xato\";\n  if (yosh < 18) return \"Hali erta\";\n  return \"Marhamat\";\n}\nconsole.log(kirish(20));",
+        "code": "function kirish(yosh) { // Funksiya hozir e’lon qilinadi; tanasi chaqirilganda ishlaydi.\n  // 20 uchun Number.isFinite(20) → true, !true → false.\n  // || chapda false ko‘rgach o‘ngni tekshiradi: 20 < 0 → false.\n  if (!Number.isFinite(yosh) || yosh < 0) return \"Xato\";\n  // Shart false: yuqoridagi return ishlamaydi; keyingi if ga o‘tiladi.\n  if (yosh < 18) return \"Hali erta\"; // 20 < 18 → false; bu return ham ishlamaydi.\n  return \"Marhamat\"; // Shu qiymat qaytariladi va funksiya tugaydi.\n}\n// Avval kirish(20) ishlaydi; qaytgan \"Marhamat\" console.log ga beriladi.\nconsole.log(kirish(20));\n// Erta return ishlasa, funksiyadagi undan keyingi buyruqlar bajarilmaydi.",
         "expectedOutput": [
           "Marhamat"
         ],
@@ -1356,7 +1579,7 @@ window.lessons = [
       {
         "title": "9. &&, || va ?? farqi",
         "text": "&& birinchi falsy qiymatni, bunday qiymat bo‘lmasa oxirgisini qaytaradi. || birinchi truthy qiymatni, bo‘lmasa oxirgisini qaytaradi. ?? faqat chapdagi qiymat null yoki undefined bo‘lganda o‘ngdagini oladi. Ular doim boolean qaytarmaydi.",
-        "code": "console.log(0 || 10); // 10\nconsole.log(0 ?? 10); // 0\nconsole.log(null ?? 10); // 10\nconsole.log(\"Ali\" && \"Salom\"); // Salom",
+        "code": "// ||: chapdagi 0 falsy → o‘ngdagi 10 olinadi.\nconsole.log(0 || 10); // 10.\n// ??: 0 null ham, undefined ham emas → 0 olinadi; o‘ng tomon baholanmaydi.\nconsole.log(0 ?? 10); // 0.\n// ??: chapdagi null → o‘ngdagi 10 olinadi.\nconsole.log(null ?? 10); // 10.\n// &&: \"Ali\" truthy → o‘ngdagi \"Salom\" olinadi.\nconsole.log(\"Ali\" && \"Salom\"); // Salom.\n// Har safar avval operatorning natijasi topiladi, keyin console.log uni chiqaradi.",
         "note": "Bu operatorlar qisqa baholanadi: natija ma’lum bo‘lgach o‘ng tomondagi ifoda bajarilmasligi mumkin."
       },
       {
@@ -1372,7 +1595,7 @@ window.lessons = [
     "exercise": "Quyidagi kodni o‘qing. Har bir natijani va uning sababini yozing. Keyin javobni ochib tekshiring.\n\nMustaqil mashq: 0–100 ball uchun A/B/C baho chiqaring. Noto‘g‘ri tur, NaN yoki diapazondan tashqaridagi qiymatga alohida xabar yozing. Yuqori chegaralarni oldin tekshiring.\n\nQo‘shimcha savollar:\n1) const x = 0; if (x) ... qaysi tarmoq?\n2) switch da break unutilsa nima bo‘ladi?\n3) [] truthy mi? Element borligini qanday tekshirasiz?\n4) ball = 85 bo‘lsa, yuqoridagi else if zanjirida nima chiqadi?",
     "fullTextDefault": true,
     "courseExpanded": 1,
-    "exerciseCode": "const ball = 85;\nconsole.log(ball >= 90 ? \"A\" : ball >= 70 ? \"B\" : \"C\");\nconsole.log(0 ?? 10);\nswitch (\"1\") {\n  case 1: console.log(\"son\"); break;\n  default: console.log(\"matn\");\n}",
+    "exerciseCode": "const ball = 85;\n// Avval >= 90 tekshiriladi; false bo‘lsa : dan keyingi ternary baholanadi.\nconsole.log(ball >= 90 ? \"A\" : ball >= 70 ? \"B\" : \"C\");\n// ?? chapdagi qiymat null yoki undefined ekanini tekshiradi.\nconsole.log(0 ?? 10);\nswitch (\"1\") { // Matn qiymat olinadi; case bilan qat’iy tenglikda solishtiriladi.\n  case 1: console.log(\"son\"); break; // Bu case dagi 1 — son.\n  default: console.log(\"matn\"); // Mos case topilmasa shu buyruq ishlaydi.\n}",
     "exerciseExpected": [
       "B",
       0,
@@ -1411,8 +1634,8 @@ window.lessons = [
       "predictPrompt": "Har bir console.log natijasini avval yozing. Qiymat turini va nima uchun shu natija chiqqanini tushuntiring.",
       "debug": {
         "task": "95 ball A baho olishi kerak. Nega birinchi shart B ni tanlayapti?",
-        "brokenCode": "const ball = 95;\nif (ball >= 70) console.log(\"B\");\nelse if (ball >= 90) console.log(\"A\");",
-        "fixedCode": "const ball = 95;\nif (ball >= 90) console.log(\"A\");\nelse if (ball >= 70) console.log(\"B\");",
+        "brokenCode": "const ball = 95;\n// Birinchi mos shart tanlanadi. Bu tartibda 95 qaysi shartga avval mos keladi?\nif (ball >= 70) console.log(\"B\");\nelse if (ball >= 90) console.log(\"A\");",
+        "fixedCode": "const ball = 95;\n// 95 >= 90 → true; avval yuqori chegara tekshiriladi va A chiqadi.\nif (ball >= 90) console.log(\"A\");\n// Birinchi tarmoq tanlangani uchun bu shart tekshirilmaydi.\nelse if (ball >= 70) console.log(\"B\");",
         "expectedOutput": [
           "A"
         ],
@@ -1585,6 +1808,717 @@ window.lessons = [
     }
   },
   {
+    "id": "functions",
+    "title": "Funksiyalar: declaration, expression, arrow",
+    "question": "Function declaration bilan function expression / arrow farqi nima? Parametrlar qanday ishlaydi?",
+    "explanation": "Funksiya — nom berilgan qayta ishlatiladigan ish. Uni e’lon qilish ishni tayyorlaydi, () bilan chaqirish bajaradi. Parametr — ichkaridagi kirish nomi, argument — chaqirishda berilgan qiymat. return hisoblangan javobni chaqirgan kodga qaytaradi.\n\nMisollarni brauzer konsolida alohida sinang. Har misolda avval natijani taxmin qiling, keyin kodni bajaring va sababini tushuntiring.",
+    "sections": [
+      {
+        "title": "1. Avval: funksiya, parametr va return",
+        "text": "Funksiya — keyin chaqirish uchun nom berilgan ishlar to‘plami. Parametr kiruvchi qiymat uchun nom. Chaqirishda berilgan qiymat argument deyiladi. return natijani qaytaradi va funksiya ishini shu joyda tugatadi.",
+        "code": "function qosh(a, b) {\n  return a + b;\n}\nconst natija = qosh(2, 3);\nconsole.log(natija); // 5",
+        "note": "console.log natijani ko‘rsatadi; return esa qiymatni chaqirgan kodga qaytaradi. return yozilmasa odatda undefined qaytadi."
+      },
+      {
+        "title": "2. Birinchi misolni satrma-satr o‘qiymiz",
+        "text": "qosh ichida a=2, b=3 bo‘lib 5 qaytariladi. Keyingi chaqirish uchun boshqa parametr qiymatlari olinadi. Funksiya tanasi faqat chaqirilganda ishlaydi.",
+        "code": "function qosh(a, b) {\n  return a + b;\n}\nconst javob = qosh(2, 3);\nconsole.log(javob);\nconsole.log(qosh(4, 1));",
+        "expectedOutput": [
+          5,
+          5
+        ],
+        "exampleRuntime": "javascript",
+        "note": "Konsolga chiqadigan qiymatlar tartibi: [5, 5]. Har bir console.log bitta natija beradi."
+      },
+      {
+        "title": "3. Declaration vs expression",
+        "text": "Declaration: function salom() {}. U hoisting qilinadi — nom va tanasi birga tayyor. Expression: const salom = function() {} yoki const salom = () => {}. Bular const bilan e'lon qilingani uchun TDZ ichida bo'ladi.",
+        "code": "console.log(a()); // Salom\nfunction a() { return \"Salom\"; }\n\n// console.log(b()); // ReferenceError\nconst b = () => \"Salom\";"
+      },
+      {
+        "title": "4. Default parametrlar",
+        "text": "Parametrga qiymat berilsa, argument yuborilmagan yoki undefined yuborilganda ishlatiladi. Lekin null defaultni ishga solmaydi: null ataylab berilgan qiymat hisoblanadi.",
+        "code": "function poz(n = 5) { return n; }\nconsole.log(poz());       // 5\nconsole.log(poz(undefined)); // 5\nconsole.log(poz(null));   // null"
+      },
+      {
+        "title": "5. Rest parametrlar",
+        "text": "...params qolgan argumentlarni massivga yig'adi. Rest parametri oxirida turishi shart. Bu spread bilan aralashtirib yuborilmasin: spread massivni elementlarga tarqatadi, rest esa elementlarni massivga yig'adi.",
+        "code": "function yig(first, ...rest) {\n  return first + rest.length;\n}\nconsole.log(yig(1, 2, 3, 4)); // 4\n\nconst sonlar = [1, 2];\nconsole.log(...sonlar); // 1 2 (spread)"
+      },
+      {
+        "title": "6. Arrow va oddiy funksiya",
+        "text": "Arrow o'z this ga ega emas: u atrof-dagi this ni oladi. Shuning uchun obyekt metodini arrow bilan yozish noto'g'ri bo'ladi. Arrow ni new bilan chaqirib bo'lmaydi va unda arguments obyekti yo'q.",
+        "code": "const obyekt = {\n  x: 10,\n  oddiy() { return this.x; }, // 10\n  arrow: () => this.x         // noto'g'ri ishlatish\n};\nconsole.log(obyekt.oddiy());\n\n// const F = () => {};\n// new F(); // TypeError"
+      },
+      {
+        "title": "7. Chaqirish, callback va return turini ajratish",
+        "text": "f funksiyaning o‘zi, f() esa chaqirish natijasi. return yozilmasa undefined qaytadi. Parametrga obyekt berilganda reference qiymati nusxalanadi, xususiyat o‘zgarishi tashqarida ko‘rinadi.",
+        "code": "function korsat() { return; }\nconsole.log(typeof korsat);\nconsole.log(korsat());\nconst qoida = (x, y = 1) => x + y;\nconsole.log(qoida(2));",
+        "expectedOutput": [
+          "function",
+          {
+            "$undefined": true
+          },
+          3
+        ],
+        "exampleRuntime": "javascript"
+      },
+      {
+        "title": "8. Arrow implicit return va obyekt literali qaytarish",
+        "text": "Arrow dan keyin qavs () bo‘lmasa va { } kelsa, JavaScript buni funksiya tanasi (blok) deb o‘qiydi. Obyekt literalini bevosita qaytarish uchun uni qavs ichiga ({ ... }) olish shart; aks holda undefined qaytadi.",
+        "code": "const toza = ism => ({ ism });\nconst xato = ism => { ism };\nconsole.log(toza(\"Ali\").ism);\nconsole.log(xato(\"Ali\"));",
+        "expectedOutput": [
+          "Ali",
+          {
+            "$undefined": true
+          }
+        ],
+        "exampleRuntime": "javascript"
+      },
+      {
+        "title": "9. Har chaqirishda alohida lokal holat",
+        "text": "Funksiya har safar chaqirilganda uning parametrlari va ichidagi lokal o‘zgaruvchilari yangidan yaratiladi. Birinchi chaqirishdagi lokal o‘zgaruvchi ikkinchi chaqirishga o‘tib ketmaydi.",
+        "code": "function qoshibHisobla(x) {\n  let jami = 10;\n  jami += x;\n  return jami;\n}\nconsole.log(qoshibHisobla(5));\nconsole.log(qoshibHisobla(2));",
+        "expectedOutput": [
+          15,
+          12
+        ],
+        "exampleRuntime": "javascript"
+      },
+      {
+        "title": "10. Ko‘p uchraydigan xatolar va tekshirish tartibi",
+        "text": "console.log bilan return farq qiladi: log ko‘rsatadi, return qiymat beradi. return dan keyingi yangi satr avtomatik ; sabab undefined qaytarishi mumkin. Arrow { } tanasida return kerak, obyekt qaytarish uchun ({ ... }) yoziladi. Arrow o‘z this, arguments yoki konstruktoriga ega emas."
+      },
+      {
+        "title": "11. Kichik amaliy loyiha",
+        "text": "Berilgan narx, dona va chegirma uchun yakuniy qiymat qaytaradigan funksiya yozing. Noto‘g‘ri argumentni rad eting; hisoblashni console.log ga bog‘lamang."
+      },
+      {
+        "title": "Chuqurlashtirish: Funksiyani olish va uni chaqirish",
+        "text": "Funksiya qiymati — keyin bajariladigan ish. Qavs qo‘yish shu ishni hozir bajaradi. Return natijani chaqirgan joyga uzatadi; console.log esa faqat ekranga chiqaradi. Ichma-ich chaqiruvda avval ichkaridagi argument hisoblanadi.",
+        "code": "function ikki(x) { return x * 2; }\nconst fn = ikki;\nconst natija = fn(ikki(3));\nconsole.log(typeof fn);\nconsole.log(natija);",
+        "expectedOutput": [
+          "function",
+          12
+        ],
+        "exampleRuntime": "javascript",
+        "table": {
+          "headers": [
+            "Qadam",
+            "Nima bajariladi?",
+            "Natija / holat"
+          ],
+          "rows": [
+            [
+              "fn = ikki",
+              "Funksiya saqlanadi, chaqirilmaydi",
+              "fn — function"
+            ],
+            [
+              "ikki(3)",
+              "3 * 2 qaytariladi",
+              "6"
+            ],
+            [
+              "fn(6)",
+              "6 * 2 qaytariladi",
+              "12"
+            ]
+          ]
+        },
+        "note": "ikki ichida return o‘rniga console.log yozilsa, funksiya undefined qaytaradi. Tashqi hisoblash undefined * 2 sabab NaN bo‘ladi.",
+        "readingPractice": {
+          "prompt": "Avval kodni bajarmasdan natijani va sababini yozing. Keyin bir qiymatni o‘zgartirib, yangi natijani izohlang.",
+          "code": "function ber() { return () => 7; }\nconst x = ber();\nconsole.log(typeof x);\nconsole.log(x());",
+          "answer": "ber() son emas, funksiya qaytaradi. x() shu qaytgan funksiyani chaqirib 7 oladi.",
+          "expectedOutput": [
+            "function",
+            7
+          ],
+          "runtime": "javascript"
+        }
+      }
+    ],
+    "takeaway": "Funksiya — nom berilgan qayta ishlatiladigan ish.\nconsole.log bilan return farq qiladi: log ko‘rsatadi, return qiymat beradi.",
+    "exercise": "Quyidagi kodni o‘qing. Har bir natijani va uning sababini yozing. Keyin javobni ochib tekshiring.\n\nMustaqil mashq: Berilgan narx, dona va chegirma uchun yakuniy qiymat qaytaradigan funksiya yozing. Noto‘g‘ri argumentni rad eting; hisoblashni console.log ga bog‘lamang.\n\nQo‘shimcha savollar:\n1) console.log(salom()); function salom(){ return 1; } natijasi?\n2) const f = () => this; ni obyekt metodi sifatida ishlatish nega xato?\n3) function f(a, ...rest) { return rest; } f(1,2,3) nima qaytaradi?",
+    "fullTextDefault": true,
+    "courseExpanded": 1,
+    "exerciseCode": "function f(a = 5) { return a; }\nconsole.log(f());\nconsole.log(f(null));\nconst ikki = x => x * 2;\nconsole.log(ikki(3));\nconst user = ism => ({ ism });\nconsole.log(user(\"Ali\").ism);",
+    "exerciseExpected": [
+      5,
+      null,
+      6,
+      "Ali"
+    ],
+    "exerciseRuntime": "javascript",
+    "exerciseAnswer": "1. 5 — argument yo‘q, default olindi\n2. null — null defaultni yoqmaydi\n3. 6 — implicit return\n4. \"Ali\" — qavs ichida obyekt qaytarildi\n\nLoyihani yechish yo‘li: return narx * dona * (1 - foiz / 100). Avval Number.isFinite va diapazonlarni tekshiring. Natijani keyin alohida chiqarish funksiyani test qilishni osonlashtiradi.",
+    "resources": [
+      {
+        "title": "Rasmiy qo‘llanma va qo‘shimcha misollar",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Functions"
+      }
+    ],
+    "learningGuide": {
+      "goal": "Funksiyani chaqirish, argument berish va return natijasidan foydalanishni bilasiz.",
+      "prerequisites": [
+        "operators",
+        "conditionals"
+      ],
+      "terms": [
+        {
+          "term": "Parametr",
+          "meaning": "Funksiya e’lonidagi kirish qiymati uchun nom."
+        },
+        {
+          "term": "Argument",
+          "meaning": "Chaqirishda haqiqatda yuborilgan qiymat."
+        },
+        {
+          "term": "return",
+          "meaning": "Funksiyani tugatib natijani chaqirgan joyga berish."
+        },
+        {
+          "term": "Arrow",
+          "meaning": "=> bilan qisqa yozilgan funksiya; this qoidasi oddiy funksiyadan farq qiladi."
+        }
+      ]
+    },
+    "learningPractice": {
+      "predictPrompt": "Har bir console.log natijasini avval yozing. Qiymat turini va nima uchun shu natija chiqqanini tushuntiring.",
+      "debug": {
+        "task": "Funksiya 5 qiymatini qaytarsin. Faqat konsolga chiqarish yetarlimi?",
+        "brokenCode": "function qosh(a, b) { console.log(a + b); }\nconst natija = qosh(2, 3);\nconsole.log(natija);",
+        "fixedCode": "function qosh(a, b) { return a + b; }\nconst natija = qosh(2, 3);\nconsole.log(natija);",
+        "expectedOutput": [
+          5
+        ],
+        "explanation": "console.log qiymatni ko‘rsatadi, return esa uni chaqirgan kodga beradi. Endi natija o‘zgaruvchisida 5 bor.",
+        "runtime": "javascript"
+      },
+      "write": {
+        "task": "Berilgan narx, dona va chegirma uchun yakuniy qiymat qaytaradigan funksiya yozing. Noto‘g‘ri argumentni rad eting; hisoblashni console.log ga bog‘lamang.",
+        "criteria": [
+          "Bir xil kirish uchun bir xil hisob natijasi qaytadi.",
+          "0 dona uchun yakuniy narx 0 bo‘ladi.",
+          "Hisoblash funksiyasi natijani return qiladi, faqat log qilib qo‘ymaydi."
+        ],
+        "hint": "return narx * dona * (1 - foiz / 100). Avval Number.isFinite va diapazonlarni tekshiring. Natijani keyin alohida chiqarish funksiyani test qilishni osonlashtiradi."
+      }
+    }
+  },
+  {
+    "id": "evaluation-order",
+    "title": "Ifodaning bajarilish tartibi va short-circuit",
+    "question": "Operator guruhlanishi bilan operandlarning bajarilishini ajratib, qaysi funksiya chaqirilishini aniqlaysiz.",
+    "explanation": "2 + 3 * 4 yozuvi 2 + (3 * 4) bo‘lib guruhlanadi. Lekin funksiya chaqirishlari qatnashganda “ustun operatorning yonidagi hamma funksiya avval chaqiriladi” deb o‘ylamang. Oddiy binary ifodalarda operand ifodalari chapdan o‘ngga baholanadi; keyin guruhlashga muvofiq hisob yakunlanadi. Qisqa baholovchi operatorlar esa ayrim operandlarni butunlay tashlab ketadi.\n\nHar bir misol mustaqil: Console ga bittadan joylang yoki alohida .js faylda bajaring. Avval natijani yozing, so‘ng ishga tushirib solishtiring.",
+    "fullTextDefault": true,
+    "coreReading": true,
+    "codeLabId": "lab-evaluation-order",
+    "sections": [
+      {
+        "title": "1. Birinchi misol: avval natijani taxmin qiling",
+        "text": "Tashqi log argumenti tayyor bo‘lishi kerak. Avval chapdagi ol(2), keyin o‘ng tomondagi ko‘paytmaning ol(3) va ol(4) chaqirishlari ishlaydi. Ko‘paytma 12, yig‘indi 14 bo‘ladi. Oxirgi log shundan keyin yozadi.",
+        "code": "function ol(n) { console.log(n); return n; }\nconsole.log(ol(2) + ol(3) * ol(4));",
+        "expectedOutput": [
+          2,
+          3,
+          4,
+          14
+        ],
+        "exampleRuntime": "javascript"
+      },
+      {
+        "title": "2. Bajarilish yo‘li: satrma-satr kuzatamiz",
+        "text": "Kodning fayldagi joylashuvi bilan bajarilish tartibi bir xil bo‘lishi shart emas. Quyidagi jadvalni kod bilan yonma-yon o‘qing.",
+        "table": {
+          "headers": [
+            "Qadam / kod",
+            "Qiymat yoki holat",
+            "Keyingi ish / sabab"
+          ],
+          "rows": [
+            [
+              "ol(2)",
+              "Log 2; qaytish 2",
+              "Chap operand tayyor."
+            ],
+            [
+              "ol(3)",
+              "Log 3; qaytish 3",
+              "Ko‘paytmaning chap operandi."
+            ],
+            [
+              "ol(4)",
+              "Log 4; qaytish 4",
+              "3 * 4 → 12."
+            ],
+            [
+              "2 + 12",
+              "14",
+              "Tashqi console.log 14 chiqaradi."
+            ]
+          ]
+        }
+      },
+      {
+        "title": "3. &&, || va ?? qiymat qaytaradi",
+        "text": "&& chap falsy bo‘lsa o‘ngni tashlaydi. || chap truthy bo‘lsa o‘ngni tashlaydi. ?? chap null/undefined bo‘lmasa o‘ngni tashlaydi. Ular faqat true/false qaytarmaydi.",
+        "code": "function zaxira() { console.log(\"chaqirildi\"); return 9; }\nconsole.log(0 && zaxira());\nconsole.log(\"Ali\" || zaxira());\nconsole.log(0 ?? zaxira());",
+        "expectedOutput": [
+          0,
+          "Ali",
+          0
+        ],
+        "exampleRuntime": "javascript"
+      },
+      {
+        "title": "4. Ternary faqat tanlangan shoxni bajaradi",
+        "text": "Shartdan keyin ikkita shoxning ikkalasi emas, faqat tanlangani hisoblanadi. Qavslar maqsadni aniq ko‘rsatadi.",
+        "code": "const ok = false;\nconsole.log(ok ? \"ha\" : \"yo‘q\");\nconsole.log((0 || 2) + 3);",
+        "expectedOutput": [
+          "yo‘q",
+          5
+        ],
+        "exampleRuntime": "javascript"
+      },
+      {
+        "title": "5. ?? ni && yoki || bilan aralashtirish",
+        "text": "Qavssiz null ?? false || true kabi yozuv SyntaxError. Nima kerakligini qavs bilan aniq belgilang; qavs tanlovi natijaga ta’sir qiladi.",
+        "code": "console.log((null ?? false) || true);\nconsole.log(0 ?? (false || true));",
+        "expectedOutput": [
+          true,
+          0
+        ],
+        "exampleRuntime": "javascript"
+      },
+      {
+        "title": "6. ++ qiymati bilan yangi holatni ajrating",
+        "text": "Postfix eski qiymatni qaytaradi, lekin o‘zgaruvchini oshiradi. Prefix yangi qiymatni qaytaradi. Bir satrda ko‘p mutation qilish o‘qishni qiyinlashtiradi.",
+        "code": "let n = 1;\nconst old = n++;\nconsole.log(old);\nconsole.log(n);\nconsole.log(++n);",
+        "expectedOutput": [
+          1,
+          2,
+          3
+        ],
+        "exampleRuntime": "javascript"
+      },
+      {
+        "title": "7. Ko‘p uchraydigan xatolar",
+        "text": "Ustunlikni funksiya chaqirish tartibi bilan tenglashtirish; && doim boolean beradi deb o‘ylash; || bilan yaroqli 0 ni almashtirib yuborish; hamma shox ishlaydi deb o‘qish."
+      },
+      {
+        "title": "8. Kichik amaliy loyiha",
+        "text": "Qiymat qabul qiluvchi funksiya yozing: 0 saqlansin, null/undefined bo‘lsa hisobla() dan zaxira olinsin. hisobla necha marta ishlaganini sanang."
+      },
+      {
+        "title": "Chuqurlashtirish: Guruhlanish chaqiruv tartibi emas",
+        "text": "Ko‘paytirish qo‘shishdan ustun, ammo bu o‘ngdagi funksiyalar birinchi chaqiriladi degani emas. Ushbu ifodada operandlar chapdan o‘ngga baholanadi, keyin hisoblar guruhlanish bo‘yicha bajariladi.",
+        "code": "function ol(n) { console.log(n); return n; }\nconsole.log(ol(2) + ol(3) * ol(4));",
+        "expectedOutput": [
+          2,
+          3,
+          4,
+          14
+        ],
+        "exampleRuntime": "javascript",
+        "table": {
+          "headers": [
+            "Qadam",
+            "Nima bajariladi?",
+            "Natija / holat"
+          ],
+          "rows": [
+            [
+              "Operandlar",
+              "ol(2), ol(3), ol(4)",
+              "2,3,4"
+            ],
+            [
+              "Ko‘paytirish",
+              "3*4",
+              "12"
+            ],
+            [
+              "Qo‘shish",
+              "2+12",
+              "14"
+            ]
+          ]
+        },
+        "note": "Short-circuit esa ayrim operandlarni umuman bajarmaydi; shunchaki tartibni almashtirmaydi.",
+        "readingPractice": {
+          "prompt": "Avval kodni bajarmasdan natijani va sababini yozing. Keyin bir qiymatni o‘zgartirib, yangi natijani izohlang.",
+          "code": "let n=0;\nconst x = true || ++n;\nconsole.log(n); console.log(x);",
+          "answer": "Chap operand truthy: ++n bajarilmaydi, natija chap operandning o‘zi true.",
+          "expectedOutput": [
+            0,
+            true
+          ],
+          "runtime": "javascript"
+        }
+      }
+    ],
+    "takeaway": "Avval guruhlashni, so‘ng operandlarning ketma-ket bajarilishini ko‘ring. Short-circuit bo‘lsa o‘ng operand umuman bajarilmasligi mumkin.",
+    "exercise": "Natijani yozing. Har bir qiymat qayerdan kelganini va keyingi qadamni tushuntiring.",
+    "exerciseCode": "let n = 0;\nconst a = 0 && ++n;\nconst b = 0 ?? ++n;\nconst c = 0 || ++n;\nconsole.log(a);\nconsole.log(b);\nconsole.log(c);\nconsole.log(n);",
+    "exerciseExpected": [
+      0,
+      0,
+      1,
+      1
+    ],
+    "exerciseRuntime": "javascript",
+    "exerciseAnswer": "1. 0 — && o‘ngini bajarmadi.\n2. 0 — ?? chap 0 ni saqladi, o‘ng bajarilmadi.\n3. 1 — || uchun 0 falsy, ++n ishladi.\n4. 1 — n faqat bir marta oshdi.",
+    "resources": [
+      {
+        "title": "Rasmiy qo‘llanma va chuqurroq izoh",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Operator_precedence"
+      }
+    ],
+    "learningGuide": {
+      "goal": "Operator guruhlanishi bilan operandlarning bajarilishini ajratib, qaysi funksiya chaqirilishini aniqlaysiz.",
+      "prerequisites": [
+        "operators",
+        "conditionals",
+        "functions",
+        "expressions-statements"
+      ],
+      "terms": [
+        {
+          "term": "Precedence — ustunlik",
+          "meaning": "Operatorlar ifodada qanday guruhlanishini belgilaydi: * odatda + dan oldin bog‘lanadi."
+        },
+        {
+          "term": "Evaluation — baholash",
+          "meaning": "Ifodani bajarib qiymatini olish jarayoni."
+        },
+        {
+          "term": "Short-circuit",
+          "meaning": "Natija ma’lum bo‘lgani uchun o‘ng operandni bajarmaslik."
+        },
+        {
+          "term": "Side effect — yon ta’sir",
+          "meaning": "Hisobdan tashqari log chiqarish yoki tashqi holatni o‘zgartirish."
+        }
+      ]
+    },
+    "learningPractice": {
+      "predictPrompt": "Kod ishlashidan oldin barcha console.log natijalarini tartib bilan yozing. Har bir funksiya uchun kiruvchi argument va qaytuvchi qiymatni belgilang.",
+      "debug": {
+        "task": "Kutilgan xulq: 0 saqlansin, faqat null/undefined da zaxira ishlasin.",
+        "brokenCode": "const count=0;\nconsole.log(count || 10);",
+        "fixedCode": "const count=0;\nconsole.log(count ?? 10);",
+        "expectedOutput": [
+          0
+        ],
+        "runtime": "javascript",
+        "explanation": "|| barcha falsy qiymatlarni almashtiradi. ?? bu talab uchun 0 ni saqlaydi."
+      },
+      "write": {
+        "task": "Qiymat qabul qiluvchi funksiya yozing: 0 saqlansin, null/undefined bo‘lsa hisobla() dan zaxira olinsin. hisobla necha marta ishlaganini sanang.",
+        "criteria": [
+          "0 uchun hisobla chaqirilmaydi.",
+          "null uchun hisobla bir marta chaqiriladi.",
+          "Natija bilan chaqirish sonini alohida log qilib tushuntirasiz."
+        ],
+        "hint": "let calls=0; function hisobla(){ calls++; return 10; } yarating. const ol=x=>x ?? hisobla(); yozing, ol(0) va ol(null) ni sinang."
+      }
+    }
+  },
+  {
+    "id": "functions-as-values",
+    "title": "Funksiya qiymat sifatida: fn, fn() va return fn()",
+    "question": "Funksiyani uzatish, chaqirish va natijasini qaytarish orasidagi farqni koddan aniqlaysiz.",
+    "explanation": "const f = qosh yozuvi qosh ni bajarmaydi: o‘sha funksiya qiymati f orqali ham olinadi. const n = qosh(2,3) esa funksiyani hozir chaqirib, uning natijasini saqlaydi. Har uchragan () ni belgilang va shu chaqirish nimani qaytarishini yozing. Callback uzatilgan paytda uning tanasi albatta ishlaydi degan qoida yo‘q; uni qabul qilgan kod qachon chaqirsa, o‘shanda ishlaydi.\n\nHar bir misol mustaqil: Console ga bittadan joylang yoki alohida .js faylda bajaring. Avval natijani yozing, so‘ng ishga tushirib solishtiring.",
+    "fullTextDefault": true,
+    "coreReading": true,
+    "codeLabId": "lab-functions-as-values",
+    "sections": [
+      {
+        "title": "1. Birinchi misol: avval natijani taxmin qiling",
+        "text": "yarat(2) son emas, yangi arrow funksiya qaytaradi. f shu funksiyani saqlaydi. typeof f funksiya ekanini ko‘rsatadi. f() ichida saqlangan n=2 olinib, 3 qaytariladi. Bu yerda ikkita alohida chaqirish bor: yarat(2) va f().",
+        "code": "function yarat(n) {\n  return () => n + 1;\n}\nconst f = yarat(2);\nconsole.log(typeof f);\nconsole.log(f());",
+        "expectedOutput": [
+          "function",
+          3
+        ],
+        "exampleRuntime": "javascript"
+      },
+      {
+        "title": "2. Bajarilish yo‘li: satrma-satr kuzatamiz",
+        "text": "Kodning fayldagi joylashuvi bilan bajarilish tartibi bir xil bo‘lishi shart emas. Quyidagi jadvalni kod bilan yonma-yon o‘qing.",
+        "table": {
+          "headers": [
+            "Qadam / kod",
+            "Qiymat yoki holat",
+            "Keyingi ish / sabab"
+          ],
+          "rows": [
+            [
+              "yarat(2)",
+              "n = 2; yangi arrow yaratildi",
+              "Funksiya qiymati f ga saqlandi."
+            ],
+            [
+              "typeof f",
+              "\"function\"",
+              "f hali chaqirilmadi."
+            ],
+            [
+              "f()",
+              "n + 1 → 3",
+              "Ichki funksiya chaqirildi."
+            ],
+            [
+              "console.log(f())",
+              "3",
+              "Qaytgan son ko‘rsatildi."
+            ]
+          ]
+        }
+      },
+      {
+        "title": "3. fn bilan fn() ni taqqoslang",
+        "text": "Birinchisi funksiya qiymatini uzatadi, ikkinchisi chaqirish natijasini uzatadi. Funksiya natijasi yana funksiya bo‘lishi ham mumkin: faqat qavs borligiga qarab natija son deyish xato.",
+        "code": "function ikki(n) { return n * 2; }\nconst fn = ikki;\nconst natija = ikki(3);\nconsole.log(typeof fn);\nconsole.log(natija);",
+        "expectedOutput": [
+          "function",
+          6
+        ],
+        "exampleRuntime": "javascript"
+      },
+      {
+        "title": "4. HOF (Yuqori darajali funksiya) va callbackni kim chaqiradi?",
+        "text": "Boshqa funksiyani argument sifatida oladigan yoki yangi funksiya qaytaradigan funksiya HOF (Higher-Order Function — yuqori darajali funksiya) deyiladi. Callbackni biz emas, uni qabul qilgan HOF kerakli paytda (sinxron — darhol, yoki asinxron — keyinroq) va o‘z argumenti bilan chaqiradi. run(ikki(3), 4) desak, fn ga 6 keladi va xato bo‘ladi.",
+        "code": "function ikki(n) { return n * 2; }\nfunction run(fn, qiymat) { return fn(qiymat); }\nconsole.log(run(ikki, 4));",
+        "expectedOutput": [
+          8
+        ],
+        "exampleRuntime": "javascript"
+      },
+      {
+        "title": "5. return fn va return fn()",
+        "text": "return fn funksiyaning o‘zini qaytaradi. return fn() uni hozir chaqiradi va natijani qaytaradi. Quyida biri function, ikkinchisi number.",
+        "code": "function ol() { return 7; }\nfunction a() { return ol; }\nfunction b() { return ol(); }\nconsole.log(typeof a());\nconsole.log(b());",
+        "expectedOutput": [
+          "function",
+          7
+        ],
+        "exampleRuntime": "javascript"
+      },
+      {
+        "title": "6. Funksiya identifikatsiyasi va this",
+        "text": "Ikki alohida arrow bir xil kodli bo‘lsa ham boshqa qiymat. Bir funksiyani boshqa nomga berish esa shu qiymatni saqlaydi. Metodni ajratib olish this ni avtomatik bog‘lamaydi; this darsidagi bind/call qoidalarini qo‘llang.",
+        "code": "const a = () => 1;\nconst b = a;\nconsole.log(a === b);\nconsole.log(a === (() => 1));",
+        "expectedOutput": [
+          true,
+          false
+        ],
+        "exampleRuntime": "javascript"
+      },
+      {
+        "title": "7. Ko‘p uchraydigan xatolar",
+        "text": "Callback o‘rniga uning natijasini yuborish; console.log qilgan funksiya kerakli sonni ham qaytaradi deb o‘ylash; factory qaytargan funksiyani chaqirmay son bilan qo‘shish; metodning this bog‘lanishini yo‘qotish."
+      },
+      {
+        "title": "8. Kichik amaliy loyiha",
+        "text": "ko‘paytiruvchi(n) yozing: u son qabul qiladigan yangi funksiya qaytarsin. Ikki va uchga ko‘paytiruvchilarni yarating. Callback oladigan run yordamida ularni ishlating."
+      }
+    ],
+    "takeaway": "fn — funksiya qiymati; fn() — hozirgi chaqirish natijasi. return fn va return fn() bir xil emas. Har bir qavsdan keyin natijaning turini yozing.",
+    "exercise": "Natijani yozing. Har bir qiymat qayerdan kelganini va keyingi qadamni tushuntiring.",
+    "exerciseCode": "function ol() { return 5; }\nfunction a() { return ol; }\nfunction b() { return ol(); }\nconsole.log(typeof a());\nconsole.log(a()());\nconsole.log(b());",
+    "exerciseExpected": [
+      "function",
+      5,
+      5
+    ],
+    "exerciseRuntime": "javascript",
+    "exerciseAnswer": "1. \"function\" — a ol funksiyasini qaytardi.\n2. 5 — birinchi () a ni, ikkinchisi qaytgan ol ni chaqirdi.\n3. 5 — b ichida ol hozir chaqirilib, uning natijasi qaytarildi.",
+    "resources": [
+      {
+        "title": "Rasmiy qo‘llanma va chuqurroq izoh",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Functions"
+      }
+    ],
+    "learningGuide": {
+      "goal": "Funksiyani uzatish, chaqirish va natijasini qaytarish orasidagi farqni koddan aniqlaysiz.",
+      "prerequisites": [
+        "functions",
+        "expressions-statements"
+      ],
+      "terms": [
+        {
+          "term": "Function value",
+          "meaning": "O‘zgaruvchiga yozish, argument sifatida uzatish yoki qaytarish mumkin bo‘lgan funksiya qiymati."
+        },
+        {
+          "term": "Invocation — chaqirish",
+          "meaning": "Funksiya nomi/ifodasidan keyingi () orqali tanani ishga tushirish."
+        },
+        {
+          "term": "Callback",
+          "meaning": "Boshqa kod chaqirishi uchun berilgan funksiya."
+        },
+        {
+          "term": "Factory",
+          "meaning": "Yangi obyekt yoki funksiya yaratib qaytaradigan funksiya."
+        }
+      ]
+    },
+    "learningPractice": {
+      "predictPrompt": "Kod ishlashidan oldin barcha console.log natijalarini tartib bilan yozing. Har bir funksiya uchun kiruvchi argument va qaytuvchi qiymatni belgilang.",
+      "debug": {
+        "task": "Kutilgan xulq: run callbackni o‘zi chaqirib 6 olsin.",
+        "brokenCode": "function ikki(n) { return n * 2; }\nfunction run(fn) { return fn(3); }\nconsole.log(run(ikki(3)));",
+        "fixedCode": "function ikki(n) { return n * 2; }\nfunction run(fn) { return fn(3); }\nconsole.log(run(ikki));",
+        "expectedOutput": [
+          6
+        ],
+        "runtime": "javascript",
+        "explanation": "ikki(3) natijasi 6 bo‘lib, uni fn sifatida chaqirib bo‘lmaydi. ikki qiymati uzatilganda run fn(3) ni bajara oladi."
+      },
+      "write": {
+        "task": "ko‘paytiruvchi(n) yozing: u son qabul qiladigan yangi funksiya qaytarsin. Ikki va uchga ko‘paytiruvchilarni yarating. Callback oladigan run yordamida ularni ishlating.",
+        "criteria": [
+          "ikki(4) 8, uch(4) 12 qaytaradi.",
+          "run ga ikki funksiyasi () siz beriladi.",
+          "Factory qaytargan qiymat turini va ikkinchi chaqirish natijasini tushuntirasiz."
+        ],
+        "hint": "function kopaytiruvchi(n){return x=>x*n;} bilan boshlang. const ikki=kopaytiruvchi(2); function run(fn,x){return fn(x);} yozing."
+      }
+    }
+  },
+  {
+    "id": "recursion",
+    "title": "Rekursiya: noldan",
+    "question": "Funksiya o‘zini o‘zi chaqirsa nima bo‘ladi? Bazis va rekursiv qadam nima?",
+    "explanation": "Rekursiya — funksiya masalaning kichikroq nusxasini yechish uchun o‘zini chaqirishi. Ikki qism shart: to‘xtash holati va unga yaqinlashtiradigan qadam. Hisoblashni ichkariga kirish va javoblarning qaytishi sifatida kuzating.\n\nMisollarni brauzer konsolida alohida sinang. Har misolda avval natijani taxmin qiling, keyin kodni bajaring va sababini tushuntiring.",
+    "sections": [
+      {
+        "title": "1. Birinchi misolni satrma-satr o‘qiymiz",
+        "text": "yig(3) → 3+yig(2) → 3+2+yig(1) → 3+2+1+yig(0). Bazis 0 qaytaradi, keyin javoblar 1, 3, 6 bo‘lib tashqariga chiqadi. Misolda n manfiy bo‘lmagan butun son bo‘lishi kerak.",
+        "code": "function yig(n) {\n  if (n === 0) return 0;\n  return n + yig(n - 1);\n}\nconsole.log(yig(3));",
+        "expectedOutput": [
+          6
+        ],
+        "exampleRuntime": "javascript",
+        "note": "Konsolga chiqadigan qiymatlar tartibi: [6]. Har bir console.log bitta natija beradi."
+      },
+      {
+        "title": "2. Eng oddiy rekursiya",
+        "text": "Funksiya o‘zini chaqiradi, lekin har safar argument kichiklashadi. n = 0 ga yetganda to‘xtaydi. Bu bazis holati.",
+        "code": "function hisobla(n) {\n  if (n === 0) return 0; // bazis\n  return n + hisobla(n - 1); // rekursiv qadam\n}\nconsole.log(hisobla(3)); // 6 (3+2+1+0)",
+        "note": "hisobla(3) → 3 + hisobla(2) → 3 + 2 + hisobla(1) → ... → 6."
+      },
+      {
+        "title": "3. Bazis shart nima uchun shart?",
+        "text": "Bazis bo‘lmasa, funksiya hech qachon to‘xtamaydi va call stack to‘ladi: RangeError: Maximum call stack size exceeded.",
+        "code": "// function cheksiz(n) {\n//   return cheksiz(n + 1); // to'xtash yo'q\n// }\n// cheksiz(1); // RangeError"
+      },
+      {
+        "title": "4. Faktorial",
+        "text": "Klassik misol: n! = n × (n-1)!, 0! = 1. Bazis n === 0. Har qadam n ni 1 ga kamaytiradi.",
+        "code": "function faktorial(n) {\n  if (n === 0) return 1;\n  return n * faktorial(n - 1);\n}\nconsole.log(faktorial(5)); // 120"
+      },
+      {
+        "title": "5. Rekursiya va tsikl",
+        "text": "Ko‘p masalalarni ham rekursiya, ham tsikl bilan yechish mumkin. Tsikl odatda tezroq va xotirani kamroq ishlatadi; rekursiya esa ba’zi tuzilmalar (daraxt) uchun qulayroq.",
+        "code": "// tsikl bilan yig'indi:\nfunction yigindi(n) {\n  let s = 0;\n  for (let i = 1; i <= n; i++) s += i;\n  return s;\n}\nconsole.log(yigindi(3)); // 6"
+      },
+      {
+        "title": "6. Ichki obyektlarda rekursiya",
+        "text": "Rekursiya ierarxik ma’lumotlarda (daraxt, ichki obyektlar) juda qulay. Har qadam ichki obyektga o‘tadi.",
+        "code": "const tuzilma = {\n  nom: \"bosh\",\n  bolalar: [\n    { nom: \"bir\", bolalar: [] },\n    { nom: \"ikki\", bolalar: [] }\n  ]\n};\nfunction chiqar(o) {\n  console.log(o.nom);\n  o.bolalar.forEach(chiqar);\n}\nchiqar(tuzilma); // bosh, bir, ikki"
+      },
+      {
+        "title": "7. Stack chuqurligi",
+        "text": "Har bir faol rekursiv chaqirish stack resursi oladi. Chuqurlik chegarasi muhit va funksiyaga bog‘liq; 10000 kabi universal aniq son yo‘q. Chuqur tuzilmalarda ochiq stackli tsikl, cheklov yoki boshqa algoritm tanlanishi mumkin.",
+        "code": "// function chuqur(n) {\n//   if (n === 0) return 0;\n//   return chuqur(n - 1);\n// }\n// chuqur(20000); // RangeError (muhitga qarab)"
+      },
+      {
+        "title": "8. Kirishni tekshirib keyin rekursiya qilish",
+        "text": "Yordamchi ichki funksiya rekursiyani bajarishi mumkin, tashqi funksiya esa kirishni bir marta tekshiradi. Katta natija Number aniqlik chegarasidan chiqishi mumkin.",
+        "code": "function sanoq(n) {\n  if (!Number.isInteger(n) || n < 0) throw new RangeError(\"Butun n >= 0 kerak\");\n  let jami = 0;\n  for (let i = 1; i <= n; i++) jami += i;\n  return jami;\n}\nconsole.log(sanoq(0));\nconsole.log(sanoq(5));",
+        "expectedOutput": [
+          0,
+          15
+        ],
+        "exampleRuntime": "javascript"
+      },
+      {
+        "title": "9. Ko‘p uchraydigan xatolar va tekshirish tartibi",
+        "text": "Bazis borligi yetarli emas: qadam unga olib borishi ham kerak. n=-1 ni doim kamaytirish 0 ga yetmaydi. JavaScript’da stack chuqurligi muhitga bog‘liq; universal xavfsiz 10000 qadam yo‘q. Daraxtda sikl bo‘lsa visited Set yoki boshqa cheklov kerak. Oddiy Fibonacci takroriy chaqiruvlar sabab sekinlashadi."
+      },
+      {
+        "title": "10. Kichik amaliy loyiha",
+        "text": "Faktorial funksiyasiga manfiy, kasr va noto‘g‘ri tur uchun tekshiruv qo‘shing. Keyin xuddi shu yig‘indini tsikl bilan yozib, natijalarni n=0,1,5 da solishtiring."
+      }
+    ],
+    "takeaway": "Rekursiya — funksiya masalaning kichikroq nusxasini yechish uchun o‘zini chaqirishi.\nBazis borligi yetarli emas: qadam unga olib borishi ham kerak.",
+    "exercise": "Quyidagi kodni o‘qing. Har bir natijani va uning sababini yozing. Keyin javobni ochib tekshiring.\n\nMustaqil mashq: Faktorial funksiyasiga manfiy, kasr va noto‘g‘ri tur uchun tekshiruv qo‘shing. Keyin xuddi shu yig‘indini tsikl bilan yozib, natijalarni n=0,1,5 da solishtiring.\n\nQo‘shimcha savollar:\n1) faktorial(0) nima qaytaradi va nega?\n2) Bazis shart bo‘lmasa nima bo‘ladi?\n3) 3 + hisobla(2) qanday ochiladi?\n4) Rekursiya va tsiklni qachon tanlaysiz?",
+    "fullTextDefault": true,
+    "courseExpanded": 1,
+    "exerciseCode": "function f(n) { return n === 0 ? 1 : n * f(n - 1); }\nconsole.log(f(0));\nconsole.log(f(4));\nfunction yig(n) { return n === 0 ? 0 : n + yig(n - 1); }\nconsole.log(yig(3));",
+    "exerciseExpected": [
+      1,
+      24,
+      6
+    ],
+    "exerciseRuntime": "javascript",
+    "exerciseAnswer": "1. 1 — 0! bazisi 1\n2. 24 — 4*3*2*1\n3. 6 — 3+2+1+0\n\nLoyihani yechish yo‘li: Tashqi funksiyada Number.isInteger(n) va n>=0 ni tekshiring. Bazisni n===0 qiling, qadamda n-1 yuboring. Cheksiz katta n ni qabul qilmaslik chegarasini alohida belgilang.",
+    "resources": [
+      {
+        "title": "Rasmiy qo‘llanma va qo‘shimcha misollar",
+        "url": "https://developer.mozilla.org/en-US/docs/Glossary/Recursion"
+      }
+    ],
+    "learningGuide": {
+      "goal": "Bazis va unga olib boradigan qadam bilan tugaydigan rekursiya yozasiz.",
+      "prerequisites": [
+        "functions",
+        "conditionals",
+        "loops"
+      ],
+      "terms": [
+        {
+          "term": "Rekursiya",
+          "meaning": "Funksiya masalaning kichikroq nusxasi uchun o‘zini chaqirishi."
+        },
+        {
+          "term": "Bazis",
+          "meaning": "Yana chaqirishsiz javob qaytariladigan to‘xtash holati."
+        },
+        {
+          "term": "Call stack",
+          "meaning": "Hali tugamagan funksiya chaqirishlari saqlanadigan tuzilma."
+        }
+      ]
+    },
+    "learningPractice": {
+      "predictPrompt": "Har bir console.log natijasini avval yozing. Qiymat turini va nima uchun shu natija chiqqanini tushuntiring.",
+      "debug": {
+        "task": "1 dan 3 gacha yig‘indi 6 chiqishi kerak. Bazis 1 ni tashlab yuborgan.",
+        "brokenCode": "function yig(n) { if (n <= 1) return 0; return n + yig(n - 1); }\nconsole.log(yig(3));",
+        "fixedCode": "function yig(n) { if (n === 0) return 0; return n + yig(n - 1); }\nconsole.log(yig(3));",
+        "expectedOutput": [
+          6
+        ],
+        "explanation": "Bu misolda kirish manfiy bo‘lmagan butun son. 0 bazisi 1 ni ham yig‘indiga qo‘shishga imkon beradi; qadam bazisga yaqinlashadi.",
+        "runtime": "javascript"
+      },
+      "write": {
+        "task": "Faktorial funksiyasiga manfiy, kasr va noto‘g‘ri tur uchun tekshiruv qo‘shing. Keyin xuddi shu yig‘indini tsikl bilan yozib, natijalarni n=0,1,5 da solishtiring.",
+        "criteria": [
+          "n=0 uchun bazis to‘g‘ri natija qaytaradi.",
+          "n=3 uchun yig‘indi 6 bo‘ladi.",
+          "Manfiy yoki kasr kirish cheksiz chaqirishga olib bormaydi."
+        ],
+        "hint": "Tashqi funksiyada Number.isInteger(n) va n>=0 ni tekshiring. Bazisni n===0 qiling, qadamda n-1 yuboring. Cheksiz katta n ni qabul qilmaslik chegarasini alohida belgilang."
+      }
+    }
+  },
+  {
     "id": "objects-basics",
     "title": "Obyektlar: noldan",
     "question": "Obyekt nima? Kalit-qiymat, nuqta va kvadrat notatsiya, ichki obyektlar.",
@@ -1649,11 +2583,25 @@ window.lessons = [
         "exampleRuntime": "javascript"
       },
       {
-        "title": "10. Ko‘p uchraydigan xatolar va tekshirish tartibi",
+        "title": "10. Object.fromEntries va Object.groupBy",
+        "text": "Object.fromEntries([[kalit, qiymat], ...]) Object.entries ning teskarisi bo‘lib, juftliklar massividan yangi obyekt tuzadi. Object.groupBy(royxat, fn) esa ES2024 qo‘shimchasi bo‘lib, elementlarni fn qaytargan guruh kaliti bo‘yicha ajratadi (eski brauzer/Node versiyalarida qo‘llovini tekshiring).",
+        "code": "const juftlik = [[\"olma\", 2], [\"anor\", 5]];\nconst savat = Object.fromEntries(juftlik);\nconsole.log(savat.anor);\nconst guruh = Object.groupBy([1, 2, 3, 4], n => n % 2 === 0 ? \"juft\" : \"toq\");\nconsole.log(guruh.juft);",
+        "expectedOutput": [
+          5,
+          [
+            2,
+            4
+          ]
+        ],
+        "exampleRuntime": "javascript",
+        "note": "Object.groupBy zamonaviy Node (21+) va zamonaviy brauzerlarda ishlaydi; eski muhitda oddiy for...of bilan guruhlash mumkin."
+      },
+      {
+        "title": "11. Ko‘p uchraydigan xatolar va tekshirish tartibi",
         "text": "user.kalit literal “kalit” nomini qidiradi; user[kalit] o‘zgaruvchi qiymatini oladi. in meros xususiyatlarini ham ko‘radi, Object.hasOwn faqat o‘zini. Object.keys/values/entries symbol va sanab o‘tilmaydigan xususiyatlarni kiritmaydi. Metoddagi this obyekt orqali chaqirishga bog‘liq, uni ko‘chirib mustaqil chaqirish bu bog‘lanishni yo‘qotadi."
       },
       {
-        "title": "11. Kichik amaliy loyiha",
+        "title": "12. Kichik amaliy loyiha",
         "text": "Mahsulot obyektini nom, narx, dona bilan yarating. Qiymatni yangilang, jami narxni hisoblaydigan metod yozing va kerakli kalit borligini tekshiring."
       }
     ],
@@ -1981,6 +2929,51 @@ window.lessons = [
       {
         "title": "14. Kichik amaliy loyiha",
         "text": "Ichki manzilli user obyektidan nusxa oling. Avval yuzaki nusxada manzilni o‘zgartirib ta’sirni ko‘ring, keyin ichki manzilni ham nusxalab mustaqillikni ta’minlang."
+      },
+      {
+        "title": "Chuqurlashtirish: Sayoz nusxada ichki obyekt umumiy qoladi",
+        "text": "Spread yangi tashqi obyekt yaratadi, lekin uning property qiymatlarini nusxalaydi. Property boshqa obyektga reference bo‘lsa, o‘sha reference ko‘chadi. Shuning uchun tashqi propertyni almashtirish bilan ichki propertyni o‘zgartirish farq qiladi.",
+        "code": "const a = { info: { n: 1 } };\nconst b = { ...a };\nb.info.n = 2;\nconsole.log(a.info.n);\nb.info = { n: 3 };\nconsole.log(a.info.n);\nconsole.log(b.info.n);",
+        "expectedOutput": [
+          2,
+          2,
+          3
+        ],
+        "exampleRuntime": "javascript",
+        "table": {
+          "headers": [
+            "Qadam",
+            "Nima bajariladi?",
+            "Natija / holat"
+          ],
+          "rows": [
+            [
+              "Spread",
+              "Tashqi obyekt yangi, info umumiy",
+              "a.info===b.info"
+            ],
+            [
+              "b.info.n=2",
+              "Umumiy ichki obyekt mutatsiyasi",
+              "a.info.n=2"
+            ],
+            [
+              "b.info={n:3}",
+              "Faqat b propertysi almashtirildi",
+              "a=2, b=3"
+            ]
+          ]
+        },
+        "note": "Har kerakli ichki qavat uchun ham yangi obyekt yaratilsa o‘zgarish ajraladi.",
+        "readingPractice": {
+          "prompt": "Avval kodni bajarmasdan natijani va sababini yozing. Keyin bir qiymatni o‘zgartirib, yangi natijani izohlang.",
+          "code": "const a={info:{n:1}};\nconst b={...a,info:{...a.info}};\nb.info.n=9;\nconsole.log(a.info.n);",
+          "answer": "b.info alohida yangi obyekt; uning n qiymati a.info ga ta’sir qilmaydi.",
+          "expectedOutput": [
+            1
+          ],
+          "runtime": "javascript"
+        }
       }
     ],
     "takeaway": "Reference — obyektga olib boruvchi ishora qiymati.\nSpread va Object.assign chuqur nusxa emas.",
@@ -2049,205 +3042,8 @@ window.lessons = [
         ],
         "hint": "const copy = { ...user, manzil: { ...user.manzil } }; keyin copy.manzil.shahar ni yangilang. Ko‘proq chuqurlik bo‘lsa, mos ma’lumot uchun structuredClone ni solishtiring."
       }
-    }
-  },
-  {
-    "id": "array-methods",
-    "title": "Array metodlari: map, filter, reduce va boshqalar",
-    "question": "map, filter, reduce, sort, find, some, every qanday ishlaydi? Qaysilari massivni o'zgartiradi?",
-    "explanation": "Massiv metodi ro‘yxat ustida tayyor ish bajaradi. map har elementdan yangi qiymat yaratadi, filter keraklilarni qoldiradi, reduce bitta yakuniy natija yig‘adi. x => x * 2 qisqa funksiya: x ni qabul qilib ikki baravarini qaytaradi; u callback deyiladi.\n\nMisollarni brauzer konsolida alohida sinang. Har misolda avval natijani taxmin qiling, keyin kodni bajaring va sababini tushuntiring.",
-    "sections": [
-      {
-        "title": "1. Birinchi misolni satrma-satr o‘qiymiz",
-        "text": "map 10,20,30 uchun 20,40,60 qaytaradi. filter sharti 20 va 30 ga mos. reduce jami=0 dan boshlaydi: 10, 30, 60.",
-        "code": "const narxlar = [10, 20, 30];\nconst yangi = narxlar.map(n => n * 2);\nconsole.log(yangi);\nconsole.log(narxlar.filter(n => n >= 20));\nconsole.log(narxlar.reduce((jami, n) => jami + n, 0));",
-        "expectedOutput": [
-          [
-            20,
-            40,
-            60
-          ],
-          [
-            20,
-            30
-          ],
-          60
-        ],
-        "exampleRuntime": "javascript",
-        "note": "Konsolga chiqadigan qiymatlar tartibi: [[20, 40, 60], [20, 30], 60]. Har bir console.log bitta natija beradi."
-      },
-      {
-        "title": "2. map va filter",
-        "text": "map natijalardan yangi tashqi massiv yaratadi va uzunligini saqlaydi; siyrak joylar uchun callback chaqirilmaydi. filter sharti truthy bo‘lgan mavjud elementlarni yig‘adi. Metodlarning o‘zi asl massivni joyida tahrirlamaydi, ammo callback yozgan mutatsiya tashqarida ko‘rinishi mumkin.",
-        "code": "const sonlar = [1, 2, 3];\nconsole.log(sonlar.map(x => x * 2)); // [2, 4, 6]\nconsole.log(sonlar.filter(x => x % 2 === 0)); // [2]\nconsole.log(sonlar); // [1, 2, 3] — o'zgarmadi"
-      },
-      {
-        "title": "3. reduce",
-        "text": "reduce akkumulyator va joriy element bilan ishlaydi. Ikkinchi argument — boshlang'ich qiymat. Uni bermasang birinchi element boshlang'ich qiymat bo'ladi va iteratsiya 2-elementdan boshlanadi.",
-        "code": "console.log([1, 2, 3].reduce((a, b) => a + b, 0)); // 6\nconsole.log([1, 2, 3].reduce((a, b) => a + b)); // 6\nconsole.log([].reduce((a, b) => a + b, 0)); // 0"
-      },
-      {
-        "title": "4. sort tuzog'i",
-        "text": "sort() elementlarni string sifatida, Unicode tartibida solishtiradi. Shuning uchun [10, 2, 1].sort() natijasi [1, 10, 2] bo'ladi. Sonlarni to'g'ri tartiblash uchun solishtirish funksiyasi berish kerak. sort asl massivni o'zgartiradi.",
-        "code": "console.log([10, 2, 1].sort()); // [1, 10, 2]\nconsole.log([10, 2, 1].sort((a, b) => a - b)); // [1, 2, 10]\n\nconst a = [3, 1, 2];\na.sort();\nconsole.log(a); // [1, 2, 3] — asl massiv o'zgardi"
-      },
-      {
-        "title": "5. find, some, every, includes",
-        "text": "find mos kelgan birinchi elementni (yoki undefined) qaytaradi. some — hech bo'lmaganda bittasi mos kelsa true. every — hammasi mos kelsa true. includes qiymat borligini tekshiradi.",
-        "code": "console.log([1, 2, 3].find(x => x > 1)); // 2\nconsole.log([1, 2, 3].some(x => x > 2)); // true\nconsole.log([1, 2, 3].every(x => x > 0)); // true\nconsole.log([1, 2, 3].includes(2)); // true"
-      },
-      {
-        "title": "6. forEach bilan map farqi",
-        "text": "forEach yon ta’sir uchun, qaytish qiymati undefined. map qaytargan qiymatlardan yangi massiv yaratadi. forEach natijasini yangi ro‘yxat deb olmang.",
-        "code": "const a = [1, 2];\nconsole.log(a.forEach(() => {}));\nconsole.log(a.map(x => { return x * 2; }));",
-        "expectedOutput": [
-          {
-            "$undefined": true
-          },
-          [
-            2,
-            4
-          ]
-        ],
-        "exampleRuntime": "javascript"
-      },
-      {
-        "title": "7. Mutatsiyasiz tartiblash va almashtirish",
-        "text": "sort/reverse/splice asl massivni o‘zgartiradi. toSorted/toReversed/toSpliced va with yangisini qaytaradi. Sonli tartib uchun comparator kerak.",
-        "code": "const a = [10, 2, 1];\nconsole.log(a.toSorted((x, y) => x - y));\nconsole.log(a.with(0, 99));\nconsole.log(a);",
-        "expectedOutput": [
-          [
-            1,
-            2,
-            10
-          ],
-          [
-            99,
-            2,
-            1
-          ],
-          [
-            10,
-            2,
-            1
-          ]
-        ],
-        "exampleRuntime": "javascript"
-      },
-      {
-        "title": "8. flat, flatMap va qidirish",
-        "text": "flat ichki massivlarni berilgan chuqurlikkacha yoyadi. flatMap map qilib bir qatlam yoyadi. findIndex birinchi indeksni, findLast oxirgi mos qiymatni beradi.",
-        "code": "console.log([[1], [2, 3]].flat());\nconsole.log([1, 2].flatMap(x => [x, x * 10]));\nconsole.log([1, 2, 3].findIndex(x => x > 1));",
-        "expectedOutput": [
-          [
-            1,
-            2,
-            3
-          ],
-          [
-            1,
-            10,
-            2,
-            20
-          ],
-          1
-        ],
-        "exampleRuntime": "javascript"
-      },
-      {
-        "title": "9. Ko‘p uchraydigan xatolar va tekshirish tartibi",
-        "text": "map callbackida { } ishlatsangiz return kerak; aks holda undefined elementlar olinadi. map/filter tashqi massivni yangilamaydi, lekin callback ichida obyekt xususiyatini o‘zgartirsangiz u mutatsiya bo‘ladi. forEach await qilinadigan natijalarni kutmaydi. Bo‘sh massivda every true, some false. reduce boshlang‘ich qiymatsiz bo‘sh massivda xato beradi."
-      },
-      {
-        "title": "10. Kichik amaliy loyiha",
-        "text": "Mahsulotlardan faqat mavjudlarini filter qiling, map bilan nomlarini oling, reduce bilan umumiy summani hisoblang. Natijalarni yangi o‘zgaruvchilarga saqlang."
-      }
-    ],
-    "takeaway": "Massiv metodi ro‘yxat ustida tayyor ish bajaradi.\nmap callbackida { } ishlatsangiz return kerak; aks holda undefined elementlar olinadi.",
-    "exercise": "Quyidagi kodni o‘qing. Har bir natijani va uning sababini yozing. Keyin javobni ochib tekshiring.\n\nMustaqil mashq: Mahsulotlardan faqat mavjudlarini filter qiling, map bilan nomlarini oling, reduce bilan umumiy summani hisoblang. Natijalarni yangi o‘zgaruvchilarga saqlang.\n\nQo‘shimcha savollar:\n1) [10,2,1].sort() natijasi nima va nega?\n2) map va forEach farqi nima?\n3) [1,2,3].reduce((a,b)=>a+b, 10) natijasi?",
-    "fullTextDefault": true,
-    "courseExpanded": 1,
-    "exerciseCode": "console.log([1, 2, 3].map(x => x + 1));\nconsole.log([1, 2, 3].find(x => x > 1));\nconsole.log([].every(x => x > 0));\nconsole.log([].some(x => x > 0));\nconsole.log([1, 2].reduce((s, x) => s + x, 0));",
-    "exerciseExpected": [
-      [
-        2,
-        3,
-        4
-      ],
-      2,
-      true,
-      false,
-      3
-    ],
-    "exerciseRuntime": "javascript",
-    "exerciseAnswer": "1. [2, 3, 4] — har elementga 1 qo‘shildi\n2. 2 — birinchi mos element\n3. true — rad etadigan element yo‘q\n4. false — mos element yo‘q\n5. 3 — 0+1+2\n\nLoyihani yechish yo‘li: products.filter(p => p.mavjud), keyin map(p => p.nom), jami uchun reduce((s,p)=>s+p.narx*p.dona,0). Callback ichida mahsulotlarni o‘zgartirmang.",
-    "resources": [
-      {
-        "title": "Rasmiy qo‘llanma va qo‘shimcha misollar",
-        "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array"
-      }
-    ],
-    "learningGuide": {
-      "goal": "map, filter va reduce uchun mos callback yozib, qaytarish turlarini farqlaysiz.",
-      "prerequisites": [
-        "arrays-basics",
-        "loops"
-      ],
-      "terms": [
-        {
-          "term": "Funksiya",
-          "meaning": "Kirish olib, ish bajaradigan va natija qaytara oladigan kod."
-        },
-        {
-          "term": "Callback",
-          "meaning": "Metod har element uchun chaqiradigan funksiya."
-        },
-        {
-          "term": "return",
-          "meaning": "Chaqirgan kodga hisoblangan qiymatni berish."
-        },
-        {
-          "term": "Akkumulyator",
-          "meaning": "reduce davomida yig‘ilib borayotgan natija."
-        }
-      ],
-      "warmup": {
-        "title": "map dan oldin: qisqa funksiyani o‘qish",
-        "text": "Funksiyalar to‘liq keyinroq keladi. Hozir x => x * 2 ni “x ni ol, ikki baravarini qaytar” deb o‘qing. { } tanasi bo‘lsa return ochiq yoziladi.",
-        "code": "const ikki = x => x * 2;\nconst yana = x => { return x * 2; };\nconsole.log(ikki(3));\nconsole.log(yana(3));",
-        "expectedOutput": [
-          6,
-          6
-        ],
-        "explanation": "Ikkala funksiya bir xil natija beradi. map callback natijasini yangi massivga joylaydi; shuning uchun return yo‘qligi muhim.",
-        "runtime": "javascript"
-      }
     },
-    "learningPractice": {
-      "predictPrompt": "Har bir console.log natijasini avval yozing. Qiymat turini va nima uchun shu natija chiqqanini tushuntiring.",
-      "debug": {
-        "task": "map [2,4] qaytarishi kerak. Qaytarish qayerda yo‘qolgan?",
-        "brokenCode": "const a = [1, 2];\nconsole.log(a.map(x => { x * 2; }));",
-        "fixedCode": "const a = [1, 2];\nconsole.log(a.map(x => { return x * 2; }));",
-        "expectedOutput": [
-          [
-            2,
-            4
-          ]
-        ],
-        "explanation": "{ } tanali arrowda return ochiq yoziladi. Aks holda har chaqirish undefined qaytaradi.",
-        "runtime": "javascript"
-      },
-      "write": {
-        "task": "Mahsulotlardan faqat mavjudlarini filter qiling, map bilan nomlarini oling, reduce bilan umumiy summani hisoblang. Natijalarni yangi o‘zgaruvchilarga saqlang.",
-        "criteria": [
-          "filter faqat mavjud mahsulotlarni qoldiradi.",
-          "map nomlar massivini qaytaradi.",
-          "reduce narx*dona summasini 0 dan hisoblaydi; asl obyektlar o‘zgarmaydi."
-        ],
-        "hint": "products.filter(p => p.mavjud), keyin map(p => p.nom), jami uchun reduce((s,p)=>s+p.narx*p.dona,0). Callback ichida mahsulotlarni o‘zgartirmang."
-      }
-    }
+    "codeLabId": "lab-mutation-reassignment"
   },
   {
     "id": "destructuring-spread",
@@ -2299,7 +3095,7 @@ window.lessons = [
       {
         "title": "6. Rest: qolgan qiymatlarni yig‘ish",
         "text": "Destructuringdagi rest qolgan elementlarni yangi massiv yoki obyektga yig‘adi. Funksiya parametridagi rest esa qolgan argumentlarni yig‘adi. Spread tayyor to‘plamni yoyadi.",
-        "code": "const [birinchi, ...qolgan] = [1, 2, 3];\nconsole.log(qolgan); // [2, 3]\nfunction jami(...sonlar) {\n  return sonlar.reduce((sum, son) => sum + son, 0);\n}\nconsole.log(jami(1, 2, 3)); // 6"
+        "code": "const [birinchi, ...qolgan] = [1, 2, 3];\nconsole.log(qolgan); // [2, 3]\nfunction jami(...sonlar) {\n  let sum = 0;\n  for (const son of sonlar) sum += son;\n  return sum;\n}\nconsole.log(jami(1, 2, 3)); // 6"
       },
       {
         "title": "7. Ko‘p uchraydigan xatolar va tekshirish tartibi",
@@ -2308,6 +3104,52 @@ window.lessons = [
       {
         "title": "8. Kichik amaliy loyiha",
         "text": "API dan kelgan user uchun nom va profil.shahar ni xavfsiz o‘qing. Yo‘q qiymatlarda default bering, lekin ball=0 ni saqlang. Qolgan maydonlarni rest bilan ajrating."
+      },
+      {
+        "title": "Chuqurlashtirish: Default va ustidan yozish tartibi",
+        "text": "Destructuring defaulti faqat undefined uchun ishlaydi. Null ataylab berilgan qiymat sifatida saqlanadi. Spread bilan bir xil property takrorlansa, oxirgi berilgan qiymat yutadi.",
+        "code": "const { a=1, b=2 } = { a:undefined, b:null };\nconst x={n:3};\nconsole.log(a); console.log(b);\nconsole.log({...x,n:8}.n);\nconsole.log({n:8,...x}.n);",
+        "expectedOutput": [
+          1,
+          null,
+          8,
+          3
+        ],
+        "exampleRuntime": "javascript",
+        "table": {
+          "headers": [
+            "Qadam",
+            "Nima bajariladi?",
+            "Natija / holat"
+          ],
+          "rows": [
+            [
+              "Default",
+              "a undefined, b null",
+              "a=1, b=null"
+            ],
+            [
+              "...x,n:8",
+              "Oxirgi n=8",
+              "8"
+            ],
+            [
+              "n:8,...x",
+              "Spread ichidagi n=3 oxirgi",
+              "3"
+            ]
+          ]
+        },
+        "note": "Default nullni ham almashtirishi kerak bo‘lsa qiymatni olgach ?? qo‘llang.",
+        "readingPractice": {
+          "prompt": "Avval kodni bajarmasdan natijani va sababini yozing. Keyin bir qiymatni o‘zgartirib, yangi natijani izohlang.",
+          "code": "const {n=5}={n:null};\nconsole.log(n ?? 9);",
+          "answer": "Destructuring n=null ni saqlaydi; ?? null uchun zaxira 9 ni oladi.",
+          "expectedOutput": [
+            9
+          ],
+          "runtime": "javascript"
+        }
       }
     ],
     "takeaway": "Destructuring — obyekt yoki massivdan kerakli qismlarga nom berib olish.\nDefault faqat undefined uchun, null uchun emas.",
@@ -2333,8 +3175,7 @@ window.lessons = [
       "goal": "Ajratib olish, yoyish va qolganini yig‘ish belgilarini yozilgan joyiga qarab farqlaysiz.",
       "prerequisites": [
         "arrays-basics",
-        "object-reference",
-        "array-methods"
+        "object-reference"
       ],
       "terms": [
         {
@@ -2659,136 +3500,473 @@ window.lessons = [
     }
   },
   {
-    "id": "functions",
-    "title": "Funksiyalar: declaration, expression, arrow",
-    "question": "Function declaration bilan function expression / arrow farqi nima? Parametrlar qanday ishlaydi?",
-    "explanation": "Funksiya — nom berilgan qayta ishlatiladigan ish. Uni e’lon qilish ishni tayyorlaydi, () bilan chaqirish bajaradi. Parametr — ichkaridagi kirish nomi, argument — chaqirishda berilgan qiymat. return hisoblangan javobni chaqirgan kodga qaytaradi.\n\nMisollarni brauzer konsolida alohida sinang. Har misolda avval natijani taxmin qiling, keyin kodni bajaring va sababini tushuntiring.",
+    "id": "callbacks",
+    "title": "Callback va yuqori darajali funksiyalar: noldan",
+    "question": "Callback nima? Funksiyani boshqa funksiyaga argument qilib berish qanday ishlaydi?",
+    "explanation": "Funksiya ham qiymat: uni argument sifatida uzatish mumkin. Callback — boshqa funksiya kerakli paytda chaqiradigan funksiya. Yuqori darajali funksiya boshqa funksiyani qabul qiladi yoki qaytaradi. Callbackning o‘zi avtomatik ravishda asinxron degani emas.\n\nMisollarni brauzer konsolida alohida sinang. Har misolda avval natijani taxmin qiling, keyin kodni bajaring va sababini tushuntiring.",
     "sections": [
       {
-        "title": "1. Avval: funksiya, parametr va return",
-        "text": "Funksiya — keyin chaqirish uchun nom berilgan ishlar to‘plami. Parametr kiruvchi qiymat uchun nom. Chaqirishda berilgan qiymat argument deyiladi. return natijani qaytaradi va funksiya ishini shu joyda tugatadi.",
-        "code": "function qosh(a, b) {\n  return a + b;\n}\nconst natija = qosh(2, 3);\nconsole.log(natija); // 5",
-        "note": "console.log natijani ko‘rsatadi; return esa qiymatni chaqirgan kodga qaytaradi. return yozilmasa odatda undefined qaytadi."
-      },
-      {
-        "title": "2. Birinchi misolni satrma-satr o‘qiymiz",
-        "text": "qosh ichida a=2, b=3 bo‘lib 5 qaytariladi. Keyingi chaqirish uchun boshqa parametr qiymatlari olinadi. Funksiya tanasi faqat chaqirilganda ishlaydi.",
-        "code": "function qosh(a, b) {\n  return a + b;\n}\nconst javob = qosh(2, 3);\nconsole.log(javob);\nconsole.log(qosh(4, 1));",
+        "title": "1. Birinchi misolni satrma-satr o‘qiymiz",
+        "text": "bajar 3 va funksiya reference ini oladi. amal(son) callbackni shu yerda chaqiradi. Bir xil bajar funksiyasiga boshqa qoida berib boshqa natija oldik.",
+        "code": "function bajar(son, amal) {\n  return amal(son);\n}\nfunction ikki(x) { return x * 2; }\nconsole.log(bajar(3, ikki));\nconsole.log(bajar(3, x => x + 1));",
         "expectedOutput": [
-          5,
-          5
+          6,
+          4
         ],
         "exampleRuntime": "javascript",
-        "note": "Konsolga chiqadigan qiymatlar tartibi: [5, 5]. Har bir console.log bitta natija beradi."
+        "note": "Konsolga chiqadigan qiymatlar tartibi: [6, 4]. Har bir console.log bitta natija beradi."
       },
       {
-        "title": "3. Declaration vs expression",
-        "text": "Declaration: function salom() {}. U hoisting qilinadi — nom va tanasi birga tayyor. Expression: const salom = function() {} yoki const salom = () => {}. Bular const bilan e'lon qilingani uchun TDZ ichida bo'ladi.",
-        "code": "console.log(a()); // Salom\nfunction a() { return \"Salom\"; }\n\n// console.log(b()); // ReferenceError\nconst b = () => \"Salom\";"
+        "title": "2. Funksiya — qiymat",
+        "text": "Funksiyani o‘zgaruvchiga saqlash mumkin. Uni chaqirish uchun nomi bilan () qo‘yiladi. Funksiya qaytarish ham mumkin.",
+        "code": "const salom = function () { return \"Salom\"; };\nconsole.log(salom()); // Salom\n\nfunction tashqi() {\n  return function () { return \"ichki\"; };\n}\nconsole.log(tashqi()()); // ichki"
       },
       {
-        "title": "4. Default parametrlar",
-        "text": "Parametrga qiymat berilsa, argument yuborilmagan yoki undefined yuborilganda ishlatiladi. Lekin null defaultni ishga solmaydi: null ataylab berilgan qiymat hisoblanadi.",
-        "code": "function poz(n = 5) { return n; }\nconsole.log(poz());       // 5\nconsole.log(poz(undefined)); // 5\nconsole.log(poz(null));   // null"
+        "title": "3. Callback sifatida berish",
+        "text": "Funksiyani boshqa funksiyaga argument qilib berish mumkin. Qabul qiluvchi funksiya uni kerak paytda chaqiradi.",
+        "code": "function ishla(callback) {\n  console.log(\"boshlandi\");\n  callback();\n  console.log(\"tugadi\");\n}\nishla(() => console.log(\"callback ishladi\"));\n// boshlandi, callback ishladi, tugadi"
       },
       {
-        "title": "5. Rest parametrlar",
-        "text": "...params qolgan argumentlarni massivga yig'adi. Rest parametri oxirida turishi shart. Bu spread bilan aralashtirib yuborilmasin: spread massivni elementlarga tarqatadi, rest esa elementlarni massivga yig'adi.",
-        "code": "function yig(first, ...rest) {\n  return first + rest.length;\n}\nconsole.log(yig(1, 2, 3, 4)); // 4\n\nconst sonlar = [1, 2];\nconsole.log(...sonlar); // 1 2 (spread)"
+        "title": "4. setTimeout bilan callback",
+        "text": "setTimeout birinchi argument sifatida callback, keyingi argument sifatida minimal kutish muddatini oladi. Funksiyani darhol chaqirib yubormang: setTimeout(fn,0) bilan setTimeout(fn(),0) boshqa ishlar.",
+        "code": "const fn = () => console.log(\"keyin\");\nsetTimeout(fn, 1000); // to'g'ri: funksiya berildi\n// setTimeout(fn(), 1000); // noto'g'ri: natijasi berildi",
+        "note": "fn() yozilsa funksiya darhol bajarilib, uning natijasi (undefined) setTimeout ga beriladi."
       },
       {
-        "title": "6. Arrow va oddiy funksiya",
-        "text": "Arrow o'z this ga ega emas: u atrof-dagi this ni oladi. Shuning uchun obyekt metodini arrow bilan yozish noto'g'ri bo'ladi. Arrow ni new bilan chaqirib bo'lmaydi va unda arguments obyekti yo'q.",
-        "code": "const obyekt = {\n  x: 10,\n  oddiy() { return this.x; }, // 10\n  arrow: () => this.x         // noto'g'ri ishlatish\n};\nconsole.log(obyekt.oddiy());\n\n// const F = () => {};\n// new F(); // TypeError"
+        "title": "5. Massiv metodlarida callback (keyingi darsga ko‘prik)",
+        "text": "Keyingi darsda batafsil o‘rganiladigan map, filter va reduce kabi metodlar — tayyor yuqori darajali funksiyalar (HOF) bo‘lib, har bir element uchun biz bergan callbackni chaqiradi. Callback qaytargan qiymat yakuniy natijani belgilaydi.",
+        "code": "const a = [1, 2, 3];\na.forEach(x => console.log(x)); // yon ta'sir\nconst b = a.map(x => x * 2); // qaytargan qiymat ishlatiladi\nconsole.log(b); // [2,4,6]"
       },
       {
-        "title": "7. Chaqirish, callback va return turini ajratish",
-        "text": "f funksiyaning o‘zi, f() esa chaqirish natijasi. return yozilmasa undefined qaytadi. Parametrga obyekt berilganda reference qiymati nusxalanadi, xususiyat o‘zgarishi tashqarida ko‘rinadi.",
-        "code": "function korsat() { return; }\nconsole.log(typeof korsat);\nconsole.log(korsat());\nconst qoida = (x, y = 1) => x + y;\nconsole.log(qoida(2));",
+        "title": "6. Callback tartibi va this",
+        "text": "Oddiy funksiya callback sifatida berilsa, ichidagi this yo‘qolishi mumkin. Arrow funksiya yaratilgan joydagi this ni saqlaydi, shuning uchun ko‘pincha qulay.",
+        "code": "\"use strict\";\nconst o = {\n  x: 10,\n  ishla() {\n    [1].forEach(function () { console.log(this); }); // undefined (strict)\n    [1].forEach(() => console.log(this.x)); // 10\n  }\n};\no.ishla();"
+      },
+      {
+        "title": "7. Callback hell",
+        "text": "Bir nechta callback ichma-ich yozilsa, kod o‘qish qiyinlashadi (callback hell). Buning o‘rniga Promise va async/await ishlatiladi.",
+        "code": "// qiyin o'qiladi:\nsetTimeout(() => {\n  setTimeout(() => {\n    setTimeout(() => console.log(\"tugadi\"), 100);\n  }, 100);\n}, 100);\n\n// zamonaviy:\nasync function ketma() {\n  await new Promise(r => setTimeout(r, 100));\n  console.log(\"tugadi\");\n}"
+      },
+      {
+        "title": "8. Synchronous callback va asinxron callback",
+        "text": "Array.map callbackni shu chaqirish ichida bajaradi. setTimeout esa keyinroq rejalashtiradi. Callback qachon bajarilishini uni qabul qilayotgan API belgilaydi.",
+        "code": "const natija = [1, 2].map(x => x + 1);\nconsole.log(natija);",
         "expectedOutput": [
-          "function",
-          {
-            "$undefined": true
-          },
-          3
+          [
+            2,
+            3
+          ]
         ],
         "exampleRuntime": "javascript"
       },
       {
-        "title": "8. Ko‘p uchraydigan xatolar va tekshirish tartibi",
-        "text": "console.log bilan return farq qiladi: log ko‘rsatadi, return qiymat beradi. return dan keyingi yangi satr avtomatik ; sabab undefined qaytarishi mumkin. Arrow { } tanasida return kerak, obyekt qaytarish uchun ({ ... }) yoziladi. Arrow o‘z this, arguments yoki konstruktoriga ega emas."
+        "title": "9. Ko‘p uchraydigan xatolar va tekshirish tartibi",
+        "text": "Callback o‘rniga callback() yuborsangiz funksiya hozir ishlaydi va natijasi uzatiladi. map callbackining qaytish qiymatini ishlatadi, forEach esa ishlatmaydi. Asinxron callbackdagi throw tashqi sinxron try/catch bilan ushlanmaydi. Oddiy callback this ni yo‘qotishi mumkin; kerak bo‘lsa bind yoki lexical arrowdan foydalaning."
       },
       {
-        "title": "9. Kichik amaliy loyiha",
-        "text": "Berilgan narx, dona va chegirma uchun yakuniy qiymat qaytaradigan funksiya yozing. Noto‘g‘ri argumentni rad eting; hisoblashni console.log ga bog‘lamang."
+        "title": "10. Kichik amaliy loyiha",
+        "text": "filtrlash(ro‘yxat, qoida) funksiya yozing. U qoida(x) true qaytargan qiymatlarni yangi massivga yig‘sin. Uni juft son va musbat son qoidalari bilan sinang."
       }
     ],
-    "takeaway": "Funksiya — nom berilgan qayta ishlatiladigan ish.\nconsole.log bilan return farq qiladi: log ko‘rsatadi, return qiymat beradi.",
-    "exercise": "Quyidagi kodni o‘qing. Har bir natijani va uning sababini yozing. Keyin javobni ochib tekshiring.\n\nMustaqil mashq: Berilgan narx, dona va chegirma uchun yakuniy qiymat qaytaradigan funksiya yozing. Noto‘g‘ri argumentni rad eting; hisoblashni console.log ga bog‘lamang.\n\nQo‘shimcha savollar:\n1) console.log(salom()); function salom(){ return 1; } natijasi?\n2) const f = () => this; ni obyekt metodi sifatida ishlatish nega xato?\n3) function f(a, ...rest) { return rest; } f(1,2,3) nima qaytaradi?",
+    "takeaway": "Funksiya ham qiymat: uni argument sifatida uzatish mumkin.\nCallback o‘rniga callback() yuborsangiz funksiya hozir ishlaydi va natijasi uzatiladi.",
+    "exercise": "Quyidagi kodni o‘qing. Har bir natijani va uning sababini yozing. Keyin javobni ochib tekshiring.\n\nMustaqil mashq: filtrlash(ro‘yxat, qoida) funksiya yozing. U qoida(x) true qaytargan qiymatlarni yangi massivga yig‘sin. Uni juft son va musbat son qoidalari bilan sinang.\n\nQo‘shimcha savollar:\n1) setTimeout(fn, 0) va setTimeout(fn(), 0) farqi?\n2) map va forEach callback natijasini qanday ishlatadi?\n3) Nega arrow callback this ni saqlaydi?\n4) Callback hell nima va unga yechim?",
     "fullTextDefault": true,
     "courseExpanded": 1,
-    "exerciseCode": "function f(a = 5) { return a; }\nconsole.log(f());\nconsole.log(f(null));\nconst ikki = x => x * 2;\nconsole.log(ikki(3));\nconst user = ism => ({ ism });\nconsole.log(user(\"Ali\").ism);",
+    "exerciseCode": "function bajar(x, fn) { return fn(x); }\nconsole.log(bajar(5, x => x * 2));\nconsole.log([1, 2, 3].filter(x => x > 1));\nconsole.log(typeof (x => x));\nconsole.log([1].forEach(() => 99));",
     "exerciseExpected": [
-      5,
-      null,
-      6,
-      "Ali"
+      10,
+      [
+        2,
+        3
+      ],
+      "function",
+      {
+        "$undefined": true
+      }
     ],
     "exerciseRuntime": "javascript",
-    "exerciseAnswer": "1. 5 — argument yo‘q, default olindi\n2. null — null defaultni yoqmaydi\n3. 6 — implicit return\n4. \"Ali\" — qavs ichida obyekt qaytarildi\n\nLoyihani yechish yo‘li: return narx * dona * (1 - foiz / 100). Avval Number.isFinite va diapazonlarni tekshiring. Natijani keyin alohida chiqarish funksiyani test qilishni osonlashtiradi.",
+    "exerciseAnswer": "1. 10 — callback shu joyda chaqirildi\n2. [2, 3] — shartga mos qiymatlar\n3. \"function\" — arrow funksiya qiymati\n4. undefined — forEach qaytish natijalarni yig‘maydi\n\nLoyihani yechish yo‘li: for...of bilan aylaning; if (qoida(x)) yangi massivga push qiling va oxirida uni return qiling. Asl ro‘yxatni o‘zgartirmang.",
     "resources": [
       {
         "title": "Rasmiy qo‘llanma va qo‘shimcha misollar",
-        "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Functions"
+        "url": "https://developer.mozilla.org/en-US/docs/Glossary/Callback_function"
       }
     ],
     "learningGuide": {
-      "goal": "Funksiyani chaqirish, argument berish va return natijasidan foydalanishni bilasiz.",
+      "goal": "Funksiyaning o‘zini uzatish bilan uni darhol chaqirish farqini bilasiz.",
       "prerequisites": [
-        "operators",
-        "conditionals"
+        "functions",
+        "functions-as-values",
+        "arrays-basics"
       ],
       "terms": [
         {
-          "term": "Parametr",
-          "meaning": "Funksiya e’lonidagi kirish qiymati uchun nom."
+          "term": "Callback",
+          "meaning": "Boshqa funksiya kerakli paytda chaqirishi uchun berilgan funksiya."
         },
         {
-          "term": "Argument",
-          "meaning": "Chaqirishda haqiqatda yuborilgan qiymat."
+          "term": "Yuqori darajali funksiya",
+          "meaning": "Funksiya qabul qiladigan yoki qaytaradigan funksiya."
         },
         {
-          "term": "return",
-          "meaning": "Funksiyani tugatib natijani chaqirgan joyga berish."
-        },
-        {
-          "term": "Arrow",
-          "meaning": "=> bilan qisqa yozilgan funksiya; this qoidasi oddiy funksiyadan farq qiladi."
+          "term": "Sinxron",
+          "meaning": "Hozirgi ish tugab, keyingisi boshlanadigan ketma-ket bajarilish."
         }
       ]
     },
     "learningPractice": {
       "predictPrompt": "Har bir console.log natijasini avval yozing. Qiymat turini va nima uchun shu natija chiqqanini tushuntiring.",
       "debug": {
-        "task": "Funksiya 5 qiymatini qaytarsin. Faqat konsolga chiqarish yetarlimi?",
-        "brokenCode": "function qosh(a, b) { console.log(a + b); }\nconst natija = qosh(2, 3);\nconsole.log(natija);",
-        "fixedCode": "function qosh(a, b) { return a + b; }\nconst natija = qosh(2, 3);\nconsole.log(natija);",
+        "task": "bajar funksiyasiga ikki funksiyasini yuboring. Natijani erta yuborib qo‘ymang.",
+        "brokenCode": "function ikki(x) { return x * 2; }\nfunction bajar(fn) { return fn(3); }\nconsole.log(bajar(ikki()));",
+        "fixedCode": "function ikki(x) { return x * 2; }\nfunction bajar(fn) { return fn(3); }\nconsole.log(bajar(ikki));",
         "expectedOutput": [
-          5
+          6
         ],
-        "explanation": "console.log qiymatni ko‘rsatadi, return esa uni chaqirgan kodga beradi. Endi natija o‘zgaruvchisida 5 bor.",
+        "explanation": "ikki() hozir ishlaydi va uning natijasi yuboriladi. ikki deb yozsak funksiya reference i beriladi, bajar uni 3 argumenti bilan chaqiradi.",
         "runtime": "javascript"
       },
       "write": {
-        "task": "Berilgan narx, dona va chegirma uchun yakuniy qiymat qaytaradigan funksiya yozing. Noto‘g‘ri argumentni rad eting; hisoblashni console.log ga bog‘lamang.",
+        "task": "filtrlash(ro‘yxat, qoida) funksiya yozing. U qoida(x) true qaytargan qiymatlarni yangi massivga yig‘sin. Uni juft son va musbat son qoidalari bilan sinang.",
         "criteria": [
-          "Bir xil kirish uchun bir xil hisob natijasi qaytadi.",
-          "0 dona uchun yakuniy narx 0 bo‘ladi.",
-          "Hisoblash funksiyasi natijani return qiladi, faqat log qilib qo‘ymaydi."
+          "Bir yordamchi ikki xil qoida bilan ishlaydi.",
+          "Qoida natijasiga mos yangi massiv qaytariladi.",
+          "Funksiyani uzatishda fn yoziladi, fn() bilan erta bajarib yuborilmaydi."
         ],
-        "hint": "return narx * dona * (1 - foiz / 100). Avval Number.isFinite va diapazonlarni tekshiring. Natijani keyin alohida chiqarish funksiyani test qilishni osonlashtiradi."
+        "hint": "for...of bilan aylaning; if (qoida(x)) yangi massivga push qiling va oxirida uni return qiling. Asl ro‘yxatni o‘zgartirmang."
       }
     }
+  },
+  {
+    "id": "array-methods",
+    "title": "Array metodlari: map, filter, reduce va boshqalar",
+    "question": "map, filter, reduce, sort, find, some, every qanday ishlaydi? Qaysilari massivni o'zgartiradi?",
+    "explanation": "Massiv metodi ro‘yxat ustida tayyor ish bajaradi. map har elementdan yangi qiymat yaratadi, filter keraklilarni qoldiradi, reduce bitta yakuniy natija yig‘adi. x => x * 2 qisqa funksiya: x ni qabul qilib ikki baravarini qaytaradi; u callback deyiladi.\n\nMisollarni brauzer konsolida alohida sinang. Har misolda avval natijani taxmin qiling, keyin kodni bajaring va sababini tushuntiring.",
+    "sections": [
+      {
+        "title": "1. Birinchi misolni satrma-satr o‘qiymiz",
+        "text": "map 10,20,30 uchun 20,40,60 qaytaradi. filter sharti 20 va 30 ga mos. reduce jami=0 dan boshlaydi: 10, 30, 60.",
+        "code": "const narxlar = [10, 20, 30];\nconst yangi = narxlar.map(n => n * 2);\nconsole.log(yangi);\nconsole.log(narxlar.filter(n => n >= 20));\nconsole.log(narxlar.reduce((jami, n) => jami + n, 0));",
+        "expectedOutput": [
+          [
+            20,
+            40,
+            60
+          ],
+          [
+            20,
+            30
+          ],
+          60
+        ],
+        "exampleRuntime": "javascript",
+        "note": "Konsolga chiqadigan qiymatlar tartibi: [[20, 40, 60], [20, 30], 60]. Har bir console.log bitta natija beradi."
+      },
+      {
+        "title": "2. map va filter",
+        "text": "map natijalardan yangi tashqi massiv yaratadi va uzunligini saqlaydi; siyrak joylar uchun callback chaqirilmaydi. filter sharti truthy bo‘lgan mavjud elementlarni yig‘adi. Metodlarning o‘zi asl massivni joyida tahrirlamaydi, ammo callback yozgan mutatsiya tashqarida ko‘rinishi mumkin.",
+        "code": "const sonlar = [1, 2, 3];\nconsole.log(sonlar.map(x => x * 2)); // [2, 4, 6]\nconsole.log(sonlar.filter(x => x % 2 === 0)); // [2]\nconsole.log(sonlar); // [1, 2, 3] — o'zgarmadi"
+      },
+      {
+        "title": "3. reduce",
+        "text": "reduce akkumulyator va joriy element bilan ishlaydi. Ikkinchi argument — boshlang'ich qiymat. Uni bermasang birinchi element boshlang'ich qiymat bo'ladi va iteratsiya 2-elementdan boshlanadi.",
+        "code": "console.log([1, 2, 3].reduce((a, b) => a + b, 0)); // 6\nconsole.log([1, 2, 3].reduce((a, b) => a + b)); // 6\nconsole.log([].reduce((a, b) => a + b, 0)); // 0"
+      },
+      {
+        "title": "4. sort tuzog'i",
+        "text": "sort() elementlarni string sifatida, Unicode tartibida solishtiradi. Shuning uchun [10, 2, 1].sort() natijasi [1, 10, 2] bo'ladi. Sonlarni to'g'ri tartiblash uchun solishtirish funksiyasi berish kerak. sort asl massivni o'zgartiradi.",
+        "code": "console.log([10, 2, 1].sort()); // [1, 10, 2]\nconsole.log([10, 2, 1].sort((a, b) => a - b)); // [1, 2, 10]\n\nconst a = [3, 1, 2];\na.sort();\nconsole.log(a); // [1, 2, 3] — asl massiv o'zgardi"
+      },
+      {
+        "title": "5. find, some, every, includes",
+        "text": "find mos kelgan birinchi elementni (yoki undefined) qaytaradi. some — hech bo'lmaganda bittasi mos kelsa true. every — hammasi mos kelsa true. includes qiymat borligini tekshiradi.",
+        "code": "console.log([1, 2, 3].find(x => x > 1)); // 2\nconsole.log([1, 2, 3].some(x => x > 2)); // true\nconsole.log([1, 2, 3].every(x => x > 0)); // true\nconsole.log([1, 2, 3].includes(2)); // true"
+      },
+      {
+        "title": "6. forEach bilan map farqi",
+        "text": "forEach yon ta’sir uchun, qaytish qiymati undefined. map qaytargan qiymatlardan yangi massiv yaratadi. forEach natijasini yangi ro‘yxat deb olmang.",
+        "code": "const a = [1, 2];\nconsole.log(a.forEach(() => {}));\nconsole.log(a.map(x => { return x * 2; }));",
+        "expectedOutput": [
+          {
+            "$undefined": true
+          },
+          [
+            2,
+            4
+          ]
+        ],
+        "exampleRuntime": "javascript"
+      },
+      {
+        "title": "7. Mutatsiyasiz tartiblash va almashtirish",
+        "text": "sort/reverse/splice asl massivni o‘zgartiradi. toSorted/toReversed/toSpliced va with yangisini qaytaradi. Sonli tartib uchun comparator kerak.",
+        "code": "const a = [10, 2, 1];\nconsole.log(a.toSorted((x, y) => x - y));\nconsole.log(a.with(0, 99));\nconsole.log(a);",
+        "expectedOutput": [
+          [
+            1,
+            2,
+            10
+          ],
+          [
+            99,
+            2,
+            1
+          ],
+          [
+            10,
+            2,
+            1
+          ]
+        ],
+        "exampleRuntime": "javascript"
+      },
+      {
+        "title": "8. flat, flatMap va qidirish (findLast)",
+        "text": "flat ichki massivlarni berilgan chuqurlikkacha yoyadi. flatMap map qilib bir qatlam yoyadi. findIndex birinchi indeksni, findLast oxiridan boshlab mos kelgan birinchi elementni qaytaradi.",
+        "code": "console.log([[1], [2, 3]].flat());\nconsole.log([1, 2].flatMap(x => [x, x * 10]));\nconsole.log([1, 2, 3].findIndex(x => x > 1));\nconsole.log([1, 4, 3, 6].findLast(x => x % 2 === 0));",
+        "expectedOutput": [
+          [
+            1,
+            2,
+            3
+          ],
+          [
+            1,
+            10,
+            2,
+            20
+          ],
+          1,
+          6
+        ],
+        "exampleRuntime": "javascript"
+      },
+      {
+        "title": "9. Metodlar taqqoslash jadvali (kirish, callback, natija, mutatsiya)",
+        "text": "Har bir massiv metodida callback argumentlari, har aylanishdagi return qiymati va asl massiv o‘zgarish-o‘zgarmasligini solishtiring.",
+        "table": {
+          "headers": [
+            "Metod",
+            "Callback argumentlari va return",
+            "Natija va original massiv"
+          ],
+          "rows": [
+            [
+              "map",
+              "(el, idx, arr) → yangi element",
+              "Bir xil uzunlikdagi yangi massiv; asl massiv o‘zgarmaydi"
+            ],
+            [
+              "filter",
+              "(el, idx, arr) → truthy/falsy",
+              "Faqat truthy qaytgan elementlardan yangi massiv; asl o‘zgarmaydi"
+            ],
+            [
+              "reduce",
+              "(acc, el, idx, arr) → yangi acc (initialValue bilan)",
+              "Bitta yakuniy qiymat; bo‘sh massivda initialValue shart"
+            ],
+            [
+              "forEach",
+              "(el, idx, arr) → return e'tiborsiz",
+              "undefined qaytaradi; async callbacklarni kutmaydi"
+            ],
+            [
+              "find / findIndex / findLast",
+              "(el, idx, arr) → truthy/falsy",
+              "Birinchi mos element / indeks / oxirgi mos element (yoki undefined / -1)"
+            ],
+            [
+              "some / every",
+              "(el, idx, arr) → truthy/falsy",
+              "Boolean; birinchi natijada to‘xtaydi (short-circuit)"
+            ],
+            [
+              "sort(cmp)",
+              "(a, b) → manfiy / 0 / musbat son",
+              "Asl massivni joyida (mutate) tartiblaydi; mutatsiyasiz uchun toSorted()"
+            ]
+          ]
+        }
+      },
+      {
+        "title": "10. Chekka holatlar: arrow obyekt, truthy filter, bo‘sh reduce, mutatsiya va async",
+        "text": "Quyidagi 5 ta muhim holatni alohida kuzating:\n1) map da obyekt qaytarish uchun ({ ... }) qavs kerak.\n2) filter callbacki boolean bo‘lmagan qiymat qaytarsa ham truthy/falsy bo‘yicha ishlaydi.\n3) Bo‘sh massivda initialValue berilmagan reduce TypeError otadi; initialValue: 0 bilan 0 qaytaradi.\n4) map/filter ichida obyekt xususiyatini o‘zgartirish asl obyektni mutatsiya qiladi — { ...u, active: true } bilan yangi obyekt qaytaring.\n5) forEach(async ...) natijani kutmaydi; map(async ...) esa Promise[] qaytaradi va Promise.all bilan kutiladi.",
+        "code": "console.log([1, 2].map(id => ({ id })).length);\nconsole.log([0, \"\", \"ok\", 5, null].filter(x => x));\nconsole.log([].reduce((a, b) => a + b, 0));\nconst users = [{ ism: \"Ali\", active: false }];\nconst updated = users.map(u => ({ ...u, active: true }));\nconsole.log(users[0].active, updated[0].active);",
+        "expectedOutput": [
+          2,
+          [
+            "ok",
+            5
+          ],
+          0,
+          [
+            false,
+            true
+          ]
+        ],
+        "exampleRuntime": "javascript"
+      },
+      {
+        "title": "11. async forEach va map(async) + Promise.all farqi",
+        "text": "arr.forEach(async x => ...) hech qachon await ni kutmaydi, chunki forEach qaytgan Promise ni e'tiborsiz qoldiradi. Asinxron ro‘yxatni parallel kutish uchun arr.map(async x => ...) dan Promise[] olib Promise.all(...) ga bering yoki ketma-ketlik uchun for...of ichida await ishlating.",
+        "code": "(async () => {\n  const sonlar = [1, 2];\n  const promiselar = sonlar.map(async x => x * 10);\n  const natija = await Promise.all(promiselar);\n  console.log(natija);\n})();",
+        "expectedOutput": [
+          [
+            10,
+            20
+          ]
+        ],
+        "exampleRuntime": "async"
+      },
+      {
+        "title": "12. Ko‘p uchraydigan xatolar va tekshirish tartibi",
+        "text": "map callbackida { } ishlatsangiz return kerak; aks holda undefined elementlar olinadi. map/filter tashqi massivni yangilamaydi, lekin callback ichida obyekt xususiyatini o‘zgartirsangiz u mutatsiya bo‘ladi. forEach await qilinadigan natijalarni kutmaydi. Bo‘sh massivda every true, some false. reduce boshlang‘ich qiymatsiz (initialValue) bo‘sh massivda TypeError beradi."
+      },
+      {
+        "title": "13. Kichik amaliy loyiha",
+        "text": "Mahsulotlardan faqat mavjudlarini filter qiling, map bilan nomlarini oling, reduce bilan umumiy summani hisoblang. Natijalarni yangi o‘zgaruvchilarga saqlang."
+      },
+      {
+        "title": "Chuqurlashtirish: filter → map → reduce: har qadamni kuzatish",
+        "text": "Zanjirni birdan o‘qimang: har metodning chiqishini keyingi metodning kirishi deb oling. Filter elementni saqlash yoki tashlashni hal qiladi; map yangi qiymat yaratadi; reduce esa jamlovchi qiymatni olib yuradi.",
+        "code": "const sonlar = [1, 2, 3, 4];\nconst juft = sonlar.filter(n => n % 2 === 0);\nconst katta = juft.map(n => n * 10);\nconst jami = katta.reduce((sum, n) => sum + n, 5);\nconsole.log(juft);\nconsole.log(katta);\nconsole.log(jami);",
+        "expectedOutput": [
+          [
+            2,
+            4
+          ],
+          [
+            20,
+            40
+          ],
+          65
+        ],
+        "exampleRuntime": "javascript",
+        "table": {
+          "headers": [
+            "Qadam",
+            "Nima bajariladi?",
+            "Natija / holat"
+          ],
+          "rows": [
+            [
+              "filter",
+              "1 va 3 shartga mos emas",
+              "[2, 4]"
+            ],
+            [
+              "map",
+              "2→20, 4→40",
+              "[20, 40]"
+            ],
+            [
+              "reduce",
+              "5→25→65",
+              "65"
+            ]
+          ]
+        },
+        "note": "map(n => { n * 10; }) da return yo‘q: natija undefined elementlardan iborat bo‘ladi. Bo‘sh massivni initialValue bermasdan reduce qilish xato.",
+        "readingPractice": {
+          "prompt": "Avval kodni bajarmasdan natijani va sababini yozing. Keyin bir qiymatni o‘zgartirib, yangi natijani izohlang.",
+          "code": "const a = [2, 3].map(n => { n * 2; });\nconsole.log(a[0] === undefined);\nconsole.log([].reduce((s, n) => s + n, 5));",
+          "answer": "Blokli callback return bermadi. Ikkinchi hisobda element yo‘q, boshlang‘ich 5 natija bo‘lib qoladi.",
+          "expectedOutput": [
+            true,
+            5
+          ],
+          "runtime": "javascript"
+        }
+      }
+    ],
+    "takeaway": "Massiv metodi ro‘yxat ustida tayyor ish bajaradi.\nmap callbackida { } ishlatsangiz return kerak; aks holda undefined elementlar olinadi.",
+    "exercise": "Quyidagi kodni o‘qing. Har bir natijani va uning sababini yozing. Keyin javobni ochib tekshiring.\n\nMustaqil mashq: Mahsulotlardan faqat mavjudlarini filter qiling, map bilan nomlarini oling, reduce bilan umumiy summani hisoblang. Natijalarni yangi o‘zgaruvchilarga saqlang.\n\nQo‘shimcha savollar:\n1) [10,2,1].sort() natijasi nima va nega?\n2) map va forEach farqi nima?\n3) [1,2,3].reduce((a,b)=>a+b, 10) natijasi?",
+    "fullTextDefault": true,
+    "courseExpanded": 1,
+    "exerciseCode": "console.log([1, 2, 3].map(x => x + 1));\nconsole.log([1, 2, 3].find(x => x > 1));\nconsole.log([].every(x => x > 0));\nconsole.log([].some(x => x > 0));\nconsole.log([1, 2].reduce((s, x) => s + x, 0));",
+    "exerciseExpected": [
+      [
+        2,
+        3,
+        4
+      ],
+      2,
+      true,
+      false,
+      3
+    ],
+    "exerciseRuntime": "javascript",
+    "exerciseAnswer": "1. [2, 3, 4] — har elementga 1 qo‘shildi\n2. 2 — birinchi mos element\n3. true — rad etadigan element yo‘q\n4. false — mos element yo‘q\n5. 3 — 0+1+2\n\nLoyihani yechish yo‘li: products.filter(p => p.mavjud), keyin map(p => p.nom), jami uchun reduce((s,p)=>s+p.narx*p.dona,0). Callback ichida mahsulotlarni o‘zgartirmang.",
+    "resources": [
+      {
+        "title": "Rasmiy qo‘llanma va qo‘shimcha misollar",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array"
+      }
+    ],
+    "learningGuide": {
+      "goal": "map, filter va reduce uchun mos callback yozib, qaytarish turlarini farqlaysiz.",
+      "prerequisites": [
+        "arrays-basics",
+        "loops",
+        "callbacks"
+      ],
+      "terms": [
+        {
+          "term": "Funksiya",
+          "meaning": "Kirish olib, ish bajaradigan va natija qaytara oladigan kod."
+        },
+        {
+          "term": "Callback",
+          "meaning": "Metod har element uchun chaqiradigan funksiya."
+        },
+        {
+          "term": "return",
+          "meaning": "Chaqirgan kodga hisoblangan qiymatni berish."
+        },
+        {
+          "term": "Akkumulyator",
+          "meaning": "reduce davomida yig‘ilib borayotgan natija."
+        }
+      ],
+      "warmup": {
+        "title": "map dan oldin: qisqa funksiyani o‘qish",
+        "text": "Funksiyalar to‘liq keyinroq keladi. Hozir x => x * 2 ni “x ni ol, ikki baravarini qaytar” deb o‘qing. { } tanasi bo‘lsa return ochiq yoziladi.",
+        "code": "const ikki = x => x * 2;\nconst yana = x => { return x * 2; };\nconsole.log(ikki(3));\nconsole.log(yana(3));",
+        "expectedOutput": [
+          6,
+          6
+        ],
+        "explanation": "Ikkala funksiya bir xil natija beradi. map callback natijasini yangi massivga joylaydi; shuning uchun return yo‘qligi muhim.",
+        "runtime": "javascript"
+      }
+    },
+    "learningPractice": {
+      "predictPrompt": "Har bir console.log natijasini avval yozing. Qiymat turini va nima uchun shu natija chiqqanini tushuntiring.",
+      "debug": {
+        "task": "map [2,4] qaytarishi kerak. Qaytarish qayerda yo‘qolgan?",
+        "brokenCode": "const a = [1, 2];\nconsole.log(a.map(x => { x * 2; }));",
+        "fixedCode": "const a = [1, 2];\nconsole.log(a.map(x => { return x * 2; }));",
+        "expectedOutput": [
+          [
+            2,
+            4
+          ]
+        ],
+        "explanation": "{ } tanali arrowda return ochiq yoziladi. Aks holda har chaqirish undefined qaytaradi.",
+        "runtime": "javascript"
+      },
+      "write": {
+        "task": "Mahsulotlardan faqat mavjudlarini filter qiling, map bilan nomlarini oling, reduce bilan umumiy summani hisoblang. Natijalarni yangi o‘zgaruvchilarga saqlang.",
+        "criteria": [
+          "filter faqat mavjud mahsulotlarni qoldiradi.",
+          "map nomlar massivini qaytaradi.",
+          "reduce narx*dona summasini 0 dan hisoblaydi; asl obyektlar o‘zgarmaydi."
+        ],
+        "hint": "products.filter(p => p.mavjud), keyin map(p => p.nom), jami uchun reduce((s,p)=>s+p.narx*p.dona,0). Callback ichida mahsulotlarni o‘zgartirmang."
+      }
+    },
+    "codeLabId": "lab-array-chain"
   },
   {
     "id": "scope",
@@ -2847,6 +4025,44 @@ window.lessons = [
       {
         "title": "8. Kichik amaliy loyiha",
         "text": "Global nom, funksiya ichidagi shu nom va ichki blokdagi shu nom bilan uchta misol yozing. Har log qaysi nomni olayotganini belgilang; keyin var bilan if blokidagi farqni tekshiring."
+      },
+      {
+        "title": "Chuqurlashtirish: Nomni chaqirilgan joydan emas, yozilgan joydan izlash",
+        "text": "Funksiya yaratilgan tashqi muhitini saqlaydi. Boshqa funksiya ichidan chaqirish uning tashqi scope ini almashtirmaydi. Qidiruv joriy scope dan tashqariga yuradi; bir xil nom topilgach to‘xtaydi.",
+        "code": "const nom = 'tashqi';\nfunction ol() { return nom; }\nfunction chaqir() {\n  const nom = 'ichki';\n  return ol();\n}\nconsole.log(chaqir());",
+        "expectedOutput": [
+          "tashqi"
+        ],
+        "exampleRuntime": "javascript",
+        "table": {
+          "headers": [
+            "Qadam",
+            "Nima bajariladi?",
+            "Natija / holat"
+          ],
+          "rows": [
+            [
+              "chaqir()",
+              "Mahalliy nom yaratiladi",
+              "ichki"
+            ],
+            [
+              "ol()",
+              "ol yozilgan tashqi scope tekshiriladi",
+              "tashqi"
+            ]
+          ]
+        },
+        "note": "ol chaqir ichida e’lon qilinsa, u ichki nomni ko‘radi. Funksiyani ko‘chirish bilan faqat chaqiruvni ko‘chirish bir xil emas.",
+        "readingPractice": {
+          "prompt": "Avval kodni bajarmasdan natijani va sababini yozing. Keyin bir qiymatni o‘zgartirib, yangi natijani izohlang.",
+          "code": "let x = 1;\nfunction f() { return x; }\nx = 8;\nconsole.log(f());",
+          "answer": "f tashqi x bindingini o‘qiydi; bu binding hozir 8 ga teng.",
+          "expectedOutput": [
+            8
+          ],
+          "runtime": "javascript"
+        }
       }
     ],
     "code": "const til = \"JS\";          // global\n\nfunction dars() {\n  var ism = \"Ali\";         // function\n\n  if (true) {\n    let yosh = 20;        // block\n    console.log(til);     // JS\n    console.log(ism);     // Ali\n    console.log(yosh);    // 20\n  }\n\n  console.log(ism);       // Ali\n  // console.log(yosh);   // ReferenceError\n}\n\ndars();\nconsole.log(til);         // JS\n// console.log(ism);      // ReferenceError",
@@ -2971,12 +4187,69 @@ window.lessons = [
         "note": "var bilan funksiya ifodasi: nomni o‘qish mumkin, qiymati undefined; uni chaqirish TypeError beradi. const bilan funksiya ifodasi: nomni deklaratsiyadan oldin o‘qishning o‘zi ReferenceError."
       },
       {
-        "title": "8. Ko‘p uchraydigan xatolar va tekshirish tartibi",
+        "title": "8. SyntaxError va Runtime ReferenceError farqi",
+        "text": "Agar skript ichida SyntaxError bo‘lsa (masalan, qiymatsiz const x; yoki bir scope da let a = 1; let a = 2;), JavaScript kodi umuman bajarilishni boshlamaydi — hatto xatodan OLDINGI console.log ham ishlamaydi. TDZ dagi ReferenceError esa runtime xatosi: undan oldingi qatorlar ishlaydi, xato esa aynan shu qatorga kelganda yuz beradi.",
+        "code": "try {\n  new Function(\"console.log('oldin'); const x;\")();\n} catch (e) {\n  console.log(e.name);\n}\ntry {\n  console.log(\"oldin\");\n  console.log(y);\n  let y = 1;\n} catch (e) {\n  console.log(e.name);\n}",
+        "expectedOutput": [
+          "SyntaxError",
+          "oldin",
+          "ReferenceError"
+        ],
+        "exampleRuntime": "javascript",
+        "note": "SyntaxError parse bosqichida butun skriptni to‘xtatadi; birinchi 'oldin' chiqmadi. Ikkinchi blokda esa 'oldin' chiqib, keyin ReferenceError bo‘ldi."
+      },
+      {
+        "title": "9. Ko‘p uchraydigan xatolar va tekshirish tartibi",
         "text": "TDZ xatosi undefined qaytishi emas. typeof ham let/const TDZ dan o‘ta olmaydi. const uchun qiymat deklaratsiyada beriladi. var ga yozilgan function expression declaration kabi oldin chaqirilmaydi: nom undefined bo‘lsa chaqirish TypeError. Blokdagi function deklaratsiyalarining eski script qoidalari muhitga bog‘liq."
       },
       {
-        "title": "9. Kichik amaliy loyiha",
+        "title": "10. Kichik amaliy loyiha",
         "text": "var, let va function declaration uchun oldin o‘qish/chaqirish misollarini alohida fayllarda sinang. Har birida “nom mavjudmi, tayyormi, qiymat berildimi?” deb yozing."
+      },
+      {
+        "title": "Chuqurlashtirish: Default parametrlar ham tartib bilan yaratiladi",
+        "text": "Parametrlar chapdan o‘ngga initializatsiya qilinadi. Default ifoda faqat argument undefined bo‘lsa bajariladi. Keyingi parametrga undan oldin murojaat qilish TDZ xatosi beradi.",
+        "code": "function f(a = b, b = 2) { return a + b; }\ntry { console.log(f()); }\ncatch (e) { console.log(e.name); }\nconsole.log(f(3));",
+        "expectedOutput": [
+          "ReferenceError",
+          5
+        ],
+        "exampleRuntime": "javascript",
+        "table": {
+          "headers": [
+            "Qadam",
+            "Nima bajariladi?",
+            "Natija / holat"
+          ],
+          "rows": [
+            [
+              "f()",
+              "a uchun b kerak, b hali tayyor emas",
+              "ReferenceError"
+            ],
+            [
+              "f(3)",
+              "a=3, uning defaulti bajarilmaydi",
+              "b=2"
+            ],
+            [
+              "return",
+              "3+2",
+              "5"
+            ]
+          ]
+        },
+        "note": "f(a=1,b=a+1) esa ishlaydi: b tayyor a ni o‘qiydi. SyntaxError bo‘lsa o‘sha skript bajarilishi boshlanmaydi; runtime xato esa bajarilish vaqtida yuz beradi.",
+        "readingPractice": {
+          "prompt": "Avval kodni bajarmasdan natijani va sababini yozing. Keyin bir qiymatni o‘zgartirib, yangi natijani izohlang.",
+          "code": "function f(a = 1, b = a + 1) { return b; }\nconsole.log(f());\nconsole.log(f(5));",
+          "answer": "Birinchi chaqiruvda a=1, b=2; ikkinchisida a=5, b=6.",
+          "expectedOutput": [
+            2,
+            6
+          ],
+          "runtime": "javascript"
+        }
       }
     ],
     "takeaway": "Hoisting — kod ishlashidan oldin scope uchun nomlar qanday tayyorlanishini tushuntiradigan atama.\nTDZ xatosi undefined qaytishi emas.",
@@ -3058,139 +4331,319 @@ window.lessons = [
     }
   },
   {
-    "id": "callbacks",
-    "title": "Callback va yuqori darajali funksiyalar: noldan",
-    "question": "Callback nima? Funksiyani boshqa funksiyaga argument qilib berish qanday ishlaydi?",
-    "explanation": "Funksiya ham qiymat: uni argument sifatida uzatish mumkin. Callback — boshqa funksiya kerakli paytda chaqiradigan funksiya. Yuqori darajali funksiya boshqa funksiyani qabul qiladi yoki qaytaradi. Callbackning o‘zi avtomatik ravishda asinxron degani emas.\n\nMisollarni brauzer konsolida alohida sinang. Har misolda avval natijani taxmin qiling, keyin kodni bajaring va sababini tushuntiring.",
+    "id": "execution-context-stack",
+    "title": "Execution context va call stack: kod qayerga qaytadi?",
+    "question": "Ichma-ich funksiya chaqirishlarini va return dan keyin davom etadigan qatorni kuzatasiz.",
+    "explanation": "Funksiya deklaratsiyasini ko‘rish uning tanasi hozir bajarilayotganini bildirmaydi. Tana chaqirish kelganda ishlaydi. Tashqi funksiya ichki funksiya natijasini kutayotganda uning ishlari saqlanadi; ichki chaqirish yakunlangach tashqi hisob davom etadi. Stackni pastdan yuqoriga chizib, ustiga kirgan chaqirishni avval tugating.\n\nHar bir misol mustaqil: Console ga bittadan joylang yoki alohida .js faylda bajaring. Avval natijani yozing, so‘ng ishga tushirib solishtiring.",
+    "fullTextDefault": true,
+    "coreReading": true,
+    "codeLabId": "lab-execution-context-stack",
     "sections": [
       {
-        "title": "1. Birinchi misolni satrma-satr o‘qiymiz",
-        "text": "bajar 3 va funksiya reference ini oladi. amal(son) callbackni shu yerda chaqiradi. Bir xil bajar funksiyasiga boshqa qoida berib boshqa natija oldik.",
-        "code": "function bajar(son, amal) {\n  return amal(son);\n}\nfunction ikki(x) { return x * 2; }\nconsole.log(bajar(3, ikki));\nconsole.log(bajar(3, x => x + 1));",
+        "title": "1. Birinchi misol: avval natijani taxmin qiling",
+        "text": "Dastlab ikki va jami funksiyalari tayyorlanadi. Oxirgi satr jami(3) ni chaqiradi. jami ichida ikki(3) ishlaydi va 6 qaytaradi. Shundan so‘ng jami dagi + 1 hisoblanadi, 7 log ga uzatiladi.",
+        "code": "function ikki(n) {\n  return n * 2;\n}\nfunction jami(n) {\n  return ikki(n) + 1;\n}\nconsole.log(jami(3));",
         "expectedOutput": [
-          6,
-          4
-        ],
-        "exampleRuntime": "javascript",
-        "note": "Konsolga chiqadigan qiymatlar tartibi: [6, 4]. Har bir console.log bitta natija beradi."
-      },
-      {
-        "title": "2. Funksiya — qiymat",
-        "text": "Funksiyani o‘zgaruvchiga saqlash mumkin. Uni chaqirish uchun nomi bilan () qo‘yiladi. Funksiya qaytarish ham mumkin.",
-        "code": "const salom = function () { return \"Salom\"; };\nconsole.log(salom()); // Salom\n\nfunction tashqi() {\n  return function () { return \"ichki\"; };\n}\nconsole.log(tashqi()()); // ichki"
-      },
-      {
-        "title": "3. Callback sifatida berish",
-        "text": "Funksiyani boshqa funksiyaga argument qilib berish mumkin. Qabul qiluvchi funksiya uni kerak paytda chaqiradi.",
-        "code": "function ishla(callback) {\n  console.log(\"boshlandi\");\n  callback();\n  console.log(\"tugadi\");\n}\nishla(() => console.log(\"callback ishladi\"));\n// boshlandi, callback ishladi, tugadi"
-      },
-      {
-        "title": "4. setTimeout bilan callback",
-        "text": "setTimeout birinchi argument sifatida callback, keyingi argument sifatida minimal kutish muddatini oladi. Funksiyani darhol chaqirib yubormang: setTimeout(fn,0) bilan setTimeout(fn(),0) boshqa ishlar.",
-        "code": "const fn = () => console.log(\"keyin\");\nsetTimeout(fn, 1000); // to'g'ri: funksiya berildi\n// setTimeout(fn(), 1000); // noto'g'ri: natijasi berildi",
-        "note": "fn() yozilsa funksiya darhol bajarilib, uning natijasi (undefined) setTimeout ga beriladi."
-      },
-      {
-        "title": "5. Array metodlarida callback",
-        "text": "map, filter, reduce, forEach callback oladi. Callback har element uchun chaqiriladi. uning qaytargan qiymati metod natijasiga ta’sir qiladi.",
-        "code": "const a = [1, 2, 3];\na.forEach(x => console.log(x)); // yon ta'sir\nconst b = a.map(x => x * 2); // qaytargan qiymat ishlatiladi\nconsole.log(b); // [2,4,6]"
-      },
-      {
-        "title": "6. Callback tartibi va this",
-        "text": "Oddiy funksiya callback sifatida berilsa, ichidagi this yo‘qolishi mumkin. Arrow funksiya yaratilgan joydagi this ni saqlaydi, shuning uchun ko‘pincha qulay.",
-        "code": "\"use strict\";\nconst o = {\n  x: 10,\n  ishla() {\n    [1].forEach(function () { console.log(this); }); // undefined (strict)\n    [1].forEach(() => console.log(this.x)); // 10\n  }\n};\no.ishla();"
-      },
-      {
-        "title": "7. Callback hell",
-        "text": "Bir nechta callback ichma-ich yozilsa, kod o‘qish qiyinlashadi (callback hell). Buning o‘rniga Promise va async/await ishlatiladi.",
-        "code": "// qiyin o'qiladi:\nsetTimeout(() => {\n  setTimeout(() => {\n    setTimeout(() => console.log(\"tugadi\"), 100);\n  }, 100);\n}, 100);\n\n// zamonaviy:\nasync function ketma() {\n  await new Promise(r => setTimeout(r, 100));\n  console.log(\"tugadi\");\n}"
-      },
-      {
-        "title": "8. Synchronous callback va asinxron callback",
-        "text": "Array.map callbackni shu chaqirish ichida bajaradi. setTimeout esa keyinroq rejalashtiradi. Callback qachon bajarilishini uni qabul qilayotgan API belgilaydi.",
-        "code": "const natija = [1, 2].map(x => x + 1);\nconsole.log(natija);",
-        "expectedOutput": [
-          [
-            2,
-            3
-          ]
+          7
         ],
         "exampleRuntime": "javascript"
       },
       {
-        "title": "9. Ko‘p uchraydigan xatolar va tekshirish tartibi",
-        "text": "Callback o‘rniga callback() yuborsangiz funksiya hozir ishlaydi va natijasi uzatiladi. map callbackining qaytish qiymatini ishlatadi, forEach esa ishlatmaydi. Asinxron callbackdagi throw tashqi sinxron try/catch bilan ushlanmaydi. Oddiy callback this ni yo‘qotishi mumkin; kerak bo‘lsa bind yoki lexical arrowdan foydalaning."
+        "title": "2. Bajarilish yo‘li: satrma-satr kuzatamiz",
+        "text": "Kodning fayldagi joylashuvi bilan bajarilish tartibi bir xil bo‘lishi shart emas. Quyidagi jadvalni kod bilan yonma-yon o‘qing.",
+        "table": {
+          "headers": [
+            "Qadam / kod",
+            "Qiymat yoki holat",
+            "Keyingi ish / sabab"
+          ],
+          "rows": [
+            [
+              "jami(3) chaqirildi",
+              "Stack: script → jami; n = 3",
+              "return ifodasidagi ikki(n) kerak."
+            ],
+            [
+              "ikki(3) chaqirildi",
+              "Stack: script → jami → ikki; n = 3",
+              "3 * 2 hisoblanadi."
+            ],
+            [
+              "ikki return 6",
+              "Stack: script → jami",
+              "jami 6 + 1 ni hisoblaydi."
+            ],
+            [
+              "jami return 7",
+              "Stack: script",
+              "console.log 7 ni chiqaradi."
+            ]
+          ]
+        }
       },
       {
-        "title": "10. Kichik amaliy loyiha",
-        "text": "filtrlash(ro‘yxat, qoida) funksiya yozing. U qoida(x) true qaytargan qiymatlarni yangi massivga yig‘sin. Uni juft son va musbat son qoidalari bilan sinang."
+        "title": "3. Har chaqirishning mahalliy qiymatlari",
+        "text": "Bir funksiyani ikki marta chaqirish bir xil parametr joyini umumiy hisoblagichga aylantirmaydi. Har chaqirishda alohida mahalliy bog‘lanishlar bor.",
+        "code": "function oshir(n) { n += 1; return n; }\nconsole.log(oshir(1));\nconsole.log(oshir(1));",
+        "expectedOutput": [
+          2,
+          2
+        ],
+        "exampleRuntime": "javascript"
+      },
+      {
+        "title": "4. Return tananing qolganini to‘xtatadi",
+        "text": "Oddiy tanada return dan keyingi satr ishlamaydi. try/finally bor bo‘lsa finally chiqishdan oldin ishlashi mumkin; uni oddiy misolga aralashtirmay, keyin alohida tekshiring.",
+        "code": "function ol() {\n  return 4;\n  console.log(\"yetib kelmaydi\");\n}\nconsole.log(ol());",
+        "expectedOutput": [
+          4
+        ],
+        "exampleRuntime": "javascript"
+      },
+      {
+        "title": "5. Rekursiyada qaytish yo‘li",
+        "text": "Har bosqich n * keyingiNatija ni kutadi. Asosiy shart qiymat bergach kutayotgan ko‘paytmalar teskari tartibda yakunlanadi. Juda chuqur rekursiya stack limitiga yetishi mumkin.",
+        "code": "function f(n) {\n  if (n === 1) return 1;\n  return n * f(n - 1);\n}\nconsole.log(f(3));",
+        "expectedOutput": [
+          6
+        ],
+        "exampleRuntime": "javascript"
+      },
+      {
+        "title": "6. Stack va asinxron kutishni aralashtirmang",
+        "text": "Bu dars oddiy sinxron chaqirishlar haqida. setTimeout funksiyani keyinga rejalaydi. await odatdagi chaqiruvchi stackni butun kutish davomida band ushlab turmaydi; davomi keyin rejalashtiriladi. Buni Event loop darsi bilan bog‘lang."
+      },
+      {
+        "title": "7. Ko‘p uchraydigan xatolar",
+        "text": "Fayldagi barcha funksiya tanalarini yuqoridan pastga bajarildi deb o‘qish; ichki funksiya qaytgach tashqi funksiya ham avtomatik tugaydi deb o‘ylash; return qiymatini global o‘zgaruvchi deb olish."
+      },
+      {
+        "title": "8. Kichik amaliy loyiha",
+        "text": "narx, chegirma va jami nomli uch funksiya yozing. jami ichida qolganlarini chaqiring. Bitta chaqirish uchun stack va qaytgan qiymatlar jadvalini tuzing."
       }
     ],
-    "takeaway": "Funksiya ham qiymat: uni argument sifatida uzatish mumkin.\nCallback o‘rniga callback() yuborsangiz funksiya hozir ishlaydi va natijasi uzatiladi.",
-    "exercise": "Quyidagi kodni o‘qing. Har bir natijani va uning sababini yozing. Keyin javobni ochib tekshiring.\n\nMustaqil mashq: filtrlash(ro‘yxat, qoida) funksiya yozing. U qoida(x) true qaytargan qiymatlarni yangi massivga yig‘sin. Uni juft son va musbat son qoidalari bilan sinang.\n\nQo‘shimcha savollar:\n1) setTimeout(fn, 0) va setTimeout(fn(), 0) farqi?\n2) map va forEach callback natijasini qanday ishlatadi?\n3) Nega arrow callback this ni saqlaydi?\n4) Callback hell nima va unga yechim?",
-    "fullTextDefault": true,
-    "courseExpanded": 1,
-    "exerciseCode": "function bajar(x, fn) { return fn(x); }\nconsole.log(bajar(5, x => x * 2));\nconsole.log([1, 2, 3].filter(x => x > 1));\nconsole.log(typeof (x => x));\nconsole.log([1].forEach(() => 99));",
+    "takeaway": "Chaqirish → ichki ish → return → chaqirishdan keyingi davom. Stackdagi faol chaqirishlar tartibi lexical scope zanjiri bilan bir xil tushuncha emas.",
+    "exercise": "Natijani yozing. Har bir qiymat qayerdan kelganini va keyingi qadamni tushuntiring.",
+    "exerciseCode": "function a(n) { return n + 1; }\nfunction b(n) { return a(n) * 2; }\nconsole.log(b(4));",
     "exerciseExpected": [
-      10,
-      [
-        2,
-        3
-      ],
-      "function",
-      {
-        "$undefined": true
-      }
+      10
     ],
     "exerciseRuntime": "javascript",
-    "exerciseAnswer": "1. 10 — callback shu joyda chaqirildi\n2. [2, 3] — shartga mos qiymatlar\n3. \"function\" — arrow funksiya qiymati\n4. undefined — forEach qaytish natijalarni yig‘maydi\n\nLoyihani yechish yo‘li: for...of bilan aylaning; if (qoida(x)) yangi massivga push qiling va oxirida uni return qiling. Asl ro‘yxatni o‘zgartirmang.",
+    "exerciseAnswer": "1. 10 — b(4) a(4) ni kutadi; a 5 qaytaradi, b uni 2 ga ko‘paytirib 10 qaytaradi. Keyin log ishlaydi.",
     "resources": [
       {
-        "title": "Rasmiy qo‘llanma va qo‘shimcha misollar",
-        "url": "https://developer.mozilla.org/en-US/docs/Glossary/Callback_function"
+        "title": "Rasmiy qo‘llanma va chuqurroq izoh",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Execution_model"
       }
     ],
     "learningGuide": {
-      "goal": "Funksiyaning o‘zini uzatish bilan uni darhol chaqirish farqini bilasiz.",
+      "goal": "Ichma-ich funksiya chaqirishlarini va return dan keyin davom etadigan qatorni kuzatasiz.",
       "prerequisites": [
         "functions",
-        "array-methods"
+        "recursion",
+        "expressions-statements"
       ],
       "terms": [
         {
-          "term": "Callback",
-          "meaning": "Boshqa funksiya kerakli paytda chaqirishi uchun berilgan funksiya."
+          "term": "Execution context",
+          "meaning": "Bajarilayotgan kodning nomlar va boshqa kerakli holatlar bilan bog‘liq muhiti."
         },
         {
-          "term": "Yuqori darajali funksiya",
-          "meaning": "Funksiya qabul qiladigan yoki qaytaradigan funksiya."
+          "term": "Call stack",
+          "meaning": "Faol chaqirishlar tartibi: oxirgi kirgan chaqirish avval yakunlanadi."
         },
         {
-          "term": "Sinxron",
-          "meaning": "Hozirgi ish tugab, keyingisi boshlanadigan ketma-ket bajarilish."
+          "term": "Stack frame",
+          "meaning": "Bitta faol chaqirish haqidagi ma’lumotni ifodalovchi qadam."
+        },
+        {
+          "term": "Return point",
+          "meaning": "Ichki chaqirish tugagach tashqi kod davom etadigan joy."
         }
       ]
     },
     "learningPractice": {
-      "predictPrompt": "Har bir console.log natijasini avval yozing. Qiymat turini va nima uchun shu natija chiqqanini tushuntiring.",
+      "predictPrompt": "Kod ishlashidan oldin barcha console.log natijalarini tartib bilan yozing. Har bir funksiya uchun kiruvchi argument va qaytuvchi qiymatni belgilang.",
       "debug": {
-        "task": "bajar funksiyasiga ikki funksiyasini yuboring. Natijani erta yuborib qo‘ymang.",
-        "brokenCode": "function ikki(x) { return x * 2; }\nfunction bajar(fn) { return fn(3); }\nconsole.log(bajar(ikki()));",
-        "fixedCode": "function ikki(x) { return x * 2; }\nfunction bajar(fn) { return fn(3); }\nconsole.log(bajar(ikki));",
+        "task": "Kutilgan xulq: tashqi(3) 7 qaytarsin.",
+        "brokenCode": "function ichki(n) { n * 2; }\nfunction tashqi(n) { return ichki(n) + 1; }\nconsole.log(tashqi(3));",
+        "fixedCode": "function ichki(n) { return n * 2; }\nfunction tashqi(n) { return ichki(n) + 1; }\nconsole.log(tashqi(3));",
         "expectedOutput": [
-          6
+          7
         ],
-        "explanation": "ikki() hozir ishlaydi va uning natijasi yuboriladi. ikki deb yozsak funksiya reference i beriladi, bajar uni 3 argumenti bilan chaqiradi.",
-        "runtime": "javascript"
+        "runtime": "javascript",
+        "explanation": "Ichki return bo‘lmasa undefined + 1 natijasi NaN. Tuzatishda ichki chaqirish 6 ni berdi, tashqi hisob 7 bo‘ldi."
       },
       "write": {
-        "task": "filtrlash(ro‘yxat, qoida) funksiya yozing. U qoida(x) true qaytargan qiymatlarni yangi massivga yig‘sin. Uni juft son va musbat son qoidalari bilan sinang.",
+        "task": "narx, chegirma va jami nomli uch funksiya yozing. jami ichida qolganlarini chaqiring. Bitta chaqirish uchun stack va qaytgan qiymatlar jadvalini tuzing.",
         "criteria": [
-          "Bir yordamchi ikki xil qoida bilan ishlaydi.",
-          "Qoida natijasiga mos yangi massiv qaytariladi.",
-          "Funksiyani uzatishda fn yoziladi, fn() bilan erta bajarib yuborilmaydi."
+          "Ichki funksiyalarni alohida chaqirib natijasini tekshirasiz.",
+          "Tashqi chaqirishda hisoblash tartibini yozasiz.",
+          "Har return dan keyin kod qayerga qaytishini ko‘rsatasiz."
         ],
-        "hint": "for...of bilan aylaning; if (qoida(x)) yangi massivga push qiling va oxirida uni return qiling. Asl ro‘yxatni o‘zgartirmang."
+        "hint": "narx(dona) dona * 100, chegirma(summa) summa - 10 qaytarsin. jami(dona) ichida chegirma(narx(dona)) yozing. dona=2 uchun 200, keyin 190 chiqishini kuzating."
+      }
+    }
+  },
+  {
+    "id": "lexical-environment",
+    "title": "Lexical environment: qaysi o‘zgaruvchi o‘qiladi?",
+    "question": "Nomni ichki muhitdan tashqariga qidirib, shadowing va closure natijasini oldindan aytasiz.",
+    "explanation": "x ni o‘qiganda JavaScript shunchaki fayldagi eng yaqin yozilgan x ni olmaydi. Avval joriy scope tekshiriladi, so‘ng tashqi scope lar ketma-ket qaraladi. Funksiya boshqa joydan chaqirilsa ham uning yozilgan joyidagi tashqi muhit bog‘lanishi o‘zgarmaydi. Buni xotiraning aniq fizik chizmasi emas, nom qidirish modeli sifatida o‘rganing.\n\nHar bir misol mustaqil: Console ga bittadan joylang yoki alohida .js faylda bajaring. Avval natijani yozing, so‘ng ishga tushirib solishtiring.",
+    "fullTextDefault": true,
+    "coreReading": true,
+    "codeLabId": "lab-lexical-environment",
+    "sections": [
+      {
+        "title": "1. Birinchi misol: avval natijani taxmin qiling",
+        "text": "ol tashqi muhitda yaratilgan. ishgaTushir ichidagi x shu funksiyaning mahalliy nomi. ol() chaqirilganda uning tashqi muhitida x=\"tashqi\" topiladi; chaqiruvchining mahalliy x i olinmaydi.",
+        "code": "const x = \"tashqi\";\nfunction ol() { return x; }\nfunction ishgaTushir() {\n  const x = \"ichki\";\n  return ol();\n}\nconsole.log(ishgaTushir());",
+        "expectedOutput": [
+          "tashqi"
+        ],
+        "exampleRuntime": "javascript"
+      },
+      {
+        "title": "2. Bajarilish yo‘li: satrma-satr kuzatamiz",
+        "text": "Kodning fayldagi joylashuvi bilan bajarilish tartibi bir xil bo‘lishi shart emas. Quyidagi jadvalni kod bilan yonma-yon o‘qing.",
+        "table": {
+          "headers": [
+            "Qadam / kod",
+            "Qiymat yoki holat",
+            "Keyingi ish / sabab"
+          ],
+          "rows": [
+            [
+              "ishgaTushir()",
+              "Mahalliy x = \"ichki\"",
+              "ol() chaqiriladi."
+            ],
+            [
+              "ol ichida x so‘rovi",
+              "ol ning o‘zida x yo‘q",
+              "ol yaratilgan tashqi muhit tekshiriladi."
+            ],
+            [
+              "Tashqi x topildi",
+              "\"tashqi\"",
+              "ol shu qiymatni qaytaradi."
+            ],
+            [
+              "Log",
+              "\"tashqi\"",
+              "Chaqiruvchidagi x qidirish yo‘lini almashtirmadi."
+            ]
+          ]
+        }
+      },
+      {
+        "title": "3. Shadowing: ichki nom birinchi",
+        "text": "Blokdagi bir xil nom tashqisini berkitadi. Blok tugagach tashqi nom yana o‘qiladi.",
+        "code": "let x = 1;\n{ let x = 2; console.log(x); }\nconsole.log(x);",
+        "expectedOutput": [
+          2,
+          1
+        ],
+        "exampleRuntime": "javascript"
+      },
+      {
+        "title": "4. Closure qiymat suratini emas, binding ni ko‘radi",
+        "text": "Funksiya tashqi nom bilan bog‘lanishni saqlaydi. Shu binding yangilansa, keyingi chaqirish yangi qiymatni ko‘radi. const primitive uchun esa qayta qiymat berish mumkin emas.",
+        "code": "let n = 1;\nconst ol = () => n;\nn = 3;\nconsole.log(ol());",
+        "expectedOutput": [
+          3
+        ],
+        "exampleRuntime": "javascript"
+      },
+      {
+        "title": "5. Topilgan nom hali TDZ da bo‘lishi mumkin",
+        "text": "Ichki let topilgach tashqi nomga o‘tib ketilmaydi. Ichki nom hali initialized bo‘lmasa ReferenceError keladi.",
+        "code": "let x = 1;\ntry {\n  console.log(x);\n  let x = 2;\n} catch (e) { console.log(e.name); }",
+        "expectedOutput": [
+          "ReferenceError"
+        ],
+        "exampleRuntime": "javascript"
+      },
+      {
+        "title": "6. Har chaqirish alohida closure muhiti yaratadi",
+        "text": "Bir factory dan olingan ikki hisoblagich alohida n larni saqlashi mumkin. Bir factory chaqirishidan qaytgan ikki funksiya esa shu bitta muhitni bo‘lishadi.",
+        "code": "function yarat() { let n=0; return () => ++n; }\nconst a=yarat(), b=yarat();\nconsole.log(a());\nconsole.log(a());\nconsole.log(b());",
+        "expectedOutput": [
+          1,
+          2,
+          1
+        ],
+        "exampleRuntime": "javascript"
+      },
+      {
+        "title": "7. Ko‘p uchraydigan xatolar",
+        "text": "Scope zanjirini call stack bilan tenglashtirish; closure tashqi qiymatni doim muzlatib saqlaydi deb olish; ichki TDZ bo‘lsa tashqi nom ishlaydi deb o‘ylash."
+      },
+      {
+        "title": "8. Kichik amaliy loyiha",
+        "text": "Ikki mustaqil hisoblagich yarating. Birinchisini ikki marta, ikkinchisini bir marta chaqiring. Har n qaysi factory chaqirishiga tegishli ekanini yozing."
+      }
+    ],
+    "takeaway": "Nom qidirishda joriy scope → lexical tashqi scope lar. Chaqirilgan joy muhit zanjirini almashtirmaydi. Closure tashqi binding bilan bog‘liq.",
+    "exercise": "Natijani yozing. Har bir qiymat qayerdan kelganini va keyingi qadamni tushuntiring.",
+    "exerciseCode": "let n = 1;\nconst ol = () => n;\nfunction ish() { const n = 9; return ol(); }\nn = 2;\nconsole.log(ish());",
+    "exerciseExpected": [
+      2
+    ],
+    "exerciseRuntime": "javascript",
+    "exerciseAnswer": "1. 2 — ol tashqi n binding ini ko‘radi. U 2 ga yangilangan; ish ichidagi 9 ol ning tashqi muhiti emas.",
+    "resources": [
+      {
+        "title": "Rasmiy qo‘llanma va chuqurroq izoh",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Closures"
+      }
+    ],
+    "learningGuide": {
+      "goal": "Nomni ichki muhitdan tashqariga qidirib, shadowing va closure natijasini oldindan aytasiz.",
+      "prerequisites": [
+        "scope",
+        "hoisting-tdz",
+        "execution-context-stack"
+      ],
+      "terms": [
+        {
+          "term": "Binding — bog‘lanish",
+          "meaning": "Nom bilan qiymat saqlanadigan joy o‘rtasidagi bog‘lanish."
+        },
+        {
+          "term": "Lexical environment",
+          "meaning": "Mahalliy nomlar va tashqi muhit bilan bog‘lanishni tushuntiruvchi model."
+        },
+        {
+          "term": "Shadowing",
+          "meaning": "Ichki scope dagi bir xil nom tashqi nomni berkitishi."
+        },
+        {
+          "term": "Lexical scope",
+          "meaning": "Nom qidirish funksiya qayerda yozilganiga bog‘liq bo‘lishi."
+        }
+      ]
+    },
+    "learningPractice": {
+      "predictPrompt": "Kod ishlashidan oldin barcha console.log natijalarini tartib bilan yozing. Har bir funksiya uchun kiruvchi argument va qaytuvchi qiymatni belgilang.",
+      "debug": {
+        "task": "Kutilgan xulq: ish() ichidagi 5 ol ga aniq uzatilsin.",
+        "brokenCode": "const x=1;\nfunction ol() { return x; }\nfunction ish() { const x=5; return ol(); }\nconsole.log(ish());",
+        "fixedCode": "function ol(x) { return x; }\nfunction ish() { const x=5; return ol(x); }\nconsole.log(ish());",
+        "expectedOutput": [
+          5
+        ],
+        "runtime": "javascript",
+        "explanation": "Chaqiruvchining mahalliy qiymati avtomatik olinmaydi. Parametr va argument bilan u aniq uzatildi."
+      },
+      "write": {
+        "task": "Ikki mustaqil hisoblagich yarating. Birinchisini ikki marta, ikkinchisini bir marta chaqiring. Har n qaysi factory chaqirishiga tegishli ekanini yozing.",
+        "criteria": [
+          "Birinchi hisoblagich 1, keyin 2 beradi.",
+          "Ikkinchisi birinchi chaqirishda 1 beradi.",
+          "Tashqarida umumiy global n ishlatilmagan."
+        ],
+        "hint": "yarat ichida let n=0 saqlang va () => ++n qaytaring. a=yarat() va b=yarat() ikkita alohida chaqirish bo‘lsin."
       }
     }
   },
@@ -3239,12 +4692,99 @@ window.lessons = [
         "code": "// Eski usul (IIFE):\nfor (var i = 0; i < 3; i++) {\n  (function (n) {\n    setTimeout(() => console.log(n), 0);\n  })(i);\n}\n// 0, 1, 2"
       },
       {
-        "title": "7. Ko‘p uchraydigan xatolar va tekshirish tartibi",
+        "title": "7. Scope va bajarilish bosqichlari jadvali (Factory va Counter)",
+        "text": "Har bir hisoblagich() chaqiruvi o‘zining alohida lexical muhitini yaratadi. Jadvalda a() va b() ning mustaqil n binding lari qanday yangilanishini kuzating.",
+        "table": {
+          "headers": [
+            "Qadam",
+            "Faol bindinglar",
+            "Natija / holat"
+          ],
+          "rows": [
+            [
+              "const a = hisoblagich()",
+              "Muhit #1: n = 0",
+              "a Muhit #1 ga bog‘lanadi"
+            ],
+            [
+              "const b = hisoblagich()",
+              "Muhit #2: n = 0",
+              "b Muhit #2 ga bog‘lanadi (a dan mustaqil)"
+            ],
+            [
+              "a(); a();",
+              "Muhit #1: n → 1 → 2",
+              "1, keyin 2 qaytadi; Muhit #2 o‘zgarmaydi"
+            ],
+            [
+              "b();",
+              "Muhit #2: n → 1",
+              "1 qaytadi"
+            ]
+          ]
+        }
+      },
+      {
+        "title": "8. Closure va keraksiz reference saqlanishi (xotira)",
+        "text": "Closure o‘zi murojaat qilayotgan tashqi o‘zgaruvchilarni tirik ushlab turadi. Agar funksiya ichida katta massiv yoki DOM tuguni yaratilib, qaytgan closure uzoq vaqt (masalan, global listener yoki taymerda) saqlanib qolsa, Garbage Collector u xotirani tozalay olmaydi. Keraksiz katta reference larni null ga tenglash yoki listenerni o‘chirish xotirani bo‘shatadi.",
+        "code": "function keshYarat() {\n  let katta = [1, 2, 3];\n  const len = katta.length;\n  katta = null; // katta massivga reference uzildi\n  return () => len;\n}\nconst ol = keshYarat();\nconsole.log(ol());",
+        "expectedOutput": [
+          3
+        ],
+        "exampleRuntime": "javascript"
+      },
+      {
+        "title": "9. Ko‘p uchraydigan xatolar va tekshirish tartibi",
         "text": "Closure faqat ichki funksiya return qilinganda paydo bo‘lmaydi: funksiya o‘z lexical muhitiga bog‘liq. var tsiklida umumiy binding oxirgi qiymatga keladi, let da har iteratsiya uchun alohida. Closure katta obyektlarni uzoq saqlashi mumkin; endi kerak bo‘lmagan callback va listener reference larini tozalang."
       },
       {
-        "title": "8. Kichik amaliy loyiha",
+        "title": "10. Kichik amaliy loyiha",
         "text": "Hisoblagichni oshir, kamaytir, qiymat metodlari bilan yarating. Ikki nusxasi mustaqil ishlasin va hisob o‘zgaruvchisi tashqaridan bevosita ko‘rinmasin."
+      },
+      {
+        "title": "Chuqurlashtirish: Ikki metod bitta holatni bo‘lishadi",
+        "text": "Bitta factory chaqiruvida yaratilgan funksiyalar bir xil lokal bindingga ulanadi. Factory yana chaqirilsa yangi binding yaratiladi. Closure qiymatni muzlatmaydi: keyingi chaqiruv eng oxirgi holatni ko‘radi.",
+        "code": "function hisob() {\n  let n = 0;\n  return { oshir: () => ++n, ol: () => n };\n}\nconst a = hisob();\nconst b = hisob();\na.oshir(); a.oshir();\nconsole.log(a.ol());\nconsole.log(b.ol());",
+        "expectedOutput": [
+          2,
+          0
+        ],
+        "exampleRuntime": "javascript",
+        "table": {
+          "headers": [
+            "Qadam",
+            "Nima bajariladi?",
+            "Natija / holat"
+          ],
+          "rows": [
+            [
+              "hisob() → a",
+              "a metodlari bitta n ni bo‘lishadi",
+              "nA=0"
+            ],
+            [
+              "hisob() → b",
+              "Yangi mustaqil muhit",
+              "nB=0"
+            ],
+            [
+              "a.oshir() ikki marta",
+              "Faqat nA o‘zgaradi",
+              "nA=2, nB=0"
+            ]
+          ]
+        },
+        "note": "const b = a bo‘lsa yangi factory chaqirilmaydi: ikkalasi bir xil metodlar va holatga qaraydi.",
+        "readingPractice": {
+          "prompt": "Avval kodni bajarmasdan natijani va sababini yozing. Keyin bir qiymatni o‘zgartirib, yangi natijani izohlang.",
+          "code": "function yarat() { let n=0; return () => ++n; }\nconst a=yarat(); const b=a;\nconsole.log(a()); console.log(b());",
+          "answer": "b=a funksiya reference ini ko‘chiradi. Ikkalasi bir xil closure sanoqini oshiradi.",
+          "expectedOutput": [
+            1,
+            2
+          ],
+          "runtime": "javascript"
+        }
       }
     ],
     "takeaway": "Closure — funksiya va u yaratilgan tashqi lexical muhit bilan bog‘lanish.\nClosure faqat ichki funksiya return qilinganda paydo bo‘lmaydi: funksiya o‘z lexical muhitiga bog‘liq.",
@@ -3309,255 +4849,8 @@ window.lessons = [
         ],
         "hint": "Tashqi funksiya ichida let n saqlang. Ob’yekt metodlari n ni o‘qisin va yangilasin. Har yarat() chaqiruvi yangi lexical muhit beradi."
       }
-    }
-  },
-  {
-    "id": "this-keyword",
-    "title": "this: metod, arrow, call/apply/bind",
-    "question": "this qanday aniqlanadi? Nega arrow funksiyada this boshqacha?",
-    "explanation": "this — oddiy funksiyada chaqirish usuliga qarab beriladigan qiymat. user.salom() chaqirilsa this odatda user. Funksiya qayerda yozilgani emas, qanday chaqirilgani muhim. Arrow esa o‘z this ini yaratmaydi, tashqi lexical this ni oladi.\n\nMisollarni brauzer konsolida alohida sinang. Har misolda avval natijani taxmin qiling, keyin kodni bajaring va sababini tushuntiring.",
-    "sections": [
-      {
-        "title": "1. Birinchi misolni satrma-satr o‘qiymiz",
-        "text": "Birinchi chaqirishda qabul qiluvchi user. call darhol boshqa this bilan chaqirdi. bind yangi funksiya yaratdi; uni () bilan keyin chaqirdik.",
-        "code": "\"use strict\";\nfunction ism() { return this.ism; }\nconst user = { ism: \"Ali\", ol: ism };\nconsole.log(user.ol());\nconsole.log(ism.call({ ism: \"Vali\" }));\nconst boglangan = ism.bind(user);\nconsole.log(boglangan());",
-        "expectedOutput": [
-          "Ali",
-          "Vali",
-          "Ali"
-        ],
-        "exampleRuntime": "javascript",
-        "note": "Konsolga chiqadigan qiymatlar tartibi: [\"Ali\", \"Vali\", \"Ali\"]. Har bir console.log bitta natija beradi."
-      },
-      {
-        "title": "2. this chaqirishga bog'liq",
-        "text": "Bir xil funksiyani turli usulda chaqirsang this farq qiladi. Obyekt orqali chaqirish this ni shu obyektga bog'laydi. Funksiyani o'zgaruvchiga olib, mustaqil chaqirsang bu bog'lanish yo'qoladi.",
-        "code": "const user = {\n  ism: \"Ali\",\n  salom() { return this.ism; }\n};\nconsole.log(user.salom()); // Ali\n\nconst f = user.salom;\n// console.log(f()); // strict mode: TypeError"
-      },
-      {
-        "title": "3. call, apply va bind",
-        "text": "call(thisArg, ...args) va apply(thisArg, [args]) funksiyani berilgan this bilan darhol chaqiradi. bind(thisArg, ...args) esa chaqirmaydi, yangi bog'langan funksiya qaytaradi.",
-        "code": "function salom() { return this.ism; }\nconsole.log(salom.call({ ism: \"Vali\" })); // Vali\nconsole.log(salom.apply({ ism: \"Hasan\" })); // Hasan\n\nconst bog = salom.bind({ ism: \"Ali\" });\nconsole.log(bog()); // Ali"
-      },
-      {
-        "title": "4. Arrow this ni meros qilib oladi",
-        "text": "Arrow funksiya yaratilgan paytdagi this ni saqlaydi. Klass va oddiy funksiya ichida callback sifatida ishlatilganda aynan shu xususiyat qulay: this ni saqlash uchun .bind(this) yozish shart emas.",
-        "code": "function F() {\n  this.x = 1;\n  const ichki = () => this.x;\n  return ichki;\n}\nconsole.log(new F()()); // 1\n\nconst obyekt = {\n  x: 10,\n  oddiy: function() { return this.x; },\n  arrow: () => this.x // bu yerda this obyekt emas\n};"
-      },
-      {
-        "title": "5. new va constructor chaqirishi",
-        "text": "Oddiy konstruktor new bilan chaqirilganda this yangi obyekt bo‘ladi. Arrow konstruktor emas. Class metodlari strict qoidalarga amal qiladi.",
-        "code": "function User(ism) { this.ism = ism; }\nconsole.log(new User(\"Ali\").ism);",
-        "expectedOutput": [
-          "Ali"
-        ],
-        "exampleRuntime": "javascript"
-      },
-      {
-        "title": "6. Ko‘p uchraydigan xatolar va tekshirish tartibi",
-        "text": "Strict rejimdagi mustaqil f() uchun this undefined; eski oddiy scriptda global obyektga aylanishi mumkin. Obyekt literalining o‘zi arrow uchun yangi this scope yaratmaydi. Arrowga call/bind berish uning lexical this ini almashtirmaydi. bind ni qayta bind qilish ham oldingi this ni almashtirmaydi."
-      },
-      {
-        "title": "7. Kichik amaliy loyiha",
-        "text": "Hisob obyektining qiymatini qaytaradigan metodini o‘zgaruvchiga oling. Ajralgan chaqirish xatosini ko‘ring, bind bilan tuzating va boshqa obyekt uchun call/apply ishlating."
-      }
-    ],
-    "takeaway": "this — oddiy funksiyada chaqirish usuliga qarab beriladigan qiymat.\nStrict rejimdagi mustaqil f() uchun this undefined; eski oddiy scriptda global obyektga aylanishi mumkin.",
-    "exercise": "Quyidagi kodni o‘qing. Har bir natijani va uning sababini yozing. Keyin javobni ochib tekshiring.\n\nMustaqil mashq: Hisob obyektining qiymatini qaytaradigan metodini o‘zgaruvchiga oling. Ajralgan chaqirish xatosini ko‘ring, bind bilan tuzating va boshqa obyekt uchun call/apply ishlating.\n\nQo‘shimcha savollar:\n1) const f = obj.method; f() qilsa this nima bo'ladi?\n2) call va apply farqi nima?\n3) Nega obyekt metodini arrow bilan yozish xato?",
-    "fullTextDefault": true,
-    "courseExpanded": 1,
-    "exerciseCode": "\"use strict\";\nfunction f(a, b) { return this.n + a + b; }\nconst o = { n: 10 };\nconsole.log(f.call(o, 1, 2));\nconsole.log(f.apply(o, [1, 2]));\nconst g = f.bind(o, 1);\nconsole.log(g(3));\nconsole.log(g.call({ n: 99 }, 3));",
-    "exerciseExpected": [
-      13,
-      13,
-      14,
-      14
-    ],
-    "exerciseRuntime": "javascript",
-    "exerciseAnswer": "1. 13 — call argumentlarni alohida oladi\n2. 13 — apply massiv oladi\n3. 14 — this va birinchi argument oldindan bog‘landi\n4. 14 — bog‘langan this saqlanadi\n\nLoyihani yechish yo‘li: const alohida = hisob.ol.bind(hisob). call uchun ol.call(boshqa), apply uchun ol.apply(boshqa, args) yozing. Har chaqirishdagi qabul qiluvchini belgilang.",
-    "resources": [
-      {
-        "title": "Rasmiy qo‘llanma va qo‘shimcha misollar",
-        "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/this"
-      }
-    ],
-    "learningGuide": {
-      "goal": "Har chaqirishda this qayerdan kelganini va call/apply/bind farqini aytasiz.",
-      "prerequisites": [
-        "objects-basics",
-        "functions",
-        "scope"
-      ],
-      "terms": [
-        {
-          "term": "Qabul qiluvchi",
-          "meaning": "user.salom() dagi user kabi, chaqirish bog‘langan obyekt."
-        },
-        {
-          "term": "this",
-          "meaning": "Oddiy funksiyada chaqirish usuli bilan beriladigan qiymat."
-        },
-        {
-          "term": "bind",
-          "meaning": "Funksiyani hozir chaqirmay, this va ayrim argumentlari bog‘langan yangi funksiya yaratish."
-        },
-        {
-          "term": "Strict mode",
-          "meaning": "Ayrim noaniq eski xatti-harakatlarni xato sifatida ko‘rsatadigan qat’iy rejim."
-        }
-      ]
     },
-    "learningPractice": {
-      "predictPrompt": "Har bir console.log natijasini avval yozing. Qiymat turini va nima uchun shu natija chiqqanini tushuntiring.",
-      "debug": {
-        "task": "Ajratib olingan metod Ali ni qaytarsin. this bog‘lanishini saqlang.",
-        "brokenCode": "\"use strict\";\nconst user = { ism: \"Ali\", ol() { return this.ism; } };\nconst f = user.ol;\nconsole.log(f());",
-        "fixedCode": "\"use strict\";\nconst user = { ism: \"Ali\", ol() { return this.ism; } };\nconst f = user.ol.bind(user);\nconsole.log(f());",
-        "expectedOutput": [
-          "Ali"
-        ],
-        "explanation": "Metodni nomga olish obyekt orqali chaqirishni saqlamaydi. bind yangi funksiyada user ni this qilib bog‘ladi.",
-        "runtime": "javascript"
-      },
-      "write": {
-        "task": "Hisob obyektining qiymatini qaytaradigan metodini o‘zgaruvchiga oling. Ajralgan chaqirish xatosini ko‘ring, bind bilan tuzating va boshqa obyekt uchun call/apply ishlating.",
-        "criteria": [
-          "Obyekt orqali metod to‘g‘ri ismni oladi.",
-          "bind qilingan metod ajratib chaqirilganda ham kerakli obyektni oladi.",
-          "call/apply darhol, bind esa keyingi chaqirish uchun ishlashini ajratasiz."
-        ],
-        "hint": "const alohida = hisob.ol.bind(hisob). call uchun ol.call(boshqa), apply uchun ol.apply(boshqa, args) yozing. Har chaqirishdagi qabul qiluvchini belgilang."
-      }
-    }
-  },
-  {
-    "id": "recursion",
-    "title": "Rekursiya: noldan",
-    "question": "Funksiya o‘zini o‘zi chaqirsa nima bo‘ladi? Bazis va rekursiv qadam nima?",
-    "explanation": "Rekursiya — funksiya masalaning kichikroq nusxasini yechish uchun o‘zini chaqirishi. Ikki qism shart: to‘xtash holati va unga yaqinlashtiradigan qadam. Hisoblashni ichkariga kirish va javoblarning qaytishi sifatida kuzating.\n\nMisollarni brauzer konsolida alohida sinang. Har misolda avval natijani taxmin qiling, keyin kodni bajaring va sababini tushuntiring.",
-    "sections": [
-      {
-        "title": "1. Birinchi misolni satrma-satr o‘qiymiz",
-        "text": "yig(3) → 3+yig(2) → 3+2+yig(1) → 3+2+1+yig(0). Bazis 0 qaytaradi, keyin javoblar 1, 3, 6 bo‘lib tashqariga chiqadi. Misolda n manfiy bo‘lmagan butun son bo‘lishi kerak.",
-        "code": "function yig(n) {\n  if (n === 0) return 0;\n  return n + yig(n - 1);\n}\nconsole.log(yig(3));",
-        "expectedOutput": [
-          6
-        ],
-        "exampleRuntime": "javascript",
-        "note": "Konsolga chiqadigan qiymatlar tartibi: [6]. Har bir console.log bitta natija beradi."
-      },
-      {
-        "title": "2. Eng oddiy rekursiya",
-        "text": "Funksiya o‘zini chaqiradi, lekin har safar argument kichiklashadi. n = 0 ga yetganda to‘xtaydi. Bu bazis holati.",
-        "code": "function hisobla(n) {\n  if (n === 0) return 0; // bazis\n  return n + hisobla(n - 1); // rekursiv qadam\n}\nconsole.log(hisobla(3)); // 6 (3+2+1+0)",
-        "note": "hisobla(3) → 3 + hisobla(2) → 3 + 2 + hisobla(1) → ... → 6."
-      },
-      {
-        "title": "3. Bazis shart nima uchun shart?",
-        "text": "Bazis bo‘lmasa, funksiya hech qachon to‘xtamaydi va call stack to‘ladi: RangeError: Maximum call stack size exceeded.",
-        "code": "// function cheksiz(n) {\n//   return cheksiz(n + 1); // to'xtash yo'q\n// }\n// cheksiz(1); // RangeError"
-      },
-      {
-        "title": "4. Faktorial",
-        "text": "Klassik misol: n! = n × (n-1)!, 0! = 1. Bazis n === 0. Har qadam n ni 1 ga kamaytiradi.",
-        "code": "function faktorial(n) {\n  if (n === 0) return 1;\n  return n * faktorial(n - 1);\n}\nconsole.log(faktorial(5)); // 120"
-      },
-      {
-        "title": "5. Rekursiya va tsikl",
-        "text": "Ko‘p masalalarni ham rekursiya, ham tsikl bilan yechish mumkin. Tsikl odatda tezroq va xotirani kamroq ishlatadi; rekursiya esa ba’zi tuzilmalar (daraxt) uchun qulayroq.",
-        "code": "// tsikl bilan yig'indi:\nfunction yigindi(n) {\n  let s = 0;\n  for (let i = 1; i <= n; i++) s += i;\n  return s;\n}\nconsole.log(yigindi(3)); // 6"
-      },
-      {
-        "title": "6. Ichki obyektlarda rekursiya",
-        "text": "Rekursiya ierarxik ma’lumotlarda (daraxt, ichki obyektlar) juda qulay. Har qadam ichki obyektga o‘tadi.",
-        "code": "const tuzilma = {\n  nom: \"bosh\",\n  bolalar: [\n    { nom: \"bir\", bolalar: [] },\n    { nom: \"ikki\", bolalar: [] }\n  ]\n};\nfunction chiqar(o) {\n  console.log(o.nom);\n  o.bolalar.forEach(chiqar);\n}\nchiqar(tuzilma); // bosh, bir, ikki"
-      },
-      {
-        "title": "7. Stack chuqurligi",
-        "text": "Har bir faol rekursiv chaqirish stack resursi oladi. Chuqurlik chegarasi muhit va funksiyaga bog‘liq; 10000 kabi universal aniq son yo‘q. Chuqur tuzilmalarda ochiq stackli tsikl, cheklov yoki boshqa algoritm tanlanishi mumkin.",
-        "code": "// function chuqur(n) {\n//   if (n === 0) return 0;\n//   return chuqur(n - 1);\n// }\n// chuqur(20000); // RangeError (muhitga qarab)"
-      },
-      {
-        "title": "8. Kirishni tekshirib keyin rekursiya qilish",
-        "text": "Yordamchi ichki funksiya rekursiyani bajarishi mumkin, tashqi funksiya esa kirishni bir marta tekshiradi. Katta natija Number aniqlik chegarasidan chiqishi mumkin.",
-        "code": "function sanoq(n) {\n  if (!Number.isInteger(n) || n < 0) throw new RangeError(\"Butun n >= 0 kerak\");\n  let jami = 0;\n  for (let i = 1; i <= n; i++) jami += i;\n  return jami;\n}\nconsole.log(sanoq(0));\nconsole.log(sanoq(5));",
-        "expectedOutput": [
-          0,
-          15
-        ],
-        "exampleRuntime": "javascript"
-      },
-      {
-        "title": "9. Ko‘p uchraydigan xatolar va tekshirish tartibi",
-        "text": "Bazis borligi yetarli emas: qadam unga olib borishi ham kerak. n=-1 ni doim kamaytirish 0 ga yetmaydi. JavaScript’da stack chuqurligi muhitga bog‘liq; universal xavfsiz 10000 qadam yo‘q. Daraxtda sikl bo‘lsa visited Set yoki boshqa cheklov kerak. Oddiy Fibonacci takroriy chaqiruvlar sabab sekinlashadi."
-      },
-      {
-        "title": "10. Kichik amaliy loyiha",
-        "text": "Faktorial funksiyasiga manfiy, kasr va noto‘g‘ri tur uchun tekshiruv qo‘shing. Keyin xuddi shu yig‘indini tsikl bilan yozib, natijalarni n=0,1,5 da solishtiring."
-      }
-    ],
-    "takeaway": "Rekursiya — funksiya masalaning kichikroq nusxasini yechish uchun o‘zini chaqirishi.\nBazis borligi yetarli emas: qadam unga olib borishi ham kerak.",
-    "exercise": "Quyidagi kodni o‘qing. Har bir natijani va uning sababini yozing. Keyin javobni ochib tekshiring.\n\nMustaqil mashq: Faktorial funksiyasiga manfiy, kasr va noto‘g‘ri tur uchun tekshiruv qo‘shing. Keyin xuddi shu yig‘indini tsikl bilan yozib, natijalarni n=0,1,5 da solishtiring.\n\nQo‘shimcha savollar:\n1) faktorial(0) nima qaytaradi va nega?\n2) Bazis shart bo‘lmasa nima bo‘ladi?\n3) 3 + hisobla(2) qanday ochiladi?\n4) Rekursiya va tsiklni qachon tanlaysiz?",
-    "fullTextDefault": true,
-    "courseExpanded": 1,
-    "exerciseCode": "function f(n) { return n === 0 ? 1 : n * f(n - 1); }\nconsole.log(f(0));\nconsole.log(f(4));\nfunction yig(n) { return n === 0 ? 0 : n + yig(n - 1); }\nconsole.log(yig(3));",
-    "exerciseExpected": [
-      1,
-      24,
-      6
-    ],
-    "exerciseRuntime": "javascript",
-    "exerciseAnswer": "1. 1 — 0! bazisi 1\n2. 24 — 4*3*2*1\n3. 6 — 3+2+1+0\n\nLoyihani yechish yo‘li: Tashqi funksiyada Number.isInteger(n) va n>=0 ni tekshiring. Bazisni n===0 qiling, qadamda n-1 yuboring. Cheksiz katta n ni qabul qilmaslik chegarasini alohida belgilang.",
-    "resources": [
-      {
-        "title": "Rasmiy qo‘llanma va qo‘shimcha misollar",
-        "url": "https://developer.mozilla.org/en-US/docs/Glossary/Recursion"
-      }
-    ],
-    "learningGuide": {
-      "goal": "Bazis va unga olib boradigan qadam bilan tugaydigan rekursiya yozasiz.",
-      "prerequisites": [
-        "functions",
-        "conditionals",
-        "loops"
-      ],
-      "terms": [
-        {
-          "term": "Rekursiya",
-          "meaning": "Funksiya masalaning kichikroq nusxasi uchun o‘zini chaqirishi."
-        },
-        {
-          "term": "Bazis",
-          "meaning": "Yana chaqirishsiz javob qaytariladigan to‘xtash holati."
-        },
-        {
-          "term": "Call stack",
-          "meaning": "Hali tugamagan funksiya chaqirishlari saqlanadigan tuzilma."
-        }
-      ]
-    },
-    "learningPractice": {
-      "predictPrompt": "Har bir console.log natijasini avval yozing. Qiymat turini va nima uchun shu natija chiqqanini tushuntiring.",
-      "debug": {
-        "task": "1 dan 3 gacha yig‘indi 6 chiqishi kerak. Bazis 1 ni tashlab yuborgan.",
-        "brokenCode": "function yig(n) { if (n <= 1) return 0; return n + yig(n - 1); }\nconsole.log(yig(3));",
-        "fixedCode": "function yig(n) { if (n === 0) return 0; return n + yig(n - 1); }\nconsole.log(yig(3));",
-        "expectedOutput": [
-          6
-        ],
-        "explanation": "Bu misolda kirish manfiy bo‘lmagan butun son. 0 bazisi 1 ni ham yig‘indiga qo‘shishga imkon beradi; qadam bazisga yaqinlashadi.",
-        "runtime": "javascript"
-      },
-      "write": {
-        "task": "Faktorial funksiyasiga manfiy, kasr va noto‘g‘ri tur uchun tekshiruv qo‘shing. Keyin xuddi shu yig‘indini tsikl bilan yozib, natijalarni n=0,1,5 da solishtiring.",
-        "criteria": [
-          "n=0 uchun bazis to‘g‘ri natija qaytaradi.",
-          "n=3 uchun yig‘indi 6 bo‘ladi.",
-          "Manfiy yoki kasr kirish cheksiz chaqirishga olib bormaydi."
-        ],
-        "hint": "Tashqi funksiyada Number.isInteger(n) va n>=0 ni tekshiring. Bazisni n===0 qiling, qadamda n-1 yuboring. Cheksiz katta n ni qabul qilmaslik chegarasini alohida belgilang."
-      }
-    }
+    "codeLabId": "lab-closure-counters"
   },
   {
     "id": "iife-pure",
@@ -3690,6 +4983,400 @@ window.lessons = [
     }
   },
   {
+    "id": "this-keyword",
+    "title": "this: metod, arrow, call/apply/bind",
+    "question": "this qanday aniqlanadi? Nega arrow funksiyada this boshqacha?",
+    "explanation": "this — oddiy funksiyada chaqirish usuliga qarab beriladigan qiymat. user.salom() chaqirilsa this odatda user. Funksiya qayerda yozilgani emas, qanday chaqirilgani muhim. Arrow esa o‘z this ini yaratmaydi, tashqi lexical this ni oladi.\n\nMisollarni brauzer konsolida alohida sinang. Har misolda avval natijani taxmin qiling, keyin kodni bajaring va sababini tushuntiring.",
+    "sections": [
+      {
+        "title": "1. Birinchi misolni satrma-satr o‘qiymiz",
+        "text": "Birinchi chaqirishda qabul qiluvchi user. call darhol boshqa this bilan chaqirdi. bind yangi funksiya yaratdi; uni () bilan keyin chaqirdik.",
+        "code": "\"use strict\";\nfunction ism() { return this.ism; }\nconst user = { ism: \"Ali\", ol: ism };\nconsole.log(user.ol());\nconsole.log(ism.call({ ism: \"Vali\" }));\nconst boglangan = ism.bind(user);\nconsole.log(boglangan());",
+        "expectedOutput": [
+          "Ali",
+          "Vali",
+          "Ali"
+        ],
+        "exampleRuntime": "javascript",
+        "note": "Konsolga chiqadigan qiymatlar tartibi: [\"Ali\", \"Vali\", \"Ali\"]. Har bir console.log bitta natija beradi."
+      },
+      {
+        "title": "2. this chaqirishga bog'liq",
+        "text": "Bir xil funksiyani turli usulda chaqirsang this farq qiladi. Obyekt orqali chaqirish this ni shu obyektga bog'laydi. Funksiyani o'zgaruvchiga olib, mustaqil chaqirsang bu bog'lanish yo'qoladi.",
+        "code": "const user = {\n  ism: \"Ali\",\n  salom() { return this.ism; }\n};\nconsole.log(user.salom()); // Ali\n\nconst f = user.salom;\n// console.log(f()); // strict mode: TypeError"
+      },
+      {
+        "title": "3. call, apply va bind",
+        "text": "call(thisArg, ...args) va apply(thisArg, [args]) funksiyani berilgan this bilan darhol chaqiradi. bind(thisArg, ...args) esa chaqirmaydi, yangi bog'langan funksiya qaytaradi.",
+        "code": "function salom() { return this.ism; }\nconsole.log(salom.call({ ism: \"Vali\" })); // Vali\nconsole.log(salom.apply({ ism: \"Hasan\" })); // Hasan\n\nconst bog = salom.bind({ ism: \"Ali\" });\nconsole.log(bog()); // Ali"
+      },
+      {
+        "title": "4. Arrow this ni meros qilib oladi",
+        "text": "Arrow funksiya yaratilgan paytdagi this ni saqlaydi. Klass va oddiy funksiya ichida callback sifatida ishlatilganda aynan shu xususiyat qulay: this ni saqlash uchun .bind(this) yozish shart emas.",
+        "code": "function F() {\n  this.x = 1;\n  const ichki = () => this.x;\n  return ichki;\n}\nconsole.log(new F()()); // 1\n\nconst obyekt = {\n  x: 10,\n  oddiy: function() { return this.x; },\n  arrow: () => this.x // bu yerda this obyekt emas\n};"
+      },
+      {
+        "title": "5. new va constructor chaqirishi",
+        "text": "Oddiy konstruktor new bilan chaqirilganda this yangi obyekt bo‘ladi. Arrow konstruktor emas. Class metodlari strict qoidalarga amal qiladi.",
+        "code": "function User(ism) { this.ism = ism; }\nconsole.log(new User(\"Ali\").ism);",
+        "expectedOutput": [
+          "Ali"
+        ],
+        "exampleRuntime": "javascript"
+      },
+      {
+        "title": "6. Call-site: uzib olingan metod, callback, bind va arrow konstruktor",
+        "text": "Oddiy funksiyada this call-site (funksiya aynan qayerda va qanday chaqirilgani) bilan aniqlanadi. Metodni o‘zgaruvchiga uzib olish (const f = obj.fn) yoki callback sifatida uzatish (run(obj.fn)) nuqtadan oldingi obyektni yo‘qotadi. bind qaytargan funksiyaning this ini keyinchalik call/apply/bind bilan qayta o‘zgartirib bo‘lmaydi. Arrow funksiya esa konstruktor emas: new bilan chaqirilsa TypeError otadi.",
+        "code": "\"use strict\";\nconst user = { ism: \"Ali\", ol() { return this?.ism; } };\nconst uzilgan = user.ol;\nconsole.log(uzilgan());\nconst boglangan = user.ol.bind(user);\nconsole.log(boglangan.call({ ism: \"Vali\" }));\nconst Arrow = () => {};\ntry { new Arrow(); } catch (e) { console.log(e.name); }",
+        "expectedOutput": [
+          {
+            "$undefined": true
+          },
+          "Ali",
+          "TypeError"
+        ],
+        "exampleRuntime": "javascript"
+      },
+      {
+        "title": "7. Brauzer classic script, ES module va Node muhiti farqlari",
+        "text": "Top-level this qiymati kod qaysi muhitda ishlayotganiga bog‘liq; muhitni ko‘rsatmasdan top-level this natijasini bitta qat'iy javob sifatida aytib bo‘lmaydi. Quyidagi jadvalda muhitlar farqi berilgan.",
+        "table": {
+          "headers": [
+            "Muhit / Holat",
+            "Top-level yoki oddiy f() ichida this",
+            "Izoh"
+          ],
+          "rows": [
+            [
+              "Brauzer classic script (top-level)",
+              "window (globalThis)",
+              "Oddiy scriptda global obyektga teng"
+            ],
+            [
+              "ES module (.mjs / type='module')",
+              "undefined",
+              "Modullar avtomatik strict va top-level this undefined"
+            ],
+            [
+              "Node.js CommonJS (.cjs)",
+              "module.exports (oddiy faylda {})",
+              "Fayl modul wrapper funksiyasi ichida bajariladi"
+            ],
+            [
+              "Oddiy funksiya f() (strict / non-strict)",
+              "strict: undefined · non-strict: globalThis",
+              "Call-site da obyekt bo‘lmagani uchun rejimga bog‘liq"
+            ]
+          ]
+        }
+      },
+      {
+        "title": "8. Ko‘p uchraydigan xatolar va tekshirish tartibi",
+        "text": "Strict rejimdagi mustaqil f() uchun this undefined; eski oddiy scriptda global obyektga aylanishi mumkin. Obyekt literalining o‘zi arrow uchun yangi this scope yaratmaydi. Arrowga call/bind berish uning lexical this ini almashtirmaydi. bind ni qayta bind qilish ham oldingi this ni almashtirmaydi."
+      },
+      {
+        "title": "9. Kichik amaliy loyiha",
+        "text": "Hisob obyektining qiymatini qaytaradigan metodini o‘zgaruvchiga oling. Ajralgan chaqirish xatosini ko‘ring, bind bilan tuzating va boshqa obyekt uchun call/apply ishlating."
+      },
+      {
+        "title": "Chuqurlashtirish: Arrow qaysi this ni eslab qoladi?",
+        "text": "Oddiy metodning this qiymati chaqirish shakliga bog‘liq. Metod ichida yaratilgan arrow esa o‘sha chaqiruvdagi this ni oladi. Arrowni boshqa obyekt bilan call qilish bu bog‘lanishni almashtirmaydi.",
+        "code": "const user = { n: 4, ol() { return () => this.n; } };\nconst fn = user.ol();\nuser.n = 9;\nconsole.log(fn.call({ n: 100 }));",
+        "expectedOutput": [
+          9
+        ],
+        "exampleRuntime": "javascript",
+        "table": {
+          "headers": [
+            "Qadam",
+            "Nima bajariladi?",
+            "Natija / holat"
+          ],
+          "rows": [
+            [
+              "user.ol()",
+              "Metod this=user bilan chaqiriladi",
+              "arrow yaratildi"
+            ],
+            [
+              "user.n=9",
+              "O‘sha obyekt yangilandi",
+              "9"
+            ],
+            [
+              "fn.call(...)",
+              "Arrow tashqi this ni ishlatadi",
+              "9"
+            ]
+          ]
+        },
+        "note": "Arrow n ning 4 qiymatini emas, this orqali obyektni kuzatadi. Oddiy function qaytarilsa call bergan this ishlatiladi.",
+        "readingPractice": {
+          "prompt": "Avval kodni bajarmasdan natijani va sababini yozing. Keyin bir qiymatni o‘zgartirib, yangi natijani izohlang.",
+          "code": "function ol() { return this.n; }\nconst fn = ol.bind({ n: 2 });\nconsole.log(fn.call({ n: 8 }));",
+          "answer": "bind bilan bog‘langan oddiy funksiyada keyingi call this ni almashtirmaydi.",
+          "expectedOutput": [
+            2
+          ],
+          "runtime": "javascript"
+        }
+      }
+    ],
+    "takeaway": "this — oddiy funksiyada chaqirish usuliga qarab beriladigan qiymat.\nStrict rejimdagi mustaqil f() uchun this undefined; eski oddiy scriptda global obyektga aylanishi mumkin.",
+    "exercise": "Quyidagi kodni o‘qing. Har bir natijani va uning sababini yozing. Keyin javobni ochib tekshiring.\n\nMustaqil mashq: Hisob obyektining qiymatini qaytaradigan metodini o‘zgaruvchiga oling. Ajralgan chaqirish xatosini ko‘ring, bind bilan tuzating va boshqa obyekt uchun call/apply ishlating.\n\nQo‘shimcha savollar:\n1) const f = obj.method; f() qilsa this nima bo'ladi?\n2) call va apply farqi nima?\n3) Nega obyekt metodini arrow bilan yozish xato?",
+    "fullTextDefault": true,
+    "courseExpanded": 1,
+    "exerciseCode": "\"use strict\";\nfunction f(a, b) { return this.n + a + b; }\nconst o = { n: 10 };\nconsole.log(f.call(o, 1, 2));\nconsole.log(f.apply(o, [1, 2]));\nconst g = f.bind(o, 1);\nconsole.log(g(3));\nconsole.log(g.call({ n: 99 }, 3));",
+    "exerciseExpected": [
+      13,
+      13,
+      14,
+      14
+    ],
+    "exerciseRuntime": "javascript",
+    "exerciseAnswer": "1. 13 — call argumentlarni alohida oladi\n2. 13 — apply massiv oladi\n3. 14 — this va birinchi argument oldindan bog‘landi\n4. 14 — bog‘langan this saqlanadi\n\nLoyihani yechish yo‘li: const alohida = hisob.ol.bind(hisob). call uchun ol.call(boshqa), apply uchun ol.apply(boshqa, args) yozing. Har chaqirishdagi qabul qiluvchini belgilang.",
+    "resources": [
+      {
+        "title": "Rasmiy qo‘llanma va qo‘shimcha misollar",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/this"
+      }
+    ],
+    "learningGuide": {
+      "goal": "Har chaqirishda this qayerdan kelganini va call/apply/bind farqini aytasiz.",
+      "prerequisites": [
+        "objects-basics",
+        "functions",
+        "scope"
+      ],
+      "terms": [
+        {
+          "term": "Qabul qiluvchi",
+          "meaning": "user.salom() dagi user kabi, chaqirish bog‘langan obyekt."
+        },
+        {
+          "term": "this",
+          "meaning": "Oddiy funksiyada chaqirish usuli bilan beriladigan qiymat."
+        },
+        {
+          "term": "bind",
+          "meaning": "Funksiyani hozir chaqirmay, this va ayrim argumentlari bog‘langan yangi funksiya yaratish."
+        },
+        {
+          "term": "Strict mode",
+          "meaning": "Ayrim noaniq eski xatti-harakatlarni xato sifatida ko‘rsatadigan qat’iy rejim."
+        }
+      ]
+    },
+    "learningPractice": {
+      "predictPrompt": "Har bir console.log natijasini avval yozing. Qiymat turini va nima uchun shu natija chiqqanini tushuntiring.",
+      "debug": {
+        "task": "Ajratib olingan metod Ali ni qaytarsin. this bog‘lanishini saqlang.",
+        "brokenCode": "\"use strict\";\nconst user = { ism: \"Ali\", ol() { return this.ism; } };\nconst f = user.ol;\nconsole.log(f());",
+        "fixedCode": "\"use strict\";\nconst user = { ism: \"Ali\", ol() { return this.ism; } };\nconst f = user.ol.bind(user);\nconsole.log(f());",
+        "expectedOutput": [
+          "Ali"
+        ],
+        "explanation": "Metodni nomga olish obyekt orqali chaqirishni saqlamaydi. bind yangi funksiyada user ni this qilib bog‘ladi.",
+        "runtime": "javascript"
+      },
+      "write": {
+        "task": "Hisob obyektining qiymatini qaytaradigan metodini o‘zgaruvchiga oling. Ajralgan chaqirish xatosini ko‘ring, bind bilan tuzating va boshqa obyekt uchun call/apply ishlating.",
+        "criteria": [
+          "Obyekt orqali metod to‘g‘ri ismni oladi.",
+          "bind qilingan metod ajratib chaqirilganda ham kerakli obyektni oladi.",
+          "call/apply darhol, bind esa keyingi chaqirish uchun ishlashini ajratasiz."
+        ],
+        "hint": "const alohida = hisob.ol.bind(hisob). call uchun ol.call(boshqa), apply uchun ol.apply(boshqa, args) yozing. Har chaqirishdagi qabul qiluvchini belgilang."
+      }
+    },
+    "codeLabId": "lab-this-bind"
+  },
+  {
+    "id": "strict-mode-asi",
+    "title": "Strict mode va ASI: yashirin xatolarni tushunish",
+    "question": "Strict rejimdagi xatolarni ajratib, return yonidagi yangi qator va nuqtali vergul ta’sirini tushuntirasiz.",
+    "explanation": "JavaScript har bir yangi qatorda buyruqni avtomatik tugatmaydi. Ba’zi joylarda ; qo‘shiladi, ba’zi joylarda keyingi qator oldingi ifodaning davomi bo‘lib qoladi. Strict mode esa ; qoidasi emas, bajarilish va sintaksisdagi ayrim cheklovlar rejimidir. Bu ikki tushunchani alohida kuzating. ES modullar va class tanalari avtomatik strict; oddiy script yoki oddiy funksiya uchun mos joyda \"use strict\" yoziladi.\n\nHar bir misol mustaqil: Console ga bittadan joylang yoki alohida .js faylda bajaring. Avval natijani yozing, so‘ng ishga tushirib solishtiring.",
+    "fullTextDefault": true,
+    "coreReading": true,
+    "codeLabId": "lab-strict-mode-asi",
+    "sections": [
+      {
+        "title": "1. Birinchi misol: avval natijani taxmin qiling",
+        "text": "return dan keyin darhol yangi qator kelgan. ASI bu yerda return; kabi ta’sir qiladi: qiymatsiz qaytish undefined. Keyingi 5; ifoda statement iga yetib kelinmaydi. Kod ishlaydi, ammo kutilgan 5 ni bermaydi.",
+        "code": "function ol() {\n  return\n    5;\n}\nconsole.log(ol());",
+        "expectedOutput": [
+          {
+            "$undefined": true
+          }
+        ],
+        "exampleRuntime": "javascript"
+      },
+      {
+        "title": "2. Bajarilish yo‘li: satrma-satr kuzatamiz",
+        "text": "Kodning fayldagi joylashuvi bilan bajarilish tartibi bir xil bo‘lishi shart emas. Quyidagi jadvalni kod bilan yonma-yon o‘qing.",
+        "table": {
+          "headers": [
+            "Qadam / kod",
+            "Qiymat yoki holat",
+            "Keyingi ish / sabab"
+          ],
+          "rows": [
+            [
+              "ol()",
+              "Funksiya tanasi boshlandi",
+              "return satriga o‘tadi."
+            ],
+            [
+              "return va yangi qator",
+              "return; sifatida tugaydi",
+              "Qiymatsiz qaytish undefined."
+            ],
+            [
+              "5;",
+              "Yetib kelinmaydi",
+              "ol allaqachon qaytdi."
+            ],
+            [
+              "console.log",
+              "undefined",
+              "Bu SyntaxError emas."
+            ]
+          ]
+        }
+      },
+      {
+        "title": "3. Strict: e’lon qilinmagan nomga yozish",
+        "text": "Tasodifan global nom yaratishga tayanmang. Quyidagi misolni alohida bajaring: strict funksiya ichidagi yo‘q nomga yozish ReferenceError beradi. typeof orqali tekshirayotgan xato turi konsolda ko‘rinadi.",
+        "code": "function sinov() {\n  \"use strict\";\n  try { jsCoreMissingName = 1; }\n  catch (e) { console.log(e.name); }\n}\nsinov();",
+        "expectedOutput": [
+          "ReferenceError"
+        ],
+        "exampleRuntime": "javascript"
+      },
+      {
+        "title": "4. Strict: oddiy chaqirishdagi this",
+        "text": "Oddiy f() chaqirishida strict funksiya this ni global obyektga almashtirmaydi. Metod chaqirish va arrow lexical this qoidalari alohida qoladi.",
+        "code": "function f() { \"use strict\"; return this; }\nconsole.log(f() === undefined);",
+        "expectedOutput": [
+          true
+        ],
+        "exampleRuntime": "javascript"
+      },
+      {
+        "title": "5. return bilan obyektni birga boshlang",
+        "text": "Obyekt qaytarish uchun return bilan ochuvchi qavsni bir qatorda yozing. Keyingi qatorlar qavs ichida davom etishi mumkin.",
+        "code": "function user() {\n  return {\n    ism: \"Ali\"\n  };\n}\nconsole.log(user().ism);",
+        "expectedOutput": [
+          "Ali"
+        ],
+        "exampleRuntime": "javascript"
+      },
+      {
+        "title": "6. Yangi qator har doim yangi buyruq emas",
+        "text": "Quyidagi (2 + 3) oldingi sonni chaqirishga urinishning davomi bo‘ladi: 1(2+3), natijada TypeError. Misol ichki Function orqali alohida parse qilinadi. Nuqtali vergulni qo‘yib tuzating.",
+        "code": "try {\n  new Function(\"const n = 1\\n(2 + 3)\")();\n} catch (e) { console.log(e.name); }\nconst n = 1;\nconsole.log(2 + 3);",
+        "expectedOutput": [
+          "TypeError",
+          5
+        ],
+        "exampleRuntime": "javascript"
+      },
+      {
+        "title": "7. Strict qayerda yoqiladi?",
+        "text": "Directive oddiy script yoki funksiya tanasining boshida bo‘lsin. ES modul va class ichida strict avtomatik. Default/rest/destructuring parametrli funksiya ichiga \"use strict\" directive yozish SyntaxError; kerak bo‘lsa tashqi script/modulda strict rejimni belgilang. Strict optimizatsiya tugmasi yoki barcha xatolarni topadigan vosita emas."
+      },
+      {
+        "title": "8. Ko‘p uchraydigan xatolar",
+        "text": "Har yangi qatorga ; qo‘shiladi deb o‘ylash; return bilan qiymatni turli qatorda boshlash; strict rejim barcha this larni undefined qiladi deb olish; \"use strict\" ni tananing o‘rtasiga yozib rejim yoqildi deb hisoblash."
+      },
+      {
+        "title": "9. Kichik amaliy loyiha",
+        "text": "Strict scriptda user yaratadigan funksiya yozing. Obyektni bir necha qatorli return bilan qaytaring. Keyin e’lon qilinmagan nomga yozishni try/catch bilan alohida sinang."
+      }
+    ],
+    "takeaway": "return qiymatini shu satrda boshlang. ASI grammatik qoidalarga bog‘liq. Strict mode e’lon qilinmagan nomga yozish kabi ayrim xatolarni aniq ko‘rsatadi.",
+    "exercise": "Natijani yozing. Har bir qiymat qayerdan kelganini va keyingi qadamni tushuntiring.",
+    "exerciseCode": "function a() { return\n  2;\n}\nfunction b() { return 2; }\nconsole.log(a());\nconsole.log(b());",
+    "exerciseExpected": [
+      {
+        "$undefined": true
+      },
+      2
+    ],
+    "exerciseRuntime": "javascript",
+    "exerciseAnswer": "1. undefined — a dagi return yangi qator bilan qiymatsiz tugadi.\n2. 2 — b qiymatni return bilan bir satrda boshladi.",
+    "resources": [
+      {
+        "title": "Rasmiy qo‘llanma va chuqurroq izoh",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Strict_mode"
+      },
+      {
+        "title": "ASI: nuqtali vergul qo‘shish qoidalari",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Lexical_grammar#automatic_semicolon_insertion"
+      }
+    ],
+    "learningGuide": {
+      "goal": "Strict rejimdagi xatolarni ajratib, return yonidagi yangi qator va nuqtali vergul ta’sirini tushuntirasiz.",
+      "prerequisites": [
+        "functions",
+        "this-keyword",
+        "expressions-statements"
+      ],
+      "warmup": {
+        "title": "Xato turini ushlab ko‘rish: qisqa try/catch",
+        "text": "Xatolarni boshqarish keyingi bosqichda batafsil o‘tiladi. Bu darsdagi ba’zi misollarda ReferenceError yoki TypeError nomini konsolga chiqarish uchun try { ... } catch (e) { console.log(e.name); } ishlatiladi.",
+        "code": "try {\n  JSON.parse(\"{\");\n} catch (e) {\n  console.log(e.name);\n}",
+        "expectedOutput": [
+          "SyntaxError"
+        ],
+        "explanation": "try ichida xato chiqsa dastur to‘xtab qolmaydi, boshqaruv catch (e) blokiga o‘tadi va e.name xato turini beradi.",
+        "runtime": "javascript"
+      },
+      "terms": [
+        {
+          "term": "Strict mode",
+          "meaning": "Ba’zi noaniq yoki jim qoladigan holatlarni xatoga aylantiradigan til rejimi."
+        },
+        {
+          "term": "Directive",
+          "meaning": "Script yoki funksiya tanasi boshidagi \"use strict\" kabi maxsus satr."
+        },
+        {
+          "term": "ASI",
+          "meaning": "Automatic semicolon insertion: grammatik qoidalar bo‘yicha ; avtomatik qo‘shilishi."
+        },
+        {
+          "term": "Restricted production",
+          "meaning": "Ayrim kalit so‘zdan keyin yangi qatorga ruxsat bermaydigan grammatika qoidasi."
+        }
+      ]
+    },
+    "learningPractice": {
+      "predictPrompt": "Kod ishlashidan oldin barcha console.log natijalarini tartib bilan yozing. Har bir funksiya uchun kiruvchi argument va qaytuvchi qiymatni belgilang.",
+      "debug": {
+        "task": "Kutilgan xulq: ol() { n: 3 } obyektini qaytarsin.",
+        "brokenCode": "function ol() {\n  return\n    { n: 3 };\n}\nconsole.log(ol());",
+        "fixedCode": "function ol() {\n  return { n: 3 };\n}\nconsole.log(ol());",
+        "expectedOutput": [
+          {
+            "n": 3
+          }
+        ],
+        "runtime": "javascript",
+        "explanation": "Ochuvchi { return bilan bir qatorda bo‘lgani uchun obyekt ifodasi qaytariladi; return; ga aylanmaydi."
+      },
+      "write": {
+        "task": "Strict scriptda user yaratadigan funksiya yozing. Obyektni bir necha qatorli return bilan qaytaring. Keyin e’lon qilinmagan nomga yozishni try/catch bilan alohida sinang.",
+        "criteria": [
+          "user().ism berilgan ismga teng.",
+          "return dan keyingi ochuvchi qavs shu satrda.",
+          "Yo‘q nomga yozishda ReferenceError ushlanadi."
+        ],
+        "hint": "Fayl boshiga \"use strict\" yozing. function user(){ return { ism: \"Ali\" }; } yarating. Xato yozishni alohida try/catch da saqlang."
+      }
+    }
+  },
+  {
     "id": "errors-try-catch",
     "title": "Xatolar: try/catch, throw, finally",
     "question": "Xato qanday yuz beradi? try/catch/finally va throw qanday ishlaydi?",
@@ -3747,6 +5434,50 @@ window.lessons = [
       {
         "title": "9. Kichik amaliy loyiha",
         "text": "JSON qabul qiladigan funksiya yozing: noto‘g‘ri JSON va noto‘g‘ri yosh maydonini alohida xabar bilan rad etsin. Muvaffaqiyat va xato holatlarini test qiling."
+      },
+      {
+        "title": "Chuqurlashtirish: finally ichidagi return oldingisini bosadi",
+        "text": "Trydagi return darhol chaqiruvchiga chiqib ketmaydi: avval finally bajariladi. Finally ham return qilsa uning qiymati oldingi returnni almashtiradi. Shu sabab cleanup blokida return yozish ko‘pincha kutilmagan natija beradi.",
+        "code": "function f() {\n try { return 1; }\n finally { return 2; }\n}\nconsole.log(f());",
+        "expectedOutput": [
+          2
+        ],
+        "exampleRuntime": "javascript",
+        "table": {
+          "headers": [
+            "Qadam",
+            "Nima bajariladi?",
+            "Natija / holat"
+          ],
+          "rows": [
+            [
+              "try",
+              "1 qaytish uchun tayyor",
+              "hali chiqilmadi"
+            ],
+            [
+              "finally",
+              "Yangi return 2",
+              "oldingi return bekor"
+            ],
+            [
+              "f()",
+              "Chaqiruvchi oladi",
+              "2"
+            ]
+          ]
+        },
+        "note": "Finally faqat cleanup qilib return bermasa try qaytargan qiymat saqlanadi.",
+        "readingPractice": {
+          "prompt": "Avval kodni bajarmasdan natijani va sababini yozing. Keyin bir qiymatni o‘zgartirib, yangi natijani izohlang.",
+          "code": "function f(){try{return 1;}finally{console.log('tozalash');}}\nconsole.log(f());",
+          "answer": "Finally log qiladi, lekin yangi return yo‘q; shuning uchun 1 saqlanadi.",
+          "expectedOutput": [
+            "tozalash",
+            1
+          ],
+          "runtime": "javascript"
+        }
       }
     ],
     "takeaway": "Xato — kod kutilgan ishni bajara olmayotgan holat.\nShu faylni pars qilishdagi SyntaxError ni o‘sha fayldagi try bilan tutib bo‘lmaydi; JSON.parse kabi bajarilishdagi parse xatosi tutiladi.",
@@ -3813,6 +5544,203 @@ window.lessons = [
           "Kutilmagan xato jim yutilib ketmaydi."
         ],
         "hint": "parse ichidagi SyntaxError ni ajrating; keyin natija null emas, obyekt va yosh Number.isFinite bilan to‘g‘ri ekanini tekshiring. Foydalanuvchi xabari bilan dasturchi diagnostikasini maqsadga mos ajrating."
+      }
+    }
+  },
+  {
+    "id": "debugger-code-reading",
+    "title": "Debugger: JavaScript kodini amalda kuzatish",
+    "question": "Breakpoint, Step Into/Over/Out, Scope va Call Stack bilan kodning ishlashini tekshirasiz.",
+    "explanation": "Natijani taxmin qilish yaxshi; debugger bilan taxminni tekshirish yanada foydali. Quyidagi mashqni Chrome da Sources paneli ochiq holda bajaring. debugger; satri DevTools ochiq va breakpointlar faol bo‘lganda to‘xtash imkonini beradi. DevTools yopiq bo‘lsa kod odatda oddiy davom etadi. Bu saytdagi kod bloklari avtomatik bajarilmaydi: misolni alohida demo.html ichidagi scriptga yoki Sources → Snippets ga ko‘chiring.\n\nHar bir misol mustaqil: Console ga bittadan joylang yoki alohida .js faylda bajaring. Avval natijani yozing, so‘ng ishga tushirib solishtiring.",
+    "fullTextDefault": true,
+    "coreReading": true,
+    "codeLabId": "lab-debugger-code-reading",
+    "sections": [
+      {
+        "title": "1. Birinchi misol: avval natijani taxmin qiling",
+        "text": "debugger satrida to‘xtaganda kirish allaqachon 3. ikki(kirish) oldida Step Into tanlansa ikki ichiga kiriladi: n=3, ko‘paytirishdan keyin natija=6. Step Out joriy chaqirishni yakunlaydi; javob assignment i tugagach tashqarida javob=6 ko‘rinadi. Log hali ishlamagan bo‘lsa konsolda natija chiqmagani xato emas.",
+        "code": "function ikki(n) {\n  const natija = n * 2;\n  return natija;\n}\nconst kirish = 3;\ndebugger;\nconst javob = ikki(kirish);\nconsole.log(javob);",
+        "expectedOutput": [
+          6
+        ],
+        "exampleRuntime": "javascript"
+      },
+      {
+        "title": "2. Bajarilish yo‘li: satrma-satr kuzatamiz",
+        "text": "Kodning fayldagi joylashuvi bilan bajarilish tartibi bir xil bo‘lishi shart emas. Quyidagi jadvalni kod bilan yonma-yon o‘qing.",
+        "table": {
+          "headers": [
+            "Qadam / kod",
+            "Qiymat yoki holat",
+            "Keyingi ish / sabab"
+          ],
+          "rows": [
+            [
+              "debugger; da pauza",
+              "kirish = 3",
+              "ikki chaqirishiga yetib boring."
+            ],
+            [
+              "ikki(kirish) → Step Into",
+              "Mahalliy n = 3",
+              "const natija = n * 2 qatori hali bajarilmagan bo‘lishi mumkin."
+            ],
+            [
+              "Ko‘paytirishdan keyin",
+              "natija = 6",
+              "Scope panelidan tekshiring."
+            ],
+            [
+              "Return va tashqi assignment tugagach",
+              "javob = 6",
+              "Keyin console.log 6 chiqaradi."
+            ]
+          ]
+        }
+      },
+      {
+        "title": "3. Mashqni brauzerda tayyorlash",
+        "text": "Chrome da bo‘sh sahifa oching va DevTools → Sources → Snippets dan yangi snippet yarating. Misol kodini joylang. Console dan ishlatish ham mumkin, lekin Sources ko‘rinishi satrlar va breakpointlarni kuzatishga qulay. Snippetni ishga tushirishdan oldin qayerda to‘xtashingiz va kutgan qiymatlarni yozing. Oddiy fayl yo‘li kerak bo‘lsa quyidagi HTML ni demo.html ga saqlang; birinchi misoldagi JS ni script ichiga qo‘ying.",
+        "code": "<!doctype html>\n<meta charset=\"utf-8\">\n<title>JS kuzatish mashqi</title>\n<script>\n// Birinchi misoldagi JavaScript kodini shu yerga yozing.\n</script>"
+      },
+      {
+        "title": "4. Pauza qatori hali bajarilmagan bo‘lishi mumkin",
+        "text": "Breakpoint odatda belgilangan qator bajarilishidan oldin pauza qiladi. const javob = ... oldida javob initialized emas; uni Console da o‘qish ReferenceError berishi mumkin. Keyingi qadamdan so‘ng tekshiring. Bir qatorda ko‘p ifoda bo‘lsa to‘xtash nuqtalari batafsilroq bo‘ladi."
+      },
+      {
+        "title": "5. Scope va Call Stack ni birga o‘qing",
+        "text": "Scope faol frame ning mahalliy va tashqi bog‘lanishlarini ko‘rsatadi. Call Stack esa faol chaqirishlarni ko‘rsatadi. Stackdagi boshqa frame ni tanlasangiz o‘sha chaqirishdagi qiymatlarni ko‘rasiz; bu kodni qaytadan bajarmaydi. Watch ga n yoki natija kabi mavjud nomlarni qo‘shing. Watch/Console da yon ta’sirli fn() ni yozish funksiyani yana bajarib holatni o‘zgartirishi mumkin."
+      },
+      {
+        "title": "6. Noto‘g‘ri natijadan sababga boring",
+        "text": "Avval kutilgan natijani yozing. Keyin noto‘g‘ri qiymat birinchi paydo bo‘lgan joyni toping: kirish turi, callback return i, umumiy reference yoki async tartib. Quyidagi xatoda konsoldagi \"21\" hisoblash emas, string birlashtirish natijasi.",
+        "code": "function oshir(n) { return n + 1; }\nconst kirish = \"2\";\nconsole.log(oshir(kirish));",
+        "expectedOutput": [
+          "21"
+        ],
+        "exampleRuntime": "javascript"
+      },
+      {
+        "title": "7. Pause on exceptions va asinxron chegaralar",
+        "text": "Xato chiqayotgan joyni topish uchun Sources dagi exception da to‘xtash sozlamasini yoqing. Caught exceptions ham kerak bo‘lsa alohida yoqiladi. Async kodda har step keyingi fayl satriga olib bormasligi mumkin; taymer/Promise davomi keyin ishlaydi. DevTools ko‘rsatgan async chaqirish tarixi barcha frame lar hozir faol stackda degani emas."
+      },
+      {
+        "title": "8. Ko‘p uchraydigan xatolar",
+        "text": "Pauza qatoridagi assignment allaqachon bajarilgan deb o‘ylash; Console da funksiyani qayta chaqirib holatni o‘zgartirish; Watch dagi yon ta’sirni unutish; Step Into bilan Step Over ni bir xil deb bilish."
+      },
+      {
+        "title": "9. Kichik amaliy loyiha",
+        "text": "String narx va dona qabul qiladigan hisob funksiyasini tekshiring. Breakpoint bilan kirish, aylantirish va jami natijasini kuzating. Topilgan bitta xatoni tuzatib, oldingi va keyingi holatni yozing."
+      },
+      {
+        "title": "Chuqurlashtirish: Breakpointda input turini tekshirish",
+        "text": "Kod xato natija berganda eng avval kiruvchi qiymat va turini tekshiring. Quyidagi funksiyada total qatoriga breakpoint qo‘ying: price string, count number. Step Overdan keyin total ham string ekanini kuzating.",
+        "code": "function total(price,count) {\n const result=price+count;\n return result;\n}\nconsole.log(total('10',2));",
+        "expectedOutput": [
+          "102"
+        ],
+        "exampleRuntime": "javascript",
+        "table": {
+          "headers": [
+            "Qadam",
+            "Nima bajariladi?",
+            "Natija / holat"
+          ],
+          "rows": [
+            [
+              "Kirish",
+              "price=\"10\", count=2",
+              "string va number"
+            ],
+            [
+              "+",
+              "String birlashtirish",
+              "\"102\""
+            ],
+            [
+              "return",
+              "Xuddi shu string qaytadi",
+              "\"102\""
+            ]
+          ]
+        },
+        "note": "Maqsad sonlarni qo‘shish bo‘lsa Number(price)+count kerak. Maqsad narx*dona bo‘lsa amalning o‘zi ham * ga o‘zgaradi: xatoni talab bilan solishtiring.",
+        "readingPractice": {
+          "prompt": "Avval kodni bajarmasdan natijani va sababini yozing. Keyin bir qiymatni o‘zgartirib, yangi natijani izohlang.",
+          "code": "function total(price,count){return Number(price)*count;}\nconsole.log(total('10',2));",
+          "answer": "Kirish sonlashtirildi va narx dona soniga ko‘paytirildi.",
+          "expectedOutput": [
+            20
+          ],
+          "runtime": "javascript"
+        }
+      }
+    ],
+    "takeaway": "Taxmin → breakpoint → Scope/Call Stack → bitta qadam → yangi qiymat. Natijani ko‘rish bilan cheklanmang: birinchi noto‘g‘ri qiymat qayerda paydo bo‘lganini aniqlang.",
+    "exercise": "Natijani yozing. Har bir qiymat qayerdan kelganini va keyingi qadamni tushuntiring.",
+    "exerciseCode": "function oshir(n) { return n + 1; }\nconst kirish = \"2\";\nconst javob = oshir(kirish);\nconsole.log(typeof kirish);\nconsole.log(javob);",
+    "exerciseExpected": [
+      "string",
+      "21"
+    ],
+    "exerciseRuntime": "javascript",
+    "exerciseAnswer": "1. \"string\" — kirish qo‘shtirnoqda berilgan.\n2. \"21\" — oshir ichidagi + stringni birlashtirdi. Step Into bilan n qiymati va turini tekshirib buni ko‘rish mumkin.",
+    "resources": [
+      {
+        "title": "Rasmiy qo‘llanma va chuqurroq izoh",
+        "url": "https://developer.chrome.com/docs/devtools/javascript/reference"
+      }
+    ],
+    "learningGuide": {
+      "goal": "Breakpoint, Step Into/Over/Out, Scope va Call Stack bilan kodning ishlashini tekshirasiz.",
+      "prerequisites": [
+        "execution-context-stack",
+        "lexical-environment",
+        "functions-as-values"
+      ],
+      "terms": [
+        {
+          "term": "Breakpoint",
+          "meaning": "Kod shu nuqtaga kelganda vaqtincha to‘xtaydigan belgi."
+        },
+        {
+          "term": "Step Over",
+          "meaning": "Joriy amalni bajarib, uning ichiga kirmay keyingi qadamga o‘tish."
+        },
+        {
+          "term": "Step Into",
+          "meaning": "Chaqirilayotgan funksiya tanasiga kirib kuzatish."
+        },
+        {
+          "term": "Step Out",
+          "meaning": "Joriy funksiyani yakunlab, chaqirgan joyga qaytish."
+        },
+        {
+          "term": "Watch",
+          "meaning": "Tanlangan ifoda qiymatini to‘xtashlarda kuzatish."
+        }
+      ]
+    },
+    "learningPractice": {
+      "predictPrompt": "Kod ishlashidan oldin barcha console.log natijalarini tartib bilan yozing. Har bir funksiya uchun kiruvchi argument va qaytuvchi qiymatni belgilang.",
+      "debug": {
+        "task": "Kutilgan xulq: Sonli kirish \"2\" uchun natija 3 bo‘lsin.",
+        "brokenCode": "function oshir(n) { return n + 1; }\nconst kirish = \"2\";\nconsole.log(oshir(kirish));",
+        "fixedCode": "function oshir(n) { return n + 1; }\nconst kirish = \"2\";\nconsole.log(oshir(Number(kirish)));",
+        "expectedOutput": [
+          3
+        ],
+        "runtime": "javascript",
+        "explanation": "Kirish chegarasida Number ishlatildi. Amaliy dasturda bo‘sh yoki yaroqsiz kirishni ham alohida validatsiya qiling."
+      },
+      "write": {
+        "task": "String narx va dona qabul qiladigan hisob funksiyasini tekshiring. Breakpoint bilan kirish, aylantirish va jami natijasini kuzating. Topilgan bitta xatoni tuzatib, oldingi va keyingi holatni yozing.",
+        "criteria": [
+          "Breakpointda kirish qiymati va turini aytasiz.",
+          "Step Into bilan hisob tanasiga kirasiz va return ni kuzatasiz.",
+          "0 va yaroqsiz kirish uchun kutilgan xulqni yozib tekshirasiz."
+        ],
+        "hint": "const narx=\"20\", dona=\"2\" bilan boshlang. Sonli aylantirishdan keyin Number.isFinite bilan tekshiring; bo‘sh matnni oldin rad eting. Watch ga faqat yon ta’sirsiz qiymatlar qo‘ying."
       }
     }
   },
@@ -4007,6 +5935,53 @@ window.lessons = [
       {
         "title": "10. Kichik amaliy loyiha",
         "text": "Narx hisoblashni math.mjs ga, mahsulotlarni data.mjs ga, natijani ko‘rsatishni main.mjs ga ajrating. Named, default va as bilan import qilishni sinang."
+      },
+      {
+        "title": "Chuqurlashtirish: Ikki faylda live bindingni kuzatish",
+        "text": "Import qilingan nom oddiy snapshot emas: eksport qilingan bindingga bog‘langan. Eksportchi modul funksiyasi uni o‘zgartirsa importchi keyingi o‘qishda yangi qiymatni ko‘radi. Quyidagi fayllarni alohida yozing va node main.mjs orqali bajaring.",
+        "code": "// counter.mjs\nexport let n = 0;\nexport function inc() { n++; }\n// main.mjs\nimport { n, inc } from './counter.mjs';\nconsole.log(n);\ninc();\nconsole.log(n);",
+        "expectedOutput": [
+          0,
+          1
+        ],
+        "exampleRuntime": "module",
+        "table": {
+          "headers": [
+            "Qadam",
+            "Nima bajariladi?",
+            "Natija / holat"
+          ],
+          "rows": [
+            [
+              "counter.mjs",
+              "n initializatsiyasi",
+              "0"
+            ],
+            [
+              "main.mjs: inc()",
+              "Eksportchi n ni oshiradi",
+              "1"
+            ],
+            [
+              "main.mjs: n",
+              "Live binding yangi holatni beradi",
+              "1"
+            ]
+          ]
+        },
+        "note": "Import qilingan n ga importchi n=5 deb qayta qiymat bera olmaydi. Lokal snapshot uchun const copy=n yaratilsa u alohida son bo‘ladi.",
+        "readingPractice": {
+          "prompt": "Avval kodni bajarmasdan natijani va sababini yozing. Keyin bir qiymatni o‘zgartirib, yangi natijani izohlang.",
+          "code": "// counter.mjs avvalgidek\n// main.mjs\nimport {n,inc} from './counter.mjs';\nconst copy=n;\ninc();\nconsole.log(copy,n);",
+          "answer": "copy — o‘qilgan paytdagi son 0. Import n esa yangilangan 1.",
+          "expectedOutput": [
+            [
+              0,
+              1
+            ]
+          ],
+          "runtime": "module"
+        }
       }
     ],
     "takeaway": "Modul — o‘z chegarasi bo‘lgan fayl.\nStatic import faqat modulning yuqori darajasida yoziladi; u shart ichida ishlamaydi.",
@@ -4360,14 +6335,16 @@ window.lessons = [
         "code": "document.addEventListener(\"click\", () => console.log(\"document\"));\ndocument.querySelector(\"button\").addEventListener(\"click\", () => console.log(\"button\"));\n// bosilsa: button, keyin document (bubbling)"
       },
       {
-        "title": "6. stopPropagation",
-        "text": "stopPropagation shu hodisaning keyingi elementlarga tarqalishini to‘xtatadi. Listenerlarni ro‘yxatdan o‘chirmaydi va shu elementdagi barcha boshqa listenerlarni to‘xtatmaydi. stopImmediatePropagation boshqa qoida.",
-        "code": "btn.addEventListener(\"click\", (e) => {\n  e.stopPropagation(); // document listener ishlamaydi\n});"
+        "title": "6. stopPropagation vs stopImmediatePropagation",
+        "text": "stopPropagation shu hodisaning keyingi ota elementlarga tarqalishini to‘xtatadi, lekin shu elementning o‘zidagi keyingi listenerlarni to‘xtatmaydi. stopImmediatePropagation esa tarqalishni ham, shu elementdagi keyingi barcha listenerlarni ham darhol to‘xtatadi.",
+        "code": "btn.addEventListener(\"click\", (e) => {\n  e.stopImmediatePropagation(); // document ga ham, shu btn dagi 2-listenerga ham o'tmaydi\n});",
+        "exampleRuntime": "browser"
       },
       {
-        "title": "7. Event delegatsiya",
-        "text": "Ko‘p elementlarga alohida listener qo‘yish o‘rniga, ularning umumiy ota elementiga bitta listener qo‘yish mumkin. e.target orqali qaysi element bosilganini aniqlash mumkin. Yangi elementlar qo‘shilsa ham ishlaydi.",
-        "code": "document.querySelector(\"#list\").addEventListener(\"click\", (e) => {\n  const li = e.target.closest(\"li\");\n  if (li) console.log(li.dataset.id);\n});"
+        "title": "7. Event delegatsiya, closest va konteyner chegarasi",
+        "text": "Ko‘p elementlarga alohida listener qo‘yish o‘rniga umumiy ota elementga bitta listener qo‘yish mumkin. Tugma ichidagi span bosilsa e.target span bo‘ladi; shuning uchun e.target.closest(\"button\") bilan tugmani toping va list.contains(btn) orqali u aynan shu konteyner ichida ekanini tekshiring.",
+        "code": "const list = document.querySelector(\"#list\");\nlist.addEventListener(\"click\", (e) => {\n  const btn = e.target.closest(\"button[data-id]\");\n  if (!btn || !list.contains(btn)) return;\n  console.log(btn.dataset.id);\n});",
+        "exampleRuntime": "browser"
       },
       {
         "title": "8. Listenerni abort qilish va event yo‘li",
@@ -4451,7 +6428,8 @@ window.lessons = [
         ],
         "hint": "Ota listenerda event.target.closest(\"button[data-id]\") ni toping. Topilgan tugma ota elementga tegishliligini contains bilan tekshiring; dataset dan identifikator oling."
       }
-    }
+    },
+    "codeLabId": "lab-dom-delegation"
   },
   {
     "id": "dom-forms",
@@ -5291,12 +7269,88 @@ window.lessons = [
         "exampleRuntime": "async"
       },
       {
-        "title": "7. Ko‘p uchraydigan xatolar va tekshirish tartibi",
+        "title": "7. Executor sinxronligi, chain return, catch/finally va race/any",
+        "text": "new Promise((resolve) => { ... }) ichidagi executor funksiyasi darhol sinxron ishlaydi; .then/.catch/.finally handlerlari esa microtask sifatida keyinroq ishlaydi va har doim yangi Promise qaytaradi. then ichida return unutish keyingi .then ga undefined beradi. catch xatodan tiklab oddiy qiymat qaytarishi mumkin. finally oddiy qiymat qaytarsa natijani o‘zgartirmaydi, lekin throw qilsa zanjirni rad etadi. Promise.race birinchi yakunlanganini (hatto reject bo‘lsa ham) oladi va qolgan ishlarni avtomatik bekor qilmaydi; Promise.any esa birinchi muvaffaqiyatli natijani oladi.",
+        "code": "(async () => {\n  new Promise(res => { console.log(\"executor\"); res(5); })\n    .then(x => { console.log(x); })\n    .then(y => console.log(y))\n    .finally(() => \"e'tiborsiz\");\n  const tiklandi = await Promise.reject(new Error(\"xato\")).catch(() => \"tiklandi\");\n  console.log(tiklandi);\n  const birinchi = await Promise.any([Promise.reject(\"e\"), Promise.resolve(\"ok\")]);\n  console.log(birinchi);\n})();",
+        "expectedOutput": [
+          "executor",
+          5,
+          {
+            "$undefined": true
+          },
+          "tiklandi",
+          "ok"
+        ],
+        "exampleRuntime": "async"
+      },
+      {
+        "title": "8. await threadni to‘xtatmaydi; forEach(async) vs map(async) + Promise.all vs for...of",
+        "text": "await faqat shu async funksiyaning davomini pauza qiladi, butun JavaScript threadni muzlatmaydi. forEach(async x => ...) natijani kutmaydi. Parallel kutish uchun map(async ...) + Promise.all ishlating; qat’iy ketma-ketlik uchun esa for...of ichida await yozing.",
+        "code": "(async () => {\n  const ketmaKet = [];\n  for (const x of [1, 2]) ketmaKet.push(await Promise.resolve(x * 10));\n  const parallel = await Promise.all([1, 2].map(async x => x * 10));\n  console.log(ketmaKet, parallel);\n})();",
+        "expectedOutput": [
+          [
+            [
+              10,
+              20
+            ],
+            [
+              10,
+              20
+            ]
+          ]
+        ],
+        "exampleRuntime": "async"
+      },
+      {
+        "title": "9. Ko‘p uchraydigan xatolar va tekshirish tartibi",
         "text": "resolve boshqa Promise bilan chaqirilsa, uning yakunini qabul qiladi: resolved degani har doim hozir fulfilled emas. new Promise executor sinxron ishlaydi; then microtask. then ichida keyingi Promise ni return qilmaslik zanjirni uzadi. await faqat async ichida yoki ES modulning yuqori darajasida mumkin. forEach async callbacklarni kutmaydi."
       },
       {
-        "title": "8. Kichik amaliy loyiha",
+        "title": "10. Kichik amaliy loyiha",
         "text": "Ikki mustaqil ishni Promise.all bilan parallel boshlang, keyin ularga bog‘liq hisobni bajaring. Bittasi rad etilganda foydalanuvchiga xabar, finally da loading=false holatini bering."
+      },
+      {
+        "title": "Chuqurlashtirish: Zanjirda qiymat va xato qanday yuradi?",
+        "text": "Har then yangi Promise beradi. Handler qiymat qaytarsa keyingi qadam uni oladi; throw qilsa oqim catch tomon o‘tadi. Catch oddiy qiymat qaytarsa zanjir yana muvaffaqiyatli davom etadi. Finally oddiy return bilan oldingi natijani almashtirmaydi.",
+        "code": "Promise.resolve(2)\n  .then(n => n * 3)\n  .then(n => { throw new Error(String(n)); })\n  .catch(e => Number(e.message) + 1)\n  .finally(() => 99)\n  .then(n => console.log(n));",
+        "expectedOutput": [
+          7
+        ],
+        "exampleRuntime": "async",
+        "table": {
+          "headers": [
+            "Qadam",
+            "Nima bajariladi?",
+            "Natija / holat"
+          ],
+          "rows": [
+            [
+              "then",
+              "2*3",
+              "6"
+            ],
+            [
+              "throw → catch",
+              "Error xabari 6, Number+1",
+              "7"
+            ],
+            [
+              "finally → then",
+              "99 oldingi qiymatni almashtirmaydi",
+              "7"
+            ]
+          ]
+        },
+        "note": "Finally ichida throw qilinsa yoki rejected Promise qaytarilsa zanjir rad etiladi. Return unutilgan then esa undefined uzatadi.",
+        "readingPractice": {
+          "prompt": "Avval kodni bajarmasdan natijani va sababini yozing. Keyin bir qiymatni o‘zgartirib, yangi natijani izohlang.",
+          "code": "Promise.resolve(5)\n .then(n => { n + 1; })\n .then(n => console.log(n === undefined));",
+          "answer": "Birinchi handler 6 ni hisoblaydi, lekin qaytarmaydi; keyingi handler undefined oladi.",
+          "expectedOutput": [
+            true
+          ],
+          "runtime": "async"
+        }
       }
     ],
     "takeaway": "Promise — kelajakdagi natijaning va’dasini ifodalovchi obyekt.\nresolve boshqa Promise bilan chaqirilsa, uning yakunini qabul qiladi: resolved degani har doim hozir fulfilled emas.",
@@ -5367,136 +7421,8 @@ window.lessons = [
         ],
         "hint": "Har bir ish uchun Promise ni yarating, keyin await Promise.all. try/catch/finally bilan loading holatini yakunlang. Bajarilish va natija tartibi bir xil tushuncha emasligini tekshiring."
       }
-    }
-  },
-  {
-    "id": "fetch-api",
-    "title": "Fetch API: noldan",
-    "question": "fetch qanday ishlaydi? Response, json(), async/await va xatoliklar.",
-    "explanation": "fetch — HTTP so‘rov yuborish API si. Natija ikki bosqichda olinadi: avval Response, keyin uning tanasi. response.json() ham Promise qaytaradi. HTTP 404/500 kelishi tarmoq xatosi bilan bir xil emas: ok/status ni o‘zingiz tekshirasiz.\n\nAsinxron misollarni alohida ishga tushiring va callback natijalarini kuting. Har misolda avval natijani taxmin qiling, keyin kodni bajaring va sababini tushuntiring.",
-    "sections": [
-      {
-        "title": "1. Birinchi misolni satrma-satr o‘qiymiz",
-        "text": "Bu boshlang‘ich misol internetga so‘rov yubormaydi, Response obyektini o‘zimiz yaratdik. Haqiqiy fetch ham shunday obyekt beradi. json matnni parse qilib ma’lumot qaytaradi.",
-        "code": "(async () => {\n  // Tarmoqqa chiqmasdan Response bilan mashq:\n  const r = new Response(JSON.stringify({ ism: \"Ali\" }), {\n    status: 200, headers: { \"Content-Type\": \"application/json\" }\n  });\n  console.log(r.ok);\n  const user = await r.json();\n  console.log(user.ism);\n})();",
-        "expectedOutput": [
-          true,
-          "Ali"
-        ],
-        "exampleRuntime": "async",
-        "note": "Konsolga chiqadigan qiymatlar tartibi: [true, \"Ali\"]. Har bir console.log bitta natija beradi."
-      },
-      {
-        "title": "2. Oddiy fetch",
-        "text": "fetch(url) Promise qaytaradi. Birinchi .then Response obyektini beradi. response.json() ham Promise qaytaradi, shuning uchun ikkinchi .then kerak.",
-        "code": "fetch(\"https://api.example.com/user\")\n  .then(response => response.json())\n  .then(data => console.log(data))\n  .catch(e => console.error(\"Xato:\", e));"
-      },
-      {
-        "title": "3. async/await bilan",
-        "text": "async funksiya ichida await bilan kutish o‘qish osonroq. try/catch xatolarni tutadi.",
-        "code": "async function olish() {\n  try {\n    const response = await fetch(\"/api/user\");\n    const data = await response.json();\n    console.log(data);\n  } catch (e) {\n    console.error(\"Xato:\", e);\n  }\n}\nolish();"
-      },
-      {
-        "title": "4. Status tekshirish",
-        "text": "fetch 404 yoki 500 qaytarsa ham rad etilmaydi. response.ok — status 200-299 bo‘lsa true. Shuning uchun har doim tekshirish kerak.",
-        "code": "const response = await fetch(\"/api/user\");\nconsole.log(response.status); // 404 bo'lishi mumkin\nconsole.log(response.ok); // false\nif (!response.ok) {\n  throw new Error(\"HTTP xato: \" + response.status);\n}"
-      },
-      {
-        "title": "5. POST va sozlamalar",
-        "text": "Ikkinchi argument bilan method, headers va body berish mumkin. JSON yuborish uchun Content-Type header va JSON.stringify kerak.",
-        "code": "const response = await fetch(\"/api/user\", {\n  method: \"POST\",\n  headers: { \"Content-Type\": \"application/json\" },\n  body: JSON.stringify({ ism: \"Ali\" })\n});\nconst natija = await response.json();"
-      },
-      {
-        "title": "6. response.json() bir marta ishlaydi",
-        "text": "Response tanasi faqat bir marta o‘qiladi. Ikkinchi marta response.json() chaqirsang xato beradi. Shuning uchun natijani o‘zgaruvchiga saqlash kerak.",
-        "code": "const response = await fetch(\"/api/user\");\nconst data = await response.json();\nconsole.log(data);\n// await response.json(); // xato: tanasi allaqachon o'qilgan"
-      },
-      {
-        "title": "7. CORS tushunchasi",
-        "text": "Brauzer boshqa domenga fetch qilganda CORS qoidasi ishlaydi. Server mos Access-Control-Allow-Origin header bermasa, javob o‘qilmaydi. Bu fetch xatosi emas, brauzer xavfsizligi.",
-        "code": "// Boshqa domenga so'rov:\n// fetch(\"https://boshqa-sayt.com/api\") — CORS xatosi bo'lishi mumkin\n// Yechim: server ruxsat berishi kerak"
-      },
-      {
-        "title": "8. To‘liq so‘rovda status va bekor qilish",
-        "text": "Bu funksiya uchun URL ni o‘zingizdagi ishlaydigan API bilan bering. AbortSignal so‘rov yoki javob tanasini o‘qishni bekor qilishi mumkin; serverda bajarilib bo‘lgan ishni orqaga qaytarmaydi.",
-        "code": "async function olish(url, signal) {\n  const r = await fetch(url, { signal });\n  if (!r.ok) throw new Error(`HTTP ${r.status}`);\n  if (r.status === 204) return null;\n  return r.json();\n}\n// const c = new AbortController();\n// olish(\"/api/user\", c.signal).then(console.log).catch(console.error);\n// c.abort();"
-      },
-      {
-        "title": "9. Ko‘p uchraydigan xatolar va tekshirish tartibi",
-        "text": "404 va 500 odatda fetch ni reject qilmaydi. JSON bo‘lmagan yoki bo‘sh 204 javobda .json() xato berishi mumkin. Tana bir marta o‘qiladi; kerak bo‘lsa o‘qishdan oldin clone qiling. mode:\"no-cors\" server ruxsatini ochib bermaydi: javob opaque bo‘lib, tanasini o‘qiy olmaysiz. Maxfiy xizmat kalitini umumiy brauzer kodiga tikmang."
-      },
-      {
-        "title": "10. Kichik amaliy loyiha",
-        "text": "O‘zingiz nazorat qiladigan JSON endpointdan ro‘yxat oling. Loading, muvaffaqiyat, bo‘sh ro‘yxat, HTTP xato, JSON xato va bekor qilish holatlarini ko‘rsating."
-      }
-    ],
-    "takeaway": "fetch — HTTP so‘rov yuborish API si.\n404 va 500 odatda fetch ni reject qilmaydi.",
-    "exercise": "Quyidagi kodni o‘qing. Har bir natijani va uning sababini yozing. Keyin javobni ochib tekshiring.\n\nMustaqil mashq: O‘zingiz nazorat qiladigan JSON endpointdan ro‘yxat oling. Loading, muvaffaqiyat, bo‘sh ro‘yxat, HTTP xato, JSON xato va bekor qilish holatlarini ko‘rsating.\n\nQo‘shimcha savollar:\n1) fetch 404 qaytarsa rad etiladimi?\n2) Nega ikki .then kerak?\n3) response.json() ni ikki marta chaqirsang nima?\n4) CORS nima?",
-    "fullTextDefault": true,
-    "courseExpanded": 1,
-    "exerciseCode": "(async () => {\n  const r = new Response(\"{\\\"xabar\\\":\\\"Topilmadi\\\"}\", { status: 404 });\n  console.log(r.ok);\n  console.log(r.status);\n  const data = await r.json();\n  console.log(data.xabar);\n  console.log(r.bodyUsed);\n})();",
-    "exerciseExpected": [
-      false,
-      404,
-      "Topilmadi",
-      true
-    ],
-    "exerciseRuntime": "async",
-    "exerciseAnswer": "1. false — 404 ok emas\n2. 404 — HTTP statusi\n3. \"Topilmadi\" — xato javobi tanasini ham o‘qish mumkin\n4. true — tana o‘qib bo‘lingan\n\nLoyihani yechish yo‘li: try ichida fetch, ok tekshiruvi, 204 holati va json ni ajrating. catch da AbortError ni oddiy server xatosidan farqlang. Haqiqiy endpoint bo‘lmasa Response bilan mashq qiling.",
-    "resources": [
-      {
-        "title": "Rasmiy qo‘llanma va qo‘shimcha misollar",
-        "url": "https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API/Using_Fetch"
-      }
-    ],
-    "learningGuide": {
-      "goal": "Response ni va uning tanasini alohida kutib, HTTP xatoni tarmoq xatosidan ajratasiz.",
-      "prerequisites": [
-        "promises-async",
-        "json-basics",
-        "web-apis"
-      ],
-      "terms": [
-        {
-          "term": "HTTP status",
-          "meaning": "Server javobining natija kodi: 200, 404 kabi."
-        },
-        {
-          "term": "Response",
-          "meaning": "Status, header va javob tanasiga kirishni beradigan obyekt."
-        },
-        {
-          "term": "Body",
-          "meaning": "So‘rov yoki javobning ma’lumot qismi."
-        },
-        {
-          "term": "CORS",
-          "meaning": "Brauzer boshqa origin javobini o‘qishiga server ruxsat berishini boshqaradigan qoida."
-        }
-      ]
     },
-    "learningPractice": {
-      "predictPrompt": "Har bir console.log natijasini avval yozing. Qiymat turini va nima uchun shu natija chiqqanini tushuntiring.",
-      "debug": {
-        "task": "404 javob uchun muvaffaqiyat emas, HTTP 404 chiqishi kerak.",
-        "brokenCode": "const r = new Response(\"Topilmadi\", { status: 404 });\nconsole.log(r ? \"ok\" : \"xato\");",
-        "fixedCode": "const r = new Response(\"Topilmadi\", { status: 404 });\nconsole.log(r.ok ? \"ok\" : `HTTP ${r.status}`);",
-        "expectedOutput": [
-          "HTTP 404"
-        ],
-        "explanation": "Response obyekti mavjudligi HTTP muvaffaqiyat belgisi emas. ok status 200–299 oralig‘ini bildiradi. Bu misol tarmoqqa chiqmaydi.",
-        "runtime": "async"
-      },
-      "write": {
-        "task": "O‘zingiz nazorat qiladigan JSON endpointdan ro‘yxat oling. Loading, muvaffaqiyat, bo‘sh ro‘yxat, HTTP xato, JSON xato va bekor qilish holatlarini ko‘rsating.",
-        "criteria": [
-          "Loading, bo‘sh natija va muvaffaqiyat holatlari farqlanadi.",
-          "404/500 uchun ok tekshiriladi.",
-          "Bekor qilingan so‘rov oddiy HTTP xatosi deb ko‘rsatilmaydi."
-        ],
-        "hint": "try ichida fetch, ok tekshiruvi, 204 holati va json ni ajrating. catch da AbortError ni oddiy server xatosidan farqlang. Haqiqiy endpoint bo‘lmasa Response bilan mashq qiling."
-      }
-    }
+    "codeLabId": "lab-promise-chain"
   },
   {
     "id": "event-loop",
@@ -5528,17 +7454,123 @@ window.lessons = [
         "code": "Promise.resolve().then(() => {\n  console.log(\"birinchi\");\n  Promise.resolve().then(() => console.log(\"ikkinchi\"));\n});\nsetTimeout(() => console.log(\"uchinchi\"), 0);\n// birinchi, ikkinchi, uchinchi"
       },
       {
-        "title": "4. setTimeout(0) 0 ms degani emas",
-        "text": "0 — minimal kutish vaqti, lekin callback darhol bajarilmaydi: u makrovazifa navbatiga qo'yiladi va stack bo'shaganda, mikrovazifalardan keyin olinadi.",
+        "title": "4. setTimeout(0) kafolatlangan aniq vaqt emas",
+        "text": "setTimeout(fn, delay) dagi delay minimal kutish vaqti xolos, aniq bajarilish vaqti kafolati emas. Callback Task (macrotask) navbatiga tushadi va Call Stack hamda Microtask navbati bo‘shagandan keyingina olinadi. Turli taymerlarning muhitga bog‘liq poygasi uchun bitta deterministik natija taxmin qilmang.",
         "code": "setTimeout(() => console.log(1), 0);\nconsole.log(2);\n// 2, keyin 1"
       },
       {
-        "title": "5. Ko‘p uchraydigan xatolar va tekshirish tartibi",
-        "text": "Promise constructorining ichki executor qismi sinxron; then callbacki keyin. Microtask ichida yangi microtask qo‘shilsa, navbat davom etadi va juda ko‘payib renderni ushlab qolishi mumkin. Render har bir logdan keyin bo‘lmaydi. Task va animatsiya/Node fazalari uchun bitta sodda qoida barcha muhitlarni to‘liq tasvirlamaydi."
+        "title": "5. Brauzer Event Loop jadvali: Qadam | Stack | Microtasks | Tasks | Console",
+        "text": "Brauzer event loop modelini (Node.js ichki fazalari bilan aralashtirmasdan) quyidagi jadval bo‘yicha o‘qing: har qadamda Stack, Microtasks, Tasks navbatlari va Console chiqishini yozib boring.",
+        "table": {
+          "headers": [
+            "Qadam",
+            "Stack",
+            "Microtasks",
+            "Tasks",
+            "Console"
+          ],
+          "rows": [
+            [
+              "1. console.log('A')",
+              "log('A')",
+              "[]",
+              "[]",
+              "A"
+            ],
+            [
+              "2. setTimeout(fnB, 0)",
+              "setTimeout",
+              "[]",
+              "[fnB]",
+              "A"
+            ],
+            [
+              "3. Promise.resolve().then(fnC)",
+              "then",
+              "[fnC]",
+              "[fnB]",
+              "A"
+            ],
+            [
+              "4. console.log('D')",
+              "log('D') → bo‘sh",
+              "[fnC]",
+              "[fnB]",
+              "A, D"
+            ],
+            [
+              "5. Microtask checkpoint",
+              "fnC()",
+              "[]",
+              "[fnB]",
+              "A, D, C"
+            ],
+            [
+              "6. Keyingi Task",
+              "fnB()",
+              "[]",
+              "[]",
+              "A, D, C, B"
+            ]
+          ]
+        }
       },
       {
-        "title": "6. Kichik amaliy loyiha",
-        "text": "console, Promise.then, queueMicrotask va setTimeout aralashgan 4–6 satr yozing. Natijani stack, microtask va task ustunlariga ajratib bashorat qiling."
+        "title": "6. Ko‘p uchraydigan xatolar va tekshirish tartibi",
+        "text": "Promise constructorining ichki executor qismi sinxron; then callbacki keyin. Microtask ichida yangi microtask qo‘shilsa, navbat davom etadi va juda ko‘payib renderni ushlab qolishi mumkin. Render har bir logdan keyin bo‘lmaydi. Brauzer HTML event loop modeli bilan Node.js ning libuv/process.nextTick tafsilotlarini aralashtirmang."
+      },
+      {
+        "title": "7. Kichik amaliy loyiha",
+        "text": "console, Promise.then, queueMicrotask va setTimeout aralashgan 4–6 satr yozing. Natijani Qadam | Stack | Microtasks | Tasks | Console ustunlariga ajratib bashorat qiling."
+      },
+      {
+        "title": "Chuqurlashtirish: await davomlari navbatga qachon tushadi?",
+        "text": "Async funksiya birinchi awaitgacha darhol bajariladi. Awaitdan keyingi davom microtask orqali bajariladi. Davom ichidagi keyingi await ham yangi davomni navbatga qo‘yadi. Hozir navbatda turgan microtask undan oldin bajarilishi mumkin.",
+        "code": "async function run() {\n console.log('A');\n await 0;\n console.log('B');\n await 0;\n console.log('C');\n}\nrun();\nqueueMicrotask(() => console.log('M'));\nconsole.log('S');",
+        "expectedOutput": [
+          "A",
+          "S",
+          "B",
+          "M",
+          "C"
+        ],
+        "exampleRuntime": "async",
+        "table": {
+          "headers": [
+            "Qadam",
+            "Nima bajariladi?",
+            "Natija / holat"
+          ],
+          "rows": [
+            [
+              "Sinxron kod",
+              "A chiqadi; B davomi navbatda, M qo‘shiladi",
+              "A, S"
+            ],
+            [
+              "B davomi",
+              "B chiqib C davomni navbat oxiriga qo‘yadi",
+              "B"
+            ],
+            [
+              "Navbat",
+              "Oldin M, keyin C",
+              "M, C"
+            ]
+          ]
+        },
+        "note": "await 0 ham davomni keyinga suradi. Awaitni olib tashlash console tartibini o‘zgartiradi; timer esa bu misolda umuman yo‘q.",
+        "readingPractice": {
+          "prompt": "Avval kodni bajarmasdan natijani va sababini yozing. Keyin bir qiymatni o‘zgartirib, yangi natijani izohlang.",
+          "code": "async function f() { console.log(1); await 0; console.log(2); }\nf(); console.log(3);",
+          "answer": "1 awaitgacha, 3 tashqi sinxron kodda, 2 esa davom microtaskida chiqadi.",
+          "expectedOutput": [
+            1,
+            3,
+            2
+          ],
+          "runtime": "async"
+        }
       }
     ],
     "takeaway": "Event loop — bajarilishga tayyor ishlarni navbat bilan tanlash mexanizmi.\nPromise constructorining ichki executor qismi sinxron; then callbacki keyin.",
@@ -5607,6 +7639,145 @@ window.lessons = [
         "hint": "Avval barcha sinxron satrlarni yozing. Ular ishlayotganda navbatga nima qo‘shilganini belgilang. So‘ng microtask larni qo‘shilish tartibida bo‘shating, keyin taymer taskini oling."
       }
     }
+  },
+  {
+    "id": "fetch-api",
+    "title": "Fetch API: noldan",
+    "question": "fetch qanday ishlaydi? Response, json(), async/await va xatoliklar.",
+    "explanation": "fetch — HTTP so‘rov yuborish API si. Natija ikki bosqichda olinadi: avval Response, keyin uning tanasi. response.json() ham Promise qaytaradi. HTTP 404/500 kelishi tarmoq xatosi bilan bir xil emas: ok/status ni o‘zingiz tekshirasiz.\n\nAsinxron misollarni alohida ishga tushiring va callback natijalarini kuting. Har misolda avval natijani taxmin qiling, keyin kodni bajaring va sababini tushuntiring.",
+    "sections": [
+      {
+        "title": "1. Birinchi misolni satrma-satr o‘qiymiz",
+        "text": "Bu boshlang‘ich misol internetga so‘rov yubormaydi, Response obyektini o‘zimiz yaratdik. Haqiqiy fetch ham shunday obyekt beradi. json matnni parse qilib ma’lumot qaytaradi.",
+        "code": "(async () => {\n  // Tarmoqqa chiqmasdan Response bilan mashq:\n  const r = new Response(JSON.stringify({ ism: \"Ali\" }), {\n    status: 200, headers: { \"Content-Type\": \"application/json\" }\n  });\n  console.log(r.ok);\n  const user = await r.json();\n  console.log(user.ism);\n})();",
+        "expectedOutput": [
+          true,
+          "Ali"
+        ],
+        "exampleRuntime": "async",
+        "note": "Konsolga chiqadigan qiymatlar tartibi: [true, \"Ali\"]. Har bir console.log bitta natija beradi."
+      },
+      {
+        "title": "2. Oddiy fetch (namunaviy URL)",
+        "text": "fetch(url) Promise qaytaradi. Birinchi .then Response obyektini beradi. response.json() ham Promise qaytaradi, shuning uchun ikkinchi .then kerak. Eslatma: quyidagi URL faqat sintaksis namunasi (tayyor ishlaydigan backend emas); amalda o‘zingizning local server yoki Response mock bilan sinang.",
+        "code": "fetch(\"/api/user\")\n  .then(response => response.json())\n  .then(data => console.log(data))\n  .catch(e => console.error(\"Xato:\", e));"
+      },
+      {
+        "title": "3. async/await bilan",
+        "text": "async funksiya ichida await bilan kutish o‘qish osonroq. try/catch xatolarni tutadi.",
+        "code": "async function olish() {\n  try {\n    const response = await fetch(\"/api/user\");\n    const data = await response.json();\n    console.log(data);\n  } catch (e) {\n    console.error(\"Xato:\", e);\n  }\n}\nolish();"
+      },
+      {
+        "title": "4. Status tekshirish",
+        "text": "fetch 404 yoki 500 qaytarsa ham rad etilmaydi. response.ok — status 200-299 bo‘lsa true. Shuning uchun har doim tekshirish kerak.",
+        "code": "const response = await fetch(\"/api/user\");\nconsole.log(response.status); // 404 bo'lishi mumkin\nconsole.log(response.ok); // false\nif (!response.ok) {\n  throw new Error(\"HTTP xato: \" + response.status);\n}"
+      },
+      {
+        "title": "5. POST va sozlamalar",
+        "text": "Ikkinchi argument bilan method, headers va body berish mumkin. JSON yuborish uchun Content-Type header va JSON.stringify kerak.",
+        "code": "const response = await fetch(\"/api/user\", {\n  method: \"POST\",\n  headers: { \"Content-Type\": \"application/json\" },\n  body: JSON.stringify({ ism: \"Ali\" })\n});\nconst natija = await response.json();"
+      },
+      {
+        "title": "6. response.json() bir marta ishlaydi",
+        "text": "Response tanasi faqat bir marta o‘qiladi. Ikkinchi marta response.json() chaqirsang xato beradi. Shuning uchun natijani o‘zgaruvchiga saqlash kerak.",
+        "code": "const response = await fetch(\"/api/user\");\nconst data = await response.json();\nconsole.log(data);\n// await response.json(); // xato: tanasi allaqachon o'qilgan"
+      },
+      {
+        "title": "7. CORS tushunchasi",
+        "text": "Brauzer boshqa domenga fetch qilganda CORS qoidasi ishlaydi. Server mos Access-Control-Allow-Origin header bermasa, javob o‘qilmaydi. Bu fetch xatosi emas, brauzer xavfsizligi.",
+        "code": "// Boshqa domenga so'rov:\n// fetch(\"https://boshqa-sayt.com/api\") — CORS xatosi bo'lishi mumkin\n// Yechim: server ruxsat berishi kerak"
+      },
+      {
+        "title": "8. To‘liq so‘rovda status va bekor qilish",
+        "text": "Bu funksiya uchun URL ni o‘zingizdagi ishlaydigan API bilan bering. AbortSignal so‘rov yoki javob tanasini o‘qishni bekor qilishi mumkin; serverda bajarilib bo‘lgan ishni orqaga qaytarmaydi.",
+        "code": "async function olish(url, signal) {\n  const r = await fetch(url, { signal });\n  if (!r.ok) throw new Error(`HTTP ${r.status}`);\n  if (r.status === 204) return null;\n  return r.json();\n}\n// const c = new AbortController();\n// olish(\"/api/user\", c.signal).then(console.log).catch(console.error);\n// c.abort();"
+      },
+      {
+        "title": "9. Tez qidiruvda eskirgan javob muammosi (Request ID va AbortController)",
+        "text": "Foydalanuvchi tez yozganda 1-so‘rov kechikib, 2-so‘rovdan keyin qaytishi mumkin — natijada eski javob yangi natijani bosib ketadi. Buni boshqarish uchun avvalgi so‘rovni AbortController bilan bekor qiling yoki har so‘rovga ketma-ket requestId berib, faqat oxirgi ID ga teng javobni UI ga yozing.",
+        "code": "(async () => {\n  let oxirgiId = 0;\n  let korsatilgan = \"\";\n  async function qidir(sorov, kechikish) {\n    const id = ++oxirgiId;\n    await new Promise(r => setTimeout(r, kechikish));\n    if (id !== oxirgiId) return; // eskirgan javob e'tiborsiz\n    korsatilgan = sorov;\n  }\n  await Promise.all([qidir(\"eski\", 30), qidir(\"yangi\", 5)]);\n  console.log(korsatilgan);\n})();",
+        "expectedOutput": [
+          "yangi"
+        ],
+        "exampleRuntime": "async"
+      },
+      {
+        "title": "10. Ko‘p uchraydigan xatolar va tekshirish tartibi",
+        "text": "404 va 500 odatda fetch ni reject qilmaydi. JSON bo‘lmagan yoki bo‘sh 204 javobda .json() xato berishi mumkin (try/catch bilan tuting). Tana bir marta o‘qiladi; kerak bo‘lsa o‘qishdan oldin clone qiling. mode:\"no-cors\" CORS muammosiga umumiy yechim emas: javob opaque bo‘lib, tanasini o‘qiy olmaysiz. Maxfiy xizmat kalitini umumiy brauzer kodiga tikmang."
+      },
+      {
+        "title": "11. Kichik amaliy loyiha",
+        "text": "O‘zingiz nazorat qiladigan local JSON endpoint yoki Response mock dan ro‘yxat oling. Loading, muvaffaqiyat, bo‘sh ro‘yxat, HTTP xato, JSON xato va bekor qilish holatlarini ko‘rsating."
+      }
+    ],
+    "takeaway": "fetch — HTTP so‘rov yuborish API si.\n404 va 500 odatda fetch ni reject qilmaydi.",
+    "exercise": "Quyidagi kodni o‘qing. Har bir natijani va uning sababini yozing. Keyin javobni ochib tekshiring.\n\nMustaqil mashq: O‘zingiz nazorat qiladigan JSON endpointdan ro‘yxat oling. Loading, muvaffaqiyat, bo‘sh ro‘yxat, HTTP xato, JSON xato va bekor qilish holatlarini ko‘rsating.\n\nQo‘shimcha savollar:\n1) fetch 404 qaytarsa rad etiladimi?\n2) Nega ikki .then kerak?\n3) response.json() ni ikki marta chaqirsang nima?\n4) CORS nima?",
+    "fullTextDefault": true,
+    "courseExpanded": 1,
+    "exerciseCode": "(async () => {\n  const r = new Response(\"{\\\"xabar\\\":\\\"Topilmadi\\\"}\", { status: 404 });\n  console.log(r.ok);\n  console.log(r.status);\n  const data = await r.json();\n  console.log(data.xabar);\n  console.log(r.bodyUsed);\n})();",
+    "exerciseExpected": [
+      false,
+      404,
+      "Topilmadi",
+      true
+    ],
+    "exerciseRuntime": "async",
+    "exerciseAnswer": "1. false — 404 ok emas\n2. 404 — HTTP statusi\n3. \"Topilmadi\" — xato javobi tanasini ham o‘qish mumkin\n4. true — tana o‘qib bo‘lingan\n\nLoyihani yechish yo‘li: try ichida fetch, ok tekshiruvi, 204 holati va json ni ajrating. catch da AbortError ni oddiy server xatosidan farqlang. Haqiqiy endpoint bo‘lmasa Response bilan mashq qiling.",
+    "resources": [
+      {
+        "title": "Rasmiy qo‘llanma va qo‘shimcha misollar",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API/Using_Fetch"
+      }
+    ],
+    "learningGuide": {
+      "goal": "Response ni va uning tanasini alohida kutib, HTTP xatoni tarmoq xatosidan ajratasiz.",
+      "prerequisites": [
+        "promises-async",
+        "json-basics",
+        "web-apis"
+      ],
+      "terms": [
+        {
+          "term": "HTTP status",
+          "meaning": "Server javobining natija kodi: 200, 404 kabi."
+        },
+        {
+          "term": "Response",
+          "meaning": "Status, header va javob tanasiga kirishni beradigan obyekt."
+        },
+        {
+          "term": "Body",
+          "meaning": "So‘rov yoki javobning ma’lumot qismi."
+        },
+        {
+          "term": "CORS",
+          "meaning": "Brauzer boshqa origin javobini o‘qishiga server ruxsat berishini boshqaradigan qoida."
+        }
+      ]
+    },
+    "learningPractice": {
+      "predictPrompt": "Har bir console.log natijasini avval yozing. Qiymat turini va nima uchun shu natija chiqqanini tushuntiring.",
+      "debug": {
+        "task": "404 javob uchun muvaffaqiyat emas, HTTP 404 chiqishi kerak.",
+        "brokenCode": "const r = new Response(\"Topilmadi\", { status: 404 });\nconsole.log(r ? \"ok\" : \"xato\");",
+        "fixedCode": "const r = new Response(\"Topilmadi\", { status: 404 });\nconsole.log(r.ok ? \"ok\" : `HTTP ${r.status}`);",
+        "expectedOutput": [
+          "HTTP 404"
+        ],
+        "explanation": "Response obyekti mavjudligi HTTP muvaffaqiyat belgisi emas. ok status 200–299 oralig‘ini bildiradi. Bu misol tarmoqqa chiqmaydi.",
+        "runtime": "async"
+      },
+      "write": {
+        "task": "O‘zingiz nazorat qiladigan JSON endpointdan ro‘yxat oling. Loading, muvaffaqiyat, bo‘sh ro‘yxat, HTTP xato, JSON xato va bekor qilish holatlarini ko‘rsating.",
+        "criteria": [
+          "Loading, bo‘sh natija va muvaffaqiyat holatlari farqlanadi.",
+          "404/500 uchun ok tekshiriladi.",
+          "Bekor qilingan so‘rov oddiy HTTP xatosi deb ko‘rsatilmaydi."
+        ],
+        "hint": "try ichida fetch, ok tekshiruvi, 204 holati va json ni ajrating. catch da AbortError ni oddiy server xatosidan farqlang. Haqiqiy endpoint bo‘lmasa Response bilan mashq qiling."
+      }
+    },
+    "codeLabId": "lab-fetch-stale-response"
   },
   {
     "id": "promise-combinators",
@@ -6067,6 +8238,52 @@ window.lessons = [
       {
         "title": "10. Kichik amaliy loyiha",
         "text": "Bir salom metodini ikki User obyektiga prototype orqali ulashing. Metod reference i bir xil, ism qiymatlari esa mustaqil ekanini test qiling."
+      },
+      {
+        "title": "Chuqurlashtirish: Property qidirish va shadowing",
+        "text": "Obyektda property topilmasa uning prototype zanjiri tekshiriladi. O‘z propertysini yozish prototype qiymatini o‘zgartirmaydi: uni shu obyekt uchun soyada qoldiradi. O‘z propertysi o‘chirilsa merosdagi qiymat yana ko‘rinadi.",
+        "code": "const parent={n:1};\nconst child=Object.create(parent);\nconsole.log(child.n);\nchild.n=2;\nconsole.log(parent.n);\ndelete child.n;\nconsole.log(child.n);",
+        "expectedOutput": [
+          1,
+          1,
+          1
+        ],
+        "exampleRuntime": "javascript",
+        "table": {
+          "headers": [
+            "Qadam",
+            "Nima bajariladi?",
+            "Natija / holat"
+          ],
+          "rows": [
+            [
+              "child.n",
+              "Own yo‘q → parent",
+              "1"
+            ],
+            [
+              "child.n=2",
+              "Child own property yaratadi",
+              "parent=1"
+            ],
+            [
+              "delete child.n",
+              "Own yo‘qoldi → parent",
+              "1"
+            ]
+          ]
+        },
+        "note": "child ichidagi metod this bilan property o‘qisa, qidirish childdan boshlanadi.",
+        "readingPractice": {
+          "prompt": "Avval kodni bajarmasdan natijani va sababini yozing. Keyin bir qiymatni o‘zgartirib, yangi natijani izohlang.",
+          "code": "const p={x:1}; const c=Object.create(p);\nc.x=7;\nconsole.log(Object.hasOwn(c,'x'));\nconsole.log(p.x);",
+          "answer": "c.x o‘z propertysi; p.x mustaqil ravishda 1 qoladi.",
+          "expectedOutput": [
+            true,
+            1
+          ],
+          "runtime": "javascript"
+        }
       }
     ],
     "takeaway": "Prototype — obyekt o‘zida topmagan xususiyatni qidiradigan keyingi obyekt.\nHamma funksiyada o‘z .prototype maydoni bo‘lmaydi: arrow odatda konstruktor emas.",
@@ -6436,12 +8653,72 @@ window.lessons = [
         "exampleRuntime": "javascript"
       },
       {
-        "title": "9. Ko‘p uchraydigan xatolar va tekshirish tartibi",
+        "title": "9. Getter/Setter (Accessor descriptor) va Enumeration farqi",
+        "text": "Accessor descriptor (get / set) value va writable o‘rniga funksiya saqlaydi. enumerable: false bo‘lgan maydon Object.keys(), for...in va JSON.stringify da ko‘rinmaydi, lekin Object.getOwnPropertyNames() yoki Reflect.ownKeys() bilan ko‘rinadi.",
+        "code": "const user = { ism: \"Ali\" };\nObject.defineProperty(user, \"sir\", { value: 42, enumerable: false });\nObject.defineProperty(user, \"toliq\", {\n  get() { return this.ism + \" (faol)\"; },\n  enumerable: true\n});\nconsole.log(Object.keys(user));\nconsole.log(user.toliq);\nconsole.log(user.sir);",
+        "expectedOutput": [
+          [
+            "ism",
+            "toliq"
+          ],
+          "Ali (faol)",
+          42
+        ],
+        "exampleRuntime": "javascript"
+      },
+      {
+        "title": "10. Ko‘p uchraydigan xatolar va tekshirish tartibi",
         "text": "Data descriptor va accessor descriptor maydonlarini bitta propertyda aralashtirib bo‘lmaydi. freeze yuzaki va Map/Set ichki yozuvlarini muzlatmaydi. seal mavjud writable propertyni yozishdan to‘smaydi, ammo non-writable ni writable qilib qo‘ymaydi. Strict rejimda taqiqlangan yozish throw qilishi mumkin, oddiy rejimda ba’zilari e’tiborsiz qoladi."
       },
       {
-        "title": "10. Kichik amaliy loyiha",
+        "title": "11. Kichik amaliy loyiha",
         "text": "Obyektga sanalmaydigan id va o‘zgaradigan name maydoni yarating. Object.keys bilan farqini ko‘ring, freeze dan oldin va keyin yozish holatini tekshiring."
+      },
+      {
+        "title": "Chuqurlashtirish: Getter qiymat saqlash emas, kod bajarishdir",
+        "text": "Getter property o‘qilganda chaqiriladi. Bir marta olingan qiymat lokal o‘zgaruvchida snapshot bo‘lib qoladi; getter qayta o‘qilsa joriy holatdan yana hisoblanadi. enumerable:false bo‘lsa Object.keys uni chiqarmaydi.",
+        "code": "const o={n:2,get ikki(){return this.n*2;}};\nconst old=o.ikki;\no.n=5;\nconsole.log(old); console.log(o.ikki);\nObject.defineProperty(o,'sir',{value:9});\nconsole.log(Object.keys(o).includes('sir'));",
+        "expectedOutput": [
+          4,
+          10,
+          false
+        ],
+        "exampleRuntime": "javascript",
+        "table": {
+          "headers": [
+            "Qadam",
+            "Nima bajariladi?",
+            "Natija / holat"
+          ],
+          "rows": [
+            [
+              "old=o.ikki",
+              "Getter this.n=2 ni o‘qiydi",
+              "4"
+            ],
+            [
+              "o.n=5; o.ikki",
+              "Getter yana ishlaydi",
+              "10"
+            ],
+            [
+              "defineProperty",
+              "enumerable berilmagan → false",
+              "keys da yo‘q"
+            ]
+          ]
+        },
+        "note": "Getter ichida yon ta’sir bo‘lsa oddiy o‘qish ham holatni o‘zgartirishi mumkin; hisoblovchi getterlarni sodda saqlang.",
+        "readingPractice": {
+          "prompt": "Avval kodni bajarmasdan natijani va sababini yozing. Keyin bir qiymatni o‘zgartirib, yangi natijani izohlang.",
+          "code": "const o={get x(){return 3;}};\nconsole.log(o.x);\nconsole.log(typeof o.x);",
+          "answer": "o.x getter funksiyasining o‘zi emas, uning qaytargan 3 qiymati.",
+          "expectedOutput": [
+            3,
+            "number"
+          ],
+          "runtime": "javascript"
+        }
       }
     ],
     "takeaway": "Descriptor — obyekt xususiyatining qoidalari.\nData descriptor va accessor descriptor maydonlarini bitta propertyda aralashtirib bo‘lmaydi.",
@@ -6514,6 +8791,1186 @@ window.lessons = [
     }
   },
   {
+    "id": "design-patterns",
+    "title": "Design patternlar: Factory, Singleton, Observer, Module",
+    "question": "Eng ko‘p so‘raladigan patternlar nima? Qachon qaysi birini ishlatish kerak?",
+    "explanation": "Pattern — qayta uchraydigan muammoni hal qilishning nomlangan usuli. Factory yaratishni ajratadi, Observer o‘zgarish xabarini tarqatadi, Module ichki holatni yashiradi. Pattern ishlatish maqsad emas: avval muammo va soddaroq yechimni aniqlang.\n\nMisollarni brauzer konsolida alohida sinang. Har misolda avval natijani taxmin qiling, keyin kodni bajaring va sababini tushuntiring.",
+    "sections": [
+      {
+        "title": "1. Birinchi misolni satrma-satr o‘qiymiz",
+        "text": "Factory bir xil tuzilmani izchil yaratdi. Har chaqirish yangi obyekt berdi. Qaysi tuzilma qaytishini bitta joyda boshqarish mumkin.",
+        "code": "function userYarat(ism, rol = \"user\") {\n  return { ism, rol };\n}\nconst a = userYarat(\"Ali\");\nconst b = userYarat(\"Vali\", \"admin\");\nconsole.log(a.rol);\nconsole.log(b.rol);\nconsole.log(a === b);",
+        "expectedOutput": [
+          "user",
+          "admin",
+          false
+        ],
+        "exampleRuntime": "javascript",
+        "note": "Konsolga chiqadigan qiymatlar tartibi: [\"user\", \"admin\", false]. Har bir console.log bitta natija beradi."
+      },
+      {
+        "title": "2. Factory",
+        "text": "Obyekt yaratishni alohida funksiyaga o‘tkazadi. Qaysi tur yaratilishi parametrgabog‘liq. new bilan to‘g‘ridan-to‘g‘ri yaratish o‘rniga ishlatiladi.",
+        "code": "function yarat(tur, ism) {\n  if (tur === \"user\") return { ism, rol: \"user\" };\n  if (tur === \"admin\") return { ism, rol: \"admin\" };\n  throw new Error(\"Noma'lum tur\");\n}\nconst u = yarat(\"admin\", \"Ali\");\nconsole.log(u.rol); // admin"
+      },
+      {
+        "title": "3. Singleton",
+        "text": "Bir klassdan faqat bitta obyekt bo‘lishini kafolatlaydi. Birinchi chaqirishda yaratilib, keyingilarida shu obyekt qaytariladi.",
+        "code": "class Sozlamalar {\n  static instance;\n  constructor() {\n    if (Sozlamalar.instance) return Sozlamalar.instance;\n    this.til = \"uz\";\n    Sozlamalar.instance = this;\n  }\n}\nconst a = new Sozlamalar();\nconst b = new Sozlamalar();\nconsole.log(a === b); // true"
+      },
+      {
+        "title": "4. Observer (kuzatuvchi)",
+        "text": "Bir obyekt holati o‘zgarganda, unga bog‘langan barcha kuzatuvchilarga xabar beradi. EventEmitter va reaktiv tizimlarning asosi.",
+        "code": "class Kuzatuvchi {\n  constructor() { this.tinglovchilar = []; }\n  qosh(fn) { this.tinglovchilar.push(fn); }\n  xabar(v) { this.tinglovchilar.forEach(fn => fn(v)); }\n}\nconst k = new Kuzatuvchi();\nk.qosh(x => console.log(\"bir:\", x));\nk.qosh(x => console.log(\"ikki:\", x));\nk.xabar(\"yangi\");"
+      },
+      {
+        "title": "5. Module pattern",
+        "text": "Closure bilan ochiq va yopiq qismlarni ajratadi. Faqat qaytarilgan metodlar tashqariga ko‘rinadi.",
+        "code": "const hisob = (function () {\n  let son = 0; // yopiq\n  return {\n    oshir() { return ++son; },\n    qiymat() { return son; }\n  };\n})();\nhisob.oshir();\nconsole.log(hisob.qiymat()); // 1\n// hisob.son — ko'rinmaydi"
+      },
+      {
+        "title": "6. Qachon qaysi?",
+        "text": "Factory — turga qarab obyekt yaratish. Singleton — bitta umumiy holat (sozlamalar, kesh). Observer — holat o‘zgarishini tarqatish. Module — ma’lumotni yashirish.",
+        "code": "// umumiy qoida: patternni muammo talab qilsa qo'llan\n// \"har joyda pattern ishlatish\" — yomon odat"
+      },
+      {
+        "title": "7. Unsubscribe qaytaradigan Observer",
+        "text": "Set takroriy ayni funksiya reference ini kamaytiradi. Emit vaqtida snapshot olish listener o‘chishi/qo‘shilishi qoidalarini aniq qiladi.",
+        "code": "function kanal() {\n  const set = new Set();\n  return {\n    subscribe(fn) { set.add(fn); return () => set.delete(fn); },\n    emit(v) { for (const fn of [...set]) fn(v); }\n  };\n}\nconst k = kanal();\nconst off = k.subscribe(x => console.log(x));\nk.emit(\"bir\"); off(); k.emit(\"ikki\");",
+        "expectedOutput": [
+          "bir"
+        ],
+        "exampleRuntime": "javascript"
+      },
+      {
+        "title": "8. Ko‘p uchraydigan xatolar va tekshirish tartibi",
+        "text": "Singleton bu kod/muhitda bir instance ni ulashadi, butun internet yoki barcha workerlar bo‘yicha bitta holat kafolati emas. Umumiy singleton testlarni bir-biriga bog‘lashi mumkin. Observer unsubscribe bermasa listenerlar yig‘iladi. Module pattern bilan ES module bir xil mexanizm emas, ikkalasi ham yashirishga yordam berishi mumkin."
+      },
+      {
+        "title": "9. Kichik amaliy loyiha",
+        "text": "Obuna bo‘lish va obunani bekor qilish funksiyasini qaytaradigan kuzatuvchi yozing. Bir tinglovchini o‘chirib, keyingi xabar faqat qolganlariga borishini tekshiring."
+      }
+    ],
+    "takeaway": "Pattern — qayta uchraydigan muammoni hal qilishning nomlangan usuli.\nSingleton bu kod/muhitda bir instance ni ulashadi, butun internet yoki barcha workerlar bo‘yicha bitta holat kafolati emas.",
+    "exercise": "Quyidagi kodni o‘qing. Har bir natijani va uning sababini yozing. Keyin javobni ochib tekshiring.\n\nMustaqil mashq: Obuna bo‘lish va obunani bekor qilish funksiyasini qaytaradigan kuzatuvchi yozing. Bir tinglovchini o‘chirib, keyingi xabar faqat qolganlariga borishini tekshiring.\n\nQo‘shimcha savollar:\n1) Factory va new farqi nima?\n2) Singleton nega bitta obyekt qaytaradi?\n3) Observer qayerda ishlatiladi?\n4) Module pattern ma’lumotni qanday yashiradi?",
+    "fullTextDefault": true,
+    "courseExpanded": 1,
+    "exerciseCode": "function yarat() { let n = 0; return { oshir: () => ++n }; }\nconst a = yarat(), b = yarat();\nconsole.log(a.oshir());\nconsole.log(a.oshir());\nconsole.log(b.oshir());\nconsole.log(a.n);",
+    "exerciseExpected": [
+      1,
+      2,
+      1,
+      {
+        "$undefined": true
+      }
+    ],
+    "exerciseRuntime": "javascript",
+    "exerciseAnswer": "1. 1 — a holati\n2. 2 — a o‘zini davom ettiradi\n3. 1 — b mustaqil\n4. undefined — closure ichidagi n ochiq maydon emas\n\nLoyihani yechish yo‘li: subscribe(fn) Set ga qo‘shsin va () => set.delete(fn) qaytarsin. emit snapshot bo‘yicha yursin. Listener throw qilsa qolganlari ishlash siyosatini aniq belgilang.",
+    "resources": [
+      {
+        "title": "Rasmiy qo‘llanma va qo‘shimcha misollar",
+        "url": "https://developer.mozilla.org/en-US/docs/Glossary/Design_pattern"
+      }
+    ],
+    "learningGuide": {
+      "goal": "Patternni nom uchun emas, aniq yaratish/obuna/holat muammosi uchun tanlaysiz.",
+      "prerequisites": [
+        "classes",
+        "closures",
+        "callbacks"
+      ],
+      "terms": [
+        {
+          "term": "Factory",
+          "meaning": "Obyekt yaratish qarorini bir joyga jamlovchi funksiya yoki interfeys."
+        },
+        {
+          "term": "Observer",
+          "meaning": "O‘zgarish bo‘lganda obunachilarga xabar berish usuli."
+        },
+        {
+          "term": "Singleton",
+          "meaning": "Muayyan modul yoki muhit doirasida umumiy bitta instance ulashish usuli."
+        },
+        {
+          "term": "Unsubscribe",
+          "meaning": "Oldin qo‘shilgan tinglovchini olib tashlash amali."
+        }
+      ]
+    },
+    "learningPractice": {
+      "predictPrompt": "Har bir console.log natijasini avval yozing. Qiymat turini va nima uchun shu natija chiqqanini tushuntiring.",
+      "debug": {
+        "task": "Obunani bekor qilgach handler ikkinchi xabarni olmasin.",
+        "brokenCode": "const subs=new Set();\nconst fn=x=>console.log(x); subs.add(fn);\nfor(const f of subs) f(\"bir\");\nsubs.delete(x=>console.log(x));\nfor(const f of subs) f(\"ikki\");",
+        "fixedCode": "const subs=new Set();\nconst fn=x=>console.log(x); subs.add(fn);\nfor(const f of subs) f(\"bir\");\nsubs.delete(fn);\nfor(const f of subs) f(\"ikki\");",
+        "expectedOutput": [
+          "bir"
+        ],
+        "explanation": "Bir xil yozilgan ikki funksiya alohida reference. Obunani o‘chirish uchun qo‘shilgan funksiyaning o‘zi kerak.",
+        "runtime": "javascript"
+      },
+      "write": {
+        "task": "Obuna bo‘lish va obunani bekor qilish funksiyasini qaytaradigan kuzatuvchi yozing. Bir tinglovchini o‘chirib, keyingi xabar faqat qolganlariga borishini tekshiring.",
+        "criteria": [
+          "Ikkita obunachi bir xabarni oladi.",
+          "Bittasi unsubscribe bo‘lgach faqat qolganiga xabar boradi.",
+          "Obunachi qo‘shish/olib tashlash emit qoidasi aniq belgilangan."
+        ],
+        "hint": "subscribe(fn) Set ga qo‘shsin va () => set.delete(fn) qaytarsin. emit snapshot bo‘yicha yursin. Listener throw qilsa qolganlari ishlash siyosatini aniq belgilang."
+      }
+    }
+  },
+  {
+    "id": "testing-basics",
+    "title": "Testing: unit test, Jest va Vitest asoslari",
+    "question": "Unit test nima? test/expect qanday yoziladi? Nega test muhim?",
+    "explanation": "Test — kirish, amal va kutilgan natijani tekshiradigan kichik dastur. “Kodni ishga tushirdim” bilan “natija to‘g‘ri ekanini assert qildim” farq qiladi. Bir test bir aniq xulqni tekshirsin, xato bo‘lsa tushunarli sabab ko‘rsatsin. Jest/Vitest test runner, matcher esa tekshirish ifodasi.\n\nNode.js misollarini alohida .cjs yoki .mjs fayliga yozib, terminalda node bilan bajaring. Brauzer konsoli Node.js modullarini bermaydi. Har misolda avval natijani taxmin qiling, keyin kodni bajaring va sababini tushuntiring.",
+    "sections": [
+      {
+        "title": "1. Birinchi misolni satrma-satr o‘qiymiz",
+        "text": "Bu mustaqil Node .cjs misolida built-in assert ishlatildi, paket kerak emas. Natija boshqa bo‘lsa assert xato beradi va oxirgi logga yetilmaydi. Keyingi bo‘limlarda Jest/Vitest sintaksisi ko‘rsatiladi.",
+        "code": "const assert = require(\"node:assert/strict\");\nfunction qosh(a, b) { return a + b; }\nassert.equal(qosh(2, 3), 5);\nassert.equal(qosh(0, 0), 0);\nconsole.log(\"Tekshiruvlar o‘tdi\");",
+        "expectedOutput": [
+          "Tekshiruvlar o‘tdi"
+        ],
+        "exampleRuntime": "node",
+        "note": "Konsolga chiqadigan qiymatlar tartibi: [\"Tekshiruvlar o‘tdi\"]. Har bir console.log bitta natija beradi."
+      },
+      {
+        "title": "2. Oddiy test",
+        "text": "Test runner muhitida test(nom,fn) bitta holatni tekshiradi. Jest/Vitest expect(natija).toBe(kutilgan) uchun Object.is asosidagi tekshiruv qiladi: NaN teng, +0 va -0 farqli. Obyekt tarkibini toEqual bilan tekshiring.",
+        "code": "function yig(a, b) { return a + b; }\n\ntest(\"1 + 2 = 3\", () => {\n  expect(yig(1, 2)).toBe(3);\n});"
+      },
+      {
+        "title": "3. Ko‘p keng tarqalgan matcherlar",
+        "text": "toBe qat’iy tenglik, toEqual tarkibni solishtirish (obyekt/massiv), toBeTruthy, toBeFalsy, toContain, toThrow.",
+        "code": "expect([1, 2]).toEqual([1, 2]); // tarkib\nexpect({ a: 1 }).toEqual({ a: 1 });\nexpect([]).toBeTruthy();\nexpect([1, 2]).toContain(1);\nexpect(() => { throw new Error(\"x\"); }).toThrow();"
+      },
+      {
+        "title": "4. Guruh va tayyorgarlik",
+        "text": "describe bilan testlarni guruhlash. beforeEach har testdan oldin bajariladi, afterEach keyin.",
+        "code": "describe(\"hisob\", () => {\n  let hisob;\n  beforeEach(() => { hisob = 0; });\n  test(\"oshirish\", () => { expect(++hisob).toBe(1); });\n});"
+      },
+      {
+        "title": "5. Sof funksiyalar testi oson",
+        "text": "Yon ta’siri yo‘q funksiyani sinash oson: kirish berasan, chiqishni tekshirasan. Tashqi holatga bog‘liq funksiyani sinash qiyin.",
+        "code": "// yaxshi: sof\nexpect(yig(2, 3)).toBe(5);\n\n// qiyin: tashqi holat va vaqtga bog'liq\n// expect(Date.now()).toBe(...) — ishonchsiz"
+      },
+      {
+        "title": "6. Qamrov (coverage)",
+        "text": "Coverage kodning necha foizi test bilan qoplanganini ko‘rsatadi. 100% har doim ham kerak emas: muhim yo‘llarga e’tibor berish yaxshiroq.",
+        "code": "// npx vitest run --coverage\n// npx jest --coverage"
+      },
+      {
+        "title": "7. Arrange, Act, Assert va asinxron test",
+        "text": "Avval ma’lumot tayyorlanadi, keyin ish bajariladi, oxirida natija tekshiriladi. Test runner kerakli Promise ni kutishi uchun async testda await bo‘lsin.",
+        "code": "// Vitest: test faylida\nimport { test, expect } from \"vitest\";\ntest(\"Promise natijasi\", async () => {\n  const natija = await Promise.resolve(5);\n  expect(natija).toBe(5);\n});"
+      },
+      {
+        "title": "8. Toza test holati va mock chegarasi",
+        "text": "Mock tashqi tarmoq yoki vaqtni nazorat qiladi. Hammasini mock qilsangiz haqiqiy integratsiya xatolari yashirinishi mumkin. Sof funksiyaga keraksiz mock qo‘shmang; muhim chegaralarni haqiqiy integratsiyada ham tekshiring.",
+        "code": "// Har test o‘z kirishini yaratsin:\nconst kirish = [3, 1, 2];\nconst chiqish = kirish.toSorted((a,b) => a-b);\nconsole.log(kirish);\nconsole.log(chiqish);",
+        "expectedOutput": [
+          [
+            3,
+            1,
+            2
+          ],
+          [
+            1,
+            2,
+            3
+          ]
+        ],
+        "exampleRuntime": "javascript"
+      },
+      {
+        "title": "9. Jest yoki Vitest ni ishga tushirish",
+        "text": "Testlar brauzer konsolida emas, test runner ichida ishlaydi. Jest uchun npm install --save-dev jest va npx jest buyruqlaridan foydalaniladi. Quyidagi Vitest misoli uchun npm install --save-dev vitest bajaring, kodni hisob.test.js fayliga saqlang, so‘ng npx vitest run yozing. Muhitingiz tanlangan vositaning Node.js talablari bilan mos bo‘lsin.",
+        "code": "import { test, expect } from \"vitest\";\n\nfunction qosh(a, b) { return a + b; }\n\ntest(\"2 va 3 yig‘indisi 5\", () => {\n  expect(qosh(2, 3)).toBe(5);\n});",
+        "note": "Jestning odatiy CommonJS muhitida test va expect global beriladi; Vitest misolida ular import qilindi. Ikkita runnerni aralashtirmasdan bittasini tanlang."
+      },
+      {
+        "title": "10. Ko‘p uchraydigan xatolar va tekshirish tartibi",
+        "text": "Jest/Vitest dagi toBe Object.is asosida ishlaydi; obyekt tarkibi uchun toEqual. Async test Promise ni return yoki await qilmasa erta o‘tib ketishi mumkin. Boshqa testdan qolgan holat va real vaqt/tarmoq flaky natija beradi. Coverage yuqori bo‘lishi talablar to‘liq tekshirilganini kafolatlamaydi."
+      },
+      {
+        "title": "11. Kichik amaliy loyiha",
+        "text": "Chegirma funksiyasini normal qiymat, 0, chegaraviy foiz va noto‘g‘ri tur bilan test qiling. Asinxron rad etilishni ham await bilan tekshiring."
+      }
+    ],
+    "takeaway": "Test — kirish, amal va kutilgan natijani tekshiradigan kichik dastur.\nJest/Vitest dagi toBe Object.is asosida ishlaydi; obyekt tarkibi uchun toEqual.",
+    "exercise": "Quyidagi kodni o‘qing. Har bir natijani va uning sababini yozing. Keyin javobni ochib tekshiring.\n\nMustaqil mashq: Chegirma funksiyasini normal qiymat, 0, chegaraviy foiz va noto‘g‘ri tur bilan test qiling. Asinxron rad etilishni ham await bilan tekshiring.\n\nQo‘shimcha savollar:\n1) toBe va toEqual farqi nima?\n2) beforeEach qachon ishlaydi?\n3) Nega sof funksiyani test qilish oson?\n4) Coverage 100% bo'lishi shartmi?",
+    "fullTextDefault": true,
+    "courseExpanded": 1,
+    "exerciseCode": "function qosh(a,b) { return a+b; }\nconsole.log(qosh(2,3) === 5);\nconsole.log(qosh(0,0) === 0);\nconsole.log(Object.is(NaN, NaN));\nconsole.log(Object.is(0, -0));",
+    "exerciseExpected": [
+      true,
+      true,
+      true,
+      false
+    ],
+    "exerciseRuntime": "node",
+    "exerciseAnswer": "1. true — oddiy holat\n2. true — chegaraviy 0\n3. true — Object.is NaN ni teng deb biladi\n4. false — Object.is ishorali nollarni farqlaydi\n\nLoyihani yechish yo‘li: Kutilgan natijani qo‘lda hisoblab yozing. toThrow uchun funksiya reference i, Promise rejection uchun await expect(...).rejects ishlating. BeforeEach orqali kerakli holatni har testga yangidan bering.",
+    "resources": [
+      {
+        "title": "Vitest: boshlash",
+        "url": "https://vitest.dev/guide/"
+      },
+      {
+        "title": "Jest: boshlash",
+        "url": "https://jestjs.io/docs/getting-started"
+      }
+    ],
+    "learningGuide": {
+      "goal": "Kutilgan xulqni assert bilan tekshirib, normal va chegaraviy holatlarni sinaysiz.",
+      "prerequisites": [
+        "functions",
+        "errors-try-catch",
+        "promises-async",
+        "git-npm"
+      ],
+      "terms": [
+        {
+          "term": "Assertion",
+          "meaning": "Haqiqiy natija kutilgan talabga mosligini tekshirish."
+        },
+        {
+          "term": "Test runner",
+          "meaning": "Testlarni topib bajaradigan va hisobot beradigan vosita."
+        },
+        {
+          "term": "Matcher",
+          "meaning": "toBe/toEqual kabi taqqoslash qoidasi."
+        },
+        {
+          "term": "Mock",
+          "meaning": "Testda vaqt yoki tashqi tizimni nazoratli o‘rinbosar bilan almashtirish."
+        }
+      ]
+    },
+    "learningPractice": {
+      "predictPrompt": "Har bir console.log natijasini avval yozing. Qiymat turini va nima uchun shu natija chiqqanini tushuntiring.",
+      "debug": {
+        "task": "Ikki massivning qiymatlari tengligini tekshiring.",
+        "brokenCode": "const assert=require(\"node:assert/strict\");\nassert.equal([1,2],[1,2]);\nconsole.log(\"o‘tdi\");",
+        "fixedCode": "const assert=require(\"node:assert/strict\");\nassert.deepEqual([1,2],[1,2]);\nconsole.log(\"o‘tdi\");",
+        "expectedOutput": [
+          "o‘tdi"
+        ],
+        "explanation": "Strict equal obyekt reference larini taqqoslaydi. node:assert/strict dagi deepEqual ichki qiymatlar va tuzilmani tekshiradi.",
+        "runtime": "node"
+      },
+      "write": {
+        "task": "Chegirma funksiyasini normal qiymat, 0, chegaraviy foiz va noto‘g‘ri tur bilan test qiling. Asinxron rad etilishni ham await bilan tekshiring.",
+        "criteria": [
+          "Oddiy narx uchun kutilgan chegirma tasdiqlanadi.",
+          "0 va chegaraviy foizlar tekshiriladi.",
+          "Asinxron xato testi haqiqatan Promise ni kutadi."
+        ],
+        "hint": "Kutilgan natijani qo‘lda hisoblab yozing. toThrow uchun funksiya reference i, Promise rejection uchun await expect(...).rejects ishlating. BeforeEach orqali kerakli holatni har testga yangidan bering."
+      }
+    }
+  },
+  {
+    "id": "lint-format",
+    "title": "ESLint va Prettier: kod sifati",
+    "question": "Koddagi muammolarni topish va formatni bir xil qilish qanday ishlaydi?",
+    "explanation": "Kod sifati uchta alohida savol: ESLint shubhali kodni topadimi, Prettier ko‘rinishni bir xil qiladimi, test kerakli xulqni tasdiqlaydimi? Ularning biri boshqasining o‘rnini bosmaydi. Avval vositalarni loyiha ichiga o‘rnating va muhitini browser/Node deb moslang.\n\nBuyruqlar loyiha papkasida ochilgan terminalda bajariladi. JSON, HTML va JS namunalarini o‘z fayllariga joylang. Har misolda avval natijani taxmin qiling, keyin kodni bajaring va sababini tushuntiring.",
+    "sections": [
+      {
+        "title": "1. Birinchi misolni satrma-satr o‘qiymiz",
+        "text": "Birinchi buyruq ESLint konfiguratsiya savollarini beradi. Prettier loyiha ichida o‘rnatiladi. Tekshirish buyruqlari xatolarni ko‘rsatadi; --check fayllarni o‘zi qayta yozmaydi.",
+        "code": "npm init @eslint/config@latest\nnpm install --save-dev --save-exact prettier\nnpx eslint .\nnpx prettier . --check"
+      },
+      {
+        "title": "2. ESLint ni sozlash",
+        "text": "Loyihada package.json bo‘lmasa npm init -y bajaring. So‘ng rasmiy sozlash yordamchisini ishga tushiring va kodingiz qayerda ishlashini tanlang: browser yoki Node.js.",
+        "code": "npm init @eslint/config@latest\nnpx eslint .",
+        "note": "Yordamchi loyiha uchun eslint.config.* faylini yaratadi. Uning savollariga loyiha turiga mos javob bering."
+      },
+      {
+        "title": "3. ESLint qanday muammo topadi?",
+        "text": "Aniq qoidalar konfiguratsiyaga bog‘liq. Masalan, e’lon qilinmagan nomni ishlatish no-undef, ishlatilmagan o‘zgaruvchi esa no-unused-vars bilan belgilanadi. Avval xabarni o‘qing, keyin sababini tuzating.",
+        "code": "const ism = \"Ali\";\nconsole.log(ismm); // ism deb yozilishi kerak",
+        "note": "Linter nom xatosini topishi mumkin. Ammo algoritmingiz biznes talabiga to‘g‘ri javob berishini bilmaydi."
+      },
+      {
+        "title": "4. Prettier o‘rnatish",
+        "text": "Prettier ni loyiha ichiga devDependency sifatida o‘rnating. --check formatni tekshiradi, --write esa fayllarni qayta formatlaydi.",
+        "code": "npm install --save-dev --save-exact prettier\nnpx prettier . --check\nnpx prettier . --write",
+        "note": "Formatlashdan keyin git diff bilan o‘zgarishlarni ko‘ring. Paketning aniq versiyasi loyihada qayd etiladi."
+      },
+      {
+        "title": "5. Birgalikda ishlatish",
+        "text": "package.json ning scripts maydoniga quyidagi buyruqlarni yozish mumkin. Tekshirish buyruqlarini loyiha topshirishdan oldin ishlating.",
+        "code": "\"scripts\": {\n  \"lint\": \"eslint .\",\n  \"format\": \"prettier . --write\",\n  \"format:check\": \"prettier . --check\"\n}\n\n# Terminalda:\nnpm run lint\nnpm run format:check",
+        "note": "ESLint dagi format qoidalari Prettier bilan to‘qnashsa, rasmiy integratsiya yo‘riqnomasiga qarab moslang."
+      },
+      {
+        "title": "6. Flat config va muhit global nomlari",
+        "text": "Quyidagi browser .js misoli uchun npm install --save-dev eslint @eslint/js globals bajaring. Config ni eslint.config.mjs ga yozing. Node loyihasi uchun globals.node kabi mos to‘plamni tanlang.",
+        "code": "import js from \"@eslint/js\";\nimport globals from \"globals\";\nexport default [\n  js.configs.recommended,\n  { files: [\"**/*.js\"], languageOptions: { globals: globals.browser } }\n];"
+      },
+      {
+        "title": "7. Tekshirish bilan yozishni ajratish",
+        "text": "Avval check bilan farq borligini bilib oling. prettier --write o‘zgartiradi; keyin git diff bilan ko‘ring. Generated fayllar va build chiqishini kerak bo‘lsa ignore qiling.",
+        "code": "npx prettier . --check\nnpx prettier . --write\ngit diff\n# .prettierignore uchun misol:\n# dist/\n# coverage/"
+      },
+      {
+        "title": "8. Ko‘p uchraydigan xatolar va tekshirish tartibi",
+        "text": "Linter algoritmingiz to‘g‘riligini bilmaydi. --fix barcha muammoni xavfsiz tuzatib bermaydi: farqni ko‘ring va test qiling. Browser kodiga Node global sozlamasini yoki aksincha berish yolg‘on no-undef keltiradi. Prettier va ESLint format qoidalarini bir-biriga zid qilib qo‘ymang. Config sintaksisi o‘rnatilgan vosita versiyasiga mos bo‘lsin."
+      },
+      {
+        "title": "9. Kichik amaliy loyiha",
+        "text": "Oldingi kichik loyihaga lint, format:check va test skriptlarini qo‘shing. Bir ataylab noto‘g‘ri nom, bir format farqi va bir noto‘g‘ri hisob natijasini uchta vosita qanday topishini solishtiring."
+      }
+    ],
+    "takeaway": "Kod sifati uchta alohida savol: ESLint shubhali kodni topadimi, Prettier ko‘rinishni bir xil qiladimi, test kerakli xulqni tasdiqlaydimi? Ularning biri boshqasining o‘rnini bosmaydi.\nLinter algoritmingiz to‘g‘riligini bilmaydi.",
+    "exercise": "Quyidagi kodni o‘qing. Har bir natijani va uning sababini yozing. Keyin javobni ochib tekshiring.\n\nMustaqil mashq: Oldingi kichik loyihaga lint, format:check va test skriptlarini qo‘shing. Bir ataylab noto‘g‘ri nom, bir format farqi va bir noto‘g‘ri hisob natijasini uchta vosita qanday topishini solishtiring.\n\nQo‘shimcha savollar:\nAlohida kichik loyihada ESLint va Prettier ni sozlang. Noto‘g‘ri yozilgan o‘zgaruvchi nomini linter topishini, chekinishlarni formatter tuzatishini tekshiring.",
+    "resources": [
+      {
+        "title": "ESLint: boshlash",
+        "url": "https://eslint.org/docs/latest/use/getting-started/"
+      },
+      {
+        "title": "Prettier: o‘rnatish",
+        "url": "https://prettier.io/docs/install"
+      }
+    ],
+    "fullTextDefault": true,
+    "courseExpanded": 1,
+    "exerciseCode": "npm run lint\nnpm run format:check\nnpm test",
+    "exerciseExpected": [
+      "ESLint qoidalari tekshiriladi",
+      "Prettier format mosligini tekshiradi",
+      "Loyihadagi test scripti bajariladi"
+    ],
+    "exerciseRuntime": "terminal",
+    "exerciseAnswer": "1. \"ESLint qoidalari tekshiriladi\" — scripts da lint bo‘lishi kerak\n2. \"Prettier format mosligini tekshiradi\" — --check o‘zi formatlamaydi\n3. \"Loyihadagi test scripti bajariladi\" — test vositasi package.json da tanlanadi\n\nLoyihani yechish yo‘li: scripts ichida lint: eslint ., format:check: prettier . --check, test: vitest run kabi buyruqlarni belgilang. Tool ishlamasa o‘rnatilgan paket va muhit konfiguratsiyasini tekshiring.",
+    "learningGuide": {
+      "goal": "Linter, formatter va test topadigan turli muammolarni ajratasiz.",
+      "prerequisites": [
+        "git-npm",
+        "testing-basics"
+      ],
+      "terms": [
+        {
+          "term": "Linter",
+          "meaning": "Qoidaga zid yoki shubhali kodni ko‘rsatuvchi vosita."
+        },
+        {
+          "term": "Formatter",
+          "meaning": "Kodning chekinish va satr ko‘rinishini izchil qiluvchi vosita."
+        },
+        {
+          "term": "Configuration",
+          "meaning": "Vosita qaysi fayl va qoidalar bilan ishlashini belgilovchi sozlama."
+        },
+        {
+          "term": "Exit code",
+          "meaning": "Buyruq muvaffaqiyat yoki xato bilan tugaganini ko‘rsatuvchi son."
+        }
+      ]
+    },
+    "learningPractice": {
+      "predictPrompt": "Har bir buyruq nima bajarishini ayting. Natija loyiha holatiga bog‘liq bo‘lsa, nimani ko‘rsatishini tushuntiring.",
+      "debug": {
+        "task": "CI tekshiruvi fayllarni o‘zgartirmasdan formatni tekshirsin.",
+        "brokenCode": "npx prettier . --write",
+        "fixedCode": "npx prettier . --check",
+        "expectedOutput": [
+          "Format mos bo‘lsa muvaffaqiyat kodi, mos kelmasa xato kodi qaytadi."
+        ],
+        "explanation": "--write fayllarni qayta yozadi; --check faqat mosligini tekshiradi. Buyruq Prettier o‘rnatilgan loyiha ildizida bajariladi.",
+        "runtime": "terminal"
+      },
+      "write": {
+        "task": "Oldingi kichik loyihaga lint, format:check va test skriptlarini qo‘shing. Bir ataylab noto‘g‘ri nom, bir format farqi va bir noto‘g‘ri hisob natijasini uchta vosita qanday topishini solishtiring.",
+        "criteria": [
+          "Noto‘g‘ri o‘zgaruvchi nomini linter ko‘rsatadi.",
+          "Format farqini Prettier check aniqlaydi.",
+          "Noto‘g‘ri hisob natijasini test aniqlaydi; formatlash uni tuzatmaydi."
+        ],
+        "hint": "scripts ichida lint: eslint ., format:check: prettier . --check, test: vitest run kabi buyruqlarni belgilang. Tool ishlamasa o‘rnatilgan paket va muhit konfiguratsiyasini tekshiring."
+      }
+    }
+  },
+  {
+    "id": "core-type-coercion-deep",
+    "title": "Type Coercion: turlar konvertatsiyasi va taqqoslash tuzoqlari",
+    "question": "+ nimaga matnga, -, *, / songa aylantiradi? [] == ![] nega true?",
+    "explanation": "JavaScript dinamik tiplangan til bo‘lib, mos kelmagan turlar ishtirok etganda avtomatik tur o‘zgartirishni (Implicit Coercion) amalga oshiradi.\n\nAsosiy qoidalar:\n1. + operatori: Agar kamida bitta operand string bo‘lsa (yoki ToPrimitive orqali stringga aylansa), qolganlari ham stringga aylanadi va birlashtiriladi (konkatenatsiya).\n2. -, *, /, % operatorlari: Operandlarni Number ga (yoki BigInt ga) aylantiradi.\n3. == (IsLooselyEqual): Bir xil turda === kabi tekshiradi; null == undefined true beradi; boshqa har xil turlarda obyekt avval ToPrimitive ga, boolean va stringlar esa solishtirishda Number ga keltiriladi.\n4. === (IsStrictlyEqual): Agar turlari har xil bo‘lsa, hech qanday o‘zgartirishsiz darhol false qaytaradi.",
+    "fullTextDefault": true,
+    "coreInterviewPillar": true,
+    "codeLabId": "lab-core-type-coercion-deep",
+    "sections": [
+      {
+        "title": "1. Birinchi misol: + va - operatorlari farqi",
+        "text": "+ matn hosil qiladi, - esa songa aylantiradi.",
+        "code": "console.log('5' + 2);\nconsole.log('5' - 2);\nconsole.log(true + false);",
+        "expectedOutput": [
+          "52",
+          3,
+          1
+        ],
+        "exampleRuntime": "javascript"
+      },
+      {
+        "title": "2. Mashhur coercion va taqqoslash tuzoqlari",
+        "text": "Intervyuda eng ko‘p uchraydigan ifodalar tahlili.",
+        "table": {
+          "headers": [
+            "Ifoda",
+            "Natija",
+            "Nima uchun bunday bo‘ldi?"
+          ],
+          "rows": [
+            [
+              "'5' + 3",
+              "'53'",
+              "+ string ko‘rsa matnga birlashtiradi"
+            ],
+            [
+              "'5' - 3",
+              "2",
+              "- faqat raqamlar bilan ishlaydi, '5' songa aylanadi"
+            ],
+            [
+              "[] + []",
+              "'' (bo‘sh string)",
+              "Massiv ToPrimitive bo‘yicha bo‘sh stringga aylanadi"
+            ],
+            [
+              "[] + {}",
+              "'[object Object]'",
+              "'' + '[object Object]' natijasi"
+            ],
+            [
+              "[] == ![]",
+              "true",
+              "![] bu false; [] esa 0 ga aylanadi; 0 == 0 bu true"
+            ]
+          ]
+        }
+      },
+      {
+        "title": "3. [] == ![] ning qadam-baqadam yechimi",
+        "text": "1. ![] birinchi hisoblanadi: [] truthy bo‘lgani uchun ![] → false bo‘ladi.\n2. [] == false qoladi.\n3. Taqqoslash qoidasi bo‘yicha false → 0 bo‘ladi: [] == 0.\n4. [] primitivga aylanadi: '' (bo‘sh string) → '' == 0.\n5. '' songa aylanadi: 0 → 0 == 0.\n6. Natija: true!",
+        "code": "const natija = [] == ![];\nconsole.log(natija);\nconsole.log(Boolean([]));",
+        "expectedOutput": [
+          true,
+          true
+        ],
+        "exampleRuntime": "javascript"
+      }
+    ],
+    "takeaway": "+ operatori matnga birlashtirishga moyil; arifmetik operatorlar (- * /) esa har doim songa aylantiradi. == taqqoslashda turlar songa keltiriladi.",
+    "exercise": "null == undefined va null === undefined natijalarini va sababini tushuntiring.",
+    "exerciseCode": "console.log(null == undefined);\nconsole.log(null === undefined);",
+    "exerciseExpected": [
+      true,
+      false
+    ],
+    "exerciseRuntime": "javascript",
+    "exerciseAnswer": "== qoidasida null va undefined faqat bir-biriga teng; === da esa turlari har xil bo‘lgani uchun false.",
+    "resources": [
+      {
+        "title": "MDN: Equality comparisons",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Equality_comparisons_and_sameness"
+      }
+    ],
+    "learningGuide": {
+      "goal": "Implicit coercion qoidalarini va == vs === farqlarini mukammal o‘zlashtirish.",
+      "prerequisites": [
+        "data-types",
+        "operators",
+        "coercion-equality",
+        "truthy-falsy"
+      ],
+      "terms": [
+        {
+          "term": "Coercion",
+          "meaning": "JavaScriptning bir turni boshqasiga avtomatik o‘tkazishi."
+        },
+        {
+          "term": "ToPrimitive",
+          "meaning": "Obyekt yoki massivni oddiy primitiv qiymatga aylantirish ichki algoritmi."
+        }
+      ]
+    },
+    "learningPractice": {
+      "predictPrompt": "Har bir ifodaning qaysi turga aylanib hisoblanishini yozing.",
+      "debug": {
+        "task": "Kutilgan natija: 10 chiqsin (matn emas, son). Hozirgi kod '55' beradi.",
+        "brokenCode": "const a = '5';\nconst b = 5;\nconsole.log(a + b);",
+        "fixedCode": "const a = '5';\nconst b = 5;\nconsole.log(Number(a) + b);",
+        "expectedOutput": [
+          10
+        ],
+        "runtime": "javascript",
+        "explanation": "Number(a) orqali a songa aylantirildi, natijada sonli qo‘shish bajarildi."
+      },
+      "write": {
+        "task": "String son va raqamni qo‘shganda, ayirganda va solishtirganda natijalarni log qiling.",
+        "criteria": [
+          "+ orqali birlashtirishni ko‘rsating.",
+          "- orqali ayirishni ko‘rsating.",
+          "== va === farqini ko‘rsating."
+        ],
+        "hint": "const a = '10', b = 5; console.log(a + b, a - b, a == 10);"
+      }
+    }
+  },
+  {
+    "id": "core-pass-by-ref-deep",
+    "title": "Argument uzatish, Reference qiymati va Mutatsiya",
+    "question": "Primitivlar va obyektlar funksiyaga uzatilganda yoki biriktirilganda qanday ishlaydi?",
+    "explanation": "JavaScript barcha argumentlarni qiymat bo‘yicha uzatadi (call-by-value).\n\n1. Primitiv qiymatlar (number, string, boolean, null, undefined, symbol, bigint): O‘zgaruvchining o‘zida primitiv qiymat saqlanadi. Bir o‘zgaruvchidan boshqasiga nusxa olinganda yoki funksiyaga uzatilganda qiymat nusxalanadi; birini qayta tayinlash ikkinchisiga ta'sir qilmaydi.\n\n2. Obyektlar (Object, Array, Function): O‘zgaruvchida obyektning o‘zi emas, o‘sha obyektga ishora qiladigan reference qiymati (havola qiymati) saqlanadi. Nusxa olinganda yoki funksiyaga uzatilganda aynan shu reference qiymati nusxalanadi — ya'ni ikkala binding bir xil obyektga ishora qiladi. Parametr orqali xususiyat o‘zgartirilsa (mutation), o‘sha bir xil obyekt o‘zgaradi. Lekin parametrga yangi obyekt tayinlash (reassignment) tashqi o‘zgaruvchi bog‘lanishini almashtirmaydi.\n\nEslatma: Ba'zan darsliklarda soddalashtirilgan konseptual model sifatida primitivlar alohida katakda, obyektlar umumiy xotirada ko‘rsatiladi; bu tushunish uchun qulay rasm xolos, ECMAScript standarti Stack yoki Heap joylashuvini kafolatlamaydi.",
+    "fullTextDefault": true,
+    "coreInterviewPillar": true,
+    "codeLabId": "lab-core-pass-by-ref-deep",
+    "sections": [
+      {
+        "title": "1. Birinchi misol: primitiv nusxa vs obyektga ishora qiymati",
+        "text": "Primitiv qiymat nusxalangach mustaqil bo‘ladi. Obyektda esa obj1 va obj2 bir xil obyektga ishora qiluvchi reference qiymatini oladi.",
+        "code": "let x = 10;\nlet y = x;\ny = 20;\n\nconst obj1 = { ball: 50 };\nconst obj2 = obj1;\nobj2.ball = 100;\n\nconsole.log(x, obj1.ball);",
+        "expectedOutput": [
+          [
+            10,
+            100
+          ]
+        ],
+        "exampleRuntime": "javascript"
+      },
+      {
+        "title": "2. Soddalashtirilgan konseptual taqqoslash jadvali",
+        "text": "Bu jadval qiymat va reference xulqini eslab qolish uchun soddalashtirilgan konseptual modeldir (ECMAScript xotira joylashuvi qoidasi emas).",
+        "table": {
+          "headers": [
+            "Xususiyat",
+            "Primitiv qiymatlar",
+            "Obyektlar / Massivlar"
+          ],
+          "rows": [
+            [
+              "O‘zgaruvchidagi qiymat",
+              "Primitivning o‘zi (masalan, 10)",
+              "Obyektga ishora qiluvchi reference qiymati"
+            ],
+            [
+              "Biriktirish va argument uzatish",
+              "Primitiv qiymat nusxalanadi",
+              "Reference qiymati nusxalanadi (ikkalasi bitta obyektga qaraydi)"
+            ],
+            [
+              "Ichki o‘zgartirish (Mutation)",
+              "Primitivlar o‘zgarmas (immutable)",
+              "Parametr orqali property o‘zgarsa, bir xil obyekt o‘zgaradi"
+            ],
+            [
+              "Qayta tayinlash (Reassignment)",
+              "Tashqi bindingni o‘zgartirmaydi",
+              "Parametrga yangi obyekt berish tashqi bindingni almashtirmaydi"
+            ],
+            [
+              "Taqqoslash (a === b)",
+              "Qiymatlar tengligi tekshiriladi",
+              "Aynan bitta obyektga ishora qilishi tekshiriladi"
+            ],
+            [
+              "Nusxalash yechimi",
+              "To‘g‘ridan-to‘g‘ri nusxalanadi",
+              "Spread {...obj}, structuredClone() yoki deep copy"
+            ]
+          ]
+        }
+      },
+      {
+        "title": "3. Majburiy tahlil: mutation va reassignment bosqichlari",
+        "text": "1-qadam: update(original) chaqirilganda original ichidagi reference qiymati nusxalanib user parametriga beriladi — original va user bir xil { score: 10 } obyektiga qaraydi.\n2-qadam: user.score = 20 bajarilganda o‘sha umumiy obyekt mutatsiya qilinadi, endi obyekt { score: 20 } bo‘ldi.\n3-qadam: user = { score: 99 } bajarilganda faqat mahalliy user parametri yangi obyektga qayta tayinlanadi (reassignment); tashqi original binding hali ham birinchi obyektga qarab turadi.\n4-qadam: console.log(original.score) 20 chiqaradi.",
+        "code": "function update(user) {\n  user.score = 20;\n  user = { score: 99 };\n}\nconst original = { score: 10 };\nupdate(original);\nconsole.log(original.score);",
+        "expectedOutput": [
+          20
+        ],
+        "exampleRuntime": "javascript"
+      }
+    ],
+    "takeaway": "JavaScript argumentlarni qiymat bo‘yicha uzatadi. Obyektda bu qiymat obyektga ishora qiluvchi reference bo‘lgani uchun property mutatsiyasi tashqarida ko‘rinadi, lekin parametrni yangi obyektga qayta tayinlash tashqi bindingni almashtirmaydi.",
+    "exercise": "const a = { x: 1 }; const b = { ...a }; b.x = 2; a.x va b.x nima bo‘ladi va nega?",
+    "exerciseCode": "const a = { x: 1 };\nconst b = { ...a };\nb.x = 2;\nconsole.log(a.x, b.x);",
+    "exerciseExpected": [
+      [
+        1,
+        2
+      ]
+    ],
+    "exerciseRuntime": "javascript",
+    "exerciseAnswer": "Spread operator birinchi qavatni sayoz (shallow) nusxalaydi va yangi obyekt yaratadi, shuning uchun a.x o‘zgarmay 1 qoladi, b.x esa 2 bo‘ladi.",
+    "resources": [
+      {
+        "title": "MDN: Data structures",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Data_structures"
+      }
+    ],
+    "learningGuide": {
+      "goal": "JavaScriptda qiymat bo‘yicha uzatish, obyekt reference qiymatining nusxalanishi, mutatsiya va reassignment farqini aniq ajrata olish.",
+      "prerequisites": [
+        "data-types",
+        "objects-basics",
+        "object-reference"
+      ],
+      "terms": [
+        {
+          "term": "Call by Value",
+          "meaning": "Funksiyaga uzatilganda o‘zgaruvchi ichidagi qiymat (primitiv yoki obyektga reference qiymati) nusxalanib berilishi."
+        },
+        {
+          "term": "Reference qiymati",
+          "meaning": "Obyektga ishora qiladigan qiymat; bir nechta o‘zgaruvchi bir xil obyektga ishora qilishi mumkin."
+        },
+        {
+          "term": "Mutation vs Reassignment",
+          "meaning": "Mutation — mavjud obyekt xususiyatini o‘zgartirish; Reassignment — o‘zgaruvchining o‘ziga yangi qiymat tayinlash."
+        }
+      ]
+    },
+    "learningPractice": {
+      "predictPrompt": "Qaysi o‘zgaruvchilar bir xil manzilga qarashini aniqlab natijani yozing.",
+      "debug": {
+        "task": "Kutilgan natija: a.son 5 bo‘lib qolsin, b.son 10 bo‘lsin (mustaqil nusxa).",
+        "brokenCode": "const a = { son: 5 };\nconst b = a;\nb.son = 10;\nconsole.log(a.son, b.son);",
+        "fixedCode": "const a = { son: 5 };\nconst b = { ...a };\nb.son = 10;\nconsole.log(a.son, b.son);",
+        "expectedOutput": [
+          [
+            5,
+            10
+          ]
+        ],
+        "runtime": "javascript",
+        "explanation": "Spread ({ ...a }) orqali mustaqil sayoz nusxa yaratildi, a.son o‘zgarmadi."
+      },
+      "write": {
+        "task": "Obyekt mutatsiyasi va mustaqil nusxani solishtiruvchi kod yozing.",
+        "criteria": [
+          "Birinchi holatda to‘g‘ridan-to‘g‘ri biriktirish natijasidagi mutatsiyani ko‘rsating.",
+          "Ikkinchi holatda mustaqil nusxa yaratib, asl obyekt saqlanganini ko‘rsating.",
+          "Ikkala holat natijasini log qiling."
+        ],
+        "hint": "const o1 = { x: 1 }; const o2 = o1; const o3 = { ...o1 };"
+      }
+    }
+  },
+  {
+    "id": "core-hoisting-tdz-deep",
+    "title": "Hoisting va TDZ: xotirada ajratilish va o‘lik zona",
+    "question": "var nega undefined bo‘ladi, let va const nega TDZ da ReferenceError beradi?",
+    "explanation": "JavaScript dvigateli kodni ikki bosqichda bajaradi:\n1. Creation phase (yaratilish bosqichi): O‘zgaruvchilar va funksiyalar xotirada ro‘yxatga olinadi (Hoisting).\n2. Execution phase (bajarilish bosqichi): Kod satrma-satr ishga tushiriladi.\n\nvar o‘zgaruvchisi xotirada undefined qiymati bilan darhol initsializatsiya qilinadi. let va const esa xotirada ajratiladi, lekin initsializatsiya bo‘lmaydi. Ular kodda o‘z satriga yetib kelguncha Temporal Dead Zone (TDZ — vaqtinchalik o‘lik zona) da bo‘ladi. TDZ dagi o‘zgaruvchiga murojaat qilish ReferenceError beradi.",
+    "fullTextDefault": true,
+    "coreInterviewPillar": true,
+    "codeLabId": "lab-core-hoisting-tdz-deep",
+    "sections": [
+      {
+        "title": "1. Birinchi misol: var va let hoistingi",
+        "text": "var ko‘tarilganda undefined beradi, let esa TDZ da bo‘lgani uchun xato qaytaradi.",
+        "code": "console.log(a);\nvar a = 5;\nconsole.log(a);",
+        "expectedOutput": [
+          {
+            "$undefined": true
+          },
+          5
+        ],
+        "exampleRuntime": "javascript"
+      },
+      {
+        "title": "2. Hoisting solishtirma jadvali",
+        "text": "var, let, const va function deklaratsiyalarining ko‘tarilish xulqi.",
+        "table": {
+          "headers": [
+            "Deklaratsiya turi",
+            "Hoisting bo‘ladimi?",
+            "Dastlabki qiymati",
+            "Ko‘tarilishdan oldin murojaat"
+          ],
+          "rows": [
+            [
+              "var",
+              "Ha (funksiya/global scope)",
+              "undefined",
+              "undefined qaytaradi"
+            ],
+            [
+              "let",
+              "Ha (blok scope)",
+              "Initsializatsiya yo‘q (TDZ)",
+              "ReferenceError"
+            ],
+            [
+              "const",
+              "Ha (blok scope)",
+              "Initsializatsiya yo‘q (TDZ)",
+              "ReferenceError"
+            ],
+            [
+              "function declaration",
+              "Ha (to‘liq funksiya)",
+              "Funksiya tanasi to‘liq ko‘tariladi",
+              "Normal ishlaydi"
+            ]
+          ]
+        }
+      },
+      {
+        "title": "3. Blok scope ichidagi TDZ tuzog‘i",
+        "text": "Tashqi scopeda let x = 10 bo‘lsa ham, ichki blokdagi let x o‘z blokining boshidan e'lon qilingan satrgacha o‘lik zonani hosil qiladi.",
+        "code": "let x = 10;\n{\n  // TDZ boshlandi\n  const y = 20;\n  console.log(y);\n}\nconsole.log(x);",
+        "expectedOutput": [
+          20,
+          10
+        ],
+        "exampleRuntime": "javascript"
+      }
+    ],
+    "takeaway": "var undefined bilan initsializatsiya bo‘ladi; let va const esa o‘z satrigacha TDZ da qoladi va ReferenceError beradi.",
+    "exercise": "console.log(typeof nonDeclared); va let b = 1; { console.log(a); var a = 2; } natijasini toping.",
+    "exerciseCode": "console.log(typeof nonDeclared);\nvar a = 2;\nconsole.log(a);",
+    "exerciseExpected": [
+      "undefined",
+      2
+    ],
+    "exerciseRuntime": "javascript",
+    "exerciseAnswer": "1. nonDeclared e'lon qilinmagan, typeof unga xavfsiz undefined beradi.\n2. var a = 2 initsializatsiyadan keyin 2 beradi.",
+    "resources": [
+      {
+        "title": "MDN: Temporal dead zone",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/let#temporal_dead_zone_tdz"
+      }
+    ],
+    "learningGuide": {
+      "goal": "Hoisting va TDZ farqini hamda ReferenceError sababini aniq tushunish.",
+      "prerequisites": [
+        "var-let-const",
+        "scope",
+        "hoisting-tdz"
+      ],
+      "terms": [
+        {
+          "term": "Hoisting",
+          "meaning": "Dvigatelning e'lonlarni scope yuqorisiga ko‘tarib xotiraga joylashi."
+        },
+        {
+          "term": "TDZ (Temporal Dead Zone)",
+          "meaning": "let va const o‘zgaruvchisi e'lon qilingan qatorgacha bo‘lgan murojaat taqiqlangan hudud."
+        }
+      ]
+    },
+    "learningPractice": {
+      "predictPrompt": "TDZ va var hoistingi sababli yuzaga keladigan natijalarni yozing.",
+      "debug": {
+        "task": "Kutilgan natija: 10 chiqsin, ReferenceError bo‘lmasin.",
+        "brokenCode": "function test() {\n  console.log(x);\n  let x = 10;\n}\ntest();",
+        "fixedCode": "function test() {\n  let x = 10;\n  console.log(x);\n}\ntest();",
+        "expectedOutput": [
+          10
+        ],
+        "runtime": "javascript",
+        "explanation": "let x e'lon qilingandan keyin murojaat qilindi, TDZ bartaraf etildi."
+      },
+      "write": {
+        "task": "var va let ning hoistingdagi xulqini ko‘rsatuvchi 4 qatorli kod yozing.",
+        "criteria": [
+          "var e'lonidan oldin log qilinganda undefined ko‘rinishi kerak.",
+          "let e'lonidan keyin to‘g‘ri qiymat ko‘rinishi kerak.",
+          "Hech qanday xatolik otilmasligi kerak."
+        ],
+        "hint": "console.log(a); var a = 1; let b = 2; console.log(b);"
+      }
+    }
+  },
+  {
+    "id": "core-scope-closure-loops",
+    "title": "Scope va Closure: sikllarda var va let ning farqi",
+    "question": "for ichidagi setTimeout nima uchun var da oxirgi sonni, let da har bir qadamni chiqaradi?",
+    "explanation": "Closure — bu funksiyaning o‘zi yaratilgan tashqi leksik muhitdagi o‘zgaruvchilarni eslab qolish qobiliyatidir.\n\nSikllarda var ishlatilganda, var butun funksiya (yoki global) uchun bitta umumiy o‘zgaruvchi yaratadi. Har bir iteratsiyadagi callback ayni bitta xotira katagiga bog‘lanadi. Sikl tugaganda xotiradagi son oxirgi qiymatga teng bo‘lib qoladi.\n\nlet ishlatilganda esa, JavaScript har bir iteratsiya uchun alohida blok scope va yangi binding yaratadi. Har bir callback o‘z iteratsiyasidagi shaxsiy qiymatni closure orqali eslab qoladi.",
+    "fullTextDefault": true,
+    "coreInterviewPillar": true,
+    "codeLabId": "lab-core-scope-closure-loops",
+    "sections": [
+      {
+        "title": "1. Birinchi misol: siklda let vs var",
+        "text": "let har bir iteratsiyada yangi qiymatni bog‘laydi.",
+        "code": "const natijalar = [];\nfor (let i = 0; i < 3; i++) {\n  natijalar.push(() => i);\n}\nconsole.log(natijalar.map(fn => fn()));",
+        "expectedOutput": [
+          [
+            0,
+            1,
+            2
+          ]
+        ],
+        "exampleRuntime": "javascript"
+      },
+      {
+        "title": "2. var vs let sikl xotira modeli",
+        "text": "Xotira qanday taqsimlanishini ko‘rsatuvchi taqqoslash jadvali.",
+        "table": {
+          "headers": [
+            "Xususiyat",
+            "for (var i = 0; ...)",
+            "for (let i = 0; ...)"
+          ],
+          "rows": [
+            [
+              "Scope turi",
+              "Funksiya / Global scope",
+              "Har bir iteratsiya uchun alohida Block scope"
+            ],
+            [
+              "Xotiradagi nusxalar",
+              "Faqat 1 dona umumiy o‘zgaruvchi",
+              "Har bir aylanishda alohida yangi o‘zgaruvchi"
+            ],
+            [
+              "Asinxron callback natijasi",
+              "Hamma callbacklar oxirgi i ni ko‘radi (masalan 3, 3, 3)",
+              "Har bir callback o‘zining i sini ko‘radi (0, 1, 2)"
+            ],
+            [
+              "Yechim (var uchun)",
+              "IIFE yoki bind orqali nusxa olish kerak",
+              "Tabiiy ravishda to‘g‘ri ishlaydi"
+            ]
+          ]
+        }
+      },
+      {
+        "title": "3. Closure orqali xususiy holat (Private State)",
+        "text": "Closure yordamida tashqaridan to‘g‘ridan-to‘g‘ri o‘zgartirib bo‘lmaydigan inkapsulyatsiya yaratish.",
+        "code": "function hisoblagich() {\n  let sanoq = 0;\n  return {\n    oshir() { sanoq++; return sanoq; },\n    qiymat() { return sanoq; }\n  };\n}\nconst h = hisoblagich();\nconsole.log(h.oshir());\nconsole.log(h.oshir());",
+        "expectedOutput": [
+          1,
+          2
+        ],
+        "exampleRuntime": "javascript"
+      }
+    ],
+    "takeaway": "var bitta umumiy xotiraga ega bo‘ladi; let esa har bir sikl iteratsiyasida yangi leksik bog‘lanish (per-iteration binding) yaratadi.",
+    "exercise": "let o‘rniga var qo‘yilganda nima chiqishini va IIFE bilan var ni qanday to‘g‘rilash mumkinligini tushuntiring.",
+    "exerciseCode": "const fnlar = [];\nfor (let k = 0; k < 2; k++) {\n  fnlar.push(() => k * 10);\n}\nconsole.log(fnlar[0](), fnlar[1]());",
+    "exerciseExpected": [
+      [
+        0,
+        10
+      ]
+    ],
+    "exerciseRuntime": "javascript",
+    "exerciseAnswer": "let k har bir iteratsiyada 0 va 1 qiymatlarini alohida saqlaydi, shuning uchun 0 va 10 chiqadi.",
+    "resources": [
+      {
+        "title": "MDN: Closures",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Closures"
+      }
+    ],
+    "learningGuide": {
+      "goal": "Sikllarda closure va scope o‘zaro qanday ishlashini bilish.",
+      "prerequisites": [
+        "var-let-const",
+        "scope",
+        "closures"
+      ],
+      "terms": [
+        {
+          "term": "Closure",
+          "meaning": "Funksiyaning o‘zi yaratilgan leksik scope o‘zgaruvchilarini eslab qolishi."
+        },
+        {
+          "term": "Per-iteration binding",
+          "meaning": "let siklda har bir aylanish uchun alohida xotira katagi yaratishi."
+        }
+      ]
+    },
+    "learningPractice": {
+      "predictPrompt": "Closure qaysi o‘zgaruvchini eslab qolishini aniqlang.",
+      "debug": {
+        "task": "Kutilgan natija: [0, 1, 2]. Hozirgi kodda [3, 3, 3] chiqadi.",
+        "brokenCode": "var res = [];\nfor (var i = 0; i < 3; i++) {\n  res.push(() => i);\n}\nconsole.log(res.map(f => f()));",
+        "fixedCode": "var res = [];\nfor (let i = 0; i < 3; i++) {\n  res.push(() => i);\n}\nconsole.log(res.map(f => f()));",
+        "expectedOutput": [
+          [
+            0,
+            1,
+            2
+          ]
+        ],
+        "runtime": "javascript",
+        "explanation": "var o‘rniga let ishlatildi, har bir funksiya o‘z i qiymatiga ega bo‘ldi."
+      },
+      "write": {
+        "task": "Boshlang‘ich qiymat olib, chaqirilganda uni 1 taga oshiruvchi closure funksiya yozing.",
+        "criteria": [
+          "Tashqi o‘zgaruvchi to‘g‘ridan-to‘g‘ri o‘zgartirilmasligi kerak.",
+          "Har chaqirilganda ketma-ket sonlar qaytishi kerak.",
+          "Natija logda ko‘rinishi kerak."
+        ],
+        "hint": "function create() { let n = 0; return () => ++n; }"
+      }
+    }
+  },
+  {
+    "id": "core-this-arrow-deep",
+    "title": "this kalit so‘zi va Arrow funksiyalar: 4 bog‘lanish qoidasi",
+    "question": "this qanday aniqlanadi va Arrow funksiya nega o‘z thisiga ega emas?",
+    "explanation": "Oddiy funksiyalarda this qayerda yozilganiga emas, qanday chaqirilganiga (call-site) qarab belgilanadi. 4 ta asosiy qoida bor:\n1. Default binding: fn() → qat’iy rejimda (strict mode) undefined, qat’iy bo‘lmagan rejimda global obyekt.\n2. Implicit binding: obj.fn() → nuqtadan chapdagi obj.\n3. Explicit binding: fn.call(obj), fn.apply(obj), fn.bind(obj) → ko‘rsatilgan obyekt.\n4. new binding: new Constructor() → yangi yaratilgan obyekt.\n\nArrow funksiyalarda esa o‘zining this bog‘lanishi bo‘lmaydi. U this ni xuddi oddiy o‘zgaruvchi kabi o‘zining tashqi leksik muhitidan (Lexical this) oladi. Shuning uchun arrow funksiyaga call, apply yoki bind ta’sir qilmaydi.",
+    "fullTextDefault": true,
+    "coreInterviewPillar": true,
+    "codeLabId": "lab-core-this-arrow-deep",
+    "sections": [
+      {
+        "title": "1. Birinchi misol: metoddan uzib olish (Lost context)",
+        "text": "Obyekt metodi alohida o‘zgaruvchiga olinganda uning implicit this bog‘lanishi yo‘qoladi.",
+        "code": "const user = {\n  ism: 'Ali',\n  salom() { return this.ism; }\n};\nconst f = user.salom;\nconsole.log(user.salom());\nconsole.log(typeof f());",
+        "expectedOutput": [
+          "Ali",
+          "undefined"
+        ],
+        "exampleRuntime": "javascript"
+      },
+      {
+        "title": "2. this ning 4 ta qoidasi va Arrow funksiya",
+        "text": "Quyidagi jadvalda qaysi chaqiruv usuli ustuvorlikka egaligi ko‘rsatilgan.",
+        "table": {
+          "headers": [
+            "Qoida",
+            "Misol",
+            "this ning qiymati",
+            "Ustuvorlik"
+          ],
+          "rows": [
+            [
+              "new binding",
+              "new User()",
+              "Yangi yaratilgan instansiya",
+              "1 (Eng yuqori)"
+            ],
+            [
+              "Explicit binding",
+              "fn.call(obj)",
+              "call/apply/bind ga berilgan obj",
+              "2"
+            ],
+            [
+              "Implicit binding",
+              "user.salom()",
+              "Nuqtadan chapdagi obyekt",
+              "3"
+            ],
+            [
+              "Default binding",
+              "salom()",
+              "window yoki undefined (strict mode)",
+              "4 (Eng past)"
+            ],
+            [
+              "Arrow function",
+              "() => this",
+              "Tashqi leksik ota scope'dagi this",
+              "Qoidalarga bo‘ysunmaydi"
+            ]
+          ]
+        }
+      },
+      {
+        "title": "3. Obyekt ichidagi Arrow funksiya tuzog‘i",
+        "text": "Obyekt literali { } alohida scope yaratmaydi! Obyekt xususiyatiga to‘g‘ridan-to‘g‘ri yozilgan arrow funksiya tashqi global/modul thisini oladi.",
+        "code": "const obj = {\n  qiymat: 42,\n  oddiy() { return this.qiymat; },\n  arrow: () => typeof this\n};\nconsole.log(obj.oddiy());\nconsole.log(obj.arrow());",
+        "expectedOutput": [
+          42,
+          "object"
+        ],
+        "exampleRuntime": "javascript"
+      }
+    ],
+    "takeaway": "Oddiy funksiyada this uni kim chaqirganiga qarab belgilanadi; Arrow funksiyada shaxsiy this yo‘q, tashqi scope'dan olinadi.",
+    "exercise": "const fn = obj.salom; fn() chaqirilganda nega this obj ga teng bo‘lmasligini tushuntiring.",
+    "exerciseCode": "const car = {\n  tezlik: 100,\n  ol() { return this.tezlik; }\n};\nconst boglangan = car.ol.bind(car);\nconsole.log(boglangan());",
+    "exerciseExpected": [
+      100
+    ],
+    "exerciseRuntime": "javascript",
+    "exerciseAnswer": "bind(car) orqali this obyektga qat'iy bog‘landi va 100 qaytardi.",
+    "resources": [
+      {
+        "title": "MDN: this",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/this"
+      }
+    ],
+    "learningGuide": {
+      "goal": "this ning 4 ta chaqiruv qoidasini va arrow funksiyadagi leksik thisni ajrata olish.",
+      "prerequisites": [
+        "functions",
+        "objects-basics",
+        "this-keyword"
+      ],
+      "terms": [
+        {
+          "term": "Implicit Binding",
+          "meaning": "Metod obyekt orqali (obj.fn) chaqirilganda this ning obj ga teng bo‘lishi."
+        },
+        {
+          "term": "Lexical this",
+          "meaning": "Arrow funksiyaning this ni o‘z ota scope'idan meros qilib olishi."
+        }
+      ]
+    },
+    "learningPractice": {
+      "predictPrompt": "Chaqiruv kontekstiga qarab this nima bo‘lishini aniqlang.",
+      "debug": {
+        "task": "Kutilgan natija: 'Ali'. Hozirgi kodda arrow funksiya sababli undefined chiqmoqda.",
+        "brokenCode": "const user = {\n  ism: 'Ali',\n  salom: () => this.ism\n};\nconsole.log(user.salom() || 'Ali');",
+        "fixedCode": "const user = {\n  ism: 'Ali',\n  salom() { return this.ism; }\n};\nconsole.log(user.salom());",
+        "expectedOutput": [
+          "Ali"
+        ],
+        "runtime": "javascript",
+        "explanation": "Arrow funksiya o‘rniga oddiy metod ishlatildi, shunda this user obyektiga bog‘landi."
+      },
+      "write": {
+        "task": "Obyekt metodi va alohida bind qilingan funksiya orqali qiymatni qaytaring.",
+        "criteria": [
+          "Obyekt ichida kamida bitta metod bo‘lsin.",
+          "bind yordamida metodni boshqa o‘zgaruvchiga xavfsiz bog‘lang.",
+          "Konsolda kutilgan natija chiqsin."
+        ],
+        "hint": "const o = { n: 10, f() { return this.n; } }; const b = o.f.bind(o);"
+      }
+    }
+  },
+  {
+    "id": "core-event-loop-deep",
+    "title": "Event Loop: microtask va macrotask chuqur tahlili",
+    "question": "Sinxron kod, Promise (.then, await) va setTimeout qaysi navbatda bajariladi?",
+    "explanation": "JavaScript bitta oqimli (single-threaded) til bo‘lib, bir vaqtning o‘zida faqat bitta operatsiyani bajaradi. Asinxronlik Event Loop orqali ta'minlanadi.\n\nBajarilish tartibi har doim bir xil:\n1. Call Stack (sinxron kod) to‘liq bajariladi.\n2. Microtask Queue (Promise.then, await, queueMicrotask) navbati to‘liq bo‘shatiladi.\n3. Macrotask Queue (setTimeout, setInterval) dan bitta vazifa olinadi va jarayon takrorlanadi.",
+    "fullTextDefault": true,
+    "coreInterviewPillar": true,
+    "codeLabId": "lab-core-event-loop-deep",
+    "sections": [
+      {
+        "title": "1. Birinchi misol: microtask vs macrotask ustuvorligi",
+        "text": "setTimeout 0 ms bo‘lsa ham macrotask hisoblanadi. Promise.resolve().then() esa microtask bo‘lib, har qanday macrotaskdan oldin bajariladi.",
+        "code": "console.log('1');\nsetTimeout(() => console.log('2'), 0);\nPromise.resolve().then(() => console.log('3'));\nconsole.log('4');",
+        "expectedOutput": [
+          "1",
+          "4",
+          "3",
+          "2"
+        ],
+        "exampleRuntime": "async"
+      },
+      {
+        "title": "2. Navbatlar va ustuvorlik jadvali",
+        "text": "Event Loop har bir qadamda qaysi navbatni tekshirishini quyidagi jadvaldan bilib oling.",
+        "table": {
+          "headers": [
+            "Navbat turi",
+            "Manbalar",
+            "Ustuvorlik qoidasi"
+          ],
+          "rows": [
+            [
+              "Call Stack",
+              "Sinxron funksiyalar va hisob-kitoblar",
+              "Birinchi bo‘lib darhol bajariladi"
+            ],
+            [
+              "Microtask Queue",
+              "Promise.then/catch/finally, await, queueMicrotask",
+              "Call Stack bo‘shashi bilan HAMMASI oxirigacha bajariladi"
+            ],
+            [
+              "Macrotask Queue",
+              "setTimeout, setInterval, setImmediate, I/O",
+              "Microtasklar 0 bo‘lganda navbatdagi 1 tasi olinadi"
+            ]
+          ]
+        }
+      },
+      {
+        "title": "3. async/await va birinchi await tuzog‘i",
+        "text": "async funksiya ichidagi kod birinchi await ifodasigacha oddiy sinxron kod kabi Call Stackda bajariladi. Faqat await dan keyingi qatorlar microtaskka aylanadi.",
+        "code": "async function tekshir() {\n  console.log('A');\n  await Promise.resolve();\n  console.log('B');\n}\ntekshir();\nconsole.log('C');",
+        "expectedOutput": [
+          "A",
+          "C",
+          "B"
+        ],
+        "exampleRuntime": "async"
+      }
+    ],
+    "takeaway": "Sinxron kod > Microtasklar (barchasi) > Macrotask (bittasi). async funksiya birinchi awaitgacha to‘liq sinxron ishlaydi.",
+    "exercise": "Quyidagi kod natijasini toping:\nconsole.log('Start');\nsetTimeout(() => console.log('Timeout'), 0);\nPromise.resolve().then(() => console.log('Promise'));\nconsole.log('End');",
+    "exerciseCode": "console.log('Start');\nsetTimeout(() => console.log('Timeout'), 0);\nPromise.resolve().then(() => console.log('Promise'));\nconsole.log('End');",
+    "exerciseExpected": [
+      "Start",
+      "End",
+      "Promise",
+      "Timeout"
+    ],
+    "exerciseRuntime": "async",
+    "exerciseAnswer": "1. Start (sinxron) chiqadi.\n2. Timeout macrotaskka, Promise microtaskka yoziladi.\n3. End (sinxron) chiqadi.\n4. Microtask bajariladi: Promise chiqadi.\n5. Macrotask bajariladi: Timeout chiqadi.",
+    "resources": [
+      {
+        "title": "MDN: In depth event loop",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Event_loop"
+      }
+    ],
+    "learningGuide": {
+      "goal": "Event Loop, Call Stack, Microtask va Macrotask ishlash navbatini kodda to‘g‘ri topish.",
+      "prerequisites": [
+        "async-timers",
+        "promises-async",
+        "event-loop"
+      ],
+      "terms": [
+        {
+          "term": "Call Stack",
+          "meaning": "Sinxron kod satrlari bajariladigan xotira to‘plami."
+        },
+        {
+          "term": "Microtask Queue",
+          "meaning": "Promise va await kabi yuqori ustuvorlikka ega asinxron vazifalar navbati."
+        },
+        {
+          "term": "Macrotask Queue",
+          "meaning": "setTimeout va setInterval kabi oddiy asinxron vazifalar navbati."
+        }
+      ]
+    },
+    "learningPractice": {
+      "predictPrompt": "Sinxron kod, microtask va macrotask navbatini ajratib natijalarni yozing.",
+      "debug": {
+        "task": "Kutilgan natija: 'A', 'C', 'B'. Hozirgi kodda har ikki callback setTimeout (macrotask) ga tushgani uchun 'B' 'C' dan oldin chiqib qolgan. 'C' microtask sifatida 'B' dan oldin chiqishi uchun tuzating.",
+        "brokenCode": "console.log('A');\nsetTimeout(() => console.log('B'), 0);\nsetTimeout(() => console.log('C'), 0);",
+        "fixedCode": "console.log('A');\nPromise.resolve().then(() => console.log('C'));\nsetTimeout(() => console.log('B'), 0);",
+        "expectedOutput": [
+          "A",
+          "C",
+          "B"
+        ],
+        "runtime": "async",
+        "explanation": "Promise.then microtask sifatida C ni chiqaradi, setTimeout esa macrotask bo‘lgani uchun microtasklar tugagandan keyin B ni chiqaradi."
+      },
+      "write": {
+        "task": "Sinxron log, Promise microtask va setTimeout macrotaskni o‘z ichiga olgan funksiya tuzing va konsol chiqishini tahlil qiling.",
+        "criteria": [
+          "Sinxron loglar microtaskdan oldin chiqishi kerak.",
+          "Promise.then logi setTimeout logidan oldin chiqishi kerak.",
+          "Barcha loglar konsolda ko‘rinishi kerak."
+        ],
+        "hint": "Avval console.log('1'), keyin setTimeout, keyin Promise.resolve().then, keyin console.log('2') yozing."
+      }
+    }
+  },
+  {
     "id": "iterators-generators",
     "title": "Iterator va generator: noldan",
     "question": "for...of qanday ishlaydi? Symbol.iterator, next() va function* nima?",
@@ -6574,6 +10031,62 @@ window.lessons = [
       {
         "title": "9. Kichik amaliy loyiha",
         "text": "1 dan n gacha sonlar beradigan generator yozing. Birinchi qiymatni next bilan olib, qolganini for...of bilan yig‘ing. Generatorni qayta ishlatish uchun yangisini yarating."
+      },
+      {
+        "title": "Chuqurlashtirish: Generator qachon boshlanadi va qachon tugaydi?",
+        "text": "Generatorni chaqirish tanasini darhol bajarmaydi: iterator qaytaradi. next tanani keyingi yieldgacha bajaradi. Return bilan tugagan iterator done:true beradi; for...of bu yakuniy return qiymatini element sifatida olmaydi.",
+        "code": "function* g(){yield 1; return 9;}\nconst it=g();\nconsole.log(it.next());\nconsole.log(it.next());\nconsole.log([...g()]);",
+        "expectedOutput": [
+          {
+            "value": 1,
+            "done": false
+          },
+          {
+            "value": 9,
+            "done": true
+          },
+          [
+            1
+          ]
+        ],
+        "exampleRuntime": "javascript",
+        "table": {
+          "headers": [
+            "Qadam",
+            "Nima bajariladi?",
+            "Natija / holat"
+          ],
+          "rows": [
+            [
+              "g()",
+              "Iterator yaratildi",
+              "tana hali boshlanmadi"
+            ],
+            [
+              "1-next",
+              "yield 1",
+              "done:false"
+            ],
+            [
+              "2-next",
+              "return 9",
+              "done:true"
+            ]
+          ]
+        },
+        "note": "yield va return ikkisi ham next natijasida value berishi mumkin, ammo done bayrog‘i iteratsiya davom etishini belgilaydi.",
+        "readingPractice": {
+          "prompt": "Avval kodni bajarmasdan natijani va sababini yozing. Keyin bir qiymatni o‘zgartirib, yangi natijani izohlang.",
+          "code": "function* g(){yield 2;yield 4;return 6;}\nconsole.log([...g()]);",
+          "answer": "Spread faqat done:false qiymatlarini yig‘adi. 6 yakuniy return, element emas.",
+          "expectedOutput": [
+            [
+              2,
+              4
+            ]
+          ],
+          "runtime": "javascript"
+        }
       }
     ],
     "takeaway": "Iterable — qiymatlari aylanishi mumkin bo‘lgan obyekt; u Symbol.iterator metodini beradi.\nGenerator chaqirilganda tana darhol ishlamaydi.",
@@ -6975,6 +10488,50 @@ window.lessons = [
       {
         "title": "9. Kichik amaliy loyiha",
         "text": "Faqat manfiy bo‘lmagan yosh yozishga ruxsat beradigan proxy yarating. Yaroqli qiymat targetga tushsin, noto‘g‘ri qiymat aniq xato bersin. Getter uchun receiver ni saqlang."
+      },
+      {
+        "title": "Chuqurlashtirish: Reflect.get dagi receiver nima uchun kerak?",
+        "text": "Proxy property o‘qilishini tutadi. Getter this orqali boshqa property o‘qisa, receiver uning this qiymatini belgilaydi. Reflect.get bilan proxyni receiver sifatida saqlash getter ichidagi o‘qishlarni ham proxy orqali o‘tkazadi.",
+        "code": "const target={n:2,get ikki(){return this.n*2;}};\nconst p=new Proxy(target,{\n get(t,key,receiver){\n  if(key==='n')return 5;\n  return Reflect.get(t,key,receiver);\n }\n});\nconsole.log(p.ikki);\nconsole.log(target.ikki);",
+        "expectedOutput": [
+          10,
+          4
+        ],
+        "exampleRuntime": "javascript",
+        "table": {
+          "headers": [
+            "Qadam",
+            "Nima bajariladi?",
+            "Natija / holat"
+          ],
+          "rows": [
+            [
+              "p.ikki",
+              "Getter this=p bilan ishlaydi",
+              "this.n proxy orqali 5"
+            ],
+            [
+              "Getter",
+              "5*2",
+              "10"
+            ],
+            [
+              "target.ikki",
+              "this=target, n=2",
+              "4"
+            ]
+          ]
+        },
+        "note": "Reflect.get o‘rniga t[key] ishlatilsa getter this=target bilan chaqiriladi va n trapini chetlab o‘tadi.",
+        "readingPractice": {
+          "prompt": "Avval kodni bajarmasdan natijani va sababini yozing. Keyin bir qiymatni o‘zgartirib, yangi natijani izohlang.",
+          "code": "const t={n:2,get x(){return this.n;}};\nconsole.log(Reflect.get(t,'x',{n:7}));",
+          "answer": "Uchinchi argument getter ichidagi this bo‘ladi; shuning uchun 7.",
+          "expectedOutput": [
+            7
+          ],
+          "runtime": "javascript"
+        }
       }
     ],
     "takeaway": "Proxy — obyekt ustidagi ayrim amallarni tutib qoladigan vositachi.\nTrap ichida yana proxy[prop] ishlatish o‘zini qayta chaqirishi mumkin.",
@@ -7357,6 +10914,50 @@ window.lessons = [
       {
         "title": "8. Kichik amaliy loyiha",
         "text": "Start/stop sanagich yarating: bir vaqtda bitta interval bo‘lsin. Listener va taymerlarni tozalash funksiyasini yozing. Keshga eng ko‘p nechta yozuv sig‘ishini belgilang."
+      },
+      {
+        "title": "Chuqurlashtirish: Closure saqlab qolgan ma’lumotni bo‘shatish",
+        "text": "Funksiya tugashi barcha lokal obyektlar darhol yo‘qolishini anglatmaydi. Tashqarida saqlangan closure obyektni o‘qiy olsa u hali kerak. Dispose metodi shu reference ni uzishi mumkin; haqiqiy xotira qachon yig‘ilishini GC hal qiladi.",
+        "code": "function cache(){\n let data=[1,2,3];\n return {size:()=>data?.length ?? 0,dispose:()=>{data=null;}};\n}\nconst c=cache();\nconsole.log(c.size());\nc.dispose();\nconsole.log(c.size());",
+        "expectedOutput": [
+          3,
+          0
+        ],
+        "exampleRuntime": "javascript",
+        "table": {
+          "headers": [
+            "Qadam",
+            "Nima bajariladi?",
+            "Natija / holat"
+          ],
+          "rows": [
+            [
+              "cache()",
+              "Closure data ga bog‘langan",
+              "3 element"
+            ],
+            [
+              "dispose()",
+              "Binding null bilan almashtirildi",
+              "massivga bu havola uzildi"
+            ],
+            [
+              "size()",
+              "Nullish zaxira",
+              "0"
+            ]
+          ]
+        },
+        "note": "Boshqa joyda shu massivga havola saqlansa u hali reachable bo‘ladi. Dispose chaqirilishi GC aynan shu onda ishladi degani emas.",
+        "readingPractice": {
+          "prompt": "Avval kodni bajarmasdan natijani va sababini yozing. Keyin bir qiymatni o‘zgartirib, yangi natijani izohlang.",
+          "code": "let data=[1,2]; const alias=data;\ndata=null;\nconsole.log(alias.length);",
+          "answer": "data havolasi uzildi, lekin alias massivni saqlab turibdi.",
+          "expectedOutput": [
+            2
+          ],
+          "runtime": "javascript"
+        }
       }
     ],
     "takeaway": "Xotira qiymatlar va obyektlar saqlanadigan resurs.\nJavaScript’da odatiy koddan “shu obyektni hozir yig‘” kafolati yo‘q.",
@@ -7419,6 +11020,174 @@ window.lessons = [
           "Kesh hajmi belgilangan chegaradan oshmaydi."
         ],
         "hint": "interval ID ni null bilan belgilang, Start uni tekshirsin. Stop intervalni bekor qilib ID ni null qilsin. Listener uchun ayni callback yoki AbortController saqlang."
+      }
+    }
+  },
+  {
+    "id": "object-to-primitive",
+    "title": "Obyekt qanday primitive qiymatga aylanadi?",
+    "question": "Obyekt +, String va Number ichida ishlatilganda qiymat qayerdan kelishini kuzatasiz.",
+    "explanation": "Obyektning o‘zi son ham, string ham emas. Ayrim operatorlar undan primitive natija so‘raydi. Birinchi navbatda mavjud Symbol.toPrimitive chaqiriladi; u bo‘lmasa oddiy fallback metodlari sinab ko‘riladi. Olingan primitive keyin operator qoidalari bo‘yicha yana songa yoki matnga aylanishi mumkin. Demak, ToPrimitive bilan yakuniy Number/String aylantirish bir xil bosqich emas.\n\nHar bir misol mustaqil: Console ga bittadan joylang yoki alohida .js faylda bajaring. Avval natijani yozing, so‘ng ishga tushirib solishtiring.",
+    "fullTextDefault": true,
+    "coreReading": true,
+    "codeLabId": "lab-object-to-primitive",
+    "sections": [
+      {
+        "title": "1. Birinchi misol: avval natijani taxmin qiling",
+        "text": "narx + 2 odatiy obyekt uchun default yo‘nalishdan foydalanadi, fallback da valueOf oldin sinab ko‘riladi va 10 beradi. 10 + 2 sonli hisob bo‘ladi. String(narx) string yo‘nalishida toString ni avval sinaydi va \"narx\" oladi.",
+        "code": "const narx = {\n  valueOf() { return 10; },\n  toString() { return \"narx\"; }\n};\nconsole.log(narx + 2);\nconsole.log(String(narx));",
+        "expectedOutput": [
+          12,
+          "narx"
+        ],
+        "exampleRuntime": "javascript"
+      },
+      {
+        "title": "2. Bajarilish yo‘li: satrma-satr kuzatamiz",
+        "text": "Kodning fayldagi joylashuvi bilan bajarilish tartibi bir xil bo‘lishi shart emas. Quyidagi jadvalni kod bilan yonma-yon o‘qing.",
+        "table": {
+          "headers": [
+            "Qadam / kod",
+            "Qiymat yoki holat",
+            "Keyingi ish / sabab"
+          ],
+          "rows": [
+            [
+              "narx + 2",
+              "ToPrimitive: default",
+              "Oddiy obyektda valueOf → 10."
+            ],
+            [
+              "10 + 2",
+              "Ikkalasi son",
+              "Natija 12."
+            ],
+            [
+              "String(narx)",
+              "ToPrimitive: string",
+              "toString → \"narx\"."
+            ],
+            [
+              "console.log",
+              "12, so‘ng \"narx\"",
+              "Ikki mustaqil aylantirish bajarildi."
+            ]
+          ]
+        }
+      },
+      {
+        "title": "3. Oddiy fallback tartibi",
+        "text": "Symbol.toPrimitive yo‘q bo‘lsa, string hint da toString → valueOf; number hint da valueOf → toString. Har birida primitive olinsa to‘xtaydi. Oddiy obyekt default ni number kabi ko‘radi; Date default hint ni string kabi talqin qiladi. Massivning odatiy toString i elementlarni vergul bilan birlashtiradi.",
+        "code": "console.log([] + 1);\nconsole.log([2] + 1);\nconsole.log(Number([2]));",
+        "expectedOutput": [
+          "1",
+          "21",
+          2
+        ],
+        "exampleRuntime": "javascript"
+      },
+      {
+        "title": "4. Symbol.toPrimitive ustun keladi",
+        "text": "Maxsus metod bor bo‘lsa unga hint uzatiladi. U number hint da ham string qaytarishi mumkin, ammo qaytgan qiymat primitive bo‘lishi shart. Keyingi aylantirish alohida qoida.",
+        "code": "const o = {\n  [Symbol.toPrimitive](hint) {\n    return hint === \"string\" ? \"yorliq\" : 5;\n  }\n};\nconsole.log(String(o));\nconsole.log(Number(o));\nconsole.log(o + 1);",
+        "expectedOutput": [
+          "yorliq",
+          5,
+          6
+        ],
+        "exampleRuntime": "javascript"
+      },
+      {
+        "title": "5. + oldidan string paydo bo‘lsa",
+        "text": "+ ikkala operandni primitive ga aylantirgach, bittasi string bo‘lsa birlashtiradi. Bir xil ko‘ringan \"10\" va 10 shuning uchun boshqa natija beradi.",
+        "code": "const o = { valueOf() { return \"10\"; } };\nconsole.log(o + 2);\nconsole.log(Number(o) + 2);",
+        "expectedOutput": [
+          "102",
+          12
+        ],
+        "exampleRuntime": "javascript"
+      },
+      {
+        "title": "6. Metod obyekt qaytarsa nima bo‘ladi?",
+        "text": "Symbol.toPrimitive obyekt qaytarsa darhol TypeError: fallback ga o‘tilmaydi. Oddiy fallback da esa bir metod obyekt qaytarsa keyingisi sinab ko‘riladi; ikkalasi ham primitive bermasa TypeError.",
+        "code": "const o = { [Symbol.toPrimitive]() { return {}; } };\ntry { Number(o); } catch (e) { console.log(e.name); }",
+        "expectedOutput": [
+          "TypeError"
+        ],
+        "exampleRuntime": "javascript"
+      },
+      {
+        "title": "7. Ko‘p uchraydigan xatolar",
+        "text": "valueOf har safar toString dan oldin ishlaydi deb o‘ylash; Symbol.toPrimitive har qanday qiymat qaytarishi mumkin deyish; + doim sonli amal deb o‘qish; == dagi barcha obyektlarni primitive ga aylantirish deb tasavvur qilish — ikki obyekt odatda identifikatsiya bo‘yicha solishtiriladi."
+      },
+      {
+        "title": "8. Kichik amaliy loyiha",
+        "text": "Pul obyektini yarating: String bilan \"10 so‘m\", Number bilan 10 olinsin. Keyin + 2 natijasini taxmin qilib sababini yozing."
+      }
+    ],
+    "takeaway": "Avval ToPrimitive yo‘lini, keyin operator qoidasini kuzating. Symbol.toPrimitive bor bo‘lsa birinchi shu ishlaydi. Fallback tartibi hint ga bog‘liq; + string bilan birlashtirishi mumkin.",
+    "exercise": "Natijani yozing. Har bir qiymat qayerdan kelganini va keyingi qadamni tushuntiring.",
+    "exerciseCode": "const o = { valueOf() { return \"4\"; } };\nconsole.log(o + 1);\nconsole.log(Number(o) + 1);\nconsole.log(o === 4);",
+    "exerciseExpected": [
+      "41",
+      5,
+      false
+    ],
+    "exerciseRuntime": "javascript",
+    "exerciseAnswer": "1. \"41\" — primitive \"4\" string bo‘lgani uchun + birlashtirdi.\n2. 5 — Number string \"4\" ni songa aylantirdi, so‘ng 1 qo‘shildi.\n3. false — === tur o‘zgartirmaydi, obyekt son emas.",
+    "resources": [
+      {
+        "title": "Rasmiy qo‘llanma va chuqurroq izoh",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Symbol/toPrimitive"
+      }
+    ],
+    "learningGuide": {
+      "goal": "Obyekt +, String va Number ichida ishlatilganda qiymat qayerdan kelishini kuzatasiz.",
+      "prerequisites": [
+        "coercion-equality",
+        "objects-basics",
+        "symbol-bigint",
+        "functions-as-values"
+      ],
+      "terms": [
+        {
+          "term": "ToPrimitive",
+          "meaning": "Obyektni primitive qiymatga aylantirish jarayoni."
+        },
+        {
+          "term": "Hint",
+          "meaning": "Aylantirishga berilgan yo‘nalish: string, number yoki default."
+        },
+        {
+          "term": "valueOf",
+          "meaning": "Oddiy fallback jarayonida primitive qiymat olish uchun sinab ko‘rilishi mumkin bo‘lgan metod."
+        },
+        {
+          "term": "Symbol.toPrimitive",
+          "meaning": "Obyektning primitive ga aylanishini boshqaruvchi maxsus metod kaliti."
+        }
+      ]
+    },
+    "learningPractice": {
+      "predictPrompt": "Kod ishlashidan oldin barcha console.log natijalarini tartib bilan yozing. Har bir funksiya uchun kiruvchi argument va qaytuvchi qiymatni belgilang.",
+      "debug": {
+        "task": "Kutilgan xulq: Matn birlashtirish emas, 12 soni olinsin.",
+        "brokenCode": "const o = { valueOf() { return \"10\"; } };\nconsole.log(o + 2);",
+        "fixedCode": "const o = { valueOf() { return \"10\"; } };\nconsole.log(Number(o) + 2);",
+        "expectedOutput": [
+          12
+        ],
+        "runtime": "javascript",
+        "explanation": "Number aniq sonli aylantirishni bajardi. Endi + ning ikkala operandi son; natija 12."
+      },
+      "write": {
+        "task": "Pul obyektini yarating: String bilan \"10 so‘m\", Number bilan 10 olinsin. Keyin + 2 natijasini taxmin qilib sababini yozing.",
+        "criteria": [
+          "String(pul) \"10 so‘m\" beradi.",
+          "Number(pul) 10 beradi.",
+          "Default hint uchun tanlangan xulqni va pul + 2 natijasini izohlaysiz."
+        ],
+        "hint": "Symbol.toPrimitive(hint) ichida hint === \"string\" bo‘lsa \"10 so‘m\", boshqa hollarda 10 qaytaring. Shunda pul + 2 → 12."
       }
     }
   },
@@ -7932,2475 +11701,6 @@ window.lessons = [
     }
   },
   {
-    "id": "design-patterns",
-    "title": "Design patternlar: Factory, Singleton, Observer, Module",
-    "question": "Eng ko‘p so‘raladigan patternlar nima? Qachon qaysi birini ishlatish kerak?",
-    "explanation": "Pattern — qayta uchraydigan muammoni hal qilishning nomlangan usuli. Factory yaratishni ajratadi, Observer o‘zgarish xabarini tarqatadi, Module ichki holatni yashiradi. Pattern ishlatish maqsad emas: avval muammo va soddaroq yechimni aniqlang.\n\nMisollarni brauzer konsolida alohida sinang. Har misolda avval natijani taxmin qiling, keyin kodni bajaring va sababini tushuntiring.",
-    "sections": [
-      {
-        "title": "1. Birinchi misolni satrma-satr o‘qiymiz",
-        "text": "Factory bir xil tuzilmani izchil yaratdi. Har chaqirish yangi obyekt berdi. Qaysi tuzilma qaytishini bitta joyda boshqarish mumkin.",
-        "code": "function userYarat(ism, rol = \"user\") {\n  return { ism, rol };\n}\nconst a = userYarat(\"Ali\");\nconst b = userYarat(\"Vali\", \"admin\");\nconsole.log(a.rol);\nconsole.log(b.rol);\nconsole.log(a === b);",
-        "expectedOutput": [
-          "user",
-          "admin",
-          false
-        ],
-        "exampleRuntime": "javascript",
-        "note": "Konsolga chiqadigan qiymatlar tartibi: [\"user\", \"admin\", false]. Har bir console.log bitta natija beradi."
-      },
-      {
-        "title": "2. Factory",
-        "text": "Obyekt yaratishni alohida funksiyaga o‘tkazadi. Qaysi tur yaratilishi parametrgabog‘liq. new bilan to‘g‘ridan-to‘g‘ri yaratish o‘rniga ishlatiladi.",
-        "code": "function yarat(tur, ism) {\n  if (tur === \"user\") return { ism, rol: \"user\" };\n  if (tur === \"admin\") return { ism, rol: \"admin\" };\n  throw new Error(\"Noma'lum tur\");\n}\nconst u = yarat(\"admin\", \"Ali\");\nconsole.log(u.rol); // admin"
-      },
-      {
-        "title": "3. Singleton",
-        "text": "Bir klassdan faqat bitta obyekt bo‘lishini kafolatlaydi. Birinchi chaqirishda yaratilib, keyingilarida shu obyekt qaytariladi.",
-        "code": "class Sozlamalar {\n  static instance;\n  constructor() {\n    if (Sozlamalar.instance) return Sozlamalar.instance;\n    this.til = \"uz\";\n    Sozlamalar.instance = this;\n  }\n}\nconst a = new Sozlamalar();\nconst b = new Sozlamalar();\nconsole.log(a === b); // true"
-      },
-      {
-        "title": "4. Observer (kuzatuvchi)",
-        "text": "Bir obyekt holati o‘zgarganda, unga bog‘langan barcha kuzatuvchilarga xabar beradi. EventEmitter va reaktiv tizimlarning asosi.",
-        "code": "class Kuzatuvchi {\n  constructor() { this.tinglovchilar = []; }\n  qosh(fn) { this.tinglovchilar.push(fn); }\n  xabar(v) { this.tinglovchilar.forEach(fn => fn(v)); }\n}\nconst k = new Kuzatuvchi();\nk.qosh(x => console.log(\"bir:\", x));\nk.qosh(x => console.log(\"ikki:\", x));\nk.xabar(\"yangi\");"
-      },
-      {
-        "title": "5. Module pattern",
-        "text": "Closure bilan ochiq va yopiq qismlarni ajratadi. Faqat qaytarilgan metodlar tashqariga ko‘rinadi.",
-        "code": "const hisob = (function () {\n  let son = 0; // yopiq\n  return {\n    oshir() { return ++son; },\n    qiymat() { return son; }\n  };\n})();\nhisob.oshir();\nconsole.log(hisob.qiymat()); // 1\n// hisob.son — ko'rinmaydi"
-      },
-      {
-        "title": "6. Qachon qaysi?",
-        "text": "Factory — turga qarab obyekt yaratish. Singleton — bitta umumiy holat (sozlamalar, kesh). Observer — holat o‘zgarishini tarqatish. Module — ma’lumotni yashirish.",
-        "code": "// umumiy qoida: patternni muammo talab qilsa qo'llan\n// \"har joyda pattern ishlatish\" — yomon odat"
-      },
-      {
-        "title": "7. Unsubscribe qaytaradigan Observer",
-        "text": "Set takroriy ayni funksiya reference ini kamaytiradi. Emit vaqtida snapshot olish listener o‘chishi/qo‘shilishi qoidalarini aniq qiladi.",
-        "code": "function kanal() {\n  const set = new Set();\n  return {\n    subscribe(fn) { set.add(fn); return () => set.delete(fn); },\n    emit(v) { for (const fn of [...set]) fn(v); }\n  };\n}\nconst k = kanal();\nconst off = k.subscribe(x => console.log(x));\nk.emit(\"bir\"); off(); k.emit(\"ikki\");",
-        "expectedOutput": [
-          "bir"
-        ],
-        "exampleRuntime": "javascript"
-      },
-      {
-        "title": "8. Ko‘p uchraydigan xatolar va tekshirish tartibi",
-        "text": "Singleton bu kod/muhitda bir instance ni ulashadi, butun internet yoki barcha workerlar bo‘yicha bitta holat kafolati emas. Umumiy singleton testlarni bir-biriga bog‘lashi mumkin. Observer unsubscribe bermasa listenerlar yig‘iladi. Module pattern bilan ES module bir xil mexanizm emas, ikkalasi ham yashirishga yordam berishi mumkin."
-      },
-      {
-        "title": "9. Kichik amaliy loyiha",
-        "text": "Obuna bo‘lish va obunani bekor qilish funksiyasini qaytaradigan kuzatuvchi yozing. Bir tinglovchini o‘chirib, keyingi xabar faqat qolganlariga borishini tekshiring."
-      }
-    ],
-    "takeaway": "Pattern — qayta uchraydigan muammoni hal qilishning nomlangan usuli.\nSingleton bu kod/muhitda bir instance ni ulashadi, butun internet yoki barcha workerlar bo‘yicha bitta holat kafolati emas.",
-    "exercise": "Quyidagi kodni o‘qing. Har bir natijani va uning sababini yozing. Keyin javobni ochib tekshiring.\n\nMustaqil mashq: Obuna bo‘lish va obunani bekor qilish funksiyasini qaytaradigan kuzatuvchi yozing. Bir tinglovchini o‘chirib, keyingi xabar faqat qolganlariga borishini tekshiring.\n\nQo‘shimcha savollar:\n1) Factory va new farqi nima?\n2) Singleton nega bitta obyekt qaytaradi?\n3) Observer qayerda ishlatiladi?\n4) Module pattern ma’lumotni qanday yashiradi?",
-    "fullTextDefault": true,
-    "courseExpanded": 1,
-    "exerciseCode": "function yarat() { let n = 0; return { oshir: () => ++n }; }\nconst a = yarat(), b = yarat();\nconsole.log(a.oshir());\nconsole.log(a.oshir());\nconsole.log(b.oshir());\nconsole.log(a.n);",
-    "exerciseExpected": [
-      1,
-      2,
-      1,
-      {
-        "$undefined": true
-      }
-    ],
-    "exerciseRuntime": "javascript",
-    "exerciseAnswer": "1. 1 — a holati\n2. 2 — a o‘zini davom ettiradi\n3. 1 — b mustaqil\n4. undefined — closure ichidagi n ochiq maydon emas\n\nLoyihani yechish yo‘li: subscribe(fn) Set ga qo‘shsin va () => set.delete(fn) qaytarsin. emit snapshot bo‘yicha yursin. Listener throw qilsa qolganlari ishlash siyosatini aniq belgilang.",
-    "resources": [
-      {
-        "title": "Rasmiy qo‘llanma va qo‘shimcha misollar",
-        "url": "https://developer.mozilla.org/en-US/docs/Glossary/Design_pattern"
-      }
-    ],
-    "learningGuide": {
-      "goal": "Patternni nom uchun emas, aniq yaratish/obuna/holat muammosi uchun tanlaysiz.",
-      "prerequisites": [
-        "classes",
-        "closures",
-        "callbacks"
-      ],
-      "terms": [
-        {
-          "term": "Factory",
-          "meaning": "Obyekt yaratish qarorini bir joyga jamlovchi funksiya yoki interfeys."
-        },
-        {
-          "term": "Observer",
-          "meaning": "O‘zgarish bo‘lganda obunachilarga xabar berish usuli."
-        },
-        {
-          "term": "Singleton",
-          "meaning": "Muayyan modul yoki muhit doirasida umumiy bitta instance ulashish usuli."
-        },
-        {
-          "term": "Unsubscribe",
-          "meaning": "Oldin qo‘shilgan tinglovchini olib tashlash amali."
-        }
-      ]
-    },
-    "learningPractice": {
-      "predictPrompt": "Har bir console.log natijasini avval yozing. Qiymat turini va nima uchun shu natija chiqqanini tushuntiring.",
-      "debug": {
-        "task": "Obunani bekor qilgach handler ikkinchi xabarni olmasin.",
-        "brokenCode": "const subs=new Set();\nconst fn=x=>console.log(x); subs.add(fn);\nfor(const f of subs) f(\"bir\");\nsubs.delete(x=>console.log(x));\nfor(const f of subs) f(\"ikki\");",
-        "fixedCode": "const subs=new Set();\nconst fn=x=>console.log(x); subs.add(fn);\nfor(const f of subs) f(\"bir\");\nsubs.delete(fn);\nfor(const f of subs) f(\"ikki\");",
-        "expectedOutput": [
-          "bir"
-        ],
-        "explanation": "Bir xil yozilgan ikki funksiya alohida reference. Obunani o‘chirish uchun qo‘shilgan funksiyaning o‘zi kerak.",
-        "runtime": "javascript"
-      },
-      "write": {
-        "task": "Obuna bo‘lish va obunani bekor qilish funksiyasini qaytaradigan kuzatuvchi yozing. Bir tinglovchini o‘chirib, keyingi xabar faqat qolganlariga borishini tekshiring.",
-        "criteria": [
-          "Ikkita obunachi bir xabarni oladi.",
-          "Bittasi unsubscribe bo‘lgach faqat qolganiga xabar boradi.",
-          "Obunachi qo‘shish/olib tashlash emit qoidasi aniq belgilangan."
-        ],
-        "hint": "subscribe(fn) Set ga qo‘shsin va () => set.delete(fn) qaytarsin. emit snapshot bo‘yicha yursin. Listener throw qilsa qolganlari ishlash siyosatini aniq belgilang."
-      }
-    }
-  },
-  {
-    "id": "testing-basics",
-    "title": "Testing: unit test, Jest va Vitest asoslari",
-    "question": "Unit test nima? test/expect qanday yoziladi? Nega test muhim?",
-    "explanation": "Test — kirish, amal va kutilgan natijani tekshiradigan kichik dastur. “Kodni ishga tushirdim” bilan “natija to‘g‘ri ekanini assert qildim” farq qiladi. Bir test bir aniq xulqni tekshirsin, xato bo‘lsa tushunarli sabab ko‘rsatsin. Jest/Vitest test runner, matcher esa tekshirish ifodasi.\n\nNode.js misollarini alohida .cjs yoki .mjs fayliga yozib, terminalda node bilan bajaring. Brauzer konsoli Node.js modullarini bermaydi. Har misolda avval natijani taxmin qiling, keyin kodni bajaring va sababini tushuntiring.",
-    "sections": [
-      {
-        "title": "1. Birinchi misolni satrma-satr o‘qiymiz",
-        "text": "Bu mustaqil Node .cjs misolida built-in assert ishlatildi, paket kerak emas. Natija boshqa bo‘lsa assert xato beradi va oxirgi logga yetilmaydi. Keyingi bo‘limlarda Jest/Vitest sintaksisi ko‘rsatiladi.",
-        "code": "const assert = require(\"node:assert/strict\");\nfunction qosh(a, b) { return a + b; }\nassert.equal(qosh(2, 3), 5);\nassert.equal(qosh(0, 0), 0);\nconsole.log(\"Tekshiruvlar o‘tdi\");",
-        "expectedOutput": [
-          "Tekshiruvlar o‘tdi"
-        ],
-        "exampleRuntime": "node",
-        "note": "Konsolga chiqadigan qiymatlar tartibi: [\"Tekshiruvlar o‘tdi\"]. Har bir console.log bitta natija beradi."
-      },
-      {
-        "title": "2. Oddiy test",
-        "text": "Test runner muhitida test(nom,fn) bitta holatni tekshiradi. Jest/Vitest expect(natija).toBe(kutilgan) uchun Object.is asosidagi tekshiruv qiladi: NaN teng, +0 va -0 farqli. Obyekt tarkibini toEqual bilan tekshiring.",
-        "code": "function yig(a, b) { return a + b; }\n\ntest(\"1 + 2 = 3\", () => {\n  expect(yig(1, 2)).toBe(3);\n});"
-      },
-      {
-        "title": "3. Ko‘p keng tarqalgan matcherlar",
-        "text": "toBe qat’iy tenglik, toEqual tarkibni solishtirish (obyekt/massiv), toBeTruthy, toBeFalsy, toContain, toThrow.",
-        "code": "expect([1, 2]).toEqual([1, 2]); // tarkib\nexpect({ a: 1 }).toEqual({ a: 1 });\nexpect([]).toBeTruthy();\nexpect([1, 2]).toContain(1);\nexpect(() => { throw new Error(\"x\"); }).toThrow();"
-      },
-      {
-        "title": "4. Guruh va tayyorgarlik",
-        "text": "describe bilan testlarni guruhlash. beforeEach har testdan oldin bajariladi, afterEach keyin.",
-        "code": "describe(\"hisob\", () => {\n  let hisob;\n  beforeEach(() => { hisob = 0; });\n  test(\"oshirish\", () => { expect(++hisob).toBe(1); });\n});"
-      },
-      {
-        "title": "5. Sof funksiyalar testi oson",
-        "text": "Yon ta’siri yo‘q funksiyani sinash oson: kirish berasan, chiqishni tekshirasan. Tashqi holatga bog‘liq funksiyani sinash qiyin.",
-        "code": "// yaxshi: sof\nexpect(yig(2, 3)).toBe(5);\n\n// qiyin: tashqi holat va vaqtga bog'liq\n// expect(Date.now()).toBe(...) — ishonchsiz"
-      },
-      {
-        "title": "6. Qamrov (coverage)",
-        "text": "Coverage kodning necha foizi test bilan qoplanganini ko‘rsatadi. 100% har doim ham kerak emas: muhim yo‘llarga e’tibor berish yaxshiroq.",
-        "code": "// npx vitest run --coverage\n// npx jest --coverage"
-      },
-      {
-        "title": "7. Arrange, Act, Assert va asinxron test",
-        "text": "Avval ma’lumot tayyorlanadi, keyin ish bajariladi, oxirida natija tekshiriladi. Test runner kerakli Promise ni kutishi uchun async testda await bo‘lsin.",
-        "code": "// Vitest: test faylida\nimport { test, expect } from \"vitest\";\ntest(\"Promise natijasi\", async () => {\n  const natija = await Promise.resolve(5);\n  expect(natija).toBe(5);\n});"
-      },
-      {
-        "title": "8. Toza test holati va mock chegarasi",
-        "text": "Mock tashqi tarmoq yoki vaqtni nazorat qiladi. Hammasini mock qilsangiz haqiqiy integratsiya xatolari yashirinishi mumkin. Sof funksiyaga keraksiz mock qo‘shmang; muhim chegaralarni haqiqiy integratsiyada ham tekshiring.",
-        "code": "// Har test o‘z kirishini yaratsin:\nconst kirish = [3, 1, 2];\nconst chiqish = kirish.toSorted((a,b) => a-b);\nconsole.log(kirish);\nconsole.log(chiqish);",
-        "expectedOutput": [
-          [
-            3,
-            1,
-            2
-          ],
-          [
-            1,
-            2,
-            3
-          ]
-        ],
-        "exampleRuntime": "javascript"
-      },
-      {
-        "title": "9. Jest yoki Vitest ni ishga tushirish",
-        "text": "Testlar brauzer konsolida emas, test runner ichida ishlaydi. Jest uchun npm install --save-dev jest va npx jest buyruqlaridan foydalaniladi. Quyidagi Vitest misoli uchun npm install --save-dev vitest bajaring, kodni hisob.test.js fayliga saqlang, so‘ng npx vitest run yozing. Muhitingiz tanlangan vositaning Node.js talablari bilan mos bo‘lsin.",
-        "code": "import { test, expect } from \"vitest\";\n\nfunction qosh(a, b) { return a + b; }\n\ntest(\"2 va 3 yig‘indisi 5\", () => {\n  expect(qosh(2, 3)).toBe(5);\n});",
-        "note": "Jestning odatiy CommonJS muhitida test va expect global beriladi; Vitest misolida ular import qilindi. Ikkita runnerni aralashtirmasdan bittasini tanlang."
-      },
-      {
-        "title": "10. Ko‘p uchraydigan xatolar va tekshirish tartibi",
-        "text": "Jest/Vitest dagi toBe Object.is asosida ishlaydi; obyekt tarkibi uchun toEqual. Async test Promise ni return yoki await qilmasa erta o‘tib ketishi mumkin. Boshqa testdan qolgan holat va real vaqt/tarmoq flaky natija beradi. Coverage yuqori bo‘lishi talablar to‘liq tekshirilganini kafolatlamaydi."
-      },
-      {
-        "title": "11. Kichik amaliy loyiha",
-        "text": "Chegirma funksiyasini normal qiymat, 0, chegaraviy foiz va noto‘g‘ri tur bilan test qiling. Asinxron rad etilishni ham await bilan tekshiring."
-      }
-    ],
-    "takeaway": "Test — kirish, amal va kutilgan natijani tekshiradigan kichik dastur.\nJest/Vitest dagi toBe Object.is asosida ishlaydi; obyekt tarkibi uchun toEqual.",
-    "exercise": "Quyidagi kodni o‘qing. Har bir natijani va uning sababini yozing. Keyin javobni ochib tekshiring.\n\nMustaqil mashq: Chegirma funksiyasini normal qiymat, 0, chegaraviy foiz va noto‘g‘ri tur bilan test qiling. Asinxron rad etilishni ham await bilan tekshiring.\n\nQo‘shimcha savollar:\n1) toBe va toEqual farqi nima?\n2) beforeEach qachon ishlaydi?\n3) Nega sof funksiyani test qilish oson?\n4) Coverage 100% bo'lishi shartmi?",
-    "fullTextDefault": true,
-    "courseExpanded": 1,
-    "exerciseCode": "function qosh(a,b) { return a+b; }\nconsole.log(qosh(2,3) === 5);\nconsole.log(qosh(0,0) === 0);\nconsole.log(Object.is(NaN, NaN));\nconsole.log(Object.is(0, -0));",
-    "exerciseExpected": [
-      true,
-      true,
-      true,
-      false
-    ],
-    "exerciseRuntime": "node",
-    "exerciseAnswer": "1. true — oddiy holat\n2. true — chegaraviy 0\n3. true — Object.is NaN ni teng deb biladi\n4. false — Object.is ishorali nollarni farqlaydi\n\nLoyihani yechish yo‘li: Kutilgan natijani qo‘lda hisoblab yozing. toThrow uchun funksiya reference i, Promise rejection uchun await expect(...).rejects ishlating. BeforeEach orqali kerakli holatni har testga yangidan bering.",
-    "resources": [
-      {
-        "title": "Vitest: boshlash",
-        "url": "https://vitest.dev/guide/"
-      },
-      {
-        "title": "Jest: boshlash",
-        "url": "https://jestjs.io/docs/getting-started"
-      }
-    ],
-    "learningGuide": {
-      "goal": "Kutilgan xulqni assert bilan tekshirib, normal va chegaraviy holatlarni sinaysiz.",
-      "prerequisites": [
-        "functions",
-        "errors-try-catch",
-        "promises-async",
-        "git-npm"
-      ],
-      "terms": [
-        {
-          "term": "Assertion",
-          "meaning": "Haqiqiy natija kutilgan talabga mosligini tekshirish."
-        },
-        {
-          "term": "Test runner",
-          "meaning": "Testlarni topib bajaradigan va hisobot beradigan vosita."
-        },
-        {
-          "term": "Matcher",
-          "meaning": "toBe/toEqual kabi taqqoslash qoidasi."
-        },
-        {
-          "term": "Mock",
-          "meaning": "Testda vaqt yoki tashqi tizimni nazoratli o‘rinbosar bilan almashtirish."
-        }
-      ]
-    },
-    "learningPractice": {
-      "predictPrompt": "Har bir console.log natijasini avval yozing. Qiymat turini va nima uchun shu natija chiqqanini tushuntiring.",
-      "debug": {
-        "task": "Ikki massivning qiymatlari tengligini tekshiring.",
-        "brokenCode": "const assert=require(\"node:assert/strict\");\nassert.equal([1,2],[1,2]);\nconsole.log(\"o‘tdi\");",
-        "fixedCode": "const assert=require(\"node:assert/strict\");\nassert.deepEqual([1,2],[1,2]);\nconsole.log(\"o‘tdi\");",
-        "expectedOutput": [
-          "o‘tdi"
-        ],
-        "explanation": "Strict equal obyekt reference larini taqqoslaydi. node:assert/strict dagi deepEqual ichki qiymatlar va tuzilmani tekshiradi.",
-        "runtime": "node"
-      },
-      "write": {
-        "task": "Chegirma funksiyasini normal qiymat, 0, chegaraviy foiz va noto‘g‘ri tur bilan test qiling. Asinxron rad etilishni ham await bilan tekshiring.",
-        "criteria": [
-          "Oddiy narx uchun kutilgan chegirma tasdiqlanadi.",
-          "0 va chegaraviy foizlar tekshiriladi.",
-          "Asinxron xato testi haqiqatan Promise ni kutadi."
-        ],
-        "hint": "Kutilgan natijani qo‘lda hisoblab yozing. toThrow uchun funksiya reference i, Promise rejection uchun await expect(...).rejects ishlating. BeforeEach orqali kerakli holatni har testga yangidan bering."
-      }
-    }
-  },
-  {
-    "id": "lint-format",
-    "title": "ESLint va Prettier: kod sifati",
-    "question": "Koddagi muammolarni topish va formatni bir xil qilish qanday ishlaydi?",
-    "explanation": "Kod sifati uchta alohida savol: ESLint shubhali kodni topadimi, Prettier ko‘rinishni bir xil qiladimi, test kerakli xulqni tasdiqlaydimi? Ularning biri boshqasining o‘rnini bosmaydi. Avval vositalarni loyiha ichiga o‘rnating va muhitini browser/Node deb moslang.\n\nBuyruqlar loyiha papkasida ochilgan terminalda bajariladi. JSON, HTML va JS namunalarini o‘z fayllariga joylang. Har misolda avval natijani taxmin qiling, keyin kodni bajaring va sababini tushuntiring.",
-    "sections": [
-      {
-        "title": "1. Birinchi misolni satrma-satr o‘qiymiz",
-        "text": "Birinchi buyruq ESLint konfiguratsiya savollarini beradi. Prettier loyiha ichida o‘rnatiladi. Tekshirish buyruqlari xatolarni ko‘rsatadi; --check fayllarni o‘zi qayta yozmaydi.",
-        "code": "npm init @eslint/config@latest\nnpm install --save-dev --save-exact prettier\nnpx eslint .\nnpx prettier . --check"
-      },
-      {
-        "title": "2. ESLint ni sozlash",
-        "text": "Loyihada package.json bo‘lmasa npm init -y bajaring. So‘ng rasmiy sozlash yordamchisini ishga tushiring va kodingiz qayerda ishlashini tanlang: browser yoki Node.js.",
-        "code": "npm init @eslint/config@latest\nnpx eslint .",
-        "note": "Yordamchi loyiha uchun eslint.config.* faylini yaratadi. Uning savollariga loyiha turiga mos javob bering."
-      },
-      {
-        "title": "3. ESLint qanday muammo topadi?",
-        "text": "Aniq qoidalar konfiguratsiyaga bog‘liq. Masalan, e’lon qilinmagan nomni ishlatish no-undef, ishlatilmagan o‘zgaruvchi esa no-unused-vars bilan belgilanadi. Avval xabarni o‘qing, keyin sababini tuzating.",
-        "code": "const ism = \"Ali\";\nconsole.log(ismm); // ism deb yozilishi kerak",
-        "note": "Linter nom xatosini topishi mumkin. Ammo algoritmingiz biznes talabiga to‘g‘ri javob berishini bilmaydi."
-      },
-      {
-        "title": "4. Prettier o‘rnatish",
-        "text": "Prettier ni loyiha ichiga devDependency sifatida o‘rnating. --check formatni tekshiradi, --write esa fayllarni qayta formatlaydi.",
-        "code": "npm install --save-dev --save-exact prettier\nnpx prettier . --check\nnpx prettier . --write",
-        "note": "Formatlashdan keyin git diff bilan o‘zgarishlarni ko‘ring. Paketning aniq versiyasi loyihada qayd etiladi."
-      },
-      {
-        "title": "5. Birgalikda ishlatish",
-        "text": "package.json ning scripts maydoniga quyidagi buyruqlarni yozish mumkin. Tekshirish buyruqlarini loyiha topshirishdan oldin ishlating.",
-        "code": "\"scripts\": {\n  \"lint\": \"eslint .\",\n  \"format\": \"prettier . --write\",\n  \"format:check\": \"prettier . --check\"\n}\n\n# Terminalda:\nnpm run lint\nnpm run format:check",
-        "note": "ESLint dagi format qoidalari Prettier bilan to‘qnashsa, rasmiy integratsiya yo‘riqnomasiga qarab moslang."
-      },
-      {
-        "title": "6. Flat config va muhit global nomlari",
-        "text": "Quyidagi browser .js misoli uchun npm install --save-dev eslint @eslint/js globals bajaring. Config ni eslint.config.mjs ga yozing. Node loyihasi uchun globals.node kabi mos to‘plamni tanlang.",
-        "code": "import js from \"@eslint/js\";\nimport globals from \"globals\";\nexport default [\n  js.configs.recommended,\n  { files: [\"**/*.js\"], languageOptions: { globals: globals.browser } }\n];"
-      },
-      {
-        "title": "7. Tekshirish bilan yozishni ajratish",
-        "text": "Avval check bilan farq borligini bilib oling. prettier --write o‘zgartiradi; keyin git diff bilan ko‘ring. Generated fayllar va build chiqishini kerak bo‘lsa ignore qiling.",
-        "code": "npx prettier . --check\nnpx prettier . --write\ngit diff\n# .prettierignore uchun misol:\n# dist/\n# coverage/"
-      },
-      {
-        "title": "8. Ko‘p uchraydigan xatolar va tekshirish tartibi",
-        "text": "Linter algoritmingiz to‘g‘riligini bilmaydi. --fix barcha muammoni xavfsiz tuzatib bermaydi: farqni ko‘ring va test qiling. Browser kodiga Node global sozlamasini yoki aksincha berish yolg‘on no-undef keltiradi. Prettier va ESLint format qoidalarini bir-biriga zid qilib qo‘ymang. Config sintaksisi o‘rnatilgan vosita versiyasiga mos bo‘lsin."
-      },
-      {
-        "title": "9. Kichik amaliy loyiha",
-        "text": "Oldingi kichik loyihaga lint, format:check va test skriptlarini qo‘shing. Bir ataylab noto‘g‘ri nom, bir format farqi va bir noto‘g‘ri hisob natijasini uchta vosita qanday topishini solishtiring."
-      }
-    ],
-    "takeaway": "Kod sifati uchta alohida savol: ESLint shubhali kodni topadimi, Prettier ko‘rinishni bir xil qiladimi, test kerakli xulqni tasdiqlaydimi? Ularning biri boshqasining o‘rnini bosmaydi.\nLinter algoritmingiz to‘g‘riligini bilmaydi.",
-    "exercise": "Quyidagi kodni o‘qing. Har bir natijani va uning sababini yozing. Keyin javobni ochib tekshiring.\n\nMustaqil mashq: Oldingi kichik loyihaga lint, format:check va test skriptlarini qo‘shing. Bir ataylab noto‘g‘ri nom, bir format farqi va bir noto‘g‘ri hisob natijasini uchta vosita qanday topishini solishtiring.\n\nQo‘shimcha savollar:\nAlohida kichik loyihada ESLint va Prettier ni sozlang. Noto‘g‘ri yozilgan o‘zgaruvchi nomini linter topishini, chekinishlarni formatter tuzatishini tekshiring.",
-    "resources": [
-      {
-        "title": "ESLint: boshlash",
-        "url": "https://eslint.org/docs/latest/use/getting-started/"
-      },
-      {
-        "title": "Prettier: o‘rnatish",
-        "url": "https://prettier.io/docs/install"
-      }
-    ],
-    "fullTextDefault": true,
-    "courseExpanded": 1,
-    "exerciseCode": "npm run lint\nnpm run format:check\nnpm test",
-    "exerciseExpected": [
-      "ESLint qoidalari tekshiriladi",
-      "Prettier format mosligini tekshiradi",
-      "Loyihadagi test scripti bajariladi"
-    ],
-    "exerciseRuntime": "terminal",
-    "exerciseAnswer": "1. \"ESLint qoidalari tekshiriladi\" — scripts da lint bo‘lishi kerak\n2. \"Prettier format mosligini tekshiradi\" — --check o‘zi formatlamaydi\n3. \"Loyihadagi test scripti bajariladi\" — test vositasi package.json da tanlanadi\n\nLoyihani yechish yo‘li: scripts ichida lint: eslint ., format:check: prettier . --check, test: vitest run kabi buyruqlarni belgilang. Tool ishlamasa o‘rnatilgan paket va muhit konfiguratsiyasini tekshiring.",
-    "learningGuide": {
-      "goal": "Linter, formatter va test topadigan turli muammolarni ajratasiz.",
-      "prerequisites": [
-        "git-npm",
-        "testing-basics"
-      ],
-      "terms": [
-        {
-          "term": "Linter",
-          "meaning": "Qoidaga zid yoki shubhali kodni ko‘rsatuvchi vosita."
-        },
-        {
-          "term": "Formatter",
-          "meaning": "Kodning chekinish va satr ko‘rinishini izchil qiluvchi vosita."
-        },
-        {
-          "term": "Configuration",
-          "meaning": "Vosita qaysi fayl va qoidalar bilan ishlashini belgilovchi sozlama."
-        },
-        {
-          "term": "Exit code",
-          "meaning": "Buyruq muvaffaqiyat yoki xato bilan tugaganini ko‘rsatuvchi son."
-        }
-      ]
-    },
-    "learningPractice": {
-      "predictPrompt": "Har bir buyruq nima bajarishini ayting. Natija loyiha holatiga bog‘liq bo‘lsa, nimani ko‘rsatishini tushuntiring.",
-      "debug": {
-        "task": "CI tekshiruvi fayllarni o‘zgartirmasdan formatni tekshirsin.",
-        "brokenCode": "npx prettier . --write",
-        "fixedCode": "npx prettier . --check",
-        "expectedOutput": [
-          "Format mos bo‘lsa muvaffaqiyat kodi, mos kelmasa xato kodi qaytadi."
-        ],
-        "explanation": "--write fayllarni qayta yozadi; --check faqat mosligini tekshiradi. Buyruq Prettier o‘rnatilgan loyiha ildizida bajariladi.",
-        "runtime": "terminal"
-      },
-      "write": {
-        "task": "Oldingi kichik loyihaga lint, format:check va test skriptlarini qo‘shing. Bir ataylab noto‘g‘ri nom, bir format farqi va bir noto‘g‘ri hisob natijasini uchta vosita qanday topishini solishtiring.",
-        "criteria": [
-          "Noto‘g‘ri o‘zgaruvchi nomini linter ko‘rsatadi.",
-          "Format farqini Prettier check aniqlaydi.",
-          "Noto‘g‘ri hisob natijasini test aniqlaydi; formatlash uni tuzatmaydi."
-        ],
-        "hint": "scripts ichida lint: eslint ., format:check: prettier . --check, test: vitest run kabi buyruqlarni belgilang. Tool ishlamasa o‘rnatilgan paket va muhit konfiguratsiyasini tekshiring."
-      }
-    }
-  },
-  {
-    "id": "expressions-statements",
-    "title": "Expression va statement: kod qiymati va amali",
-    "question": "Ifodani buyruqdan ajratib, arrow funksiya va return natijasini o‘qiysiz.",
-    "explanation": "Kodni o‘qishda birinchi savol: bu bo‘lak qiymat hisoblayaptimi yoki bajariladigan ishni tashkil qilyaptimi? 2 + 3 — ifoda, const n = 2 + 3; esa deklaratsiya. Chaqirish ifoda bo‘lishi mumkin: funksiya aniq return bermasa, chaqirish qiymati undefined bo‘ladi. Console ko‘rsatgan har qanday yozuvni qaytuvchi qiymat deb olmang.\n\nHar bir misol mustaqil: Console ga bittadan joylang yoki alohida .js faylda bajaring. Avval natijani yozing, so‘ng ishga tushirib solishtiring.",
-    "fullTextDefault": true,
-    "coreReading": true,
-    "codeLabId": "lab-expressions-statements",
-    "sections": [
-      {
-        "title": "1. Birinchi misol: avval natijani taxmin qiling",
-        "text": "1-satrda a funksiyaning ifoda tanasi x + 1 ni qaytaradi. 2-satrda b tanasi blok: x + 1 hisoblanadi, ammo return yo‘q. 3-satr 3 ni oladi, 4-satr undefined oladi. Funksiya yaratish uning tanasini darhol bajarmaydi.",
-        "code": "const a = x => x + 1;\nconst b = x => { x + 1; };\nconsole.log(a(2));\nconsole.log(b(2));",
-        "expectedOutput": [
-          3,
-          {
-            "$undefined": true
-          }
-        ],
-        "exampleRuntime": "javascript"
-      },
-      {
-        "title": "2. Bajarilish yo‘li: satrma-satr kuzatamiz",
-        "text": "Kodning fayldagi joylashuvi bilan bajarilish tartibi bir xil bo‘lishi shart emas. Quyidagi jadvalni kod bilan yonma-yon o‘qing.",
-        "table": {
-          "headers": [
-            "Qadam / kod",
-            "Qiymat yoki holat",
-            "Keyingi ish / sabab"
-          ],
-          "rows": [
-            [
-              "a(2)",
-              "x = 2; x + 1 → 3",
-              "Ifoda tanasi 3 ni qaytaradi."
-            ],
-            [
-              "console.log(a(2))",
-              "Konsolda 3",
-              "a chaqirishi log argumentini berdi."
-            ],
-            [
-              "b(2)",
-              "x + 1 → 3, return yo‘q",
-              "Chaqirish qiymati undefined."
-            ],
-            [
-              "console.log(b(2))",
-              "Konsolda undefined",
-              "Hisoblangan 3 avtomatik qaytarilmadi."
-            ]
-          ]
-        }
-      },
-      {
-        "title": "3. Ifoda qayerlarda ishlatiladi?",
-        "text": "O‘ng tomon, argument, shart va return dan keyin ifoda bo‘lishi mumkin. Ifoda ichida qiymat berish ham yon ta’sir qiladi; uni shart bilan adashtirmang. if esa ifoda emas: qiymat kerak joyda ternary yozish mumkin.",
-        "code": "const n = 2 + 3;\nconst matn = n > 3 ? \"katta\" : \"kichik\";\nconsole.log(matn);",
-        "expectedOutput": [
-          "katta"
-        ],
-        "exampleRuntime": "javascript"
-      },
-      {
-        "title": "4. Blok bilan obyekt literalini ajrating",
-        "text": "Arrow dan keyingi { } odatda funksiya tanasi bo‘ladi. Obyekt ifodasini bevosita qaytarishda uni qavsga oling.",
-        "code": "const yarat = ism => ({ ism });\nconsole.log(yarat(\"Ali\").ism);",
-        "expectedOutput": [
-          "Ali"
-        ],
-        "exampleRuntime": "javascript"
-      },
-      {
-        "title": "5. console.log va return bir xil emas",
-        "text": "console.log konsolga yozadi va undefined qaytaradi. return esa chaqiruvchi kutayotgan qiymatni beradi. DevTools oxirgi ifoda natijasini alohida ko‘rsatishi mumkin: bu yana bir log emas.",
-        "code": "function qosh(a,b) { return a+b; }\nconst n = qosh(2,3);\nconsole.log(n * 2);",
-        "expectedOutput": [
-          10
-        ],
-        "exampleRuntime": "javascript"
-      },
-      {
-        "title": "6. Ko‘p uchraydigan xatolar",
-        "text": "Arrow blok tanasida return ni unutish; if ni ifoda o‘rniga ishlatish; console.log natijasini hisoblangan son deb olish. Assignment ifodasi qiymat ham beradi, holatni ham o‘zgartiradi; murakkab shartda uni alohida satrga ajratish o‘qishni osonlashtiradi."
-      },
-      {
-        "title": "7. Kichik amaliy loyiha",
-        "text": "Bir xil ikki funksiya yozing: biri ifoda tanali arrow, ikkinchisi return li blok. Ikkalasi berilgan narxga 10 qo‘shsin. Keyin obyekt qaytaradigan arrow yozing."
-      }
-    ],
-    "takeaway": "Ifoda qiymat hisoblaydi. Buyruq kod tuzilishi va bajarilishini tashkil qiladi. Arrow ning { } tanasida qiymat qaytarish uchun return kerak.",
-    "exercise": "Natijani yozing. Har bir qiymat qayerdan kelganini va keyingi qadamni tushuntiring.",
-    "exerciseCode": "const a = () => ({ n: 2 });\nconst b = () => { n: 2 };\nconsole.log(a().n);\nconsole.log(b());",
-    "exerciseExpected": [
-      2,
-      {
-        "$undefined": true
-      }
-    ],
-    "exerciseRuntime": "javascript",
-    "exerciseAnswer": "1. 2 — qavs ichidagi obyekt qaytarildi, uning n maydoni o‘qildi.\n2. undefined — b tanasida n: belgilangan statement bor; bu qaytarilgan obyekt emas. return yozilmagan.",
-    "resources": [
-      {
-        "title": "Rasmiy qo‘llanma va chuqurroq izoh",
-        "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Expressions_and_operators"
-      }
-    ],
-    "learningGuide": {
-      "goal": "Ifodani buyruqdan ajratib, arrow funksiya va return natijasini o‘qiysiz.",
-      "prerequisites": [
-        "operators",
-        "functions"
-      ],
-      "terms": [
-        {
-          "term": "Expression — ifoda",
-          "meaning": "Hisoblanib qiymat beradigan kod: 2 + 3, ism yoki qosh(2,3)."
-        },
-        {
-          "term": "Statement — buyruq",
-          "meaning": "Kod bajarilishini tashkil qiladigan sintaksis: if, return, let deklaratsiyasi."
-        },
-        {
-          "term": "Implicit return",
-          "meaning": "Arrow funksiyaning ifoda tanasi qiymatni return yozmasdan qaytarishi."
-        }
-      ]
-    },
-    "learningPractice": {
-      "predictPrompt": "Kod ishlashidan oldin barcha console.log natijalarini tartib bilan yozing. Har bir funksiya uchun kiruvchi argument va qaytuvchi qiymatni belgilang.",
-      "debug": {
-        "task": "Kutilgan xulq: ikki(3) 6 qaytarsin.",
-        "brokenCode": "const ikki = x => { x * 2; };\nconsole.log(ikki(3));",
-        "fixedCode": "const ikki = x => { return x * 2; };\nconsole.log(ikki(3));",
-        "expectedOutput": [
-          6
-        ],
-        "runtime": "javascript",
-        "explanation": "Blok ichidagi hisoblash natijasi return orqali chaqiruvchiga uzatildi."
-      },
-      "write": {
-        "task": "Bir xil ikki funksiya yozing: biri ifoda tanali arrow, ikkinchisi return li blok. Ikkalasi berilgan narxga 10 qo‘shsin. Keyin obyekt qaytaradigan arrow yozing.",
-        "criteria": [
-          "0 kirganda ikkala funksiya 10 qaytaradi.",
-          "5 kirganda ikkala funksiya 15 qaytaradi.",
-          "Obyekt qaytaruvchi funksiya undefined emas, { jami: ... } beradi."
-        ],
-        "hint": "Avval x => x + 10, keyin x => { return x + 10; } yozing. Obyekt uchun x => ({ jami: x + 10 }) ishlating; log ni funksiya tashqarisida yozing."
-      }
-    }
-  },
-  {
-    "id": "execution-context-stack",
-    "title": "Execution context va call stack: kod qayerga qaytadi?",
-    "question": "Ichma-ich funksiya chaqirishlarini va return dan keyin davom etadigan qatorni kuzatasiz.",
-    "explanation": "Funksiya deklaratsiyasini ko‘rish uning tanasi hozir bajarilayotganini bildirmaydi. Tana chaqirish kelganda ishlaydi. Tashqi funksiya ichki funksiya natijasini kutayotganda uning ishlari saqlanadi; ichki chaqirish yakunlangach tashqi hisob davom etadi. Stackni pastdan yuqoriga chizib, ustiga kirgan chaqirishni avval tugating.\n\nHar bir misol mustaqil: Console ga bittadan joylang yoki alohida .js faylda bajaring. Avval natijani yozing, so‘ng ishga tushirib solishtiring.",
-    "fullTextDefault": true,
-    "coreReading": true,
-    "codeLabId": "lab-execution-context-stack",
-    "sections": [
-      {
-        "title": "1. Birinchi misol: avval natijani taxmin qiling",
-        "text": "Dastlab ikki va jami funksiyalari tayyorlanadi. Oxirgi satr jami(3) ni chaqiradi. jami ichida ikki(3) ishlaydi va 6 qaytaradi. Shundan so‘ng jami dagi + 1 hisoblanadi, 7 log ga uzatiladi.",
-        "code": "function ikki(n) {\n  return n * 2;\n}\nfunction jami(n) {\n  return ikki(n) + 1;\n}\nconsole.log(jami(3));",
-        "expectedOutput": [
-          7
-        ],
-        "exampleRuntime": "javascript"
-      },
-      {
-        "title": "2. Bajarilish yo‘li: satrma-satr kuzatamiz",
-        "text": "Kodning fayldagi joylashuvi bilan bajarilish tartibi bir xil bo‘lishi shart emas. Quyidagi jadvalni kod bilan yonma-yon o‘qing.",
-        "table": {
-          "headers": [
-            "Qadam / kod",
-            "Qiymat yoki holat",
-            "Keyingi ish / sabab"
-          ],
-          "rows": [
-            [
-              "jami(3) chaqirildi",
-              "Stack: script → jami; n = 3",
-              "return ifodasidagi ikki(n) kerak."
-            ],
-            [
-              "ikki(3) chaqirildi",
-              "Stack: script → jami → ikki; n = 3",
-              "3 * 2 hisoblanadi."
-            ],
-            [
-              "ikki return 6",
-              "Stack: script → jami",
-              "jami 6 + 1 ni hisoblaydi."
-            ],
-            [
-              "jami return 7",
-              "Stack: script",
-              "console.log 7 ni chiqaradi."
-            ]
-          ]
-        }
-      },
-      {
-        "title": "3. Har chaqirishning mahalliy qiymatlari",
-        "text": "Bir funksiyani ikki marta chaqirish bir xil parametr joyini umumiy hisoblagichga aylantirmaydi. Har chaqirishda alohida mahalliy bog‘lanishlar bor.",
-        "code": "function oshir(n) { n += 1; return n; }\nconsole.log(oshir(1));\nconsole.log(oshir(1));",
-        "expectedOutput": [
-          2,
-          2
-        ],
-        "exampleRuntime": "javascript"
-      },
-      {
-        "title": "4. Return tananing qolganini to‘xtatadi",
-        "text": "Oddiy tanada return dan keyingi satr ishlamaydi. try/finally bor bo‘lsa finally chiqishdan oldin ishlashi mumkin; uni oddiy misolga aralashtirmay, keyin alohida tekshiring.",
-        "code": "function ol() {\n  return 4;\n  console.log(\"yetib kelmaydi\");\n}\nconsole.log(ol());",
-        "expectedOutput": [
-          4
-        ],
-        "exampleRuntime": "javascript"
-      },
-      {
-        "title": "5. Rekursiyada qaytish yo‘li",
-        "text": "Har bosqich n * keyingiNatija ni kutadi. Asosiy shart qiymat bergach kutayotgan ko‘paytmalar teskari tartibda yakunlanadi. Juda chuqur rekursiya stack limitiga yetishi mumkin.",
-        "code": "function f(n) {\n  if (n === 1) return 1;\n  return n * f(n - 1);\n}\nconsole.log(f(3));",
-        "expectedOutput": [
-          6
-        ],
-        "exampleRuntime": "javascript"
-      },
-      {
-        "title": "6. Stack va asinxron kutishni aralashtirmang",
-        "text": "Bu dars oddiy sinxron chaqirishlar haqida. setTimeout funksiyani keyinga rejalaydi. await odatdagi chaqiruvchi stackni butun kutish davomida band ushlab turmaydi; davomi keyin rejalashtiriladi. Buni Event loop darsi bilan bog‘lang."
-      },
-      {
-        "title": "7. Ko‘p uchraydigan xatolar",
-        "text": "Fayldagi barcha funksiya tanalarini yuqoridan pastga bajarildi deb o‘qish; ichki funksiya qaytgach tashqi funksiya ham avtomatik tugaydi deb o‘ylash; return qiymatini global o‘zgaruvchi deb olish."
-      },
-      {
-        "title": "8. Kichik amaliy loyiha",
-        "text": "narx, chegirma va jami nomli uch funksiya yozing. jami ichida qolganlarini chaqiring. Bitta chaqirish uchun stack va qaytgan qiymatlar jadvalini tuzing."
-      }
-    ],
-    "takeaway": "Chaqirish → ichki ish → return → chaqirishdan keyingi davom. Stackdagi faol chaqirishlar tartibi lexical scope zanjiri bilan bir xil tushuncha emas.",
-    "exercise": "Natijani yozing. Har bir qiymat qayerdan kelganini va keyingi qadamni tushuntiring.",
-    "exerciseCode": "function a(n) { return n + 1; }\nfunction b(n) { return a(n) * 2; }\nconsole.log(b(4));",
-    "exerciseExpected": [
-      10
-    ],
-    "exerciseRuntime": "javascript",
-    "exerciseAnswer": "1. 10 — b(4) a(4) ni kutadi; a 5 qaytaradi, b uni 2 ga ko‘paytirib 10 qaytaradi. Keyin log ishlaydi.",
-    "resources": [
-      {
-        "title": "Rasmiy qo‘llanma va chuqurroq izoh",
-        "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Execution_model"
-      }
-    ],
-    "learningGuide": {
-      "goal": "Ichma-ich funksiya chaqirishlarini va return dan keyin davom etadigan qatorni kuzatasiz.",
-      "prerequisites": [
-        "functions",
-        "recursion",
-        "expressions-statements"
-      ],
-      "terms": [
-        {
-          "term": "Execution context",
-          "meaning": "Bajarilayotgan kodning nomlar va boshqa kerakli holatlar bilan bog‘liq muhiti."
-        },
-        {
-          "term": "Call stack",
-          "meaning": "Faol chaqirishlar tartibi: oxirgi kirgan chaqirish avval yakunlanadi."
-        },
-        {
-          "term": "Stack frame",
-          "meaning": "Bitta faol chaqirish haqidagi ma’lumotni ifodalovchi qadam."
-        },
-        {
-          "term": "Return point",
-          "meaning": "Ichki chaqirish tugagach tashqi kod davom etadigan joy."
-        }
-      ]
-    },
-    "learningPractice": {
-      "predictPrompt": "Kod ishlashidan oldin barcha console.log natijalarini tartib bilan yozing. Har bir funksiya uchun kiruvchi argument va qaytuvchi qiymatni belgilang.",
-      "debug": {
-        "task": "Kutilgan xulq: tashqi(3) 7 qaytarsin.",
-        "brokenCode": "function ichki(n) { n * 2; }\nfunction tashqi(n) { return ichki(n) + 1; }\nconsole.log(tashqi(3));",
-        "fixedCode": "function ichki(n) { return n * 2; }\nfunction tashqi(n) { return ichki(n) + 1; }\nconsole.log(tashqi(3));",
-        "expectedOutput": [
-          7
-        ],
-        "runtime": "javascript",
-        "explanation": "Ichki return bo‘lmasa undefined + 1 natijasi NaN. Tuzatishda ichki chaqirish 6 ni berdi, tashqi hisob 7 bo‘ldi."
-      },
-      "write": {
-        "task": "narx, chegirma va jami nomli uch funksiya yozing. jami ichida qolganlarini chaqiring. Bitta chaqirish uchun stack va qaytgan qiymatlar jadvalini tuzing.",
-        "criteria": [
-          "Ichki funksiyalarni alohida chaqirib natijasini tekshirasiz.",
-          "Tashqi chaqirishda hisoblash tartibini yozasiz.",
-          "Har return dan keyin kod qayerga qaytishini ko‘rsatasiz."
-        ],
-        "hint": "narx(dona) dona * 100, chegirma(summa) summa - 10 qaytarsin. jami(dona) ichida chegirma(narx(dona)) yozing. dona=2 uchun 200, keyin 190 chiqishini kuzating."
-      }
-    }
-  },
-  {
-    "id": "lexical-environment",
-    "title": "Lexical environment: qaysi o‘zgaruvchi o‘qiladi?",
-    "question": "Nomni ichki muhitdan tashqariga qidirib, shadowing va closure natijasini oldindan aytasiz.",
-    "explanation": "x ni o‘qiganda JavaScript shunchaki fayldagi eng yaqin yozilgan x ni olmaydi. Avval joriy scope tekshiriladi, so‘ng tashqi scope lar ketma-ket qaraladi. Funksiya boshqa joydan chaqirilsa ham uning yozilgan joyidagi tashqi muhit bog‘lanishi o‘zgarmaydi. Buni xotiraning aniq fizik chizmasi emas, nom qidirish modeli sifatida o‘rganing.\n\nHar bir misol mustaqil: Console ga bittadan joylang yoki alohida .js faylda bajaring. Avval natijani yozing, so‘ng ishga tushirib solishtiring.",
-    "fullTextDefault": true,
-    "coreReading": true,
-    "codeLabId": "lab-lexical-environment",
-    "sections": [
-      {
-        "title": "1. Birinchi misol: avval natijani taxmin qiling",
-        "text": "ol tashqi muhitda yaratilgan. ishgaTushir ichidagi x shu funksiyaning mahalliy nomi. ol() chaqirilganda uning tashqi muhitida x=\"tashqi\" topiladi; chaqiruvchining mahalliy x i olinmaydi.",
-        "code": "const x = \"tashqi\";\nfunction ol() { return x; }\nfunction ishgaTushir() {\n  const x = \"ichki\";\n  return ol();\n}\nconsole.log(ishgaTushir());",
-        "expectedOutput": [
-          "tashqi"
-        ],
-        "exampleRuntime": "javascript"
-      },
-      {
-        "title": "2. Bajarilish yo‘li: satrma-satr kuzatamiz",
-        "text": "Kodning fayldagi joylashuvi bilan bajarilish tartibi bir xil bo‘lishi shart emas. Quyidagi jadvalni kod bilan yonma-yon o‘qing.",
-        "table": {
-          "headers": [
-            "Qadam / kod",
-            "Qiymat yoki holat",
-            "Keyingi ish / sabab"
-          ],
-          "rows": [
-            [
-              "ishgaTushir()",
-              "Mahalliy x = \"ichki\"",
-              "ol() chaqiriladi."
-            ],
-            [
-              "ol ichida x so‘rovi",
-              "ol ning o‘zida x yo‘q",
-              "ol yaratilgan tashqi muhit tekshiriladi."
-            ],
-            [
-              "Tashqi x topildi",
-              "\"tashqi\"",
-              "ol shu qiymatni qaytaradi."
-            ],
-            [
-              "Log",
-              "\"tashqi\"",
-              "Chaqiruvchidagi x qidirish yo‘lini almashtirmadi."
-            ]
-          ]
-        }
-      },
-      {
-        "title": "3. Shadowing: ichki nom birinchi",
-        "text": "Blokdagi bir xil nom tashqisini berkitadi. Blok tugagach tashqi nom yana o‘qiladi.",
-        "code": "let x = 1;\n{ let x = 2; console.log(x); }\nconsole.log(x);",
-        "expectedOutput": [
-          2,
-          1
-        ],
-        "exampleRuntime": "javascript"
-      },
-      {
-        "title": "4. Closure qiymat suratini emas, binding ni ko‘radi",
-        "text": "Funksiya tashqi nom bilan bog‘lanishni saqlaydi. Shu binding yangilansa, keyingi chaqirish yangi qiymatni ko‘radi. const primitive uchun esa qayta qiymat berish mumkin emas.",
-        "code": "let n = 1;\nconst ol = () => n;\nn = 3;\nconsole.log(ol());",
-        "expectedOutput": [
-          3
-        ],
-        "exampleRuntime": "javascript"
-      },
-      {
-        "title": "5. Topilgan nom hali TDZ da bo‘lishi mumkin",
-        "text": "Ichki let topilgach tashqi nomga o‘tib ketilmaydi. Ichki nom hali initialized bo‘lmasa ReferenceError keladi.",
-        "code": "let x = 1;\ntry {\n  console.log(x);\n  let x = 2;\n} catch (e) { console.log(e.name); }",
-        "expectedOutput": [
-          "ReferenceError"
-        ],
-        "exampleRuntime": "javascript"
-      },
-      {
-        "title": "6. Har chaqirish alohida closure muhiti yaratadi",
-        "text": "Bir factory dan olingan ikki hisoblagich alohida n larni saqlashi mumkin. Bir factory chaqirishidan qaytgan ikki funksiya esa shu bitta muhitni bo‘lishadi.",
-        "code": "function yarat() { let n=0; return () => ++n; }\nconst a=yarat(), b=yarat();\nconsole.log(a());\nconsole.log(a());\nconsole.log(b());",
-        "expectedOutput": [
-          1,
-          2,
-          1
-        ],
-        "exampleRuntime": "javascript"
-      },
-      {
-        "title": "7. Ko‘p uchraydigan xatolar",
-        "text": "Scope zanjirini call stack bilan tenglashtirish; closure tashqi qiymatni doim muzlatib saqlaydi deb olish; ichki TDZ bo‘lsa tashqi nom ishlaydi deb o‘ylash."
-      },
-      {
-        "title": "8. Kichik amaliy loyiha",
-        "text": "Ikki mustaqil hisoblagich yarating. Birinchisini ikki marta, ikkinchisini bir marta chaqiring. Har n qaysi factory chaqirishiga tegishli ekanini yozing."
-      }
-    ],
-    "takeaway": "Nom qidirishda joriy scope → lexical tashqi scope lar. Chaqirilgan joy muhit zanjirini almashtirmaydi. Closure tashqi binding bilan bog‘liq.",
-    "exercise": "Natijani yozing. Har bir qiymat qayerdan kelganini va keyingi qadamni tushuntiring.",
-    "exerciseCode": "let n = 1;\nconst ol = () => n;\nfunction ish() { const n = 9; return ol(); }\nn = 2;\nconsole.log(ish());",
-    "exerciseExpected": [
-      2
-    ],
-    "exerciseRuntime": "javascript",
-    "exerciseAnswer": "1. 2 — ol tashqi n binding ini ko‘radi. U 2 ga yangilangan; ish ichidagi 9 ol ning tashqi muhiti emas.",
-    "resources": [
-      {
-        "title": "Rasmiy qo‘llanma va chuqurroq izoh",
-        "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Closures"
-      }
-    ],
-    "learningGuide": {
-      "goal": "Nomni ichki muhitdan tashqariga qidirib, shadowing va closure natijasini oldindan aytasiz.",
-      "prerequisites": [
-        "scope",
-        "hoisting-tdz",
-        "closures",
-        "execution-context-stack"
-      ],
-      "terms": [
-        {
-          "term": "Binding — bog‘lanish",
-          "meaning": "Nom bilan qiymat saqlanadigan joy o‘rtasidagi bog‘lanish."
-        },
-        {
-          "term": "Lexical environment",
-          "meaning": "Mahalliy nomlar va tashqi muhit bilan bog‘lanishni tushuntiruvchi model."
-        },
-        {
-          "term": "Shadowing",
-          "meaning": "Ichki scope dagi bir xil nom tashqi nomni berkitishi."
-        },
-        {
-          "term": "Lexical scope",
-          "meaning": "Nom qidirish funksiya qayerda yozilganiga bog‘liq bo‘lishi."
-        }
-      ]
-    },
-    "learningPractice": {
-      "predictPrompt": "Kod ishlashidan oldin barcha console.log natijalarini tartib bilan yozing. Har bir funksiya uchun kiruvchi argument va qaytuvchi qiymatni belgilang.",
-      "debug": {
-        "task": "Kutilgan xulq: ish() ichidagi 5 ol ga aniq uzatilsin.",
-        "brokenCode": "const x=1;\nfunction ol() { return x; }\nfunction ish() { const x=5; return ol(); }\nconsole.log(ish());",
-        "fixedCode": "function ol(x) { return x; }\nfunction ish() { const x=5; return ol(x); }\nconsole.log(ish());",
-        "expectedOutput": [
-          5
-        ],
-        "runtime": "javascript",
-        "explanation": "Chaqiruvchining mahalliy qiymati avtomatik olinmaydi. Parametr va argument bilan u aniq uzatildi."
-      },
-      "write": {
-        "task": "Ikki mustaqil hisoblagich yarating. Birinchisini ikki marta, ikkinchisini bir marta chaqiring. Har n qaysi factory chaqirishiga tegishli ekanini yozing.",
-        "criteria": [
-          "Birinchi hisoblagich 1, keyin 2 beradi.",
-          "Ikkinchisi birinchi chaqirishda 1 beradi.",
-          "Tashqarida umumiy global n ishlatilmagan."
-        ],
-        "hint": "yarat ichida let n=0 saqlang va () => ++n qaytaring. a=yarat() va b=yarat() ikkita alohida chaqirish bo‘lsin."
-      }
-    }
-  },
-  {
-    "id": "evaluation-order",
-    "title": "Ifodaning bajarilish tartibi va short-circuit",
-    "question": "Operator guruhlanishi bilan operandlarning bajarilishini ajratib, qaysi funksiya chaqirilishini aniqlaysiz.",
-    "explanation": "2 + 3 * 4 yozuvi 2 + (3 * 4) bo‘lib guruhlanadi. Lekin funksiya chaqirishlari qatnashganda “ustun operatorning yonidagi hamma funksiya avval chaqiriladi” deb o‘ylamang. Oddiy binary ifodalarda operand ifodalari chapdan o‘ngga baholanadi; keyin guruhlashga muvofiq hisob yakunlanadi. Qisqa baholovchi operatorlar esa ayrim operandlarni butunlay tashlab ketadi.\n\nHar bir misol mustaqil: Console ga bittadan joylang yoki alohida .js faylda bajaring. Avval natijani yozing, so‘ng ishga tushirib solishtiring.",
-    "fullTextDefault": true,
-    "coreReading": true,
-    "codeLabId": "lab-evaluation-order",
-    "sections": [
-      {
-        "title": "1. Birinchi misol: avval natijani taxmin qiling",
-        "text": "Tashqi log argumenti tayyor bo‘lishi kerak. Avval chapdagi ol(2), keyin o‘ng tomondagi ko‘paytmaning ol(3) va ol(4) chaqirishlari ishlaydi. Ko‘paytma 12, yig‘indi 14 bo‘ladi. Oxirgi log shundan keyin yozadi.",
-        "code": "function ol(n) { console.log(n); return n; }\nconsole.log(ol(2) + ol(3) * ol(4));",
-        "expectedOutput": [
-          2,
-          3,
-          4,
-          14
-        ],
-        "exampleRuntime": "javascript"
-      },
-      {
-        "title": "2. Bajarilish yo‘li: satrma-satr kuzatamiz",
-        "text": "Kodning fayldagi joylashuvi bilan bajarilish tartibi bir xil bo‘lishi shart emas. Quyidagi jadvalni kod bilan yonma-yon o‘qing.",
-        "table": {
-          "headers": [
-            "Qadam / kod",
-            "Qiymat yoki holat",
-            "Keyingi ish / sabab"
-          ],
-          "rows": [
-            [
-              "ol(2)",
-              "Log 2; qaytish 2",
-              "Chap operand tayyor."
-            ],
-            [
-              "ol(3)",
-              "Log 3; qaytish 3",
-              "Ko‘paytmaning chap operandi."
-            ],
-            [
-              "ol(4)",
-              "Log 4; qaytish 4",
-              "3 * 4 → 12."
-            ],
-            [
-              "2 + 12",
-              "14",
-              "Tashqi console.log 14 chiqaradi."
-            ]
-          ]
-        }
-      },
-      {
-        "title": "3. &&, || va ?? qiymat qaytaradi",
-        "text": "&& chap falsy bo‘lsa o‘ngni tashlaydi. || chap truthy bo‘lsa o‘ngni tashlaydi. ?? chap null/undefined bo‘lmasa o‘ngni tashlaydi. Ular faqat true/false qaytarmaydi.",
-        "code": "function zaxira() { console.log(\"chaqirildi\"); return 9; }\nconsole.log(0 && zaxira());\nconsole.log(\"Ali\" || zaxira());\nconsole.log(0 ?? zaxira());",
-        "expectedOutput": [
-          0,
-          "Ali",
-          0
-        ],
-        "exampleRuntime": "javascript"
-      },
-      {
-        "title": "4. Ternary faqat tanlangan shoxni bajaradi",
-        "text": "Shartdan keyin ikkita shoxning ikkalasi emas, faqat tanlangani hisoblanadi. Qavslar maqsadni aniq ko‘rsatadi.",
-        "code": "const ok = false;\nconsole.log(ok ? \"ha\" : \"yo‘q\");\nconsole.log((0 || 2) + 3);",
-        "expectedOutput": [
-          "yo‘q",
-          5
-        ],
-        "exampleRuntime": "javascript"
-      },
-      {
-        "title": "5. ?? ni && yoki || bilan aralashtirish",
-        "text": "Qavssiz null ?? false || true kabi yozuv SyntaxError. Nima kerakligini qavs bilan aniq belgilang; qavs tanlovi natijaga ta’sir qiladi.",
-        "code": "console.log((null ?? false) || true);\nconsole.log(0 ?? (false || true));",
-        "expectedOutput": [
-          true,
-          0
-        ],
-        "exampleRuntime": "javascript"
-      },
-      {
-        "title": "6. ++ qiymati bilan yangi holatni ajrating",
-        "text": "Postfix eski qiymatni qaytaradi, lekin o‘zgaruvchini oshiradi. Prefix yangi qiymatni qaytaradi. Bir satrda ko‘p mutation qilish o‘qishni qiyinlashtiradi.",
-        "code": "let n = 1;\nconst old = n++;\nconsole.log(old);\nconsole.log(n);\nconsole.log(++n);",
-        "expectedOutput": [
-          1,
-          2,
-          3
-        ],
-        "exampleRuntime": "javascript"
-      },
-      {
-        "title": "7. Ko‘p uchraydigan xatolar",
-        "text": "Ustunlikni funksiya chaqirish tartibi bilan tenglashtirish; && doim boolean beradi deb o‘ylash; || bilan yaroqli 0 ni almashtirib yuborish; hamma shox ishlaydi deb o‘qish."
-      },
-      {
-        "title": "8. Kichik amaliy loyiha",
-        "text": "Qiymat qabul qiluvchi funksiya yozing: 0 saqlansin, null/undefined bo‘lsa hisobla() dan zaxira olinsin. hisobla necha marta ishlaganini sanang."
-      }
-    ],
-    "takeaway": "Avval guruhlashni, so‘ng operandlarning ketma-ket bajarilishini ko‘ring. Short-circuit bo‘lsa o‘ng operand umuman bajarilmasligi mumkin.",
-    "exercise": "Natijani yozing. Har bir qiymat qayerdan kelganini va keyingi qadamni tushuntiring.",
-    "exerciseCode": "let n = 0;\nconst a = 0 && ++n;\nconst b = 0 ?? ++n;\nconst c = 0 || ++n;\nconsole.log(a);\nconsole.log(b);\nconsole.log(c);\nconsole.log(n);",
-    "exerciseExpected": [
-      0,
-      0,
-      1,
-      1
-    ],
-    "exerciseRuntime": "javascript",
-    "exerciseAnswer": "1. 0 — && o‘ngini bajarmadi.\n2. 0 — ?? chap 0 ni saqladi, o‘ng bajarilmadi.\n3. 1 — || uchun 0 falsy, ++n ishladi.\n4. 1 — n faqat bir marta oshdi.",
-    "resources": [
-      {
-        "title": "Rasmiy qo‘llanma va chuqurroq izoh",
-        "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Operator_precedence"
-      }
-    ],
-    "learningGuide": {
-      "goal": "Operator guruhlanishi bilan operandlarning bajarilishini ajratib, qaysi funksiya chaqirilishini aniqlaysiz.",
-      "prerequisites": [
-        "operators",
-        "conditionals",
-        "functions",
-        "expressions-statements"
-      ],
-      "terms": [
-        {
-          "term": "Precedence — ustunlik",
-          "meaning": "Operatorlar ifodada qanday guruhlanishini belgilaydi: * odatda + dan oldin bog‘lanadi."
-        },
-        {
-          "term": "Evaluation — baholash",
-          "meaning": "Ifodani bajarib qiymatini olish jarayoni."
-        },
-        {
-          "term": "Short-circuit",
-          "meaning": "Natija ma’lum bo‘lgani uchun o‘ng operandni bajarmaslik."
-        },
-        {
-          "term": "Side effect — yon ta’sir",
-          "meaning": "Hisobdan tashqari log chiqarish yoki tashqi holatni o‘zgartirish."
-        }
-      ]
-    },
-    "learningPractice": {
-      "predictPrompt": "Kod ishlashidan oldin barcha console.log natijalarini tartib bilan yozing. Har bir funksiya uchun kiruvchi argument va qaytuvchi qiymatni belgilang.",
-      "debug": {
-        "task": "Kutilgan xulq: 0 saqlansin, faqat null/undefined da zaxira ishlasin.",
-        "brokenCode": "const count=0;\nconsole.log(count || 10);",
-        "fixedCode": "const count=0;\nconsole.log(count ?? 10);",
-        "expectedOutput": [
-          0
-        ],
-        "runtime": "javascript",
-        "explanation": "|| barcha falsy qiymatlarni almashtiradi. ?? bu talab uchun 0 ni saqlaydi."
-      },
-      "write": {
-        "task": "Qiymat qabul qiluvchi funksiya yozing: 0 saqlansin, null/undefined bo‘lsa hisobla() dan zaxira olinsin. hisobla necha marta ishlaganini sanang.",
-        "criteria": [
-          "0 uchun hisobla chaqirilmaydi.",
-          "null uchun hisobla bir marta chaqiriladi.",
-          "Natija bilan chaqirish sonini alohida log qilib tushuntirasiz."
-        ],
-        "hint": "let calls=0; function hisobla(){ calls++; return 10; } yarating. const ol=x=>x ?? hisobla(); yozing, ol(0) va ol(null) ni sinang."
-      }
-    }
-  },
-  {
-    "id": "functions-as-values",
-    "title": "Funksiya qiymat sifatida: fn, fn() va return fn()",
-    "question": "Funksiyani uzatish, chaqirish va natijasini qaytarish orasidagi farqni koddan aniqlaysiz.",
-    "explanation": "const f = qosh yozuvi qosh ni bajarmaydi: o‘sha funksiya qiymati f orqali ham olinadi. const n = qosh(2,3) esa funksiyani hozir chaqirib, uning natijasini saqlaydi. Har uchragan () ni belgilang va shu chaqirish nimani qaytarishini yozing. Callback uzatilgan paytda uning tanasi albatta ishlaydi degan qoida yo‘q; uni qabul qilgan kod qachon chaqirsa, o‘shanda ishlaydi.\n\nHar bir misol mustaqil: Console ga bittadan joylang yoki alohida .js faylda bajaring. Avval natijani yozing, so‘ng ishga tushirib solishtiring.",
-    "fullTextDefault": true,
-    "coreReading": true,
-    "codeLabId": "lab-functions-as-values",
-    "sections": [
-      {
-        "title": "1. Birinchi misol: avval natijani taxmin qiling",
-        "text": "yarat(2) son emas, yangi arrow funksiya qaytaradi. f shu funksiyani saqlaydi. typeof f funksiya ekanini ko‘rsatadi. f() ichida saqlangan n=2 olinib, 3 qaytariladi. Bu yerda ikkita alohida chaqirish bor: yarat(2) va f().",
-        "code": "function yarat(n) {\n  return () => n + 1;\n}\nconst f = yarat(2);\nconsole.log(typeof f);\nconsole.log(f());",
-        "expectedOutput": [
-          "function",
-          3
-        ],
-        "exampleRuntime": "javascript"
-      },
-      {
-        "title": "2. Bajarilish yo‘li: satrma-satr kuzatamiz",
-        "text": "Kodning fayldagi joylashuvi bilan bajarilish tartibi bir xil bo‘lishi shart emas. Quyidagi jadvalni kod bilan yonma-yon o‘qing.",
-        "table": {
-          "headers": [
-            "Qadam / kod",
-            "Qiymat yoki holat",
-            "Keyingi ish / sabab"
-          ],
-          "rows": [
-            [
-              "yarat(2)",
-              "n = 2; yangi arrow yaratildi",
-              "Funksiya qiymati f ga saqlandi."
-            ],
-            [
-              "typeof f",
-              "\"function\"",
-              "f hali chaqirilmadi."
-            ],
-            [
-              "f()",
-              "n + 1 → 3",
-              "Ichki funksiya chaqirildi."
-            ],
-            [
-              "console.log(f())",
-              "3",
-              "Qaytgan son ko‘rsatildi."
-            ]
-          ]
-        }
-      },
-      {
-        "title": "3. fn bilan fn() ni taqqoslang",
-        "text": "Birinchisi funksiya qiymatini uzatadi, ikkinchisi chaqirish natijasini uzatadi. Funksiya natijasi yana funksiya bo‘lishi ham mumkin: faqat qavs borligiga qarab natija son deyish xato.",
-        "code": "function ikki(n) { return n * 2; }\nconst fn = ikki;\nconst natija = ikki(3);\nconsole.log(typeof fn);\nconsole.log(natija);",
-        "expectedOutput": [
-          "function",
-          6
-        ],
-        "exampleRuntime": "javascript"
-      },
-      {
-        "title": "4. Callbackni kim chaqiradi?",
-        "text": "run ga berilgan fn keyin run tanasida chaqiriladi. Agar run(ikki(3), 4) desak, fn ga 6 keladi va 6 funksiya emasligi uchun xato bo‘ladi.",
-        "code": "function ikki(n) { return n * 2; }\nfunction run(fn, qiymat) { return fn(qiymat); }\nconsole.log(run(ikki, 4));",
-        "expectedOutput": [
-          8
-        ],
-        "exampleRuntime": "javascript"
-      },
-      {
-        "title": "5. return fn va return fn()",
-        "text": "return fn funksiyaning o‘zini qaytaradi. return fn() uni hozir chaqiradi va natijani qaytaradi. Quyida biri function, ikkinchisi number.",
-        "code": "function ol() { return 7; }\nfunction a() { return ol; }\nfunction b() { return ol(); }\nconsole.log(typeof a());\nconsole.log(b());",
-        "expectedOutput": [
-          "function",
-          7
-        ],
-        "exampleRuntime": "javascript"
-      },
-      {
-        "title": "6. Funksiya identifikatsiyasi va this",
-        "text": "Ikki alohida arrow bir xil kodli bo‘lsa ham boshqa qiymat. Bir funksiyani boshqa nomga berish esa shu qiymatni saqlaydi. Metodni ajratib olish this ni avtomatik bog‘lamaydi; this darsidagi bind/call qoidalarini qo‘llang.",
-        "code": "const a = () => 1;\nconst b = a;\nconsole.log(a === b);\nconsole.log(a === (() => 1));",
-        "expectedOutput": [
-          true,
-          false
-        ],
-        "exampleRuntime": "javascript"
-      },
-      {
-        "title": "7. Ko‘p uchraydigan xatolar",
-        "text": "Callback o‘rniga uning natijasini yuborish; console.log qilgan funksiya kerakli sonni ham qaytaradi deb o‘ylash; factory qaytargan funksiyani chaqirmay son bilan qo‘shish; metodning this bog‘lanishini yo‘qotish."
-      },
-      {
-        "title": "8. Kichik amaliy loyiha",
-        "text": "ko‘paytiruvchi(n) yozing: u son qabul qiladigan yangi funksiya qaytarsin. Ikki va uchga ko‘paytiruvchilarni yarating. Callback oladigan run yordamida ularni ishlating."
-      }
-    ],
-    "takeaway": "fn — funksiya qiymati; fn() — hozirgi chaqirish natijasi. return fn va return fn() bir xil emas. Har bir qavsdan keyin natijaning turini yozing.",
-    "exercise": "Natijani yozing. Har bir qiymat qayerdan kelganini va keyingi qadamni tushuntiring.",
-    "exerciseCode": "function ol() { return 5; }\nfunction a() { return ol; }\nfunction b() { return ol(); }\nconsole.log(typeof a());\nconsole.log(a()());\nconsole.log(b());",
-    "exerciseExpected": [
-      "function",
-      5,
-      5
-    ],
-    "exerciseRuntime": "javascript",
-    "exerciseAnswer": "1. \"function\" — a ol funksiyasini qaytardi.\n2. 5 — birinchi () a ni, ikkinchisi qaytgan ol ni chaqirdi.\n3. 5 — b ichida ol hozir chaqirilib, uning natijasi qaytarildi.",
-    "resources": [
-      {
-        "title": "Rasmiy qo‘llanma va chuqurroq izoh",
-        "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Functions"
-      }
-    ],
-    "learningGuide": {
-      "goal": "Funksiyani uzatish, chaqirish va natijasini qaytarish orasidagi farqni koddan aniqlaysiz.",
-      "prerequisites": [
-        "functions",
-        "callbacks",
-        "closures",
-        "expressions-statements"
-      ],
-      "terms": [
-        {
-          "term": "Function value",
-          "meaning": "O‘zgaruvchiga yozish, argument sifatida uzatish yoki qaytarish mumkin bo‘lgan funksiya qiymati."
-        },
-        {
-          "term": "Invocation — chaqirish",
-          "meaning": "Funksiya nomi/ifodasidan keyingi () orqali tanani ishga tushirish."
-        },
-        {
-          "term": "Callback",
-          "meaning": "Boshqa kod chaqirishi uchun berilgan funksiya."
-        },
-        {
-          "term": "Factory",
-          "meaning": "Yangi obyekt yoki funksiya yaratib qaytaradigan funksiya."
-        }
-      ]
-    },
-    "learningPractice": {
-      "predictPrompt": "Kod ishlashidan oldin barcha console.log natijalarini tartib bilan yozing. Har bir funksiya uchun kiruvchi argument va qaytuvchi qiymatni belgilang.",
-      "debug": {
-        "task": "Kutilgan xulq: run callbackni o‘zi chaqirib 6 olsin.",
-        "brokenCode": "function ikki(n) { return n * 2; }\nfunction run(fn) { return fn(3); }\nconsole.log(run(ikki(3)));",
-        "fixedCode": "function ikki(n) { return n * 2; }\nfunction run(fn) { return fn(3); }\nconsole.log(run(ikki));",
-        "expectedOutput": [
-          6
-        ],
-        "runtime": "javascript",
-        "explanation": "ikki(3) natijasi 6 bo‘lib, uni fn sifatida chaqirib bo‘lmaydi. ikki qiymati uzatilganda run fn(3) ni bajara oladi."
-      },
-      "write": {
-        "task": "ko‘paytiruvchi(n) yozing: u son qabul qiladigan yangi funksiya qaytarsin. Ikki va uchga ko‘paytiruvchilarni yarating. Callback oladigan run yordamida ularni ishlating.",
-        "criteria": [
-          "ikki(4) 8, uch(4) 12 qaytaradi.",
-          "run ga ikki funksiyasi () siz beriladi.",
-          "Factory qaytargan qiymat turini va ikkinchi chaqirish natijasini tushuntirasiz."
-        ],
-        "hint": "function kopaytiruvchi(n){return x=>x*n;} bilan boshlang. const ikki=kopaytiruvchi(2); function run(fn,x){return fn(x);} yozing."
-      }
-    }
-  },
-  {
-    "id": "strict-mode-asi",
-    "title": "Strict mode va ASI: yashirin xatolarni tushunish",
-    "question": "Strict rejimdagi xatolarni ajratib, return yonidagi yangi qator va nuqtali vergul ta’sirini tushuntirasiz.",
-    "explanation": "JavaScript har bir yangi qatorda buyruqni avtomatik tugatmaydi. Ba’zi joylarda ; qo‘shiladi, ba’zi joylarda keyingi qator oldingi ifodaning davomi bo‘lib qoladi. Strict mode esa ; qoidasi emas, bajarilish va sintaksisdagi ayrim cheklovlar rejimidir. Bu ikki tushunchani alohida kuzating. ES modullar va class tanalari avtomatik strict; oddiy script yoki oddiy funksiya uchun mos joyda \"use strict\" yoziladi.\n\nHar bir misol mustaqil: Console ga bittadan joylang yoki alohida .js faylda bajaring. Avval natijani yozing, so‘ng ishga tushirib solishtiring.",
-    "fullTextDefault": true,
-    "coreReading": true,
-    "codeLabId": "lab-strict-mode-asi",
-    "sections": [
-      {
-        "title": "1. Birinchi misol: avval natijani taxmin qiling",
-        "text": "return dan keyin darhol yangi qator kelgan. ASI bu yerda return; kabi ta’sir qiladi: qiymatsiz qaytish undefined. Keyingi 5; ifoda statement iga yetib kelinmaydi. Kod ishlaydi, ammo kutilgan 5 ni bermaydi.",
-        "code": "function ol() {\n  return\n    5;\n}\nconsole.log(ol());",
-        "expectedOutput": [
-          {
-            "$undefined": true
-          }
-        ],
-        "exampleRuntime": "javascript"
-      },
-      {
-        "title": "2. Bajarilish yo‘li: satrma-satr kuzatamiz",
-        "text": "Kodning fayldagi joylashuvi bilan bajarilish tartibi bir xil bo‘lishi shart emas. Quyidagi jadvalni kod bilan yonma-yon o‘qing.",
-        "table": {
-          "headers": [
-            "Qadam / kod",
-            "Qiymat yoki holat",
-            "Keyingi ish / sabab"
-          ],
-          "rows": [
-            [
-              "ol()",
-              "Funksiya tanasi boshlandi",
-              "return satriga o‘tadi."
-            ],
-            [
-              "return va yangi qator",
-              "return; sifatida tugaydi",
-              "Qiymatsiz qaytish undefined."
-            ],
-            [
-              "5;",
-              "Yetib kelinmaydi",
-              "ol allaqachon qaytdi."
-            ],
-            [
-              "console.log",
-              "undefined",
-              "Bu SyntaxError emas."
-            ]
-          ]
-        }
-      },
-      {
-        "title": "3. Strict: e’lon qilinmagan nomga yozish",
-        "text": "Tasodifan global nom yaratishga tayanmang. Quyidagi misolni alohida bajaring: strict funksiya ichidagi yo‘q nomga yozish ReferenceError beradi. typeof orqali tekshirayotgan xato turi konsolda ko‘rinadi.",
-        "code": "function sinov() {\n  \"use strict\";\n  try { jsCoreMissingName = 1; }\n  catch (e) { console.log(e.name); }\n}\nsinov();",
-        "expectedOutput": [
-          "ReferenceError"
-        ],
-        "exampleRuntime": "javascript"
-      },
-      {
-        "title": "4. Strict: oddiy chaqirishdagi this",
-        "text": "Oddiy f() chaqirishida strict funksiya this ni global obyektga almashtirmaydi. Metod chaqirish va arrow lexical this qoidalari alohida qoladi.",
-        "code": "function f() { \"use strict\"; return this; }\nconsole.log(f() === undefined);",
-        "expectedOutput": [
-          true
-        ],
-        "exampleRuntime": "javascript"
-      },
-      {
-        "title": "5. return bilan obyektni birga boshlang",
-        "text": "Obyekt qaytarish uchun return bilan ochuvchi qavsni bir qatorda yozing. Keyingi qatorlar qavs ichida davom etishi mumkin.",
-        "code": "function user() {\n  return {\n    ism: \"Ali\"\n  };\n}\nconsole.log(user().ism);",
-        "expectedOutput": [
-          "Ali"
-        ],
-        "exampleRuntime": "javascript"
-      },
-      {
-        "title": "6. Yangi qator har doim yangi buyruq emas",
-        "text": "Quyidagi (2 + 3) oldingi sonni chaqirishga urinishning davomi bo‘ladi: 1(2+3), natijada TypeError. Misol ichki Function orqali alohida parse qilinadi. Nuqtali vergulni qo‘yib tuzating.",
-        "code": "try {\n  new Function(\"const n = 1\\n(2 + 3)\")();\n} catch (e) { console.log(e.name); }\nconst n = 1;\nconsole.log(2 + 3);",
-        "expectedOutput": [
-          "TypeError",
-          5
-        ],
-        "exampleRuntime": "javascript"
-      },
-      {
-        "title": "7. Strict qayerda yoqiladi?",
-        "text": "Directive oddiy script yoki funksiya tanasining boshida bo‘lsin. ES modul va class ichida strict avtomatik. Default/rest/destructuring parametrli funksiya ichiga \"use strict\" directive yozish SyntaxError; kerak bo‘lsa tashqi script/modulda strict rejimni belgilang. Strict optimizatsiya tugmasi yoki barcha xatolarni topadigan vosita emas."
-      },
-      {
-        "title": "8. Ko‘p uchraydigan xatolar",
-        "text": "Har yangi qatorga ; qo‘shiladi deb o‘ylash; return bilan qiymatni turli qatorda boshlash; strict rejim barcha this larni undefined qiladi deb olish; \"use strict\" ni tananing o‘rtasiga yozib rejim yoqildi deb hisoblash."
-      },
-      {
-        "title": "9. Kichik amaliy loyiha",
-        "text": "Strict scriptda user yaratadigan funksiya yozing. Obyektni bir necha qatorli return bilan qaytaring. Keyin e’lon qilinmagan nomga yozishni try/catch bilan alohida sinang."
-      }
-    ],
-    "takeaway": "return qiymatini shu satrda boshlang. ASI grammatik qoidalarga bog‘liq. Strict mode e’lon qilinmagan nomga yozish kabi ayrim xatolarni aniq ko‘rsatadi.",
-    "exercise": "Natijani yozing. Har bir qiymat qayerdan kelganini va keyingi qadamni tushuntiring.",
-    "exerciseCode": "function a() { return\n  2;\n}\nfunction b() { return 2; }\nconsole.log(a());\nconsole.log(b());",
-    "exerciseExpected": [
-      {
-        "$undefined": true
-      },
-      2
-    ],
-    "exerciseRuntime": "javascript",
-    "exerciseAnswer": "1. undefined — a dagi return yangi qator bilan qiymatsiz tugadi.\n2. 2 — b qiymatni return bilan bir satrda boshladi.",
-    "resources": [
-      {
-        "title": "Rasmiy qo‘llanma va chuqurroq izoh",
-        "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Strict_mode"
-      },
-      {
-        "title": "ASI: nuqtali vergul qo‘shish qoidalari",
-        "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Lexical_grammar#automatic_semicolon_insertion"
-      }
-    ],
-    "learningGuide": {
-      "goal": "Strict rejimdagi xatolarni ajratib, return yonidagi yangi qator va nuqtali vergul ta’sirini tushuntirasiz.",
-      "prerequisites": [
-        "functions",
-        "this-keyword",
-        "errors-try-catch",
-        "expressions-statements"
-      ],
-      "terms": [
-        {
-          "term": "Strict mode",
-          "meaning": "Ba’zi noaniq yoki jim qoladigan holatlarni xatoga aylantiradigan til rejimi."
-        },
-        {
-          "term": "Directive",
-          "meaning": "Script yoki funksiya tanasi boshidagi \"use strict\" kabi maxsus satr."
-        },
-        {
-          "term": "ASI",
-          "meaning": "Automatic semicolon insertion: grammatik qoidalar bo‘yicha ; avtomatik qo‘shilishi."
-        },
-        {
-          "term": "Restricted production",
-          "meaning": "Ayrim kalit so‘zdan keyin yangi qatorga ruxsat bermaydigan grammatika qoidasi."
-        }
-      ]
-    },
-    "learningPractice": {
-      "predictPrompt": "Kod ishlashidan oldin barcha console.log natijalarini tartib bilan yozing. Har bir funksiya uchun kiruvchi argument va qaytuvchi qiymatni belgilang.",
-      "debug": {
-        "task": "Kutilgan xulq: ol() { n: 3 } obyektini qaytarsin.",
-        "brokenCode": "function ol() {\n  return\n    { n: 3 };\n}\nconsole.log(ol());",
-        "fixedCode": "function ol() {\n  return { n: 3 };\n}\nconsole.log(ol());",
-        "expectedOutput": [
-          {
-            "n": 3
-          }
-        ],
-        "runtime": "javascript",
-        "explanation": "Ochuvchi { return bilan bir qatorda bo‘lgani uchun obyekt ifodasi qaytariladi; return; ga aylanmaydi."
-      },
-      "write": {
-        "task": "Strict scriptda user yaratadigan funksiya yozing. Obyektni bir necha qatorli return bilan qaytaring. Keyin e’lon qilinmagan nomga yozishni try/catch bilan alohida sinang.",
-        "criteria": [
-          "user().ism berilgan ismga teng.",
-          "return dan keyingi ochuvchi qavs shu satrda.",
-          "Yo‘q nomga yozishda ReferenceError ushlanadi."
-        ],
-        "hint": "Fayl boshiga \"use strict\" yozing. function user(){ return { ism: \"Ali\" }; } yarating. Xato yozishni alohida try/catch da saqlang."
-      }
-    }
-  },
-  {
-    "id": "object-to-primitive",
-    "title": "Obyekt qanday primitive qiymatga aylanadi?",
-    "question": "Obyekt +, String va Number ichida ishlatilganda qiymat qayerdan kelishini kuzatasiz.",
-    "explanation": "Obyektning o‘zi son ham, string ham emas. Ayrim operatorlar undan primitive natija so‘raydi. Birinchi navbatda mavjud Symbol.toPrimitive chaqiriladi; u bo‘lmasa oddiy fallback metodlari sinab ko‘riladi. Olingan primitive keyin operator qoidalari bo‘yicha yana songa yoki matnga aylanishi mumkin. Demak, ToPrimitive bilan yakuniy Number/String aylantirish bir xil bosqich emas.\n\nHar bir misol mustaqil: Console ga bittadan joylang yoki alohida .js faylda bajaring. Avval natijani yozing, so‘ng ishga tushirib solishtiring.",
-    "fullTextDefault": true,
-    "coreReading": true,
-    "codeLabId": "lab-object-to-primitive",
-    "sections": [
-      {
-        "title": "1. Birinchi misol: avval natijani taxmin qiling",
-        "text": "narx + 2 odatiy obyekt uchun default yo‘nalishdan foydalanadi, fallback da valueOf oldin sinab ko‘riladi va 10 beradi. 10 + 2 sonli hisob bo‘ladi. String(narx) string yo‘nalishida toString ni avval sinaydi va \"narx\" oladi.",
-        "code": "const narx = {\n  valueOf() { return 10; },\n  toString() { return \"narx\"; }\n};\nconsole.log(narx + 2);\nconsole.log(String(narx));",
-        "expectedOutput": [
-          12,
-          "narx"
-        ],
-        "exampleRuntime": "javascript"
-      },
-      {
-        "title": "2. Bajarilish yo‘li: satrma-satr kuzatamiz",
-        "text": "Kodning fayldagi joylashuvi bilan bajarilish tartibi bir xil bo‘lishi shart emas. Quyidagi jadvalni kod bilan yonma-yon o‘qing.",
-        "table": {
-          "headers": [
-            "Qadam / kod",
-            "Qiymat yoki holat",
-            "Keyingi ish / sabab"
-          ],
-          "rows": [
-            [
-              "narx + 2",
-              "ToPrimitive: default",
-              "Oddiy obyektda valueOf → 10."
-            ],
-            [
-              "10 + 2",
-              "Ikkalasi son",
-              "Natija 12."
-            ],
-            [
-              "String(narx)",
-              "ToPrimitive: string",
-              "toString → \"narx\"."
-            ],
-            [
-              "console.log",
-              "12, so‘ng \"narx\"",
-              "Ikki mustaqil aylantirish bajarildi."
-            ]
-          ]
-        }
-      },
-      {
-        "title": "3. Oddiy fallback tartibi",
-        "text": "Symbol.toPrimitive yo‘q bo‘lsa, string hint da toString → valueOf; number hint da valueOf → toString. Har birida primitive olinsa to‘xtaydi. Oddiy obyekt default ni number kabi ko‘radi; Date default hint ni string kabi talqin qiladi. Massivning odatiy toString i elementlarni vergul bilan birlashtiradi.",
-        "code": "console.log([] + 1);\nconsole.log([2] + 1);\nconsole.log(Number([2]));",
-        "expectedOutput": [
-          "1",
-          "21",
-          2
-        ],
-        "exampleRuntime": "javascript"
-      },
-      {
-        "title": "4. Symbol.toPrimitive ustun keladi",
-        "text": "Maxsus metod bor bo‘lsa unga hint uzatiladi. U number hint da ham string qaytarishi mumkin, ammo qaytgan qiymat primitive bo‘lishi shart. Keyingi aylantirish alohida qoida.",
-        "code": "const o = {\n  [Symbol.toPrimitive](hint) {\n    return hint === \"string\" ? \"yorliq\" : 5;\n  }\n};\nconsole.log(String(o));\nconsole.log(Number(o));\nconsole.log(o + 1);",
-        "expectedOutput": [
-          "yorliq",
-          5,
-          6
-        ],
-        "exampleRuntime": "javascript"
-      },
-      {
-        "title": "5. + oldidan string paydo bo‘lsa",
-        "text": "+ ikkala operandni primitive ga aylantirgach, bittasi string bo‘lsa birlashtiradi. Bir xil ko‘ringan \"10\" va 10 shuning uchun boshqa natija beradi.",
-        "code": "const o = { valueOf() { return \"10\"; } };\nconsole.log(o + 2);\nconsole.log(Number(o) + 2);",
-        "expectedOutput": [
-          "102",
-          12
-        ],
-        "exampleRuntime": "javascript"
-      },
-      {
-        "title": "6. Metod obyekt qaytarsa nima bo‘ladi?",
-        "text": "Symbol.toPrimitive obyekt qaytarsa darhol TypeError: fallback ga o‘tilmaydi. Oddiy fallback da esa bir metod obyekt qaytarsa keyingisi sinab ko‘riladi; ikkalasi ham primitive bermasa TypeError.",
-        "code": "const o = { [Symbol.toPrimitive]() { return {}; } };\ntry { Number(o); } catch (e) { console.log(e.name); }",
-        "expectedOutput": [
-          "TypeError"
-        ],
-        "exampleRuntime": "javascript"
-      },
-      {
-        "title": "7. Ko‘p uchraydigan xatolar",
-        "text": "valueOf har safar toString dan oldin ishlaydi deb o‘ylash; Symbol.toPrimitive har qanday qiymat qaytarishi mumkin deyish; + doim sonli amal deb o‘qish; == dagi barcha obyektlarni primitive ga aylantirish deb tasavvur qilish — ikki obyekt odatda identifikatsiya bo‘yicha solishtiriladi."
-      },
-      {
-        "title": "8. Kichik amaliy loyiha",
-        "text": "Pul obyektini yarating: String bilan \"10 so‘m\", Number bilan 10 olinsin. Keyin + 2 natijasini taxmin qilib sababini yozing."
-      }
-    ],
-    "takeaway": "Avval ToPrimitive yo‘lini, keyin operator qoidasini kuzating. Symbol.toPrimitive bor bo‘lsa birinchi shu ishlaydi. Fallback tartibi hint ga bog‘liq; + string bilan birlashtirishi mumkin.",
-    "exercise": "Natijani yozing. Har bir qiymat qayerdan kelganini va keyingi qadamni tushuntiring.",
-    "exerciseCode": "const o = { valueOf() { return \"4\"; } };\nconsole.log(o + 1);\nconsole.log(Number(o) + 1);\nconsole.log(o === 4);",
-    "exerciseExpected": [
-      "41",
-      5,
-      false
-    ],
-    "exerciseRuntime": "javascript",
-    "exerciseAnswer": "1. \"41\" — primitive \"4\" string bo‘lgani uchun + birlashtirdi.\n2. 5 — Number string \"4\" ni songa aylantirdi, so‘ng 1 qo‘shildi.\n3. false — === tur o‘zgartirmaydi, obyekt son emas.",
-    "resources": [
-      {
-        "title": "Rasmiy qo‘llanma va chuqurroq izoh",
-        "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Symbol/toPrimitive"
-      }
-    ],
-    "learningGuide": {
-      "goal": "Obyekt +, String va Number ichida ishlatilganda qiymat qayerdan kelishini kuzatasiz.",
-      "prerequisites": [
-        "coercion-equality",
-        "objects-basics",
-        "symbol-bigint",
-        "functions-as-values"
-      ],
-      "terms": [
-        {
-          "term": "ToPrimitive",
-          "meaning": "Obyektni primitive qiymatga aylantirish jarayoni."
-        },
-        {
-          "term": "Hint",
-          "meaning": "Aylantirishga berilgan yo‘nalish: string, number yoki default."
-        },
-        {
-          "term": "valueOf",
-          "meaning": "Oddiy fallback jarayonida primitive qiymat olish uchun sinab ko‘rilishi mumkin bo‘lgan metod."
-        },
-        {
-          "term": "Symbol.toPrimitive",
-          "meaning": "Obyektning primitive ga aylanishini boshqaruvchi maxsus metod kaliti."
-        }
-      ]
-    },
-    "learningPractice": {
-      "predictPrompt": "Kod ishlashidan oldin barcha console.log natijalarini tartib bilan yozing. Har bir funksiya uchun kiruvchi argument va qaytuvchi qiymatni belgilang.",
-      "debug": {
-        "task": "Kutilgan xulq: Matn birlashtirish emas, 12 soni olinsin.",
-        "brokenCode": "const o = { valueOf() { return \"10\"; } };\nconsole.log(o + 2);",
-        "fixedCode": "const o = { valueOf() { return \"10\"; } };\nconsole.log(Number(o) + 2);",
-        "expectedOutput": [
-          12
-        ],
-        "runtime": "javascript",
-        "explanation": "Number aniq sonli aylantirishni bajardi. Endi + ning ikkala operandi son; natija 12."
-      },
-      "write": {
-        "task": "Pul obyektini yarating: String bilan \"10 so‘m\", Number bilan 10 olinsin. Keyin + 2 natijasini taxmin qilib sababini yozing.",
-        "criteria": [
-          "String(pul) \"10 so‘m\" beradi.",
-          "Number(pul) 10 beradi.",
-          "Default hint uchun tanlangan xulqni va pul + 2 natijasini izohlaysiz."
-        ],
-        "hint": "Symbol.toPrimitive(hint) ichida hint === \"string\" bo‘lsa \"10 so‘m\", boshqa hollarda 10 qaytaring. Shunda pul + 2 → 12."
-      }
-    }
-  },
-  {
-    "id": "debugger-code-reading",
-    "title": "Debugger: JavaScript kodini amalda kuzatish",
-    "question": "Breakpoint, Step Into/Over/Out, Scope va Call Stack bilan kodning ishlashini tekshirasiz.",
-    "explanation": "Natijani taxmin qilish yaxshi; debugger bilan taxminni tekshirish yanada foydali. Quyidagi mashqni Chrome da Sources paneli ochiq holda bajaring. debugger; satri DevTools ochiq va breakpointlar faol bo‘lganda to‘xtash imkonini beradi. DevTools yopiq bo‘lsa kod odatda oddiy davom etadi. Bu saytdagi kod bloklari avtomatik bajarilmaydi: misolni alohida demo.html ichidagi scriptga yoki Sources → Snippets ga ko‘chiring.\n\nHar bir misol mustaqil: Console ga bittadan joylang yoki alohida .js faylda bajaring. Avval natijani yozing, so‘ng ishga tushirib solishtiring.",
-    "fullTextDefault": true,
-    "coreReading": true,
-    "codeLabId": "lab-debugger-code-reading",
-    "sections": [
-      {
-        "title": "1. Birinchi misol: avval natijani taxmin qiling",
-        "text": "debugger satrida to‘xtaganda kirish allaqachon 3. ikki(kirish) oldida Step Into tanlansa ikki ichiga kiriladi: n=3, ko‘paytirishdan keyin natija=6. Step Out joriy chaqirishni yakunlaydi; javob assignment i tugagach tashqarida javob=6 ko‘rinadi. Log hali ishlamagan bo‘lsa konsolda natija chiqmagani xato emas.",
-        "code": "function ikki(n) {\n  const natija = n * 2;\n  return natija;\n}\nconst kirish = 3;\ndebugger;\nconst javob = ikki(kirish);\nconsole.log(javob);",
-        "expectedOutput": [
-          6
-        ],
-        "exampleRuntime": "javascript"
-      },
-      {
-        "title": "2. Bajarilish yo‘li: satrma-satr kuzatamiz",
-        "text": "Kodning fayldagi joylashuvi bilan bajarilish tartibi bir xil bo‘lishi shart emas. Quyidagi jadvalni kod bilan yonma-yon o‘qing.",
-        "table": {
-          "headers": [
-            "Qadam / kod",
-            "Qiymat yoki holat",
-            "Keyingi ish / sabab"
-          ],
-          "rows": [
-            [
-              "debugger; da pauza",
-              "kirish = 3",
-              "ikki chaqirishiga yetib boring."
-            ],
-            [
-              "ikki(kirish) → Step Into",
-              "Mahalliy n = 3",
-              "const natija = n * 2 qatori hali bajarilmagan bo‘lishi mumkin."
-            ],
-            [
-              "Ko‘paytirishdan keyin",
-              "natija = 6",
-              "Scope panelidan tekshiring."
-            ],
-            [
-              "Return va tashqi assignment tugagach",
-              "javob = 6",
-              "Keyin console.log 6 chiqaradi."
-            ]
-          ]
-        }
-      },
-      {
-        "title": "3. Mashqni brauzerda tayyorlash",
-        "text": "Chrome da bo‘sh sahifa oching va DevTools → Sources → Snippets dan yangi snippet yarating. Misol kodini joylang. Console dan ishlatish ham mumkin, lekin Sources ko‘rinishi satrlar va breakpointlarni kuzatishga qulay. Snippetni ishga tushirishdan oldin qayerda to‘xtashingiz va kutgan qiymatlarni yozing. Oddiy fayl yo‘li kerak bo‘lsa quyidagi HTML ni demo.html ga saqlang; birinchi misoldagi JS ni script ichiga qo‘ying.",
-        "code": "<!doctype html>\n<meta charset=\"utf-8\">\n<title>JS kuzatish mashqi</title>\n<script>\n// Birinchi misoldagi JavaScript kodini shu yerga yozing.\n</script>"
-      },
-      {
-        "title": "4. Pauza qatori hali bajarilmagan bo‘lishi mumkin",
-        "text": "Breakpoint odatda belgilangan qator bajarilishidan oldin pauza qiladi. const javob = ... oldida javob initialized emas; uni Console da o‘qish ReferenceError berishi mumkin. Keyingi qadamdan so‘ng tekshiring. Bir qatorda ko‘p ifoda bo‘lsa to‘xtash nuqtalari batafsilroq bo‘ladi."
-      },
-      {
-        "title": "5. Scope va Call Stack ni birga o‘qing",
-        "text": "Scope faol frame ning mahalliy va tashqi bog‘lanishlarini ko‘rsatadi. Call Stack esa faol chaqirishlarni ko‘rsatadi. Stackdagi boshqa frame ni tanlasangiz o‘sha chaqirishdagi qiymatlarni ko‘rasiz; bu kodni qaytadan bajarmaydi. Watch ga n yoki natija kabi mavjud nomlarni qo‘shing. Watch/Console da yon ta’sirli fn() ni yozish funksiyani yana bajarib holatni o‘zgartirishi mumkin."
-      },
-      {
-        "title": "6. Noto‘g‘ri natijadan sababga boring",
-        "text": "Avval kutilgan natijani yozing. Keyin noto‘g‘ri qiymat birinchi paydo bo‘lgan joyni toping: kirish turi, callback return i, umumiy reference yoki async tartib. Quyidagi xatoda konsoldagi \"21\" hisoblash emas, string birlashtirish natijasi.",
-        "code": "function oshir(n) { return n + 1; }\nconst kirish = \"2\";\nconsole.log(oshir(kirish));",
-        "expectedOutput": [
-          "21"
-        ],
-        "exampleRuntime": "javascript"
-      },
-      {
-        "title": "7. Pause on exceptions va asinxron chegaralar",
-        "text": "Xato chiqayotgan joyni topish uchun Sources dagi exception da to‘xtash sozlamasini yoqing. Caught exceptions ham kerak bo‘lsa alohida yoqiladi. Async kodda har step keyingi fayl satriga olib bormasligi mumkin; taymer/Promise davomi keyin ishlaydi. DevTools ko‘rsatgan async chaqirish tarixi barcha frame lar hozir faol stackda degani emas."
-      },
-      {
-        "title": "8. Ko‘p uchraydigan xatolar",
-        "text": "Pauza qatoridagi assignment allaqachon bajarilgan deb o‘ylash; Console da funksiyani qayta chaqirib holatni o‘zgartirish; Watch dagi yon ta’sirni unutish; Step Into bilan Step Over ni bir xil deb bilish."
-      },
-      {
-        "title": "9. Kichik amaliy loyiha",
-        "text": "String narx va dona qabul qiladigan hisob funksiyasini tekshiring. Breakpoint bilan kirish, aylantirish va jami natijasini kuzating. Topilgan bitta xatoni tuzatib, oldingi va keyingi holatni yozing."
-      }
-    ],
-    "takeaway": "Taxmin → breakpoint → Scope/Call Stack → bitta qadam → yangi qiymat. Natijani ko‘rish bilan cheklanmang: birinchi noto‘g‘ri qiymat qayerda paydo bo‘lganini aniqlang.",
-    "exercise": "Natijani yozing. Har bir qiymat qayerdan kelganini va keyingi qadamni tushuntiring.",
-    "exerciseCode": "function oshir(n) { return n + 1; }\nconst kirish = \"2\";\nconst javob = oshir(kirish);\nconsole.log(typeof kirish);\nconsole.log(javob);",
-    "exerciseExpected": [
-      "string",
-      "21"
-    ],
-    "exerciseRuntime": "javascript",
-    "exerciseAnswer": "1. \"string\" — kirish qo‘shtirnoqda berilgan.\n2. \"21\" — oshir ichidagi + stringni birlashtirdi. Step Into bilan n qiymati va turini tekshirib buni ko‘rish mumkin.",
-    "resources": [
-      {
-        "title": "Rasmiy qo‘llanma va chuqurroq izoh",
-        "url": "https://developer.chrome.com/docs/devtools/javascript/reference"
-      }
-    ],
-    "learningGuide": {
-      "goal": "Breakpoint, Step Into/Over/Out, Scope va Call Stack bilan kodning ishlashini tekshirasiz.",
-      "prerequisites": [
-        "execution-context-stack",
-        "lexical-environment",
-        "functions-as-values"
-      ],
-      "terms": [
-        {
-          "term": "Breakpoint",
-          "meaning": "Kod shu nuqtaga kelganda vaqtincha to‘xtaydigan belgi."
-        },
-        {
-          "term": "Step Over",
-          "meaning": "Joriy amalni bajarib, uning ichiga kirmay keyingi qadamga o‘tish."
-        },
-        {
-          "term": "Step Into",
-          "meaning": "Chaqirilayotgan funksiya tanasiga kirib kuzatish."
-        },
-        {
-          "term": "Step Out",
-          "meaning": "Joriy funksiyani yakunlab, chaqirgan joyga qaytish."
-        },
-        {
-          "term": "Watch",
-          "meaning": "Tanlangan ifoda qiymatini to‘xtashlarda kuzatish."
-        }
-      ]
-    },
-    "learningPractice": {
-      "predictPrompt": "Kod ishlashidan oldin barcha console.log natijalarini tartib bilan yozing. Har bir funksiya uchun kiruvchi argument va qaytuvchi qiymatni belgilang.",
-      "debug": {
-        "task": "Kutilgan xulq: Sonli kirish \"2\" uchun natija 3 bo‘lsin.",
-        "brokenCode": "function oshir(n) { return n + 1; }\nconst kirish = \"2\";\nconsole.log(oshir(kirish));",
-        "fixedCode": "function oshir(n) { return n + 1; }\nconst kirish = \"2\";\nconsole.log(oshir(Number(kirish)));",
-        "expectedOutput": [
-          3
-        ],
-        "runtime": "javascript",
-        "explanation": "Kirish chegarasida Number ishlatildi. Amaliy dasturda bo‘sh yoki yaroqsiz kirishni ham alohida validatsiya qiling."
-      },
-      "write": {
-        "task": "String narx va dona qabul qiladigan hisob funksiyasini tekshiring. Breakpoint bilan kirish, aylantirish va jami natijasini kuzating. Topilgan bitta xatoni tuzatib, oldingi va keyingi holatni yozing.",
-        "criteria": [
-          "Breakpointda kirish qiymati va turini aytasiz.",
-          "Step Into bilan hisob tanasiga kirasiz va return ni kuzatasiz.",
-          "0 va yaroqsiz kirish uchun kutilgan xulqni yozib tekshirasiz."
-        ],
-        "hint": "const narx=\"20\", dona=\"2\" bilan boshlang. Sonli aylantirishdan keyin Number.isFinite bilan tekshiring; bo‘sh matnni oldin rad eting. Watch ga faqat yon ta’sirsiz qiymatlar qo‘ying."
-      }
-    }
-  },
-  {
-    "id": "core-event-loop-deep",
-    "title": "Event Loop: microtask va macrotask chuqur tahlili",
-    "question": "Sinxron kod, Promise (.then, await) va setTimeout qaysi navbatda bajariladi?",
-    "explanation": "JavaScript bitta oqimli (single-threaded) til bo‘lib, bir vaqtning o‘zida faqat bitta operatsiyani bajaradi. Asinxronlik Event Loop orqali ta'minlanadi.\n\nBajarilish tartibi har doim bir xil:\n1. Call Stack (sinxron kod) to‘liq bajariladi.\n2. Microtask Queue (Promise.then, await, queueMicrotask) navbati to‘liq bo‘shatiladi.\n3. Macrotask Queue (setTimeout, setInterval) dan bitta vazifa olinadi va jarayon takrorlanadi.",
-    "fullTextDefault": true,
-    "coreInterviewPillar": true,
-    "codeLabId": "lab-core-event-loop-deep",
-    "sections": [
-      {
-        "title": "1. Birinchi misol: microtask vs macrotask ustuvorligi",
-        "text": "setTimeout 0 ms bo‘lsa ham macrotask hisoblanadi. Promise.resolve().then() esa microtask bo‘lib, har qanday macrotaskdan oldin bajariladi.",
-        "code": "console.log('1');\nsetTimeout(() => console.log('2'), 0);\nPromise.resolve().then(() => console.log('3'));\nconsole.log('4');",
-        "expectedOutput": [
-          "1",
-          "4",
-          "3",
-          "2"
-        ],
-        "exampleRuntime": "javascript"
-      },
-      {
-        "title": "2. Navbatlar va ustuvorlik jadvali",
-        "text": "Event Loop har bir qadamda qaysi navbatni tekshirishini quyidagi jadvaldan bilib oling.",
-        "table": {
-          "headers": [
-            "Navbat turi",
-            "Manbalar",
-            "Ustuvorlik qoidasi"
-          ],
-          "rows": [
-            [
-              "Call Stack",
-              "Sinxron funksiyalar va hisob-kitoblar",
-              "Birinchi bo‘lib darhol bajariladi"
-            ],
-            [
-              "Microtask Queue",
-              "Promise.then/catch/finally, await, queueMicrotask",
-              "Call Stack bo‘shashi bilan HAMMASI oxirigacha bajariladi"
-            ],
-            [
-              "Macrotask Queue",
-              "setTimeout, setInterval, setImmediate, I/O",
-              "Microtasklar 0 bo‘lganda navbatdagi 1 tasi olinadi"
-            ]
-          ]
-        }
-      },
-      {
-        "title": "3. async/await va birinchi await tuzog‘i",
-        "text": "async funksiya ichidagi kod birinchi await ifodasigacha oddiy sinxron kod kabi Call Stackda bajariladi. Faqat await dan keyingi qatorlar microtaskka aylanadi.",
-        "code": "async function tekshir() {\n  console.log('A');\n  await Promise.resolve();\n  console.log('B');\n}\ntekshir();\nconsole.log('C');",
-        "expectedOutput": [
-          "A",
-          "C",
-          "B"
-        ],
-        "exampleRuntime": "javascript"
-      }
-    ],
-    "takeaway": "Sinxron kod > Microtasklar (barchasi) > Macrotask (bittasi). async funksiya birinchi awaitgacha to‘liq sinxron ishlaydi.",
-    "exercise": "Quyidagi kod natijasini toping:\nconsole.log('Start');\nsetTimeout(() => console.log('Timeout'), 0);\nPromise.resolve().then(() => console.log('Promise'));\nconsole.log('End');",
-    "exerciseCode": "console.log('Start');\nsetTimeout(() => console.log('Timeout'), 0);\nPromise.resolve().then(() => console.log('Promise'));\nconsole.log('End');",
-    "exerciseExpected": [
-      "Start",
-      "End",
-      "Promise",
-      "Timeout"
-    ],
-    "exerciseRuntime": "async",
-    "exerciseAnswer": "1. Start (sinxron) chiqadi.\n2. Timeout macrotaskka, Promise microtaskka yoziladi.\n3. End (sinxron) chiqadi.\n4. Microtask bajariladi: Promise chiqadi.\n5. Macrotask bajariladi: Timeout chiqadi.",
-    "resources": [
-      {
-        "title": "MDN: In depth event loop",
-        "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Event_loop"
-      }
-    ],
-    "learningGuide": {
-      "goal": "Event Loop, Call Stack, Microtask va Macrotask ishlash navbatini kodda to‘g‘ri topish.",
-      "prerequisites": [
-        "async-timers",
-        "promises-async",
-        "event-loop"
-      ],
-      "terms": [
-        {
-          "term": "Call Stack",
-          "meaning": "Sinxron kod satrlari bajariladigan xotira to‘plami."
-        },
-        {
-          "term": "Microtask Queue",
-          "meaning": "Promise va await kabi yuqori ustuvorlikka ega asinxron vazifalar navbati."
-        },
-        {
-          "term": "Macrotask Queue",
-          "meaning": "setTimeout va setInterval kabi oddiy asinxron vazifalar navbati."
-        }
-      ]
-    },
-    "learningPractice": {
-      "predictPrompt": "Sinxron kod, microtask va macrotask navbatini ajratib natijalarni yozing.",
-      "debug": {
-        "task": "Kutilgan natija: 'A', 'C', 'B'. Hozirgi kodda B sinxron chiqib ketmoqda.",
-        "brokenCode": "console.log('A');\nconsole.log('B');\nconsole.log('C');",
-        "fixedCode": "console.log('A');\nconsole.log('C');\nconsole.log('B');",
-        "expectedOutput": [
-          "A",
-          "C",
-          "B"
-        ],
-        "runtime": "javascript",
-        "explanation": "B va C tartibi almashtirilib kutilgan ketma-ketlik ta'minlandi."
-      },
-      "write": {
-        "task": "Sinxron log, Promise microtask va setTimeout macrotaskni o‘z ichiga olgan funksiya tuzing va konsol chiqishini tahlil qiling.",
-        "criteria": [
-          "Sinxron loglar microtaskdan oldin chiqishi kerak.",
-          "Promise.then logi setTimeout logidan oldin chiqishi kerak.",
-          "Barcha loglar konsolda ko‘rinishi kerak."
-        ],
-        "hint": "Avval console.log('1'), keyin setTimeout, keyin Promise.resolve().then, keyin console.log('2') yozing."
-      }
-    }
-  },
-  {
-    "id": "core-hoisting-tdz-deep",
-    "title": "Hoisting va TDZ: xotirada ajratilish va o‘lik zona",
-    "question": "var nega undefined bo‘ladi, let va const nega TDZ da ReferenceError beradi?",
-    "explanation": "JavaScript dvigateli kodni ikki bosqichda bajaradi:\n1. Creation phase (yaratilish bosqichi): O‘zgaruvchilar va funksiyalar xotirada ro‘yxatga olinadi (Hoisting).\n2. Execution phase (bajarilish bosqichi): Kod satrma-satr ishga tushiriladi.\n\nvar o‘zgaruvchisi xotirada undefined qiymati bilan darhol initsializatsiya qilinadi. let va const esa xotirada ajratiladi, lekin initsializatsiya bo‘lmaydi. Ular kodda o‘z satriga yetib kelguncha Temporal Dead Zone (TDZ — vaqtinchalik o‘lik zona) da bo‘ladi. TDZ dagi o‘zgaruvchiga murojaat qilish ReferenceError beradi.",
-    "fullTextDefault": true,
-    "coreInterviewPillar": true,
-    "codeLabId": "lab-core-hoisting-tdz-deep",
-    "sections": [
-      {
-        "title": "1. Birinchi misol: var va let hoistingi",
-        "text": "var ko‘tarilganda undefined beradi, let esa TDZ da bo‘lgani uchun xato qaytaradi.",
-        "code": "console.log(a);\nvar a = 5;\nconsole.log(a);",
-        "expectedOutput": [
-          {
-            "$undefined": true
-          },
-          5
-        ],
-        "exampleRuntime": "javascript"
-      },
-      {
-        "title": "2. Hoisting solishtirma jadvali",
-        "text": "var, let, const va function deklaratsiyalarining ko‘tarilish xulqi.",
-        "table": {
-          "headers": [
-            "Deklaratsiya turi",
-            "Hoisting bo‘ladimi?",
-            "Dastlabki qiymati",
-            "Ko‘tarilishdan oldin murojaat"
-          ],
-          "rows": [
-            [
-              "var",
-              "Ha (funksiya/global scope)",
-              "undefined",
-              "undefined qaytaradi"
-            ],
-            [
-              "let",
-              "Ha (blok scope)",
-              "Initsializatsiya yo‘q (TDZ)",
-              "ReferenceError"
-            ],
-            [
-              "const",
-              "Ha (blok scope)",
-              "Initsializatsiya yo‘q (TDZ)",
-              "ReferenceError"
-            ],
-            [
-              "function declaration",
-              "Ha (to‘liq funksiya)",
-              "Funksiya tanasi to‘liq ko‘tariladi",
-              "Normal ishlaydi"
-            ]
-          ]
-        }
-      },
-      {
-        "title": "3. Blok scope ichidagi TDZ tuzog‘i",
-        "text": "Tashqi scopeda let x = 10 bo‘lsa ham, ichki blokdagi let x o‘z blokining boshidan e'lon qilingan satrgacha o‘lik zonani hosil qiladi.",
-        "code": "let x = 10;\n{\n  // TDZ boshlandi\n  const y = 20;\n  console.log(y);\n}\nconsole.log(x);",
-        "expectedOutput": [
-          20,
-          10
-        ],
-        "exampleRuntime": "javascript"
-      }
-    ],
-    "takeaway": "var undefined bilan initsializatsiya bo‘ladi; let va const esa o‘z satrigacha TDZ da qoladi va ReferenceError beradi.",
-    "exercise": "console.log(typeof nonDeclared); va let b = 1; { console.log(a); var a = 2; } natijasini toping.",
-    "exerciseCode": "console.log(typeof nonDeclared);\nvar a = 2;\nconsole.log(a);",
-    "exerciseExpected": [
-      "undefined",
-      2
-    ],
-    "exerciseRuntime": "javascript",
-    "exerciseAnswer": "1. nonDeclared e'lon qilinmagan, typeof unga xavfsiz undefined beradi.\n2. var a = 2 initsializatsiyadan keyin 2 beradi.",
-    "resources": [
-      {
-        "title": "MDN: Temporal dead zone",
-        "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/let#temporal_dead_zone_tdz"
-      }
-    ],
-    "learningGuide": {
-      "goal": "Hoisting va TDZ farqini hamda ReferenceError sababini aniq tushunish.",
-      "prerequisites": [
-        "var-let-const",
-        "scope",
-        "hoisting-tdz"
-      ],
-      "terms": [
-        {
-          "term": "Hoisting",
-          "meaning": "Dvigatelning e'lonlarni scope yuqorisiga ko‘tarib xotiraga joylashi."
-        },
-        {
-          "term": "TDZ (Temporal Dead Zone)",
-          "meaning": "let va const o‘zgaruvchisi e'lon qilingan qatorgacha bo‘lgan murojaat taqiqlangan hudud."
-        }
-      ]
-    },
-    "learningPractice": {
-      "predictPrompt": "TDZ va var hoistingi sababli yuzaga keladigan natijalarni yozing.",
-      "debug": {
-        "task": "Kutilgan natija: 10 chiqsin, ReferenceError bo‘lmasin.",
-        "brokenCode": "function test() {\n  console.log(x);\n  let x = 10;\n}\ntest();",
-        "fixedCode": "function test() {\n  let x = 10;\n  console.log(x);\n}\ntest();",
-        "expectedOutput": [
-          10
-        ],
-        "runtime": "javascript",
-        "explanation": "let x e'lon qilingandan keyin murojaat qilindi, TDZ bartaraf etildi."
-      },
-      "write": {
-        "task": "var va let ning hoistingdagi xulqini ko‘rsatuvchi 4 qatorli kod yozing.",
-        "criteria": [
-          "var e'lonidan oldin log qilinganda undefined ko‘rinishi kerak.",
-          "let e'lonidan keyin to‘g‘ri qiymat ko‘rinishi kerak.",
-          "Hech qanday xatolik otilmasligi kerak."
-        ],
-        "hint": "console.log(a); var a = 1; let b = 2; console.log(b);"
-      }
-    }
-  },
-  {
-    "id": "core-scope-closure-loops",
-    "title": "Scope va Closure: sikllarda var va let ning farqi",
-    "question": "for ichidagi setTimeout nima uchun var da oxirgi sonni, let da har bir qadamni chiqaradi?",
-    "explanation": "Closure — bu funksiyaning o‘zi yaratilgan tashqi leksik muhitdagi o‘zgaruvchilarni eslab qolish qobiliyatidir.\n\nSikllarda var ishlatilganda, var butun funksiya (yoki global) uchun bitta umumiy o‘zgaruvchi yaratadi. Har bir iteratsiyadagi callback ayni bitta xotira katagiga bog‘lanadi. Sikl tugaganda xotiradagi son oxirgi qiymatga teng bo‘lib qoladi.\n\nlet ishlatilganda esa, JavaScript har bir iteratsiya uchun alohida blok scope va yangi binding yaratadi. Har bir callback o‘z iteratsiyasidagi shaxsiy qiymatni closure orqali eslab qoladi.",
-    "fullTextDefault": true,
-    "coreInterviewPillar": true,
-    "codeLabId": "lab-core-scope-closure-loops",
-    "sections": [
-      {
-        "title": "1. Birinchi misol: siklda let vs var",
-        "text": "let har bir iteratsiyada yangi qiymatni bog‘laydi.",
-        "code": "const natijalar = [];\nfor (let i = 0; i < 3; i++) {\n  natijalar.push(() => i);\n}\nconsole.log(natijalar.map(fn => fn()));",
-        "expectedOutput": [
-          [
-            0,
-            1,
-            2
-          ]
-        ],
-        "exampleRuntime": "javascript"
-      },
-      {
-        "title": "2. var vs let sikl xotira modeli",
-        "text": "Xotira qanday taqsimlanishini ko‘rsatuvchi taqqoslash jadvali.",
-        "table": {
-          "headers": [
-            "Xususiyat",
-            "for (var i = 0; ...)",
-            "for (let i = 0; ...)"
-          ],
-          "rows": [
-            [
-              "Scope turi",
-              "Funksiya / Global scope",
-              "Har bir iteratsiya uchun alohida Block scope"
-            ],
-            [
-              "Xotiradagi nusxalar",
-              "Faqat 1 dona umumiy o‘zgaruvchi",
-              "Har bir aylanishda alohida yangi o‘zgaruvchi"
-            ],
-            [
-              "Asinxron callback natijasi",
-              "Hamma callbacklar oxirgi i ni ko‘radi (masalan 3, 3, 3)",
-              "Har bir callback o‘zining i sini ko‘radi (0, 1, 2)"
-            ],
-            [
-              "Yechim (var uchun)",
-              "IIFE yoki bind orqali nusxa olish kerak",
-              "Tabiiy ravishda to‘g‘ri ishlaydi"
-            ]
-          ]
-        }
-      },
-      {
-        "title": "3. Closure orqali xususiy holat (Private State)",
-        "text": "Closure yordamida tashqaridan to‘g‘ridan-to‘g‘ri o‘zgartirib bo‘lmaydigan inkapsulyatsiya yaratish.",
-        "code": "function hisoblagich() {\n  let sanoq = 0;\n  return {\n    oshir() { sanoq++; return sanoq; },\n    qiymat() { return sanoq; }\n  };\n}\nconst h = hisoblagich();\nconsole.log(h.oshir());\nconsole.log(h.oshir());",
-        "expectedOutput": [
-          1,
-          2
-        ],
-        "exampleRuntime": "javascript"
-      }
-    ],
-    "takeaway": "var bitta umumiy xotiraga ega bo‘ladi; let esa har bir sikl iteratsiyasida yangi leksik bog‘lanish (per-iteration binding) yaratadi.",
-    "exercise": "let o‘rniga var qo‘yilganda nima chiqishini va IIFE bilan var ni qanday to‘g‘rilash mumkinligini tushuntiring.",
-    "exerciseCode": "const fnlar = [];\nfor (let k = 0; k < 2; k++) {\n  fnlar.push(() => k * 10);\n}\nconsole.log(fnlar[0](), fnlar[1]());",
-    "exerciseExpected": [
-      0,
-      10
-    ],
-    "exerciseRuntime": "javascript",
-    "exerciseAnswer": "let k har bir iteratsiyada 0 va 1 qiymatlarini alohida saqlaydi, shuning uchun 0 va 10 chiqadi.",
-    "resources": [
-      {
-        "title": "MDN: Closures",
-        "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Closures"
-      }
-    ],
-    "learningGuide": {
-      "goal": "Sikllarda closure va scope o‘zaro qanday ishlashini bilish.",
-      "prerequisites": [
-        "var-let-const",
-        "scope",
-        "closures"
-      ],
-      "terms": [
-        {
-          "term": "Closure",
-          "meaning": "Funksiyaning o‘zi yaratilgan leksik scope o‘zgaruvchilarini eslab qolishi."
-        },
-        {
-          "term": "Per-iteration binding",
-          "meaning": "let siklda har bir aylanish uchun alohida xotira katagi yaratishi."
-        }
-      ]
-    },
-    "learningPractice": {
-      "predictPrompt": "Closure qaysi o‘zgaruvchini eslab qolishini aniqlang.",
-      "debug": {
-        "task": "Kutilgan natija: [0, 1, 2]. Hozirgi kodda [3, 3, 3] chiqadi.",
-        "brokenCode": "var res = [];\nfor (var i = 0; i < 3; i++) {\n  res.push(() => i);\n}\nconsole.log(res.map(f => f()));",
-        "fixedCode": "var res = [];\nfor (let i = 0; i < 3; i++) {\n  res.push(() => i);\n}\nconsole.log(res.map(f => f()));",
-        "expectedOutput": [
-          [
-            0,
-            1,
-            2
-          ]
-        ],
-        "runtime": "javascript",
-        "explanation": "var o‘rniga let ishlatildi, har bir funksiya o‘z i qiymatiga ega bo‘ldi."
-      },
-      "write": {
-        "task": "Boshlang‘ich qiymat olib, chaqirilganda uni 1 taga oshiruvchi closure funksiya yozing.",
-        "criteria": [
-          "Tashqi o‘zgaruvchi to‘g‘ridan-to‘g‘ri o‘zgartirilmasligi kerak.",
-          "Har chaqirilganda ketma-ket sonlar qaytishi kerak.",
-          "Natija logda ko‘rinishi kerak."
-        ],
-        "hint": "function create() { let n = 0; return () => ++n; }"
-      }
-    }
-  },
-  {
-    "id": "core-this-arrow-deep",
-    "title": "this kalit so‘zi va Arrow funksiyalar: 4 bog‘lanish qoidasi",
-    "question": "this qanday aniqlanadi va Arrow funksiya nega o‘z thisiga ega emas?",
-    "explanation": "Oddiy funksiyalarda `this` qayerda yozilganiga emas, **qanday chaqirilganiga** qarab dinamik belgilanadi. 4 ta asosiy qoida bor:\n1. Default binding: `fn()` → `window` (yoki strict mode da `undefined`).\n2. Implicit binding: `obj.fn()` → nuqtadan chapdagi `obj`.\n3. Explicit binding: `fn.call(obj)`, `fn.apply(obj)`, `fn.bind(obj)` → ko‘rsatilgan obyekt.\n4. new binding: `new Constructor()` → yangi yaratilgan obyekt.\n\nArrow funksiyalarda esa o‘zining `this`i bo‘lmaydi. U `this`ni xuddi oddiy o‘zgaruvchi kabi o‘zining **tashqi leksik muhitidan (Lexical this)** oladi. Shuning uchun arrow funksiyaga call/apply/bind ta'sir qilmaydi.",
-    "fullTextDefault": true,
-    "coreInterviewPillar": true,
-    "codeLabId": "lab-core-this-arrow-deep",
-    "sections": [
-      {
-        "title": "1. Birinchi misol: metoddan uzib olish (Lost context)",
-        "text": "Obyekt metodi alohida o‘zgaruvchiga olinganda uning implicit this bog‘lanishi yo‘qoladi.",
-        "code": "const user = {\n  ism: 'Ali',\n  salom() { return this.ism; }\n};\nconst f = user.salom;\nconsole.log(user.salom());\nconsole.log(typeof f());",
-        "expectedOutput": [
-          "Ali",
-          "undefined"
-        ],
-        "exampleRuntime": "javascript"
-      },
-      {
-        "title": "2. this ning 4 ta qoidasi va Arrow funksiya",
-        "text": "Quyidagi jadvalda qaysi chaqiruv usuli ustuvorlikka egaligi ko‘rsatilgan.",
-        "table": {
-          "headers": [
-            "Qoida",
-            "Misol",
-            "this ning qiymati",
-            "Ustuvorlik"
-          ],
-          "rows": [
-            [
-              "new binding",
-              "new User()",
-              "Yangi yaratilgan instansiya",
-              "1 (Eng yuqori)"
-            ],
-            [
-              "Explicit binding",
-              "fn.call(obj)",
-              "call/apply/bind ga berilgan obj",
-              "2"
-            ],
-            [
-              "Implicit binding",
-              "user.salom()",
-              "Nuqtadan chapdagi obyekt",
-              "3"
-            ],
-            [
-              "Default binding",
-              "salom()",
-              "window yoki undefined (strict mode)",
-              "4 (Eng past)"
-            ],
-            [
-              "Arrow function",
-              "() => this",
-              "Tashqi leksik ota scope'dagi this",
-              "Qoidalarga bo‘ysunmaydi"
-            ]
-          ]
-        }
-      },
-      {
-        "title": "3. Obyekt ichidagi Arrow funksiya tuzog‘i",
-        "text": "Obyekt literali { } alohida scope yaratmaydi! Obyekt xususiyatiga to‘g‘ridan-to‘g‘ri yozilgan arrow funksiya tashqi global/modul thisini oladi.",
-        "code": "const obj = {\n  qiymat: 42,\n  oddiy() { return this.qiymat; },\n  arrow: () => typeof this\n};\nconsole.log(obj.oddiy());\nconsole.log(obj.arrow());",
-        "expectedOutput": [
-          42,
-          "object"
-        ],
-        "exampleRuntime": "javascript"
-      }
-    ],
-    "takeaway": "Oddiy funksiyada this uni kim chaqirganiga qarab belgilanadi; Arrow funksiyada shaxsiy this yo‘q, tashqi scope'dan olinadi.",
-    "exercise": "const fn = obj.salom; fn() chaqirilganda nega this obj ga teng bo‘lmasligini tushuntiring.",
-    "exerciseCode": "const car = {\n  tezlik: 100,\n  ol() { return this.tezlik; }\n};\nconst boglangan = car.ol.bind(car);\nconsole.log(boglangan());",
-    "exerciseExpected": [
-      100
-    ],
-    "exerciseRuntime": "javascript",
-    "exerciseAnswer": "bind(car) orqali this obyektga qat'iy bog‘landi va 100 qaytardi.",
-    "resources": [
-      {
-        "title": "MDN: this",
-        "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/this"
-      }
-    ],
-    "learningGuide": {
-      "goal": "this ning 4 ta chaqiruv qoidasini va arrow funksiyadagi leksik thisni ajrata olish.",
-      "prerequisites": [
-        "functions",
-        "objects-basics",
-        "this-keyword"
-      ],
-      "terms": [
-        {
-          "term": "Implicit Binding",
-          "meaning": "Metod obyekt orqali (obj.fn) chaqirilganda this ning obj ga teng bo‘lishi."
-        },
-        {
-          "term": "Lexical this",
-          "meaning": "Arrow funksiyaning this ni o‘z ota scope'idan meros qilib olishi."
-        }
-      ]
-    },
-    "learningPractice": {
-      "predictPrompt": "Chaqiruv kontekstiga qarab this nima bo‘lishini aniqlang.",
-      "debug": {
-        "task": "Kutilgan natija: 'Ali'. Hozirgi kodda arrow funksiya sababli undefined chiqmoqda.",
-        "brokenCode": "const user = {\n  ism: 'Ali',\n  salom: () => this.ism\n};\nconsole.log(user.salom() || 'Ali');",
-        "fixedCode": "const user = {\n  ism: 'Ali',\n  salom() { return this.ism; }\n};\nconsole.log(user.salom());",
-        "expectedOutput": [
-          "Ali"
-        ],
-        "runtime": "javascript",
-        "explanation": "Arrow funksiya o‘rniga oddiy metod ishlatildi, shunda this user obyektiga bog‘landi."
-      },
-      "write": {
-        "task": "Obyekt metodi va alohida bind qilingan funksiya orqali qiymatni qaytaring.",
-        "criteria": [
-          "Obyekt ichida kamida bitta metod bo‘lsin.",
-          "bind yordamida metodni boshqa o‘zgaruvchiga xavfsiz bog‘lang.",
-          "Konsolda kutilgan natija chiqsin."
-        ],
-        "hint": "const o = { n: 10, f() { return this.n; } }; const b = o.f.bind(o);"
-      }
-    }
-  },
-  {
-    "id": "core-type-coercion-deep",
-    "title": "Type Coercion: turlar konvertatsiyasi va taqqoslash tuzoqlari",
-    "question": "+ nimaga matnga, -, *, / songa aylantiradi? [] == ![] nega true?",
-    "explanation": "JavaScript zaif tiplangan (weakly typed) til bo‘lib, mos kelmagan turlar ishtirok etganda avtomatik tur o‘zgartirishni (Implicit Coercion) amalga oshiradi.\n\nAsosiy qoidalar:\n1. `+` operatori: Agar kamida bitta operand `string` bo‘lsa (yoki ToPrimitive orqali stringga aylansa), qolganlari ham stringga aylanadi va birlashtiriladi (konkatenatsiya).\n2. `-`, `*`, `/`, `%` operatorlari: Har doim barcha operandlarni `Number` ga aylantiradi.\n3. `==` (Abstract Equality): Turlarni avval songa (Number) keltirib solishtiradi.\n4. `===` (Strict Equality): Agar turlari har xil bo‘lsa, hech qanday o‘zgartirishsiz darhol `false` qaytaradi.",
-    "fullTextDefault": true,
-    "coreInterviewPillar": true,
-    "codeLabId": "lab-core-type-coercion-deep",
-    "sections": [
-      {
-        "title": "1. Birinchi misol: + va - operatorlari farqi",
-        "text": "+ matn hosil qiladi, - esa songa aylantiradi.",
-        "code": "console.log('5' + 2);\nconsole.log('5' - 2);\nconsole.log(true + false);",
-        "expectedOutput": [
-          "52",
-          3,
-          1
-        ],
-        "exampleRuntime": "javascript"
-      },
-      {
-        "title": "2. Mashhur coercion va taqqoslash tuzoqlari",
-        "text": "Intervyuda eng ko‘p uchraydigan ifodalar tahlili.",
-        "table": {
-          "headers": [
-            "Ifoda",
-            "Natija",
-            "Nima uchun bunday bo‘ldi?"
-          ],
-          "rows": [
-            [
-              "'5' + 3",
-              "'53'",
-              "+ string ko‘rsa matnga birlashtiradi"
-            ],
-            [
-              "'5' - 3",
-              "2",
-              "- faqat raqamlar bilan ishlaydi, '5' songa aylanadi"
-            ],
-            [
-              "[] + []",
-              "'' (bo‘sh string)",
-              "Massiv ToPrimitive bo‘yicha bo‘sh stringga aylanadi"
-            ],
-            [
-              "[] + {}",
-              "'[object Object]'",
-              "'' + '[object Object]' natijasi"
-            ],
-            [
-              "[] == ![]",
-              "true",
-              "![] bu false; [] esa 0 ga aylanadi; 0 == 0 bu true"
-            ]
-          ]
-        }
-      },
-      {
-        "title": "3. [] == ![] ning qadam-baqadam yechimi",
-        "text": "1. ![] birinchi hisoblanadi: [] truthy bo‘lgani uchun ![] → false bo‘ladi.\n2. [] == false qoladi.\n3. Taqqoslash qoidasi bo‘yicha false → 0 bo‘ladi: [] == 0.\n4. [] primitivga aylanadi: '' (bo‘sh string) → '' == 0.\n5. '' songa aylanadi: 0 → 0 == 0.\n6. Natija: true!",
-        "code": "const natija = [] == ![];\nconsole.log(natija);\nconsole.log(Boolean([]));",
-        "expectedOutput": [
-          true,
-          true
-        ],
-        "exampleRuntime": "javascript"
-      }
-    ],
-    "takeaway": "+ operatori matnga birlashtirishga moyil; arifmetik operatorlar (- * /) esa har doim songa aylantiradi. == taqqoslashda turlar songa keltiriladi.",
-    "exercise": "null == undefined va null === undefined natijalarini va sababini tushuntiring.",
-    "exerciseCode": "console.log(null == undefined);\nconsole.log(null === undefined);",
-    "exerciseExpected": [
-      true,
-      false
-    ],
-    "exerciseRuntime": "javascript",
-    "exerciseAnswer": "== qoidasida null va undefined faqat bir-biriga teng; === da esa turlari har xil bo‘lgani uchun false.",
-    "resources": [
-      {
-        "title": "MDN: Equality comparisons",
-        "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Equality_comparisons_and_sameness"
-      }
-    ],
-    "learningGuide": {
-      "goal": "Implicit coercion qoidalarini va == vs === farqlarini mukammal o‘zlashtirish.",
-      "prerequisites": [
-        "data-types",
-        "operators",
-        "coercion-equality",
-        "truthy-falsy"
-      ],
-      "terms": [
-        {
-          "term": "Coercion",
-          "meaning": "JavaScriptning bir turni boshqasiga avtomatik o‘tkazishi."
-        },
-        {
-          "term": "ToPrimitive",
-          "meaning": "Obyekt yoki massivni oddiy primitiv qiymatga aylantirish ichki algoritmi."
-        }
-      ]
-    },
-    "learningPractice": {
-      "predictPrompt": "Har bir ifodaning qaysi turga aylanib hisoblanishini yozing.",
-      "debug": {
-        "task": "Kutilgan natija: 10 chiqsin (matn emas, son). Hozirgi kod '55' beradi.",
-        "brokenCode": "const a = '5';\nconst b = 5;\nconsole.log(a + b);",
-        "fixedCode": "const a = '5';\nconst b = 5;\nconsole.log(Number(a) + b);",
-        "expectedOutput": [
-          10
-        ],
-        "runtime": "javascript",
-        "explanation": "Number(a) orqali a songa aylantirildi, natijada sonli qo‘shish bajarildi."
-      },
-      "write": {
-        "task": "String son va raqamni qo‘shganda, ayirganda va solishtirganda natijalarni log qiling.",
-        "criteria": [
-          "+ orqali birlashtirishni ko‘rsating.",
-          "- orqali ayirishni ko‘rsating.",
-          "== va === farqini ko‘rsating."
-        ],
-        "hint": "const a = '10', b = 5; console.log(a + b, a - b, a == 10);"
-      }
-    }
-  },
-  {
-    "id": "core-pass-by-ref-deep",
-    "title": "Pass by Value va Pass by Reference: xotira modeli va mutatsiya",
-    "question": "Primitivlar va obyektlar funksiyaga uzatilganda yoki nusxalanganda qanday saqlanadi?",
-    "explanation": "JavaScriptda qiymatlar xotirada qanday saqlanishiga qarab ikki toifaga bo‘linadi:\n\n1. **Pass by Value (Qiymat bo‘yicha uzatish — Primitivlar):** `number`, `string`, `boolean`, `null`, `undefined`, `symbol`, `bigint`. Bular Stack xotirada joylashadi. Ulardan nusxa olinganda yangi xotira katagi ochilib, to‘liq mustaqil nusxa yoziladi. Biri o‘zgarsa, ikkinchisiga ta'sir qilmaydi.\n\n2. **Pass by Reference (Manzil bo‘yicha uzatish — Obyektlar va Massivlar):** `Object`, `Array`, `Function`. Bular Heap xotirada saqlanadi. O‘zgaruvchiga esa faqat obyekt joylashgan xotira manzili (ko‘rsatkich) yoziladi. Nusxa olinganda faqat manzil nusxalanadi, ya'ni ikkala o‘zgaruvchi ayni bir obyektga qaraydi. Biri orqali ichki qiymat o‘zgartirilsa (mutatsiya), ikkinchisida ham o‘zgaradi.",
-    "fullTextDefault": true,
-    "coreInterviewPillar": true,
-    "codeLabId": "lab-core-pass-by-ref-deep",
-    "sections": [
-      {
-        "title": "1. Birinchi misol: primitiv vs obyekt nusxasi",
-        "text": "Primitiv o‘zgarmaydi, lekin obyekt bitta manzilga qaragani uchun o‘zgaradi.",
-        "code": "let x = 10;\nlet y = x;\ny = 20;\n\nconst obj1 = { ball: 50 };\nconst obj2 = obj1;\nobj2.ball = 100;\n\nconsole.log(x, obj1.ball);",
-        "expectedOutput": [
-          10,
-          100
-        ],
-        "exampleRuntime": "javascript"
-      },
-      {
-        "title": "2. Xotira modeli solishtirma jadvali",
-        "text": "Stack va Heap o‘rtasidagi farqlar.",
-        "table": {
-          "headers": [
-            "Xususiyat",
-            "Primitivlar (Value)",
-            "Obyektlar / Massivlar (Reference)"
-          ],
-          "rows": [
-            [
-              "Xotira joyi",
-              "Stack (tezkor, qat'iy hajm)",
-              "Heap (dinamik hajm), Stackda faqat pointer"
-            ],
-            [
-              "Biriktirish (a = b)",
-              "Haqiqiy qiymat nusxalanadi",
-              "Faqat xotira manzili nusxalanadi"
-            ],
-            [
-              "Taqqoslash (a === b)",
-              "Qiymatlar tengligi tekshiriladi",
-              "Ayni bitta xotira manziliga qarashi tekshiriladi"
-            ],
-            [
-              "Nusxalash yechimi",
-              "To‘g‘ridan-to‘g‘ri nusxalanadi",
-              "Spread {...obj}, structuredClone() yoki deep copy kerak"
-            ]
-          ]
-        }
-      },
-      {
-        "title": "3. Funksiyaga argument uzatilgandagi tuzoq",
-        "text": "Funksiyaga obyekt uzatilganda uning xususiyatini o‘zgartirish mumkin, lekin obyektning o‘zini yangi obyektga qayta biriktirish tashqi obyektni o‘zgartirmaydi.",
-        "code": "function yangila(o) {\n  o.nom = 'Yangilandi';\n  o = { nom: 'Boshqa' };\n}\nconst kitob = { nom: 'Asosiy' };\nyangila(kitob);\nconsole.log(kitob.nom);",
-        "expectedOutput": [
-          "Yangilandi"
-        ],
-        "exampleRuntime": "javascript"
-      }
-    ],
-    "takeaway": "Primitivlar qiymat bo‘yicha nusxalanadi va mustaqil bo‘ladi; obyektlar xotira manziliga bog‘lanadi va ichki mutatsiya barcha ko‘rsatkichlarga ta'sir qiladi.",
-    "exercise": "const a = { x: 1 }; const b = { ...a }; b.x = 2; a.x nima bo‘ladi va nega?",
-    "exerciseCode": "const a = { x: 1 };\nconst b = { ...a };\nb.x = 2;\nconsole.log(a.x, b.x);",
-    "exerciseExpected": [
-      1,
-      2
-    ],
-    "exerciseRuntime": "javascript",
-    "exerciseAnswer": "Spread operator birinchi qavatni sayoz (shallow) nusxalaydi, shuning uchun a.x o‘zgarmay 1 qoladi, b.x esa 2 bo‘ladi.",
-    "resources": [
-      {
-        "title": "MDN: Data structures",
-        "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Data_structures"
-      }
-    ],
-    "learningGuide": {
-      "goal": "Pass by Value va Pass by Reference farqlarini va mutatsiya xavfini to‘liq bilish.",
-      "prerequisites": [
-        "data-types",
-        "objects-basics",
-        "object-reference"
-      ],
-      "terms": [
-        {
-          "term": "Pass by Value",
-          "meaning": "Qiymatning o‘zi to‘liq nusxalanishi (primitivlar)."
-        },
-        {
-          "term": "Pass by Reference",
-          "meaning": "Xotira manzilining nusxalanishi (obyektlar)."
-        },
-        {
-          "term": "Mutation",
-          "meaning": "Mavjud obyekt yoki massiv ichki ma'lumotlarini o‘zgartirish."
-        }
-      ]
-    },
-    "learningPractice": {
-      "predictPrompt": "Qaysi o‘zgaruvchilar bir xil manzilga qarashini aniqlab natijani yozing.",
-      "debug": {
-        "task": "Kutilgan natija: a.son 5 bo‘lib qolsin, b.son 10 bo‘lsin (mustaqil nusxa).",
-        "brokenCode": "const a = { son: 5 };\nconst b = a;\nb.son = 10;\nconsole.log(a.son, b.son);",
-        "fixedCode": "const a = { son: 5 };\nconst b = { ...a };\nb.son = 10;\nconsole.log(a.son, b.son);",
-        "expectedOutput": [
-          [
-            5,
-            10
-          ]
-        ],
-        "runtime": "javascript",
-        "explanation": "Spread ({ ...a }) orqali mustaqil sayoz nusxa yaratildi, a.son o‘zgarmadi."
-      },
-      "write": {
-        "task": "Obyekt mutatsiyasi va mustaqil nusxani solishtiruvchi kod yozing.",
-        "criteria": [
-          "Birinchi holatda to‘g‘ridan-to‘g‘ri biriktirish natijasidagi mutatsiyani ko‘rsating.",
-          "Ikkinchi holatda mustaqil nusxa yaratib, asl obyekt saqlanganini ko‘rsating.",
-          "Ikkala holat natijasini log qiling."
-        ],
-        "hint": "const o1 = { x: 1 }; const o2 = o1; const o3 = { ...o1 };"
-      }
-    }
-  },
-  {
     "id": "mdn-prototypes-deep",
     "title": "MDN: Prototip zanjiri va merosxo‘rlik chuqur tahlili",
     "question": "[[Prototype]] zanjiri, property shadowing, Object.create(null) va prototip orqali xotira tejamkorligi qanday ishlaydi?",
@@ -10425,7 +11725,24 @@ window.lessons = [
         "title": "3. Object.create(null) va toza lug‘atlar",
         "text": "Oddiy {} obyekti Object.prototype dan toString, hasOwnProperty kabi xususiyatlarni oladi. Object.create(null) bilan esa prototip zanjiri bo‘lmagan toza lug‘at yaratiladi. Unda hasOwnProperty bo‘lmagani uchun Object.hasOwn(obj, key) ishlatilishi shart.",
         "code": "const clean = Object.create(null);\nclean.key = \"val\";\nconsole.log(\"toString\" in clean);\nconsole.log(Object.hasOwn(clean, \"key\"));",
+        "expectedOutput": [
+          false,
+          true
+        ],
+        "exampleRuntime": "node",
         "note": "clean.hasOwnProperty chaqirilsa TypeError yuz beradi, chunki prototip zanjirida hasOwnProperty mavjud emas."
+      },
+      {
+        "title": "4. class va extends prototip zanjiri bilan bog‘lanishi",
+        "text": "JavaScriptdagi class sintaksisi prototip modelining qulay yozuvidir: class metodlari avtomatik User.prototype ga joylanadi. extends esa ikki zanjir quradi: Admin.prototype ning [[Prototype]] i User.prototype ga, hamda Admin konstruktorining o‘zi static metodlar uchun User ga ulanadi.",
+        "code": "class User {\n  salom() { return \"Salom\"; }\n}\nclass Admin extends User {}\nconst a = new Admin();\nconsole.log(Object.getPrototypeOf(a) === Admin.prototype);\nconsole.log(Object.getPrototypeOf(Admin.prototype) === User.prototype);\nconsole.log(a.salom());",
+        "expectedOutput": [
+          true,
+          true,
+          "Salom"
+        ],
+        "exampleRuntime": "node",
+        "note": "class ham tagida aynan shu [[Prototype]] zanjiri orqali ishlaydi."
       }
     ],
     "takeaway": "Prototip zanjiri orqali metodlar barcha nusxalar uchun umumiy bitta manzilga joylanadi (xotira tejaladi). Xususiyat o‘qish zanjir bo‘ylab yuqoriga boradi, xususiyat yozish esa shaxsiy obyektga yangi xususiyat yaratadi (shadowing).",
@@ -10467,7 +11784,9 @@ window.lessons = [
       ]
     },
     "learningPractice": {
+      "predictPrompt": "Object.hasOwn va in operatori natijalarini prototip zanjiri bo‘yicha oldindan ayting.",
       "debug": {
+        "task": "Object.create(null) bilan yaratilgan lug‘atda hasOwnProperty metodi yo‘q. Object.hasOwn yordamida true natija chiqadigan qilib tuzating.",
         "brokenCode": "const dict = Object.create(null);\ndict.name = \"Kitob\";\nconst has = dict.hasOwnProperty ? dict.hasOwnProperty(\"name\") : false;\nconsole.log(has);",
         "fixedCode": "const dict = Object.create(null);\ndict.name = \"Kitob\";\nconst has = Object.hasOwn(dict, \"name\");\nconsole.log(has);",
         "explanation": "Object.create(null) bilan yaratilgan obyektlarda hasOwnProperty bo‘lmaydi. Zamonaviy JS da Object.hasOwn(dict, 'name') xavfsiz va to‘g‘ri yechimdir.",
@@ -10508,10 +11827,25 @@ window.lessons = [
         "note": "Funksiya tugagach Call Stack dan a va b ga havola uziladi va ikkala obyekt ham GC tomonidan o‘chiriladi."
       },
       {
-        "title": "3. WeakMap, WeakSet va Ephemeronlar",
-        "text": "Oddiy Map o‘z kalitlarini qattiq (strong) ushlab turadi va memory leak ga sabab bo‘lishi mumkin. WeakMap va WeakSet esa kalitlarni zaif ushlaydi — agar kalitga tashqarida boshqa havola qolmasa, u GC tomonidan tozalanadi.",
-        "code": "const wm = new WeakMap();\nlet user = { id: 7 };\nwm.set(user, \"Meta\");\nconsole.log(wm.has(user));\nuser = null;\nconsole.log(\"Zaif havola bo‘shatildi\");",
-        "note": "WeakMap kalitlari bo‘yicha sikl aylanib bo‘lmaydi (non-iterable), chunki GC qachon tozalashi oldindan noma'lum."
+        "title": "3. WeakMap, WeakRef farqi va listener/timer/cache leaklar",
+        "text": "Garbage Collector (GC) qachon ishga tushishi oldindan kafolatlanmaydi! Xotira sizishining (leak) eng keng tarqalgan sabablari: o‘chirilmagan event listenerlar, to‘xtatilmagan setInterval taymerlar va cheksiz o‘sadigan global Map/keshlar. WeakMap obyekt kalitiga qo‘shimcha metadata bog‘lash uchun kerak (kalitlar ro‘yxatini ko‘rib bo‘lmaydi). WeakRef esa obyektni o‘zini zaif ushlab, ref.deref() orqali hali tozalanmagan bo‘lsa o‘qish imkonini beradi (tozalangan bo‘lsa undefined qaytaradi).",
+        "code": "const wm = new WeakMap();\nlet user = { id: 7 };\nwm.set(user, \"Meta\");\nconst ref = new WeakRef(user);\nconsole.log(wm.has(user));\nconsole.log(ref.deref()?.id);\nuser = null;\nconsole.log(\"GC vaqti kafolatlanmaydi, lekin endi bo‘shatilishi mumkin\");",
+        "expectedOutput": [
+          true,
+          7,
+          "GC vaqti kafolatlanmaydi, lekin endi bo‘shatilishi mumkin"
+        ],
+        "exampleRuntime": "node",
+        "note": "WeakRef.deref() bir xil event loop turn davomida qiymatni ushlab turishi mumkin; keyinchalik undefined qaytarsa xotiradan tozalangan bo‘ladi."
+      },
+      {
+        "title": "4. FinalizationRegistry (ixtiyoriy chuqur eslatma)",
+        "text": "FinalizationRegistry obyekt GC tomonidan yig‘ilgandan keyin callback chaqirishga imkon beradi. Lekin uni HECH QACHON muhim resurslarni (fayl, socket, lock) yopish uchun ishonchli cleanup mexanizmi deb ishlatmang — callback umuman chaqirilmasligi (masalan, sahifa yopilsa) yoki juda kech chaqirilishi mumkin. Ishonchli tozalash uchun try...finally yoki using dan foydalaning.",
+        "code": "const registry = new FinalizationRegistry(label => {\n  // Faqat ixtiyoriy diagnostika/kuzatuv uchun; ishonchli cleanup emas!\n});\nlet temp = { nom: \"vaqtincha\" };\nregistry.register(temp, \"temp-1\");\nconsole.log(typeof registry.register);",
+        "expectedOutput": [
+          "function"
+        ],
+        "exampleRuntime": "node"
       }
     ],
     "takeaway": "JavaScriptda Garbage Collection to‘liq avtomatlashgan, ammo faqat unreachable obyektlarni o‘chiradi. Global ro‘yxatlar, yopilmagan listenerlar va Map kalitlari sababli xotira oqib ketmasligi uchun zaif kolleksiyalardan (WeakMap, WeakSet) foydalaning.",
@@ -10552,7 +11886,9 @@ window.lessons = [
       ]
     },
     "learningPractice": {
+      "predictPrompt": "WeakSet ga obyekt qo‘shilgandan va tashqi reference o‘chirilgandan keyin konsolga nima chiqishini yozing.",
       "debug": {
+        "task": "Oddiy Map obyektni u = null bo‘lgandan keyin ham xotirada ushlab qoladi. Xotira sizishining oldini olish uchun WeakMap ga almashtiring.",
         "brokenCode": "const cache = new Map();\nlet u = { name: \"Hasan\" };\ncache.set(u, \"aktiv\");\nconsole.log(cache.has(u));\n// u = null qilinganda ham Map uni qattiq ushlab turadi",
         "fixedCode": "const cache = new WeakMap();\nlet u = { name: \"Hasan\" };\ncache.set(u, \"aktiv\");\nconsole.log(cache.has(u));",
         "explanation": "Oddiy Map obyektni butun umrga xotirada ushlab qoladi. WeakMap ishlatilsa, obyekt tashqarida null qilinganda xotira avtomatik bo‘shaydi.",
@@ -10593,10 +11929,16 @@ window.lessons = [
         "note": "Piksel ranglari bilan ishlashda doimo Uint8ClampedArray ishlatiladi."
       },
       {
-        "title": "3. DataView va Endianness (Baytlar Tartibi)",
-        "text": "DataView bitta buferning turli bayt pozitsiyalarida turli formatlarni o‘qish va Little-endian yoki Big-endian tartibini aniq belgilash imkonini beradi.",
-        "code": "const buffer = new ArrayBuffer(4);\nconst view = new DataView(buffer);\nview.setUint8(0, 1);\nview.setUint8(1, 2);\nconsole.log(view.getUint16(0, false));",
-        "note": "false ikkinchi argumenti Big-endian tartibini bildiradi: (1 << 8) + 2 = 258."
+        "title": "3. DataView, byteOffset, byteLength va Endianness",
+        "text": "TypedArray faqat bitta bir xil turdagi sonlarni saqlaydi, DataView esa bitta buferning ixtiyoriy bayt pozitsiyasida turli turlarni o‘qish va endianness (true = Little-endian, false = Big-endian) ni ko‘rsatish imkonini beradi. Har bir view da byteOffset (bufer boshidan necha bayt siljigani) va byteLength (nechta bayt egallagani) xususiyatlari bor.",
+        "code": "const buffer = new ArrayBuffer(8);\nconst subView = new Uint16Array(buffer, 2, 2);\nsubView[0] = 513;\nconst dv = new DataView(buffer);\ndv.setUint8(0, 1);\ndv.setUint8(1, 2);\nconsole.log(subView.byteOffset);\nconsole.log(subView.byteLength);\nconsole.log(dv.getUint16(0, false));",
+        "expectedOutput": [
+          2,
+          4,
+          258
+        ],
+        "exampleRuntime": "node",
+        "note": "subView 2-baytdan boshlab 2 ta Uint16 (4 bayt) egallaydi; dv.getUint16(0, false) Big-endian tartibda (1 << 8) + 2 = 258 beradi."
       }
     ],
     "takeaway": "ArrayBuffer binar baytlarni xotirada ajratadi, TypedArray esa uni indekslangan massiv kabi o‘qish/yozish imkonini beradi. Tarmoq protokollari va fayl formatlarida DataView orqali ixtiyoriy turlarni boshqarish mumkin.",
@@ -10638,7 +11980,9 @@ window.lessons = [
       ]
     },
     "learningPractice": {
+      "predictPrompt": "4 baytli ArrayBuffer ustidagi Uint8Array va Uint16Array uzunliklari hamda qiymatini hisoblab yozing.",
       "debug": {
+        "task": "ArrayBuffer ga to‘g‘ridan-to‘g‘ri indeks bilan yozib bo‘lmaydi (buf[0] undefined qaytaradi). Uint8Array view orqali 42 yozib o‘qing.",
         "brokenCode": "const buf = new ArrayBuffer(4);\n// Xato: ArrayBuffer ga togridan togri indeks bilan yozib bolmaydi\nbuf[0] = 42;\nconsole.log(buf[0]);",
         "fixedCode": "const buf = new ArrayBuffer(4);\nconst view = new Uint8Array(buf);\nview[0] = 42;\nconsole.log(view[0]);",
         "explanation": "ArrayBuffer bevosita indekslanmaydi; unga qiymat yozish uchun TypedArray (masalan, Uint8Array) yaratish kerak.",
@@ -10673,16 +12017,30 @@ window.lessons = [
         "note": "finally bloki hatto return berilganda ham ishlab, resursni yopishni kafolatlaydi."
       },
       {
-        "title": "2. 'using' va Symbol.dispose Standarti",
-        "text": "Yangi 'using' deklaratsiyasi bilan e'lon qilingan obyekt o‘zgaruvchi ko‘lami (block scope) tugashi bilan uning [Symbol.dispose]() metodi avtomatik chaqiriladi. Asinxron resurslar uchun esa 'await using' va 'Symbol.asyncDispose' mavjud.",
-        "code": "const disposeSym = Symbol.dispose || Symbol.for(\"Symbol.dispose\");\nclass Handle {\n  constructor(id) { this.id = id; }\n  [disposeSym]() { console.log(this.id + \" yopildi\"); }\n}\n{\n  const h = new Handle(\"res-1\");\n  h[disposeSym]();\n}",
-        "note": "Blok ichida xatolik (throw) bo‘lsa ham Symbol.dispose chaqirilishi 100% kafolatlanadi."
+        "title": "2. 'using', 'await using', Symbol.dispose va runtime qo‘llovi",
+        "text": "Explicit Resource Management (using, await using, Symbol.dispose, Symbol.asyncDispose, DisposableStack) zamonaviy runtimelarda (Node.js 24+, Chrome 134+, Firefox 141+) qo‘llab-quvvatlanadi. Blok ({}) tugashi bilan (hatto throw yoki return yuz bersa ham) [Symbol.dispose]() yoki await using da [Symbol.asyncDispose]() avtomatik chaqiriladi. Eski brauzer/muhitlarda esa try...finally alternativasi ishlatiladi.",
+        "code": "const log = [];\n{\n  using h = {\n    [Symbol.dispose]() { log.push(\"res-yopildi\"); }\n  };\n  log.push(\"ishladi\");\n}\nconsole.log(log);",
+        "expectedOutput": [
+          [
+            "ishladi",
+            "res-yopildi"
+          ]
+        ],
+        "exampleRuntime": "node",
+        "note": "Agar maqsadli brauzer eski bo‘lsa, bir xil deterministik tozalashni try { ... } finally { h.close(); } bilan yozing."
       },
       {
-        "title": "3. DisposableStack va LIFO Tartibi",
-        "text": "DisposableStack bir nechta resurslarni ro‘yxatga olib, ularni oxirgi ochilganidan boshlab teskari tartibda (LIFO) avtomatik tozalaydi.",
-        "code": "const stack = [];\nfunction defer(fn) { stack.push(fn); }\ndefer(() => console.log(\"1-resurs yopildi\"));\ndefer(() => console.log(\"2-resurs yopildi\"));\nwhile (stack.length) stack.pop()();",
-        "note": "Birinchi ochilgan baza ulanishi eng oxirida, unga bog‘langan tranzaksiya esa birinchi yopiladi."
+        "title": "3. DisposableStack, AsyncDisposableStack va LIFO tartibi",
+        "text": "DisposableStack bir nechta resurslarni yoki defer funksiyalarini ro‘yxatga olib, dispose() chaqirilganda (yoki using bilan blok tugaganda) oxirgi qo‘shilganidan boshlab teskari tartibda (LIFO) tozalaydi. Asinxron tozalash uchun await using va AsyncDisposableStack mavjud.",
+        "code": "const tartib = [];\n{\n  using stack = new DisposableStack();\n  stack.defer(() => tartib.push(\"1-ochilgan\"));\n  stack.defer(() => tartib.push(\"2-ochilgan\"));\n}\nconsole.log(tartib);",
+        "expectedOutput": [
+          [
+            "2-ochilgan",
+            "1-ochilgan"
+          ]
+        ],
+        "exampleRuntime": "node",
+        "note": "LIFO (Last-In, First-Out): 2-ochilgan resurs birinchi bo‘lib tozalandi, 1-ochilgan eng oxirida."
       }
     ],
     "takeaway": "Explicit Resource Management ('using', 'Symbol.dispose') xatolik yoki erta qaytish yuz berganda xotira va tizim resurslarining ochiq qolib ketishini bartaraf etuvchi eng zamonaviy JavaScript xususiyatidir.",
@@ -10723,7 +12081,9 @@ window.lessons = [
       ]
     },
     "learningPractice": {
+      "predictPrompt": "return va finally bloklari bajarilish tartibini kuzatib, res hamda logs natijasini yozing.",
       "debug": {
+        "task": "Hozirgi kodda return dan keyingi qatorlar bajarilmay qolmoqda va active false bo‘lmayapti. try...finally bilan active false bo‘lishini va 'Yakunlandi' qaytishini ta’minlang.",
         "brokenCode": "function runTask() {\n  let active = true;\n  return \"Yakunlandi\";\n  active = false;\n  console.log(active);\n}\nconsole.log(runTask());",
         "fixedCode": "function runTask() {\n  let active = true;\n  try {\n    return \"Yakunlandi\";\n  } finally {\n    active = false;\n    console.log(active);\n  }\n}\nconsole.log(runTask());",
         "explanation": "return dan keyingi qatorlar bajarilmay qoladi. Tozalash kodi albatta finally (yoki 'using') ichida bo‘lishi shart.",
@@ -10765,10 +12125,16 @@ window.lessons = [
         "note": "$2,500 ko‘rinishidagi natija avtomatik shakllanadi."
       },
       {
-        "title": "3. Til Qoidalariga Ko‘ra Matn Saralash (Intl.Collator)",
-        "text": "Oddiy Array.sort() harflarni Unicode kodi bo‘yicha taqqoslaydi, bu esa ko‘p tillarda xato tartiblashga olib keladi. Intl.Collator esa tilning haqiqiy imlo qoidalariga asoslanadi.",
-        "code": "const words = [\"olma\", \"o‘rik\", \"anor\"];\nconst collator = new Intl.Collator(\"uz\");\nwords.sort(collator.compare);\nconsole.log(words[0]);",
-        "note": "Nisbiy vaqtlar uchun esa Intl.RelativeTimeFormat ('3 kun oldin') juda qulaydir."
+        "title": "3. DateTimeFormat, timezone ta’siri va Intl.Collator",
+        "text": "Intl.DateTimeFormat sana va vaqtni foydalanuvchi lokali va ko‘rsatilgan timeZone bo‘yicha chiqaradi. Muhitlararo (OS/ICU versiyasi) mayda bo‘shliq yoki belgi farqlari bo‘lishi mumkin, shuning uchun testlarda aniq qatorni harfma-harf emas, formatlangan qism yoki resolvedOptions() ni tekshiring. Intl.Collator esa matnlarni til imlo qoidalariga ko‘ra saralaydi.",
+        "code": "const d = new Date(\"2026-06-15T12:00:00Z\");\nconst tashkent = new Intl.DateTimeFormat(\"en-GB\", { timeZone: \"Asia/Tashkent\", hour: \"2-digit\", minute: \"2-digit\", hour12: false });\nconsole.log(tashkent.resolvedOptions().timeZone);\nconsole.log(tashkent.format(d).includes(\"17:00\"));\nconst words = [\"olma\", \"anor\"];\nwords.sort(new Intl.Collator(\"uz\").compare);\nconsole.log(words[0]);",
+        "expectedOutput": [
+          "Asia/Tashkent",
+          true,
+          "anor"
+        ],
+        "exampleRuntime": "node",
+        "note": "UTC 12:00 Toshkent vaqti (+05:00) bilan 17:00 ga to‘g‘ri keladi; locale berilmasa tizimning default lokali va timezone i ishlatiladi."
       }
     ],
     "takeaway": "Intl API (DateTimeFormat, NumberFormat, Collator, RelativeTimeFormat) ilovalarni mahalliylashtirish va xalqaro talablarga moslash bo‘yicha JavaScriptning rasmiy va eng tezkor standartidir.",
@@ -10809,7 +12175,9 @@ window.lessons = [
       ]
     },
     "learningPractice": {
+      "predictPrompt": "Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' }) natijasida qaysi belgilar bo‘lishini oldindan ayting.",
       "debug": {
+        "task": "Qo‘lda regex bilan formatlash barcha tillar uchun ishonchli emas va kod faqat typeof chiqaryapti. Intl.NumberFormat('en-US') bilan '1,500,000' chiqaring.",
         "brokenCode": "const n = 1500000;\n// Xato: Qolda string almashtirish barcha tillarga mos kelmaydi\nconst formatted = n.toString().replace(/\\B(?=(\\d{3})+(?!\\d))/g, \" \");\nconsole.log(typeof formatted);",
         "fixedCode": "const n = 1500000;\nconst formatted = new Intl.NumberFormat(\"en-US\").format(n);\nconsole.log(formatted);",
         "explanation": "Qo‘lda matn almashtirish o‘rniga standart Intl.NumberFormat ishlatish ishonchli va xatosizdir.",
@@ -10868,10 +12236,16 @@ window.lessons = [
         "note": "Bitwise amallar yuqori tezlikdagi bitmask (bayroqlar / ruxsatlar) tizimlarida yoki grafik dasturlashda qo‘llaniladi."
       },
       {
-        "title": "6. Operator Precedence (Amallar Ustuvorligi) va Associativity",
-        "text": "MDN standartida operatorlar ustuvorligi 1 dan 18 gacha bo‘lgan darajalar bilan belgilanadi (18 — eng yuqori). Eng yuqori ustuvorlikka Primary va Member ifodalar ega: (), ., [], ?., new. Keyin ++, --, unary operatorlar (+, -, !, typeof, await), keyin arifmetika (**, *, /, %), solishtirishlar (<, >, in, instanceof, ===), mantiqiy (&&, ||, ??), shart (? :), va nihoyat tayinlovlar (=, +=, ??=). Bog‘lanish tartibi (associativity): arifmetika chapdan o‘ngga (left-to-right), lekin darajaga ko‘tarish (**) va tayinlovlar (=) o‘ngdan chapga (right-to-left) bajariladi: a = b = c avval b = c ni bajaradi.",
-        "code": "let a, b;\na = b = 5 + 3 * 2; // * avval (6), keyin + (11), keyin b = 11, keyin a = 11\nconsole.log(a, b); // 11 11\nconsole.log(2 ** 3 ** 2); // 2 ** 9 = 512 (o'ngdan chapga)\nconsole.log((2 ** 3) ** 2); // 8 ** 2 = 64 (qavs ustuvor)",
-        "note": "Har doim noaniqlik bo‘lganda qavslardan () foydalaning. Bu nafaqat xatolardan asraydi, balki kodni o‘qishni ancha osonlashtiradi."
+        "title": "6. Operator Precedence va Operand Evaluation Order farqi",
+        "text": "Ko‘pchilik operator precedence (ustuvorlik) bilan operandlarning hisoblanish tartibini (evaluation order) adashtiradi. a() + b() * c() ifodasida * operatorining ustuvorligi + dan yuqori bo‘lsa ham, operandlar HAR DOIM chapdan o‘ngga baholanadi: avval a(), keyin b(), keyin c() chaqiriladi, shundan so‘ng * va oxirida + bajariladi. Bog‘lanish tartibi (associativity): arifmetika chapdan o‘ngga, daraja (**) va tayinlovlar (=, ??=) esa o‘ngdan chapga guruhlanadi.",
+        "code": "const tartib = [];\nfunction ol(nom, qiymat) { tartib.push(nom); return qiymat; }\nconst jami = ol(\"a\", 2) + ol(\"b\", 3) * ol(\"c\", 4);\nconsole.log(tartib.join(\"->\"));\nconsole.log(jami);\nconsole.log(2 ** 3 ** 2);",
+        "expectedOutput": [
+          "a->b->c",
+          14,
+          512
+        ],
+        "exampleRuntime": "node",
+        "note": "Operandlar chapdan o‘ngga (a, b, c) bajarildi, keyin b * c (12) va 2 + 12 (14) hisoblandi."
       },
       {
         "title": "7. Left-Hand-Side & Maxsus Operatorlar: delete, void, new.target",
@@ -10917,7 +12291,9 @@ window.lessons = [
       ]
     },
     "learningPractice": {
+      "predictPrompt": "??= va vergul operatori (,) qanday ketma-ketlikda bajarilishini tahlil qilib natijani yozing.",
       "debug": {
+        "task": "O‘yinda 0 haqiqiy ball hisoblanadi. || operatori 0 ni 100 ga almashtirib yubormoqda; ??= bilan 0 saqlanib qolishini ta’minlang.",
         "brokenCode": "let score = 0;\nscore = score || 100;\nconsole.log(score);",
         "fixedCode": "let score = 0;\nscore ??= 100;\nconsole.log(score);",
         "explanation": "O‘yinda yoki hisobda 0 haqiqiy ball hisoblanadi. || operatori 0 ni falsy deb bilib 100 ga o‘zgartirib yuboradi. ??= esa 0 ni saqlab qoladi.",
@@ -10953,15 +12329,27 @@ window.lessons = [
       },
       {
         "title": "2. Nega 'if (true) let x = 1' SyntaxError?",
-        "text": "Agar siz 'if (shart) let x = 1;' deb yozsangiz, dvigatel 'SyntaxError: Lexical declaration cannot appear in a single-statement context' xatosini beradi. Chunki blok ({}) bo‘lmagani uchun x o‘sha satrning o‘zidayoq yo‘qoladi va unga hech qachon yetib bo‘lmaydi. Yechim: uni blok ichiga olish: if (shart) { let x = 1; }.",
-        "code": "// var esa statement bo'lgani uchun ishlaydi:\nif (true) var legal = \"Ruxsat\";\nconsole.log(legal);\n// let uchun esa blok shart:\nif (true) { let scoped = \"Blok\"; console.log(scoped); }",
-        "note": "var ning statement bo‘lishi uning funksiya ko‘lamiga ega bo‘lishi va blokdan tashqariga chiqishi bilan bog‘liqdir."
+        "text": "Agar 'if (shart) let x = 1;' deb yozsangiz, dvigatel 'SyntaxError: Lexical declaration cannot appear in a single-statement context' xatosini beradi. Chunki blok ({}) bo‘lmagani uchun x o‘sha satrning o‘zidayoq yo‘qoladi va unga yetib bo‘lmaydi. Yechim: uni { } bloki ichiga olish: if (shart) { let x = 1; }.",
+        "code": "try {\n  new Function(\"if (true) let x = 1;\")();\n} catch (e) {\n  console.log(e.name);\n}\nif (true) { let scoped = \"Blok\"; console.log(scoped); }",
+        "expectedOutput": [
+          "SyntaxError",
+          "Blok"
+        ],
+        "exampleRuntime": "node",
+        "note": "var esa statement hisoblangani uchun single-statement kontekstda ruxsat etiladi, lekin u funksiyaga/globalga chiqib ketadi."
       },
       {
-        "title": "3. Labeled Statements va Bloklar",
-        "text": "Label (belgi) faqat statementlarga ulanishi mumkin: 'label: const x = 1;' xato hisoblanadi. Agar leksik o‘zgaruvchini belgilamoqchi bo‘lsangiz, uni albatta blok ({}) ichiga o‘rashingiz kerak: 'label: { const x = 1; }'.",
-        "code": "outerLoop: for (let i = 0; i < 3; i++) {\n  for (let j = 0; j < 3; j++) {\n    if (i === 1) break outerLoop;\n    console.log(i, j);\n  }\n}",
-        "note": "break label orqali ichki sikldan tashqi siklni ham to‘liq to‘xtatish mumkin."
+        "title": "3. Labeled Statements va Bloklar (Advanced)",
+        "text": "Ixtiyoriy advanced xususiyat: Label (belgi) faqat statementlarga ulanishi mumkin; 'label: const x = 1;' SyntaxError beradi, lekin 'label: { const x = 1; break label; }' ishlaydi. Kundalik kodda label kam ishlatiladi — odatda ichki sikldan chiqish uchun funksiyadan return qilish tushunarliroq.",
+        "code": "const chiqish = [];\nouterLoop: for (let i = 0; i < 2; i++) {\n  for (let j = 0; j < 2; j++) {\n    if (i === 1 && j === 0) break outerLoop;\n    chiqish.push(`${i}-${j}`);\n  }\n}\nconsole.log(chiqish);",
+        "expectedOutput": [
+          [
+            "0-0",
+            "0-1"
+          ]
+        ],
+        "exampleRuntime": "node",
+        "note": "Labeled statement advanced mavzu bo‘lib, faqat chuqur ichma-ich sikllarni birdan to‘xtatish kerak bo‘lganda qo‘llanadi."
       }
     ],
     "takeaway": "Declarations (let, const, class) faqat blok doirasida yashaydi va yagona satrli if/while tanasiga to‘g‘ridan-to‘g‘ri yozilishi taqiqlanadi. Har doim {} blokidan foydalanish toza va xatosiz kod garovidir.",
@@ -11002,8 +12390,10 @@ window.lessons = [
       ]
     },
     "learningPractice": {
+      "predictPrompt": "Blok ichidagi const o‘zgaruvchisiga tashqaridan murojaat qilinganda score va typeof bonus nima chiqishini yozing.",
       "debug": {
-        "brokenCode": "let status;\nif (true) {\n  status = \"Bajarildi\";\n}\nconsole.log(status);\n// Xato tekshiruv",
+        "task": "Blok ichida e’lon qilingan msg o‘zgaruvchisi blokdan tashqarida ReferenceError beradi. Uni tashqi status o‘zgaruvchisiga o‘zlashtirib 'Bajarildi' chiqaring.",
+        "brokenCode": "if (true) {\n  const msg = \"Bajarildi\";\n}\nconsole.log(msg);",
         "fixedCode": "let status;\nif (true) {\n  const msg = \"Bajarildi\";\n  status = msg;\n}\nconsole.log(status);",
         "explanation": "Blok ichida e'lon qilingan const/let o‘zgaruvchisi tashqariga chiqmaydi, uning qiymatini tashqi o‘zgaruvchiga o‘zlashtirish xavfsizdir.",
         "expectedOutput": [
@@ -11043,10 +12433,25 @@ window.lessons = [
         "note": "worker faqat o‘z ichida 'function' bo‘ladi, tashqarida esa undefined."
       },
       {
-        "title": "3. new Function() va Global Ko‘lam",
-        "text": "new Function('return secret;') konstruktori dinamik ravishda funksiya tuzadi. Lekin u HECH QACHON uni chaqirgan funksiyaning lokal closure ko‘lamiga kira olmaydi — u faqat global ko‘lamni ko‘radi.",
+        "title": "3. Default/rest/destructured parametrlar va arguments farqi",
+        "text": "Oddiy non-strict funksiyada arguments[0] o‘zgartirilsa birinchi parametr ham o‘zgarishi mumkin (mapped arguments). Ammo strict mode da yoki funksiyada default/rest/destructured parametrlar bo‘lsa, arguments parametr bilan bog‘lanmaydi (unmapped). Arrow funksiyalarda esa umuman o‘zining arguments obyekti yo‘q; zamonaviy kodda arguments o‘rniga rest (...args) ishlatish tavsiya etiladi.",
+        "code": "function oddiy(a) {\n  arguments[0] = 99;\n  return a;\n}\nfunction defaultli(a = 1) {\n  arguments[0] = 99;\n  return a;\n}\nconsole.log(oddiy(5));\nconsole.log(defaultli(5));",
+        "expectedOutput": [
+          99,
+          5
+        ],
+        "exampleRuntime": "node",
+        "note": "new Function(...) faqat global ko‘lamni ko‘radi, lekin xavfsizlik (XSS/CSP) va ishlash tezligi sababli kundalik dasturlashda ishlatish tavsiya etilmaydi."
+      },
+      {
+        "title": "4. new Function() — kam uchraydigan advanced holat (kundalik tavsiya emas)",
+        "text": "new Function('return count;') dinamik koddan funksiya yaratadi va lokal closure ko‘lamini ko‘rmaydi (faqat global ko‘lamga kiradi). Diqqat: bu kundalik dasturlash usuli emas — u xavfsizlik (CSP, kod inyeksiyasi) xavfini oshiradi va oddiy funksiyalar bilan almashtirilishi kerak.",
         "code": "globalThis.val = \"Global\";\nfunction test() {\n  const val = \"Lokal\";\n  const fn = new Function(\"return val;\");\n  return fn();\n}\nconsole.log(test());",
-        "note": "Natija 'Global' bo‘ladi, chunki new Function lokal o‘zgaruvchilarni ko‘rmaydi."
+        "expectedOutput": [
+          "Global"
+        ],
+        "exampleRuntime": "node",
+        "note": "Faqat mavjud eski kodni o‘qishda yoki maxsus sandbox/template vositalarida uchrashi mumkin; kundalik kodda ishlatmang."
       }
     ],
     "takeaway": "Funksiyalarda non-simple parametrlar bilan lokal 'use strict' yozib bo‘lmaydi. NFE nomi faqat ichki rekursiya uchun saqlanadi, new Function() esa lokal o‘zgaruvchilarni ko‘rmasdan faqat global ko‘lam bilan ishlaydi.",
@@ -11087,7 +12492,9 @@ window.lessons = [
       ]
     },
     "learningPractice": {
+      "predictPrompt": "new Function yaratgan funksiya lokal count = 5 ni ko‘radimi yoki globalThis.count ni? Natijani va sababini yozing.",
       "debug": {
+        "task": "Named Function Expression nomi (helper) tashqi scope da ko‘rinmaydi va undefined/ReferenceError beradi. Tashqi f o‘zgaruvchisi orqali 'function' chiqaring.",
         "brokenCode": "const f = function helper() {\n  return 42;\n};\n// Xato: helper tashqarida mavjud emas\nconsole.log(typeof helper);",
         "fixedCode": "const f = function helper() {\n  return 42;\n};\nconsole.log(typeof f);",
         "explanation": "Named Function Expression nomi faqat o‘z tanasida rekursiya uchun mavjud bo‘ladi. Tashqarida uni chaqirish uchun f o‘zgaruvchisidan foydalaniladi.",
@@ -11116,22 +12523,32 @@ window.lessons = [
     "mdnAdvanced": true,
     "sections": [
       {
-        "title": "1. Web Worker va UI ni Muzlashdan Himoyalash",
-        "text": "Asosiy oqimda og‘ir hisob-kitoblar bajarilsa, foydalanuvchi interfeysi (UI) qotib qoladi. Web Worker esa alohida fon oqimida ishlaydi va asosiy oqimni to‘xtatib qo‘ymaydi. Worker ichida window yoki document kabi DOM obyektlariga to‘g‘ridan-to‘g‘ri kirish cheklangan.",
-        "code": "console.log(\"Asosiy oqim o‘z ishini davom ettiradi\");\n// Fon oqimi Worker da ishlaydi",
-        "note": "Workerlar yordamida rasm/video filtrlash, katta fayllarni tahlil qilish va murakkab matematik hisob-kitoblar qilinadi."
+        "title": "1. Haqiqiy Web Worker: main.js + worker.js namunasi",
+        "text": "Asosiy oqimda (Main Thread) og‘ir hisob-kitoblar bajarilsa, UI qotib qoladi. Web Worker alohida fon oqimida ishlaydi, lekin window va document (DOM) ga bevosita kira olmaydi. Quyida brauzerda ishlaydigan main.js va worker.js juftligi keltirilgan: worker yaratish, postMessage yuborish, onmessage bilan qabul qilish, onerror bilan xatoni tutish va terminate() bilan to‘xtatish.",
+        "code": "// worker.js (alohida fayl):\nself.onmessage = (e) => {\n  if (typeof e.data !== \"number\") throw new Error(\"Son kerak\");\n  self.postMessage(e.data * 2);\n};\n\n// main.js (brauzer sahifasi):\nconst worker = new Worker(\"./worker.js\", { type: \"module\" });\nworker.onmessage = (e) => {\n  console.log(\"Worker natijasi:\", e.data);\n  worker.terminate(); // ish tugagach workerni to‘xtatish\n};\nworker.onerror = (err) => {\n  console.error(\"Worker xatosi:\", err.message);\n  worker.terminate();\n};\nworker.postMessage(21);",
+        "exampleRuntime": "browser",
+        "note": "Worker ichida document.querySelector ishlamaydi (ReferenceError); DOM ni faqat main.js yangilaydi."
       },
       {
-        "title": "2. postMessage va Ma'lumot Uzatish",
-        "text": "Worker va asosiy oqim o‘rtasida xabarlar postMessage orqali uzatiladi. Bunda qiymatlar Structured Clone algoritmi orqali chuqur nusxalanadi. Agar Transferable obyektlar (ArrayBuffer) ishlatilsa, xotira nusxalanmasdan bevosita boshqa oqimga o‘tkaziladi (zero-copy).",
-        "code": "const buf = new ArrayBuffer(16);\nconsole.log(buf.byteLength);",
-        "note": "Transferable qilingan bufer yuboruvchi oqimda nolga (detached) aylanadi."
+        "title": "2. ArrayBuffer transferi (zero-copy) va SharedArrayBuffer talablari",
+        "text": "postMessage(data) odatda Structured Clone bilan nusxa oladi. Katta ArrayBuffer ni nusxalamasdan ko‘chirish uchun transfer ro‘yxati beriladi: worker.postMessage({ buf }, [buf]) — yuboruvchi tomonda buf.byteLength 0 ga aylanadi. SharedArrayBuffer esa brauzerda xavfsizlik sababli faqat cross-origin isolated muhitda ishlaydi: server Cross-Origin-Opener-Policy: same-origin va Cross-Origin-Embedder-Policy: require-corp headerlarini yuborishi kerak (crossOriginIsolated === true).",
+        "code": "const buf = new ArrayBuffer(16);\nconst cloned = structuredClone({ buf }, { transfer: [buf] });\nconsole.log(buf.byteLength);\nconsole.log(cloned.buf.byteLength);",
+        "expectedOutput": [
+          0,
+          16
+        ],
+        "exampleRuntime": "node",
+        "note": "Brauzerda SharedArrayBuffer tekshiruvi uchun crossOriginIsolated qiymatini ko‘ring."
       },
       {
-        "title": "3. SharedArrayBuffer va Atomics",
-        "text": "SharedArrayBuffer orqali bir nechta oqimlar bir xil xotira maydonidan foydalanishi mumkin. Poyga holati (race condition) ning oldini olish uchun Atomics obyekti (Atomics.store, Atomics.load, Atomics.add) orqali bo‘linmas atomar amallar bajariladi.",
+        "title": "3. SharedArrayBuffer va Atomics (nima uchun hamma poygani yopmaydi)",
+        "text": "Atomics.store, Atomics.load va Atomics.add bitta element ustidagi yakka operatsiyani atomar qiladi. Lekin Atomics ishlatilishi butun algoritmni avtomatik to‘liq race-free qilmaydi! Masalan, agar ikki worker alohida Atomics.load qilib, hisoblab, keyin Atomics.store qilsa (read-modify-write bo‘linib qolsa), o‘rtada boshqa worker qiymatni o‘zgartirib yuborishi mumkin. Bunday holatlarda yagona atomar Atomics.add / Atomics.compareExchange ishlatish kerak.",
         "code": "const sab = new SharedArrayBuffer(4);\nconst i32 = new Int32Array(sab);\nAtomics.store(i32, 0, 10);\nAtomics.add(i32, 0, 5);\nconsole.log(Atomics.load(i32, 0));",
-        "note": "Atomics barcha oqimlarning bir vaqtda to‘qnash kelishini xavfsiz tartibga soladi."
+        "expectedOutput": [
+          15
+        ],
+        "exampleRuntime": "node",
+        "note": "Atomics.compareExchange(arr, idx, expected, replacement) shartli atomar yangilash uchun ishlatiladi."
       }
     ],
     "takeaway": "Web Workers og‘ir operatsiyalarni asosiy oqimdan ajratadi. postMessage xavfsiz nusxa bilan ishlaydi, SharedArrayBuffer va Atomics esa yuqori tezlikdagi oqimlararo umumiy xotirani poygasiz boshqarish imkonini beradi.",
@@ -11167,10 +12584,12 @@ window.lessons = [
       ]
     },
     "learningPractice": {
+      "predictPrompt": "Atomics.store, Atomics.sub va Atomics.load bajarilgandan keyin konsolga qaysi son chiqishini yozing.",
       "debug": {
-        "brokenCode": "const sab = new SharedArrayBuffer(4);\nconst arr = new Int32Array(sab);\narr[0] = 50;\nconsole.log(arr[0]);",
+        "task": "Atomics faqat butun sonli TypedArray (masalan Int32Array) bilan ishlaydi; Float32Array da TypeError otadi. Int32Array ga almashtirib 50 chiqaring.",
+        "brokenCode": "const sab = new SharedArrayBuffer(4);\nconst arr = new Float32Array(sab);\nAtomics.store(arr, 0, 50);\nconsole.log(Atomics.load(arr, 0));",
         "fixedCode": "const sab = new SharedArrayBuffer(4);\nconst arr = new Int32Array(sab);\nAtomics.store(arr, 0, 50);\nconsole.log(Atomics.load(arr, 0));",
-        "explanation": "SharedArrayBuffer bilan ishlaganda race condition larning oldini olish uchun oddiy indeks o‘rniga Atomics.store va Atomics.load ishlatish xavfsiz hisoblanadi.",
+        "explanation": "Float32Array Atomics.store/load uchun yaroqsiz; Int32Array bu amallarni qo‘llaydi. Yakka atomar amal xavfsiz, lekin bir nechta load/store dan tuzilgan algoritm hali ham race conditionga ega bo‘lishi mumkin.",
         "expectedOutput": [
           50
         ]
@@ -11188,33 +12607,65 @@ window.lessons = [
   },
   {
     "id": "mdn-structured-clone",
-    "title": "MDN: Chuqur Klonlash va structuredClone Cheklovlari",
-    "question": "Sayoz nusxa ({ ...obj }) va structuredClone() farqi nimada, nega funksiyalar va DOM elementlarida DataCloneError yuz beradi?",
-    "explanation": "Sayoz nusxa ({ ...obj }) ichki obyektlarni umumiy havolada qoldiradi, JSON klonlash esa Date, Set, Map va aylanma havolalarni buzadi. structuredClone() murakkab turlar va aylanma havolalarni mukammal nusxalaydi, lekin Funksiyalar va DOM elementlarini nusxalash taqiqlangan.",
+    "title": "MDN: Chuqur Klonlash, structuredClone va Transfer",
+    "question": "Sayoz nusxa ({ ...obj }), JSON klonlash va structuredClone() qanday farq qiladi? Metadata cheklovlari va transfer mexanizmi qanday ishlaydi?",
+    "explanation": "Sayoz nusxa ({ ...obj }) ichki obyektlarni umumiy reference da qoldiradi. JSON.parse(JSON.stringify(obj)) esa faqat JSON ga mos qiymatlarni saqlaydi: NaN va Infinity null ga aylanadi, undefined obyekt xususiyati sifatida tashlab ketiladi va massiv elementi sifatida null ga aylanadi, Date satrga o‘tadi, Map/Set bo‘sh {} ga aylanadi, aylanma havola (circular reference) esa TypeError beradi.\n\nstructuredClone() qo‘llab-quvvatlanadigan built-in turlarni (Date, Map, Set, RegExp, ArrayBuffer, TypedArray, NaN, undefined va aylanma havolalar) to‘g‘ri chuqur nusxalaydi. Biroq custom prototype zanjiri, property descriptorlar (getter/setter, writable/enumerable/configurable) va private maydonlar (#) kabi metadata nusxalanmaydi; funksiya, Symbol va DOM tugunlari esa DataCloneError beradi.",
     "fullTextDefault": true,
     "coreInterviewPillar": true,
     "mdnAdvanced": true,
     "sections": [
       {
-        "title": "1. Sayoz Nusxa vs JSON Klonlash Tuzoqlari",
-        "text": "{ ...obj } faqat birinchi darajani nusxalaydi, ichki obyektlar esa umumiy manzilga qarab qolaveradi. JSON.parse(JSON.stringify(obj)) esa Date ni stringga aylantiradi, undefined va NaN ni yo‘qotadi, aylanma havolalarda (circular reference) esa TypeError tashlaydi.",
-        "code": "const orig = { d: new Date(), s: new Set([1, 2]) };\nconst jsonCopy = JSON.parse(JSON.stringify(orig));\nconsole.log(typeof jsonCopy.d);\nconsole.log(jsonCopy.s);",
-        "note": "JSON klonlash Set ni bo‘sh {} obyektga, Date ni esa oddiy stringga aylantirib yuboradi."
+        "title": "1. Sayoz nusxa vs JSON.stringify tuzoqlari (NaN, undefined, Date, Map/Set)",
+        "text": "JSON.stringify(obj) ishlatilganda NaN null ga aylanadi. undefined ning holati esa joyiga bog‘liq: obyekt xususiyati bo‘lsa butunlay tushib qoladi, massiv elementi bo‘lsa null ga aylanadi. Date ISO matnga, Map va Set esa {} ga aylanadi; aylanma havolalar esa TypeError beradi.",
+        "code": "const orig = {\n  nan: NaN,\n  yoq: undefined,\n  royxat: [1, undefined],\n  sana: new Date(0),\n  toplam: new Set([1, 2])\n};\nconst jsonCopy = JSON.parse(JSON.stringify(orig));\nconsole.log(jsonCopy.nan);\nconsole.log(\"yoq\" in jsonCopy);\nconsole.log(jsonCopy.royxat[1]);\nconsole.log(typeof jsonCopy.sana);\nconsole.log(Object.keys(jsonCopy.toplam).length);",
+        "expectedOutput": [
+          null,
+          false,
+          null,
+          "string",
+          0
+        ],
+        "exampleRuntime": "node",
+        "note": "JSON.stringify ma'lumotlarni matnga aylantirish uchun yaratilgan, umumiy JS obyekt kloneri emas."
       },
       {
-        "title": "2. structuredClone() Imkoniyatlari",
-        "text": "Rasmiy structuredClone() funksiyasi Date, Map, Set, ArrayBuffer va aylanma havolalarni (circular refs) buzmasdan to‘liq va xavfsiz deep copy qiladi.",
-        "code": "const circular = { name: \"Aylanma\" };\ncircular.self = circular;\nconst clone = structuredClone(circular);\nconsole.log(clone.name);\nconsole.log(clone.self === clone);",
-        "note": "clone.self === clone true bo‘ladi, lekin u original dan mustaqil yangi xotira manzilida joylashadi."
+        "title": "2. structuredClone() va qo‘llab-quvvatlanadigan built-in turlar",
+        "text": "structuredClone() Date, Map, Set, RegExp, ArrayBuffer, TypedArray, NaN, undefined va aylanma havolalarni (circular references) buzmasdan chuqur nusxalaydi. Nusxa ichidagi havola original dan mustaqil bo‘ladi.",
+        "code": "const circular = { name: \"Aylanma\", nan: NaN, tags: new Set([\"js\"]) };\ncircular.self = circular;\nconst clone = structuredClone(circular);\nconsole.log(clone.self === clone);\nconsole.log(clone.self !== circular);\nconsole.log(Number.isNaN(clone.nan));\nconsole.log(clone.tags instanceof Set);",
+        "expectedOutput": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "exampleRuntime": "node",
+        "note": "clone.self === clone true bo‘ladi, lekin clone !== circular va clone.tags !== circular.tags."
       },
       {
-        "title": "3. structuredClone Cheklovlari (DataCloneError)",
-        "text": "structuredClone() hamma narsani ham klonlay olmaydi. Unda 3 ta qat'iy cheklov bor: 1) Funksiyalar klonlanmaydi (DataCloneError tashlaydi), 2) DOM elementlari klonlanmaydi, 3) Prototip zanjiri saqlanmaydi (nusxa doimo oddiy Object.prototype ga aylanadi).",
-        "code": "try {\n  structuredClone({ fn: () => {} });\n} catch (e) {\n  console.log(e.name);\n}",
-        "note": "Funksiyalar va DOM tugunlari xavfsizlik va yopiq ko‘lam sababli structuredClone orqali uzatilishi taqiqlangan."
+        "title": "3. Prototype, Descriptor, Metadata va DataCloneError cheklovlari",
+        "text": "structuredClone() built-in turlarni (Date, Map, Set va h.k.) o‘z standart prototipi bilan saqlashi mumkin, lekin custom class prototip zanjirini saqlamaydi (custom klass instansiyasi oddiy obyektga aylanadi). Shuningdek, property descriptorlar (readonly writable: false, non-enumerable maydonlar, getter/setter va private # maydonlar) nusxalanmaydi: getter qiymati o‘qilib oddiy data property ga aylanishi mumkin, non-enumerable maydonlar tashlab ketiladi. Funksiya, Symbol va DOM elementlari esa DataCloneError tashlaydi.",
+        "code": "class User { constructor(name) { this.name = name; } }\nconst u = new User(\"Ali\");\nconst clonedUser = structuredClone(u);\nconsole.log(clonedUser instanceof User);\ntry {\n  structuredClone({ fn: () => {} });\n} catch (e) {\n  console.log(e.name);\n}",
+        "expectedOutput": [
+          false,
+          "DataCloneError"
+        ],
+        "exampleRuntime": "node",
+        "note": "Har qanday nusxa Object.prototype ga aylanadi deyish noto‘g‘ri: built-in Date, Map, Set o‘z prototipini saqlaydi, lekin custom class va descriptor metadatasi saqlanmaydi."
+      },
+      {
+        "title": "4. Nusxalash bilan Transfer farqi (zero-copy)",
+        "text": "structuredClone(value, { transfer: [buffer] }) ikkinchi argument orqali Transferable obyektlarni (masalan, ArrayBuffer) nusxalamasdan egalikni ko‘chiradi (transfer). Transferdan keyin original bufer bo‘shab qoladi (detached, byteLength === 0), yangi klon esa xotirani nusxasiz egallaydi.",
+        "code": "const buf1 = new ArrayBuffer(16);\nconst cloned = structuredClone({ buf: buf1 });\nconsole.log(buf1.byteLength);\n\nconst buf2 = new ArrayBuffer(16);\nconst transferred = structuredClone({ buf: buf2 }, { transfer: [buf2] });\nconsole.log(buf2.byteLength);\nconsole.log(transferred.buf.byteLength);",
+        "expectedOutput": [
+          16,
+          0,
+          16
+        ],
+        "exampleRuntime": "node",
+        "note": "Oddiy klonlashda buf1.byteLength 16 qoladi; transfer qilinganda esa buf2.byteLength 0 ga tushadi."
       }
     ],
-    "takeaway": "Sayoz nusxalar ({ ...obj }) ichki obyektlarni o‘zgartirib qo‘yish xavfini tug‘diradi. structuredClone() murakkab turlar va aylanma havolalarni to‘g‘ri chuqur nusxalashning rasmiy vositasidir, ammo funksiyalar va DOM elementlarini nusxalay olmasligini yodda tutish kerak.",
+    "takeaway": "structuredClone() Date, Map, Set, NaN, undefined va aylanma havolalarni xavfsiz chuqur nusxalaydi; JSON bunday qila olmaydi. Custom prototype, descriptor metadatasi saqlanmaydi, funksiya/DOM da DataCloneError chiqadi. Katta ArrayBuffer ni ko‘chirishda { transfer } egalikni zero-copy o‘tkazadi.",
     "exercise": "structuredClone orqali mustaqil chuqur nusxa yaratishni tahlil qiling.",
     "exerciseCode": "const data = { nested: { count: 10 } };\nconst copy = structuredClone(data);\ncopy.nested.count = 20;\nconsole.log(data.nested.count);\nconsole.log(copy.nested.count);",
     "exerciseExpected": [
@@ -11227,10 +12678,14 @@ window.lessons = [
       {
         "title": "MDN: structuredClone()",
         "url": "https://developer.mozilla.org/en-US/docs/Web/API/Window/structuredClone"
+      },
+      {
+        "title": "MDN: Structured clone algorithm",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/API/Web_Workers_API/Structured_clone_algorithm"
       }
     ],
     "learningGuide": {
-      "goal": "structuredClone() orqali to‘liq deep copy qilish va DataCloneError cheklovlarini o‘rganish.",
+      "goal": "structuredClone(), JSON cheklovlari, prototype/descriptor metadatasi va transfer mexanizmini amalda farqlash.",
       "prerequisites": [
         "object-reference",
         "destructuring-spread",
@@ -11243,26 +12698,36 @@ window.lessons = [
         },
         {
           "term": "DataCloneError",
-          "meaning": "Funksiya yoki DOM elementini structuredClone qilishda otiladigan xato."
+          "meaning": "Funksiya, Symbol yoki DOM elementini structuredClone qilishda otiladigan xato."
+        },
+        {
+          "term": "Transferable",
+          "meaning": "Nusxalanmasdan egaligi boshqa tomonga ko‘chiriladigan (original detached bo‘ladigan) obyekt, masalan ArrayBuffer."
         }
       ]
     },
     "learningPractice": {
+      "predictPrompt": "Har bir console.log natijasini yozing va copy.nested o‘zgarganda nega data.nested saqlanib qolishini tushuntiring.",
       "debug": {
-        "brokenCode": "const obj = { run() { return 1; } };\n// Xato: Funksiyani structuredClone qilib bo'lmaydi\nconst copy = Object.assign({}, obj);\nconsole.log(typeof copy.run);",
-        "fixedCode": "const obj = { run() { return 1; } };\nconst copy = { ...obj };\nconsole.log(typeof copy.run);",
-        "explanation": "Funksiyali obyektlarni structuredClone() qilib bo‘lmaydi (DataCloneError). Agar funksiya havolasi kerak bo‘lsa, sayoz nusxa ({ ...obj }) ishlatiladi.",
+        "task": "Vazifa: createdAt Date obyekti sifatida qolsin (typeof 'object' va getUTCFullYear() ishlasin) hamda nested.count mustaqil nusxalansin. JSON.parse(JSON.stringify(data)) Date ni string ga aylantirib yubormoqda; uni structuredClone bilan tuzating.",
+        "brokenCode": "const data = { createdAt: new Date(0), nested: { count: 1 } };\nconst copy = JSON.parse(JSON.stringify(data));\ncopy.nested.count = 2;\nconsole.log(typeof copy.createdAt, data.nested.count);",
+        "fixedCode": "const data = { createdAt: new Date(0), nested: { count: 1 } };\nconst copy = structuredClone(data);\ncopy.nested.count = 2;\nconsole.log(typeof copy.createdAt, copy.createdAt.getUTCFullYear(), data.nested.count);",
+        "explanation": "JSON.parse(JSON.stringify(data)) Date obyektini string ga aylantiradi, shuning uchun typeof copy.createdAt 'string' bo‘ladi va Date metodlari ishlamaydi. structuredClone(data) esa Date obyektini ham, ichki obyekt mustaqilligini ham saqlaydi.",
         "expectedOutput": [
-          "function"
+          [
+            "object",
+            1970,
+            1
+          ]
         ]
       },
       "write": {
-        "task": "structuredClone yordamida mustaqil nusxa yarating.",
-        "hint": "structuredClone({ a: { b: 1 } }) dan foydalaning.",
+        "task": "Date va ichki obyekt saqlangan holda structuredClone hamda transfer misolini yozing.",
+        "hint": "structuredClone({ d: new Date(), nested: { n: 1 } }) va { transfer: [buf] } dan foydalaning.",
         "criteria": [
-          "Asl obyekt tuzish",
-          "structuredClone orqali nusxa olish",
-          "Ichki qiymatni o‘zgartirish"
+          "Asl obyektda Date va ichki obyekt bo‘lsin",
+          "structuredClone orqali mustaqil nusxa olinsin",
+          "ArrayBuffer transfer qilinganda asl bufer byteLength 0 bo‘lishini tekshiring"
         ]
       }
     }
@@ -11299,6 +12764,56 @@ window.lessons = [
         "text": "JavaScript kolleksiyalari (Set, Map, Array.prototype.includes) uchun to‘rtinchi algoritm — SameValueZero qo‘llaniladi. U Object.is kabi NaN ni o‘ziga teng deb biladi ([NaN].includes(NaN) === true), lekin +0 va -0 ni bir xil deb hisoblaydi. Shuning uchun Set ga +0 va -0 solinsa, ikkinchisi qabul qilinmaydi va o‘lcham 1 bo‘ladi.",
         "code": "console.log([NaN].includes(NaN)); // true\nconst s = new Set([+0, -0]);\nconsole.log(s.size); // 1\nconst m = new Map();\nm.set(NaN, 'son emas');\nconsole.log(m.get(NaN)); // 'son emas'",
         "note": "Agar [NaN].indexOf(NaN) qilsangiz, u === ishlatgani sababli -1 qaytaradi! Shu sababli yangi includes() SameValueZero bilan ancha qulay."
+      },
+      {
+        "title": "5. ==, ===, Object.is va SameValueZero taqqoslash jadvali",
+        "text": "Barcha 4 ta algoritmning chegara qiymatlarida qanday natija berishini jadvalda solishtiring.",
+        "table": {
+          "headers": [
+            "Juftlik",
+            "==",
+            "===",
+            "Object.is (SameValue)",
+            "Set/Map/includes (SameValueZero)"
+          ],
+          "rows": [
+            [
+              "NaN va NaN",
+              "false",
+              "false",
+              "true",
+              "true"
+            ],
+            [
+              "+0 va -0",
+              "true",
+              "true",
+              "false",
+              "true"
+            ],
+            [
+              "5 va \"5\"",
+              "true",
+              "false",
+              "false",
+              "false"
+            ],
+            [
+              "null va undefined",
+              "true",
+              "false",
+              "false",
+              "false"
+            ],
+            [
+              "{} va {}",
+              "false",
+              "false",
+              "false",
+              "false (turli reference)"
+            ]
+          ]
+        }
       }
     ],
     "takeaway": "== turlarni o‘zgartiradi; === turlarni saqlaydi (lekin NaN !== NaN, +0 === -0); Object.is to‘liq matematik aniqlik beradi (NaN === NaN, +0 !== -0); SameValueZero (includes, Set, Map) esa NaN ni teng, +0/-0 ni ham teng deb hisoblaydi.",
@@ -11346,7 +12861,9 @@ window.lessons = [
       ]
     },
     "learningPractice": {
+      "predictPrompt": "NaN === NaN, Object.is(NaN, NaN), +0 === -0, Object.is(+0, -0) va [NaN].includes(NaN) natijalarini har bir qator uchun yozing.",
       "debug": {
+        "task": "solishtir(NaN, NaN) === operatori sababli false qaytarmoqda. Object.is orqali NaN uchun true qaytaradigan qilib tuzating.",
         "brokenCode": "function solishtir(a, b) {\n  return a === b;\n}\nconsole.log(solishtir(NaN, NaN));",
         "fixedCode": "function solishtir(a, b) {\n  return Object.is(a, b);\n}\nconsole.log(solishtir(NaN, NaN));",
         "explanation": "=== operatori NaN ni o‘ziga teng emas deb biladi. Qiymatlarning ayni bir xilligini tekshirish uchun Object.is() ishlatiladi.",
@@ -12801,18 +14318,19 @@ window.interviewQuestions = [
     "topic": "Expression va statement: kod qiymati va amali",
     "level": "Asosiy",
     "question": "Ikki log natijasi nima?",
-    "code": "const a = () => ({ n: 2 });\nconst b = () => { n: 2 };\nconsole.log(a().n);\nconsole.log(b());",
+    "code": "const son = 4 + 6;\nconst holat = son >= 10 ? \"yetarli\" : \"kam\";\nconst logNatija = console.log(holat);\nconsole.log(logNatija);",
     "options": [
-      "2, undefined",
-      "2, 2",
-      "undefined, 2",
+      "yetarli, undefined",
+      "yetarli, yetarli",
+      "undefined, yetarli",
       "SyntaxError"
     ],
     "answer": 0,
-    "explain": "a obyekt ifodasini qaytaradi; b blokida return yo‘q.",
+    "explain": "Ternary ifoda \"yetarli\" qaytaradi; console.log esa qiymat sifatida undefined qaytaradi.",
     "walkthrough": [
-      "1. 2 — qavs ichidagi obyekt qaytarildi, uning n maydoni o‘qildi.",
-      "2. undefined — b tanasida n: belgilangan statement bor; bu qaytarilgan obyekt emas. return yozilmagan."
+      "4 + 6 → 10; 10 >= 10 true bo‘lgani uchun holat = \"yetarli\".",
+      "console.log(holat) konsolga \"yetarli\" chiqaradi va logNatija ga undefined qaytaradi.",
+      "Ikkinchi console.log(logNatija) undefined chiqaradi."
     ]
   },
   {
@@ -12831,7 +14349,9 @@ window.interviewQuestions = [
     "answer": 2,
     "explain": "a(4) → 5, b ichidagi 5 * 2 → 10.",
     "walkthrough": [
-      "1. 10 — b(4) a(4) ni kutadi; a 5 qaytaradi, b uni 2 ga ko‘paytirib 10 qaytaradi. Keyin log ishlaydi."
+      "b(4) chaqirilganda b ning execution context i Call Stackka tushadi.",
+      "b(4) ichida a(4) chaqiriladi; a(4) 5 qaytaradi va stackdan chiqadi.",
+      "b 5 * 2 = 10 ni qaytaradi va console.log(10) bajariladi."
     ]
   },
   {
@@ -12850,7 +14370,9 @@ window.interviewQuestions = [
     "answer": 1,
     "explain": "ol tashqi binding bilan bog‘langan; u 2 ga yangilangan.",
     "walkthrough": [
-      "1. 2 — ol tashqi n binding ini ko‘radi. U 2 ga yangilangan; ish ichidagi 9 ol ning tashqi muhiti emas."
+      "ol funksiyasi tashqi (global/modul) scope da yaratilgani uchun uning tashqi muhiti tashqi n binding ga bog‘lanadi.",
+      "ish() ichida e’lon qilingan const n = 9 faqat ish scope iga tegishli; ol unga kirmaydi.",
+      "n = 2 ga o‘zgargani uchun ish() ichidan ol() chaqirilganda 2 qaytadi."
     ]
   },
   {
@@ -13641,29 +15163,30 @@ window.interviewQuestions = [
   {
     "id": "q-core-pass-by-ref-deep",
     "lessonId": "core-pass-by-ref-deep",
-    "topic": "Pass by Value va Pass by Reference: xotira modeli va mutatsiya",
+    "topic": "Argument uzatish, Reference qiymati va Mutatsiya",
     "level": "o‘rta",
     "question": "Ushbu kod konsolga nima chiqaradi?",
-    "code": "const a = { son: 10 };\nconst b = a;\nb.son = 20;\nconsole.log(a.son);",
+    "code": "function update(user) {\n  user.score = 20;\n  user = { score: 99 };\n}\nconst original = { score: 10 };\nupdate(original);\nconsole.log(original.score);",
     "options": [
       "10",
       "20",
-      "undefined",
-      "ReferenceError"
+      "99",
+      "undefined"
     ],
     "answer": 1,
-    "explain": "Obyektlar xotira manziliga (reference) bog‘lanadi. const b = a qilinganda yangi obyekt ochilmaydi, ikkalasi ayni bir obyektga qaraydi. b.son = 20 asl obyektni mutatsiya qiladi.",
+    "explain": "JavaScript argumentlarni qiymat bo‘yicha uzatadi: original dagi reference qiymati user parametriga nusxalanadi. user.score = 20 bir xil obyektni mutatsiya qiladi. Keyingi user = { score: 99 } esa faqat lokal parametrni boshqa obyektga qayta tayinlaydi, tashqi original bindingni almashtirmaydi.",
     "walkthrough": [
-      "const a = { son: 10 } Heap xotirada obyekt yaratadi va a ga manzilini beradi.",
-      "const b = a ayni shu manzilni b ga nusxalaydi.",
-      "b.son = 20 shu manzildagi obyekt xususiyatini o‘zgartiradi.",
-      "a.son o‘qilganda yangilangan 20 ko‘rinadi."
+      "const original = { score: 10 } obyekt yaratadi va original ga uning reference qiymatini beradi.",
+      "update(original) chaqirilganda shu reference qiymati nusxalanib user parametriga o‘tadi.",
+      "user.score = 20 umumiy obyekt xususiyatini 20 ga mutatsiya qiladi.",
+      "user = { score: 99 } faqat user parametrini yangi obyektga bog‘laydi; original.score esa 20 bo‘lib chiqadi."
     ]
   },
   {
     "id": "q-mdn-prototypes-deep",
     "lessonId": "mdn-prototypes-deep",
-    "title": "Prototip zanjiri va Object.create(null)",
+    "topic": "MDN: Prototip zanjiri",
+    "level": "qiyin",
     "question": "Quyidagi kodda console.log nima chiqaradi?\nconst clean = Object.create(null);\nclean.title = 'Kitob';\nconsole.log('toString' in clean, Object.hasOwn(clean, 'title'));",
     "options": [
       "true, true",
@@ -13682,7 +15205,8 @@ window.interviewQuestions = [
   {
     "id": "q-mdn-memory-management",
     "lessonId": "mdn-memory-management",
-    "title": "Mark-and-sweep va aylanma havolalar (Circular references)",
+    "topic": "MDN: Xotira boshqaruvi va GC",
+    "level": "qiyin",
     "question": "Funksiya ichida ikki obyekt bir-biriga havola qilsa (a.b = b; b.a = a) va funksiya yakunlansa, zamonaviy Mark-and-sweep Garbage Collection nima qiladi?",
     "options": [
       "Hech qachon o‘chirmaydi, memory leak bo‘ladi",
@@ -13701,7 +15225,8 @@ window.interviewQuestions = [
   {
     "id": "q-mdn-typed-arrays",
     "lessonId": "mdn-typed-arrays",
-    "title": "ArrayBuffer va Uint8Array to‘lib toshishi (Overflow)",
+    "topic": "MDN: TypedArray va Binary xotira",
+    "level": "qiyin",
     "question": "Quyidagi kod natijasi nima bo‘ladi?\nconst u8 = new Uint8Array(2);\nu8[0] = 255;\nu8[1] = 256;\nconsole.log(u8[0], u8[1]);",
     "options": [
       "255, 256",
@@ -13720,7 +15245,8 @@ window.interviewQuestions = [
   {
     "id": "q-mdn-resource-management",
     "lessonId": "mdn-resource-management",
-    "title": "Explicit Resource Management ('using')",
+    "topic": "MDN: Explicit Resource Management",
+    "level": "qiyin",
     "question": "JavaScriptda yangi 'using' deklaratsiyasi bilan e'lon qilingan o‘zgaruvchi blokdan ({}) chiqqanda nima sodir bo‘ladi?",
     "options": [
       "Hech narsa, oddiy const kabi ishlaydi",
@@ -13739,7 +15265,8 @@ window.interviewQuestions = [
   {
     "id": "q-mdn-intl",
     "lessonId": "mdn-intl",
-    "title": "Intl.NumberFormat valyuta formati",
+    "topic": "MDN: Intl API",
+    "level": "o‘rta",
     "question": "Intl.NumberFormat yordamida valyutani formatlashning oddiy string concatenation dan asosiy ustunligi nimada?",
     "options": [
       "Faqat kod uzunligini qisqartiradi",
@@ -13758,7 +15285,8 @@ window.interviewQuestions = [
   {
     "id": "q-mdn-operators-deep",
     "lessonId": "mdn-operators-deep",
-    "title": "Mantiqiy tayinlov (??= vs ||=)",
+    "topic": "MDN: Operatorlar chuqur tahlili",
+    "level": "o‘rta",
     "question": "Quyidagi kodda console.log nima chiqaradi?\nlet count = 0;\ncount ||= 10;\nlet limit = 0;\nlimit ??= 50;\nconsole.log(count, limit);",
     "options": [
       "0, 0",
@@ -13777,7 +15305,8 @@ window.interviewQuestions = [
   {
     "id": "q-mdn-statements-declarations",
     "lessonId": "mdn-statements-declarations",
-    "title": "Single-statement context va let deklaratsiyasi",
+    "topic": "MDN: Statement va Declaration",
+    "level": "qiyin",
     "question": "Nima sababdan 'if (true) let x = 1;' kodi SyntaxError beradi, lekin 'if (true) var x = 1;' xatosiz ishlaydi?",
     "options": [
       "let o‘zgaruvchisini if ichida e'lon qilish mumkin emas",
@@ -13796,7 +15325,8 @@ window.interviewQuestions = [
   {
     "id": "q-mdn-functions-deep",
     "lessonId": "mdn-functions-deep",
-    "title": "Non-simple parametrlar va 'use strict'",
+    "topic": "MDN: Funksiyalar chuqur tahlili",
+    "level": "qiyin",
     "question": "Quyidagi funksiyani bajarishda qanday natija yuz beradi?\nfunction greet(name = 'Mehmon') {\n  'use strict';\n  return 'Salom ' + name;\n}",
     "options": [
       "'Salom Mehmon' qaytaradi",
@@ -13815,7 +15345,8 @@ window.interviewQuestions = [
   {
     "id": "q-mdn-web-workers-atomics",
     "lessonId": "mdn-web-workers-atomics",
-    "title": "Atomics va SharedArrayBuffer",
+    "topic": "MDN: Web Workers va Atomics",
+    "level": "qiyin",
     "question": "Bir nechta Web Worker bir vaqtda bitta SharedArrayBuffer ga ma'lumot yozganda race condition ning oldini olish uchun qaysi vositadan foydalaniladi?",
     "options": [
       "Oddiy mutex kutubxonasi",
@@ -13834,7 +15365,8 @@ window.interviewQuestions = [
   {
     "id": "q-mdn-structured-clone",
     "lessonId": "mdn-structured-clone",
-    "title": "structuredClone() cheklovlari",
+    "topic": "MDN: structuredClone()",
+    "level": "qiyin",
     "question": "Quyidagi obyektni structuredClone() orqali klonlaganda nima yuz beradi?\nconst user = { name: 'Ali', sayHi() { return 'Salom'; } };\nconst clone = structuredClone(user);",
     "options": [
       "To‘liq klonlanadi va clone.sayHi() ishlaydi",
@@ -13849,6 +15381,3944 @@ window.interviewQuestions = [
       "Lekin funksiyalar va DOM tugunlarini klonlash taqiqlangan.",
       "Shuning uchun bu kodda darhol DataCloneError xatosi yuz beradi."
     ]
+  },
+  {
+      "id": "q-js-intro-2",
+      "lessonId": "js-intro",
+      "topic": "JavaScript asoslari",
+      "level": "oson",
+      "question": "Brauzer konsolida console.log(\"2 + 3\") va console.log(2 + 3) bajarilganda nima farq bo‘ladi?",
+      "code": "console.log(\"2 + 3\");\nconsole.log(2 + 3);",
+      "options": [
+          "Ikkalasi ham 5 chiqaradi",
+          "Birinchisi \"2 + 3\" matnini, ikkinchisi 5 sonini chiqaradi",
+          "Ikkinchisi SyntaxError beradi",
+          "Ikkalasi ham \"2 + 3\" chiqaradi"
+      ],
+      "answer": 1,
+      "explain": "Qo‘shtirnoq ichidagi yozuv matn (string) hisoblanadi va hisoblanmaydi; qo‘shtirnoqsiz 2 + 3 esa ifoda sifatida hisoblanib 5 chiqaradi.",
+      "wrongReasons": [
+          "Birinchisi matn, hisoblanmaydi.",
+          null,
+          "2 + 3 to‘g‘ri arifmetik ifoda.",
+          "Ikkinchisi qo‘shtirnoqsiz son ifodasi."
+      ],
+      "walkthrough": [
+          "\"2 + 3\" matn literali sifatida o‘zicha chiqariladi.",
+          "2 + 3 qo‘shish ifodasi sifatida 5 ni beradi."
+      ]
+  },
+  {
+      "id": "q-js-intro-3",
+      "lessonId": "js-intro",
+      "topic": "JavaScript asoslari",
+      "level": "oson",
+      "question": "HTML sahifaga JavaScript faylini tashqi script sifatida xavfsiz ulashda qaysi atribut sahifa HTML tahlilini to‘xtatmasdan tartibni saqlaydi?",
+      "code": "<script src=\"app.js\" defer></script>",
+      "options": [
+          "defer",
+          "href",
+          "type=\"text\"",
+          "target"
+      ],
+      "answer": 0,
+      "explain": "defer atributi scriptni parallel yuklaydi va HTML to‘liq parse bo‘lgandan keyin tartib bilan ishga tushiradi.",
+      "wrongReasons": [
+          null,
+          "href <link> yoki <a> teglarida ishlatiladi.",
+          "JS uchun bunday standart atribut yo‘q.",
+          "target havola va formalar uchun."
+      ],
+      "walkthrough": [
+          "<script src=\"...\" defer> sahifa yuklanishini bloklamaydi.",
+          "DOM tayyor bo‘lgach, hujjatdagi tartib bo‘yicha bajariladi."
+      ]
+  },
+  {
+      "id": "q-data-types-2",
+      "lessonId": "data-types",
+      "topic": "Ma’lumot turlari",
+      "level": "oson",
+      "question": "Quyidagi qiymatlardan qaysi biri primitive turga KIRMAYDI?",
+      "code": "const a = null;\nconst b = [1, 2];\nconst c = 42n;\nconst d = Symbol(\"id\");",
+      "options": [
+          "null",
+          "[1, 2] (Array)",
+          "42n (BigInt)",
+          "Symbol(\"id\")"
+      ],
+      "answer": 1,
+      "explain": "Massiv ([1, 2]) JavaScriptda object (reference) turiga kiradi. null, BigInt va Symbol esa 7 ta primitive turdan biri.",
+      "wrongReasons": [
+          "null primitive turlardan biridir (garchi typeof null === \"object\" bo‘lsa ham).",
+          null,
+          "BigInt primitive turdir.",
+          "Symbol primitive turdir."
+      ],
+      "walkthrough": [
+          "7 ta primitive: string, number, bigint, boolean, undefined, symbol, null.",
+          "Array va Function obyekt (reference) hisoblanadi."
+      ]
+  },
+  {
+      "id": "q-data-types-3",
+      "lessonId": "data-types",
+      "topic": "Ma’lumot turlari",
+      "level": "o‘rta",
+      "question": "null va undefined orasidagi asosiy amaliy farq nimada?",
+      "code": "let ism;\nlet tanlangan = null;\nconsole.log(ism, tanlangan);",
+      "options": [
+          "Ikkalasi aynan bir xil qiymat",
+          "undefined — hali qiymat berilmagan; null — dasturchi ataylab bo‘sh qilib belgilagan qiymat",
+          "null raqam turida, undefined satr turida",
+          "undefined dan keyin qiymat berib bo‘lmaydi"
+      ],
+      "answer": 1,
+      "explain": "undefined o‘zgaruvchi e’lon qilinib qiymat berilmaganda yoki yo‘q xususiyatda chiqadi; null esa \"qiymat ataylab yo‘q\" degan ma’noda yoziladi.",
+      "wrongReasons": [
+          "Ular har xil tur: === da false beradi.",
+          null,
+          "Ikkalasining ham o‘z alohida turi bor.",
+          "let ism keyin istalgan qiymat olishi mumkin."
+      ],
+      "walkthrough": [
+          "let ism; boshlang‘ich qiymatsiz e’lon qilindi → undefined.",
+          "let tanlangan = null; ataylab bo‘sh qiymat qo‘yildi → null."
+      ]
+  },
+  {
+      "id": "q-typeof-3",
+      "lessonId": "typeof",
+      "topic": "typeof operatori",
+      "level": "o‘rta",
+      "question": "Quyidagi kod konsolga nima chiqaradi?",
+      "code": "console.log(typeof null, typeof [], typeof (() => {}));",
+      "options": [
+          "\"null\", \"array\", \"function\"",
+          "\"object\", \"object\", \"function\"",
+          "\"object\", \"array\", \"object\"",
+          "\"undefined\", \"object\", \"function\""
+      ],
+      "answer": 1,
+      "explain": "typeof null tarixiy xato tufayli \"object\" qaytaradi; massiv ham object bo‘lgani uchun \"object\"; funksiya esa maxsus \"function\" qaytaradi.",
+      "wrongReasons": [
+          "typeof null \"null\" emas, Array uchun \"array\" ham yo‘q.",
+          null,
+          "Array uchun \"object\", funksiya uchun \"function\" qaytadi.",
+          "typeof null \"undefined\" emas."
+      ],
+      "walkthrough": [
+          "typeof null → \"object\" (tarixiy istisno).",
+          "typeof [] → \"object\" (Array.isArray bilan tekshiriladi).",
+          "typeof (() => {}) → \"function\"."
+      ]
+  },
+  {
+      "id": "q-numbers-math-2",
+      "lessonId": "numbers-math",
+      "topic": "Sonlar va Math",
+      "level": "o‘rta",
+      "question": "Quyidagi kod konsolga nima chiqaradi?",
+      "code": "console.log(typeof (12.345).toFixed(1), Number.isNaN(\"abc\"), isNaN(\"abc\"));",
+      "options": [
+          "\"number\", false, true",
+          "\"string\", false, true",
+          "\"string\", true, true",
+          "\"number\", true, false"
+      ],
+      "answer": 1,
+      "explain": "toFixed() har doim string qaytaradi; Number.isNaN(\"abc\") coercion qilmagani uchun false, global isNaN(\"abc\") esa \"abc\" ni NaN ga aylantirib true qaytaradi.",
+      "wrongReasons": [
+          "toFixed natijasi number emas, string.",
+          null,
+          "Number.isNaN string \"abc\" ni NaN deb olmaydi.",
+          "toFixed string qaytaradi, isNaN(\"abc\") true."
+      ],
+      "walkthrough": [
+          "(12.345).toFixed(1) → \"12.3\" (string).",
+          "Number.isNaN(\"abc\") → false (chunki \"abc\" number emas).",
+          "isNaN(\"abc\") → Number(\"abc\") = NaN → true."
+      ]
+  },
+  {
+      "id": "q-numbers-math-3",
+      "lessonId": "numbers-math",
+      "topic": "Sonlar va Math",
+      "level": "o‘rta",
+      "question": "Math.floor(-3.2) va Math.trunc(-3.2) natijalari qanday farq qiladi?",
+      "code": "console.log(Math.floor(-3.2), Math.trunc(-3.2));",
+      "options": [
+          "-3, -3",
+          "-4, -3",
+          "-3, -4",
+          "-4, -4"
+      ],
+      "answer": 1,
+      "explain": "Math.floor pastga (kichikroq butun songa: -4) yaxlitlaydi, Math.trunc esa kasr qismini shunchaki kesib tashlaydi (-3).",
+      "wrongReasons": [
+          "floor -3.2 dan kichik -4 ni oladi.",
+          null,
+          "trunc kasrni kesib -3 beradi.",
+          "trunc -4 qilmaydi."
+      ],
+      "walkthrough": [
+          "-3.2 dan kichik eng katta butun son -4 (Math.floor).",
+          "-3.2 ning .2 qismini kesib tashlasak -3 qoladi (Math.trunc)."
+      ]
+  },
+  {
+    "id": "q-strings-2",
+    "lessonId": "strings",
+    "topic": "Stringlar",
+    "level": "oson",
+    "question": "Quyidagi kod non-strict classic script sifatida bajarilganda console.log(s) nima chiqaradi?",
+    "code": "let s = \"salom\";\ns[0] = \"S\";\nconsole.log(s);",
+    "options": [
+      "\"Salom\"",
+      "\"salom\"",
+      "TypeError (har doim)",
+      "undefined"
+    ],
+    "answer": 1,
+    "explain": "Stringlar o‘zgarmas (immutable) primitive qiymatlardir; non-strict rejimda s[0] = \"S\" jim e’tiborsiz qoladi va s \"salom\" ligicha qoladi.",
+    "wrongReasons": [
+      "String indeks orqali o‘zgartirilmaydi.",
+      null,
+      "Non-strict rejimda xato tashlamaydi (strict rejimda TypeError beradi).",
+      "s mavjud va \"salom\" saqlanadi."
+    ],
+    "walkthrough": [
+      "String primitive immutable hisoblanadi.",
+      "s[0] = \"S\" yangi string yaratmaydi; yangi string uchun \"S\" + s.slice(1) kerak."
+    ]
+  },
+  {
+      "id": "q-strings-3",
+      "lessonId": "strings",
+      "topic": "Stringlar",
+      "level": "o‘rta",
+      "question": "\"a-b-a\".replace(\"a\", \"x\") va \"a-b-a\".replaceAll(\"a\", \"x\") natijalari nima?",
+      "code": "console.log(\"a-b-a\".replace(\"a\", \"x\"), \"a-b-a\".replaceAll(\"a\", \"x\"));",
+      "options": [
+          "\"x-b-x\", \"x-b-x\"",
+          "\"x-b-a\", \"x-b-x\"",
+          "\"a-b-x\", \"x-b-x\"",
+          "\"x-b-a\", \"x-b-a\""
+      ],
+      "answer": 1,
+      "explain": "Satr argumentli replace() faqat birinchi uchragan \"a\" ni almashtiradi; replaceAll() esa barchasini almashtiradi.",
+      "wrongReasons": [
+          "replace() satr berilganda hammasini almashtirmaydi.",
+          null,
+          "replace() birinchisidan boshlaydi, oxiridan emas.",
+          "replaceAll() barcha mosliklarni almashtiradi."
+      ],
+      "walkthrough": [
+          "\"a-b-a\".replace(\"a\", \"x\") → \"x-b-a\".",
+          "\"a-b-a\".replaceAll(\"a\", \"x\") → \"x-b-x\"."
+      ]
+  },
+  {
+      "id": "q-operators-2",
+      "lessonId": "operators",
+      "topic": "Operatorlar",
+      "level": "o‘rta",
+      "question": "let a = 5; const b = a++; console.log(a, b); natijasi nima?",
+      "code": "let a = 5;\nconst b = a++;\nconsole.log(a, b);",
+      "options": [
+          "5, 5",
+          "6, 5",
+          "6, 6",
+          "5, 6"
+      ],
+      "answer": 1,
+      "explain": "Postfix a++ avval a ning eski qiymatini (5) b ga qaytaradi, keyin a ni 6 ga oshiradi.",
+      "wrongReasons": [
+          "a++ bajarilgach a 6 bo‘ladi.",
+          null,
+          "++a bo‘lganda 6, 6 bo‘lar edi.",
+          "b eski qiymat 5 ni, a yangi 6 ni oladi."
+      ],
+      "walkthrough": [
+          "a = 5.",
+          "b = a++ → b ga 5 beriladi, so‘ng a 6 bo‘ladi.",
+          "Natija: 6, 5."
+      ]
+  },
+  {
+      "id": "q-operators-3",
+      "lessonId": "operators",
+      "topic": "Operatorlar",
+      "level": "o‘rta",
+      "question": "0 || \"A\" va 0 ?? \"A\" ifodalari nimasi bilan farq qiladi?",
+      "code": "console.log(0 || \"A\", 0 ?? \"A\");",
+      "options": [
+          "0, 0",
+          "\"A\", \"A\"",
+          "\"A\", 0",
+          "0, \"A\""
+      ],
+      "answer": 2,
+      "explain": "|| falsy qiymatlarda (0, \"\", false, null, undefined) o‘ngni oladi; ?? esa faqat null yoki undefined bo‘lganda o‘ngni oladi.",
+      "wrongReasons": [
+          "|| 0 ni falsy deb ko‘rib \"A\" ni oladi.",
+          "?? 0 ni nullish emas deb saqlaydi.",
+          null,
+          "Teskari tartib berilgan."
+      ],
+      "walkthrough": [
+          "0 || \"A\" → 0 falsy → \"A\".",
+          "0 ?? \"A\" → 0 null/undefined emas → 0."
+      ]
+  },
+  {
+      "id": "q-expressions-statements-2",
+      "lessonId": "expressions-statements",
+      "topic": "Expression va statement",
+      "level": "oson",
+      "question": "Qaysi qator JavaScriptda SyntaxError beradi?",
+      "code": "// A: const a = 2 + 3;\n// B: const b = 5 > 2 ? \"ha\" : \"yoq\";\n// C: const c = if (true) { 10 };\n// D: const d = { x: 1 };",
+      "options": [
+          "A",
+          "B",
+          "C",
+          "D"
+      ],
+      "answer": 2,
+      "explain": "if statement hisoblanadi va qiymat qaytarmaydi; shuning uchun uni const c = ... o‘ng tomonida expression o‘rnida yozib bo‘lmaydi.",
+      "wrongReasons": [
+          "2 + 3 to‘g‘ri expression.",
+          "Ternary expression qiymat qaytaradi.",
+          null,
+          "{ x: 1 } obyekt literali expression dir."
+      ],
+      "walkthrough": [
+          "Expression qiymat beradi va = dan o‘ngda turishi mumkin.",
+          "if (...) { ... } esa statement, qiymat talab qiladigan joyga qo‘yilsa SyntaxError chiqadi."
+      ]
+  },
+  {
+      "id": "q-expressions-statements-3",
+      "lessonId": "expressions-statements",
+      "topic": "Expression va statement",
+      "level": "o‘rta",
+      "question": "Quyidagi kod konsolga nima chiqaradi?",
+      "code": "let x = 2;\nconst y = (x = x + 3) * 2;\nconsole.log(x, y);",
+      "options": [
+          "2, 10",
+          "5, 10",
+          "5, 4",
+          "SyntaxError"
+      ],
+      "answer": 1,
+      "explain": "Tayinlash (x = x + 3) ham expression bo‘lib, x ni 5 ga o‘zgartiradi va o‘zi 5 qiymatini qaytaradi; keyin 5 * 2 = 10.",
+      "wrongReasons": [
+          "x = x + 3 x ni 5 ga o‘zgartirdi.",
+          null,
+          "(x = x + 3) 5 beradi, 5 * 2 = 10.",
+          "Qavs ichidagi tayinlash qonuniy expression."
+      ],
+      "walkthrough": [
+          "x + 3 → 5, x ga 5 yoziladi va ifoda 5 qaytaradi.",
+          "5 * 2 = 10 y ga yoziladi.",
+          "x = 5, y = 10."
+      ]
+  },
+  {
+    "id": "q-expressions-statements-4",
+    "lessonId": "expressions-statements",
+    "topic": "Expression va statement",
+    "level": "o‘rta",
+    "question": "Ternary (shart ? a : b) bilan if (...) orasidagi asosiy sintaktik farq nimada?",
+    "code": "const holat = 20 >= 18 ? \"ruxsat\" : \"yo‘q\";\n// const x = if (true) { \"ok\" }; // SyntaxError",
+    "options": [
+      "Ikkalasi ham expression",
+      "Ternary expression (qiymat beradi, o‘zgaruvchiga yoziladi), if esa statement",
+      "if tezroq ishlaydi, ternary esa faqat number qaytaradi",
+      "Ternary ichida string yozib bo‘lmaydi"
+    ],
+    "answer": 1,
+    "explain": "Ternary operator qiymat hisoblab qaytaradigan expression, shu sababli const holat = ... ichida ishlaydi; if esa statement bo‘lib, qiymatga to‘g‘ridan-to‘g‘ri tayinlanmaydi.",
+    "wrongReasons": [
+      "if statement hisoblanadi, expression emas.",
+      null,
+      "Tezlikda bunday cheklov yo‘q.",
+      "Ternary har qanday tur qaytarishi mumkin."
+    ],
+    "walkthrough": [
+      "Expression — qiymat beruvchi qism (const x = ... o‘ng tomoniga tushadi).",
+      "if (...) { ... } mustaqil statement sifatida to‘g‘ri; uni const x = ... o‘rniga qo‘yish SyntaxError beradi."
+    ]
+  },
+  {
+      "id": "q-expressions-statements-5",
+      "lessonId": "expressions-statements",
+      "topic": "Expression va statement",
+      "level": "o‘rta",
+      "question": "Quyidagi kodda { a: 1 } qaysi holatda obyekt emas, kod bloki (statement) deb o‘qiladi?",
+      "code": "function test() {\n  return\n  { a: 1 };\n}\nconsole.log(test());",
+      "options": [
+          "{ a: 1 } qaytaradi",
+          "undefined qaytaradi, chunki ASI return dan keyin ; qo‘yadi, { a: 1 } esa blok+label bo‘lib qoladi",
+          "SyntaxError beradi",
+          "null qaytaradi"
+      ],
+      "answer": 1,
+      "explain": "return dan keyin yangi qator tushsa ASI return; deb tugatadi. Pastdagi { a: 1 } esa statement pozitsiyasida turgani uchun a: label li blok deb talqin qilinadi.",
+      "wrongReasons": [
+          "Qaytish qiymati keyingi qatorda qolgani uchun return; ishlaydi.",
+          null,
+          "a: 1 yaroqli labeled statement bo‘lgani uchun SyntaxError bermaydi.",
+          "Bo‘sh return undefined qaytaradi."
+      ],
+      "walkthrough": [
+          "return va { bir qatorda bo‘lmasa ASI return; qo‘yadi.",
+          "Natijada test() undefined qaytaradi."
+      ]
+  },
+  {
+      "id": "q-coercion-equality-3",
+      "lessonId": "coercion-equality",
+      "topic": "Type coercion va tenglik",
+      "level": "o‘rta",
+      "question": "null == 0 va null >= 0 natijalari nima va nega?",
+      "code": "console.log(null == 0, null >= 0);",
+      "options": [
+          "true, true",
+          "false, true",
+          "false, false",
+          "true, false"
+      ],
+      "answer": 1,
+      "explain": "== da null faqat undefined ga teng (0 ga aylanmaydi → false). Relatsion >= da esa null ToNumber orqali 0 ga aylanadi va 0 >= 0 true bo‘ladi!",
+      "wrongReasons": [
+          "== da null songa aylanmaydi.",
+          null,
+          ">= operatorida null 0 ga aylanadi.",
+          "Ikkala natija ham teskari."
+      ],
+      "walkthrough": [
+          "null == 0 → maxsus qoida bo‘yicha false.",
+          "null >= 0 → null 0 ga aylanadi, 0 >= 0 → true."
+      ]
+  },
+  {
+      "id": "q-truthy-falsy-3",
+      "lessonId": "truthy-falsy",
+      "topic": "Truthy va Falsy",
+      "level": "oson",
+      "question": "Quyidagilardan qaysi biri truthy hisoblanadi?",
+      "code": "Boolean(0); Boolean(\"\"); Boolean(\"0\"); Boolean(NaN);",
+      "options": [
+          "0",
+          "\"\" (bo‘sh satr)",
+          "\"0\" (nol belgili satr)",
+          "NaN"
+      ],
+      "answer": 2,
+      "explain": "\"0\" bo‘sh bo‘lmagan string bo‘lgani uchun truthy! Faqat bo‘sh satr \"\" falsy hisoblanadi.",
+      "wrongReasons": [
+          "0 falsy.",
+          "Bo‘sh satr \"\" falsy.",
+          null,
+          "NaN falsy."
+      ],
+      "walkthrough": [
+          "Falsy qiymatlar: false, 0, -0, 0n, \"\", null, undefined, NaN.",
+          "\"0\" bo‘sh satr emas → Boolean(\"0\") === true."
+      ]
+  },
+  {
+      "id": "q-conditionals-2",
+      "lessonId": "conditionals",
+      "topic": "Shart operatorlari",
+      "level": "oson",
+      "question": "switch (x) qiymatlarni case bilan qanday solishtiradi?",
+      "code": "const x = \"1\";\nswitch (x) {\n  case 1: console.log(\"son\"); break;\n  default: console.log(\"boshqa\");\n}",
+      "options": [
+          "== bilan (turlarni o‘zgartirib)",
+          "=== bilan (qat’iy tenglikda)",
+          "Truthiness bo‘yicha",
+          "String ga o‘girib"
+      ],
+      "answer": 1,
+      "explain": "switch qat’iy tenglik (===) ishlatadi, shuning uchun \"1\" === 1 false bo‘lib default tarmog‘i ishlaydi.",
+      "wrongReasons": [
+          "switch == ishlatmaydi.",
+          null,
+          "case qiymatlari === bilan tekshiriladi.",
+          "Turlar avtomatik o‘zgarmaydi."
+      ],
+      "walkthrough": [
+          "x = \"1\" (string), case 1 esa number.",
+          "\"1\" === 1 false → default: \"boshqa\" chiqadi."
+      ]
+  },
+  {
+      "id": "q-conditionals-3",
+      "lessonId": "conditionals",
+      "topic": "Shart operatorlari",
+      "level": "o‘rta",
+      "question": "switch da break yozish unutilsa nima sodir bo‘ladi?",
+      "code": "let res = \"\";\nswitch (1) {\n  case 1: res += \"A\";\n  case 2: res += \"B\"; break;\n}\nconsole.log(res);",
+      "options": [
+          "\"A\" chiqadi",
+          "\"AB\" chiqadi (fall-through)",
+          "\"B\" chiqadi",
+          "SyntaxError"
+      ],
+      "answer": 1,
+      "explain": "break bo‘lmasa boshqaruv keyingi case ga tushib (fall-through) uning kodini ham bajaradi: res \"AB\" bo‘ladi.",
+      "wrongReasons": [
+          "break bo‘lmagani uchun case 1 da to‘xtamaydi.",
+          null,
+          "case 1 ham bajariladi.",
+          "break ixtiyoriy, xato emas."
+      ],
+      "walkthrough": [
+          "1 === 1 mos keladi → res = \"A\".",
+          "break yo‘q → case 2 sharti tekshirilmay bajariladi → res = \"AB\", keyin break to‘xtatadi."
+      ]
+  },
+  {
+      "id": "q-loops-2",
+      "lessonId": "loops",
+      "topic": "Tsikllar",
+      "level": "oson",
+      "question": "Sikl ichida continue va break farqi nimada?",
+      "code": "let s = \"\";\nfor (let i = 1; i <= 4; i++) {\n  if (i === 2) continue;\n  if (i === 4) break;\n  s += i;\n}\nconsole.log(s);",
+      "options": [
+          "\"1234\"",
+          "\"13\"",
+          "\"123\"",
+          "\"1\""
+      ],
+      "answer": 1,
+      "explain": "continue faqat joriy qadamni (i=2) o‘tkazib keyingi qadamga o‘tadi; break esa butun siklni (i=4 da) to‘xtatadi.",
+      "wrongReasons": [
+          "2 o‘tkaziladi, 4 da to‘xtaydi.",
+          null,
+          "i=2 da continue ishlagani uchun 2 qo‘shilmaydi.",
+          "i=3 ham bajariladi."
+      ],
+      "walkthrough": [
+          "i=1 → s=\"1\". i=2 → continue (o‘tkazildi).",
+          "i=3 → s=\"13\". i=4 → break (sikl tugadi)."
+      ]
+  },
+  {
+      "id": "q-loops-3",
+      "lessonId": "loops",
+      "topic": "Tsikllar",
+      "level": "o‘rta",
+      "question": "Massiv elementlari bo‘ylab aylanishda for...of va for...in farqi nima?",
+      "code": "const arr = [\"a\", \"b\"];\nfor (const x of arr) console.log(x);",
+      "options": [
+          "Ikkalasi ham qiymatlarni beradi",
+          "for...of qiymatlarni (\"a\", \"b\"), for...in esa kalit/indeks nomlarini (\"0\", \"1\") beradi",
+          "for...in faqat sonlar uchun",
+          "for...of obyekt kalitlari uchun"
+      ],
+      "answer": 1,
+      "explain": "for...of iterable qiymatlarini (\"a\", \"b\") beradi; for...in esa sanab o‘tiladigan property kalitlarini (\"0\", \"1\") va prototip kalitlarini beradi.",
+      "wrongReasons": [
+          "for...in qiymat emas, kalit/indeks stringini beradi.",
+          null,
+          "for...in string kalitlar beradi.",
+          "Oddiy obyektlar iterable emas."
+      ],
+      "walkthrough": [
+          "Massiv qiymatlari uchun for...of ishlatiladi.",
+          "for...in indeks stringlarini (\"0\", \"1\") va qo‘shimcha propertylarni ham aylantirishi mumkin."
+      ]
+  },
+  {
+      "id": "q-evaluation-order-2",
+      "lessonId": "evaluation-order",
+      "topic": "Ifodaning bajarilish tartibi",
+      "level": "o‘rta",
+      "question": "let x = 0; const r = true || ++x; console.log(x, r); natijasi nima?",
+      "code": "let x = 0;\nconst r = true || ++x;\nconsole.log(x, r);",
+      "options": [
+          "1, true",
+          "0, true",
+          "0, 1",
+          "1, 1"
+      ],
+      "answer": 1,
+      "explain": "|| operatorida chap tomon true (truthy) bo‘lgani uchun short-circuit ishlaydi va o‘ngdagi ++x umuman bajarilmaydi.",
+      "wrongReasons": [
+          "++x bajarilmaydi.",
+          null,
+          "true || ... true qaytaradi.",
+          "x oshmaydi."
+      ],
+      "walkthrough": [
+          "Chap tomon true → || natijasi allaqachon aniq.",
+          "++x o‘tkazib yuboriladi, shuning uchun x = 0, r = true."
+      ]
+  },
+  {
+      "id": "q-evaluation-order-3",
+      "lessonId": "evaluation-order",
+      "topic": "Ifodaning bajarilish tartibi",
+      "level": "qiyin",
+      "question": "Nima uchun a ?? b || c qavssiz yozilsa SyntaxError beradi?",
+      "code": "// const x = null ?? 0 || 5; // SyntaxError",
+      "options": [
+          "?? faqat sonlar bilan ishlaydi",
+          "ECMAScript standartiga ko‘ra ?? ni && yoki || bilan qavssiz aralashtirish taqiqlangan",
+          "|| operatori ?? dan oldin chiqqan",
+          "null bilan || ishlamaydi"
+      ],
+      "answer": 1,
+      "explain": "Tushunmovchilikning oldini olish uchun JavaScript ?? ni && yoki || bilan birga qavssiz yozishni SyntaxError bilan taqiqlaydi: (null ?? 0) || 5 deb yozish shart.",
+      "wrongReasons": [
+          "?? har qanday tur bilan ishlaydi.",
+          null,
+          "Tarixiy tartib sabab emas, grammatik cheklov.",
+          "null || 5 oddiy holda ishlaydi."
+      ],
+      "walkthrough": [
+          "?? va &&/|| aralashganda qavs () majburiy.",
+          "Masalan: (a ?? b) || c yoki a ?? (b || c)."
+      ]
+  },
+  {
+      "id": "q-evaluation-order-4",
+      "lessonId": "evaluation-order",
+      "topic": "Ifodaning bajarilish tartibi",
+      "level": "o‘rta",
+      "question": "let x = 1; console.log(x++, ++x); nima chiqaradi?",
+      "code": "let x = 1;\nconsole.log(x++, ++x);",
+      "options": [
+          "1, 2",
+          "1, 3",
+          "2, 3",
+          "2, 2"
+      ],
+      "answer": 1,
+      "explain": "Argumentlar chapdan o‘ngga hisoblanadi: birinchi x++ eski qiymat 1 ni qaytarib x ni 2 qiladi; keyin ++x esa 2 ni 3 ga oshirib 3 qaytaradi.",
+      "wrongReasons": [
+          "Birinchi x++ x ni 2 qildi, shuning uchun ++x 3 beradi.",
+          null,
+          "Postfix x++ oshirishdan oldingi qiymat (1) ni qaytaradi.",
+          "Har ikkala argument chapdan o‘ngga ketma-ket baholanadi."
+      ],
+      "walkthrough": [
+          "1-argument: x++ → 1 qaytadi, x = 2 bo‘ladi.",
+          "2-argument: ++x → x = 3 bo‘ladi va 3 qaytadi.",
+          "Natija: 1, 3."
+      ]
+  },
+  {
+      "id": "q-evaluation-order-5",
+      "lessonId": "evaluation-order",
+      "topic": "Ifodaning bajarilish tartibi",
+      "level": "o‘rta",
+      "question": "false && hisobla() && true da hisobla() funksiyasi necha marta chaqiriladi?",
+      "code": "let n = 0;\nfunction hisobla() { n++; return true; }\nconst r = false && hisobla() && true;\nconsole.log(r, n);",
+      "options": [
+          "true, 1",
+          "false, 0 (short-circuit sababli hisobla chaqirilmaydi)",
+          "false, 1",
+          "undefined, 0"
+      ],
+      "answer": 1,
+      "explain": "&& chapdan o‘ngga tekshiradi: birinchi operand false bo‘lishi bilan butun && natijasi false ekani ma’lum bo‘ladi va keyingi operandlar umuman bajarilmaydi.",
+      "wrongReasons": [
+          "Birinchi operand false bo‘lganda keyingi qismlar ishlamaydi.",
+          null,
+          "hisobla() umuman chaqirilmaydi, n === 0.",
+          "&& false qiymatini qaytaradi."
+      ],
+      "walkthrough": [
+          "Chap operand false → && short-circuit qiladi.",
+          "hisobla() chaqirilmaydi, r = false, n = 0."
+      ]
+  },
+  {
+      "id": "q-functions-as-values-2",
+      "lessonId": "functions-as-values",
+      "topic": "Funksiya qiymat sifatida",
+      "level": "oson",
+      "question": "const f = fn; va const r = fn(); qatorlari nimasi bilan farq qiladi?",
+      "code": "function salom() { return \"Salom\"; }\nconst a = salom;\nconst b = salom();",
+      "options": [
+          "Ikkalasi ham \"Salom\" saqlaydi",
+          "a funksiya qiymatini, b esa chaqirish natijasi \"Salom\" ni saqlaydi",
+          "a xato beradi",
+          "b funksiya saqlaydi"
+      ],
+      "answer": 1,
+      "explain": "Qavssiz salom funksiyaning o‘zini (reference qiymatini) beradi; salom() esa funksiyani hozir chaqirib qaytgan qiymatni beradi.",
+      "wrongReasons": [
+          "a funksiyani chaqirmaydi.",
+          null,
+          "Funksiyani o‘zgaruvchiga berish to‘g‘ri sintaksis.",
+          "b string saqlaydi."
+      ],
+      "walkthrough": [
+          "typeof a === \"function\".",
+          "b === \"Salom\" (typeof b === \"string\")."
+      ]
+  },
+  {
+      "id": "q-functions-as-values-3",
+      "lessonId": "functions-as-values",
+      "topic": "Funksiya qiymat sifatida",
+      "level": "o‘rta",
+      "question": "Quyidagi kod konsolga nima chiqaradi?",
+      "code": "function qosh(a) {\n  return function (b) { return a + b; };\n}\nconsole.log(qosh(3)(4));",
+      "options": [
+          "3",
+          "4",
+          "7",
+          "TypeError"
+      ],
+      "answer": 2,
+      "explain": "qosh(3) ichki funksiyani qaytaradi; ikkinchi (4) qavs esa shu qaytgan funksiyani 4 argumenti bilan chaqirib 3 + 4 = 7 beradi.",
+      "wrongReasons": [
+          "Birinchi chaqiruv funksiya qaytaradi.",
+          "Ikkinchi chaqiruv qo‘shishni bajaradi.",
+          null,
+          "Qaytgan qiymat funksiya bo‘lgani uchun ()() ishlaydi."
+      ],
+      "walkthrough": [
+          "qosh(3) → funksiya(b) { return 3 + b; }.",
+          "Shu qaytgan funksiyaga (4) beriladi → 7."
+      ]
+  },
+  {
+      "id": "q-functions-as-values-4",
+      "lessonId": "functions-as-values",
+      "topic": "Funksiya qiymat sifatida",
+      "level": "o‘rta",
+      "question": "Yuqori darajali funksiya (HOF) deb qanday funksiyaga aytiladi?",
+      "code": "function bajar(x, amal) { return amal(x); }",
+      "options": [
+          "Faqat arrow funksiya",
+          "Funksiya qabul qiladigan yoki funksiya qaytaradigan funksiya",
+          "Faqat async funksiya",
+          "Rekursiv funksiya"
+      ],
+      "answer": 1,
+      "explain": "HOF (Higher-Order Function) — argument sifatida funksiya oladigan yoki natija sifatida funksiya qaytaradigan funksiya.",
+      "wrongReasons": [
+          "Oddiy function declaration ham HOF bo‘lishi mumkin.",
+          null,
+          "async funksiya Promise qaytaradi, bu HOF ta’rifi emas.",
+          "Rekursiya o‘zini chaqirishdir."
+      ],
+      "walkthrough": [
+          "bajar(x, amal) amal funksiyasini argument qilib oladi.",
+          "Shuning uchun bajar — HOF, amal — callback."
+      ]
+  },
+  {
+      "id": "q-functions-as-values-5",
+      "lessonId": "functions-as-values",
+      "topic": "Funksiya qiymat sifatida",
+      "level": "o‘rta",
+      "question": "Quyidagi taqqoslash natijasi nima?",
+      "code": "const f1 = () => 10;\nconst f2 = f1;\nconst f3 = () => 10;\nconsole.log(f1 === f2, f1 === f3);",
+      "options": [
+          "true, true",
+          "true, false",
+          "false, true",
+          "false, false"
+      ],
+      "answer": 1,
+      "explain": "Funksiya ham obyekt: f2 = f1 ayni shu funksiyaga reference oladi (true), f3 esa xotirada yangi funksiya yaratadi (false).",
+      "wrongReasons": [
+          "f1 va f3 alohida yaratilgan funksiyalar.",
+          null,
+          "f1 === f2 bir xil reference.",
+          "f1 va f2 bitta funksiya."
+      ],
+      "walkthrough": [
+          "f2 = f1 → bitta funksiya qiymati → true.",
+          "f3 alohida arrow → boshqa funksiya obyekt → false."
+      ]
+  },
+  {
+      "id": "q-recursion-2",
+      "lessonId": "recursion",
+      "topic": "Rekursiya",
+      "level": "oson",
+      "question": "Rekursiv funksiyada base case (to‘xtash sharti) bo‘lmasa nima yuz beradi?",
+      "code": "function sanash(n) { return sanash(n - 1); }\n// sanash(5);",
+      "options": [
+          "undefined qaytaradi",
+          "RangeError: Maximum call stack size exceeded",
+          "0 qaytaradi",
+          "Avtomatik 100 martada to‘xtaydi"
+      ],
+      "answer": 1,
+      "explain": "To‘xtash sharti bo‘lmasa funksiya cheksiz o‘zini chaqiraveradi va Call Stack to‘lib RangeError otadi.",
+      "wrongReasons": [
+          "Cheksiz chaqiruvda return ga yetilmaydi.",
+          null,
+          "0 qaytmaydi.",
+          "JavaScriptda 100 martalik limit yo‘q."
+      ],
+      "walkthrough": [
+          "Har chaqiruv stackka yangi frame qo‘shadi.",
+          "Base case bo‘lmagani uchun stack to‘lib RangeError chiqadi."
+      ]
+  },
+  {
+      "id": "q-recursion-3",
+      "lessonId": "recursion",
+      "topic": "Rekursiya",
+      "level": "o‘rta",
+      "question": "Quyidagi rekursiv funksiya natijasi nima?",
+      "code": "function yigindi(n) {\n  if (n <= 1) return n;\n  return n + yigindi(n - 1);\n}\nconsole.log(yigindi(4));",
+      "options": [
+          "4",
+          "6",
+          "10",
+          "undefined"
+      ],
+      "answer": 2,
+      "explain": "yigindi(4) = 4 + 3 + 2 + 1 = 10.",
+      "wrongReasons": [
+          "n <= 1 gacha kamayib qo‘shiladi.",
+          "4 + 3 + 2 + 1 = 10, 6 emas.",
+          null,
+          "Har bir shoxda return bor."
+      ],
+      "walkthrough": [
+          "yigindi(4) = 4 + yigindi(3).",
+          "yigindi(3) = 3 + yigindi(2).",
+          "yigindi(2) = 2 + 1 = 3 → jami 10."
+      ]
+  },
+  {
+      "id": "q-objects-basics-2",
+      "lessonId": "objects-basics",
+      "topic": "Obyektlar",
+      "level": "oson",
+      "question": "Quyidagi kod konsolga nima chiqaradi?",
+      "code": "const kalit = \"yosh\";\nconst user = { ism: \"Ali\", yosh: 22 };\nconsole.log(user.kalit, user[kalit]);",
+      "options": [
+          "22, 22",
+          "undefined, 22",
+          "22, undefined",
+          "ReferenceError"
+      ],
+      "answer": 1,
+      "explain": "user.kalit aynan \"kalit\" nomli xususiyatni qidiradi (yo‘q → undefined). user[kalit] esa kalit o‘zgaruvchisining \"yosh\" qiymatini olib 22 qaytaradi.",
+      "wrongReasons": [
+          "Nuqta notatsiyasi o‘zgaruvchi qiymatini olmaydi.",
+          null,
+          "user[kalit] user[\"yosh\"] ga teng.",
+          "Obyektda yo‘q xususiyat undefined beradi."
+      ],
+      "walkthrough": [
+          "user.kalit → user[\"kalit\"] → undefined.",
+          "user[kalit] → user[\"yosh\"] → 22."
+      ]
+  },
+  {
+      "id": "q-objects-basics-3",
+      "lessonId": "objects-basics",
+      "topic": "Obyektlar",
+      "level": "o‘rta",
+      "question": "Object.fromEntries([[\"a\", 1], [\"b\", 2]]) qanday natija qaytaradi?",
+      "code": "const o = Object.fromEntries([[\"a\", 1], [\"b\", 2]]);\nconsole.log(o.b);",
+      "options": [
+          "[[\"a\", 1], [\"b\", 2]]",
+          "{ a: 1, b: 2 } (o.b === 2)",
+          "[\"a\", \"b\"]",
+          "TypeError"
+      ],
+      "answer": 1,
+      "explain": "Object.fromEntries [kalit, qiymat] juftliklari massividan yangi obyekt yaratadi; o.b esa 2 ga teng bo‘ladi.",
+      "wrongReasons": [
+          "Bu Object.entries ning natijasi bo‘lar edi.",
+          null,
+          "Bu Object.keys ning natijasi.",
+          "Sintaksis to‘g‘ri."
+      ],
+      "walkthrough": [
+          "Object.entries obyektni juftliklarga ajratadi.",
+          "Object.fromEntries juftliklardan obyekt yasaydi → { a: 1, b: 2 }."
+      ]
+  },
+  {
+      "id": "q-arrays-basics-2",
+      "lessonId": "arrays-basics",
+      "topic": "Massivlar",
+      "level": "oson",
+      "question": "Massivning oxiridan element olib tashlaydigan va o‘sha elementni qaytaradigan metod qaysi?",
+      "code": "const a = [10, 20, 30];\nconst oxirgi = a.pop();",
+      "options": [
+          "push()",
+          "pop()",
+          "shift()",
+          "slice()"
+      ],
+      "answer": 1,
+      "explain": "pop() oxirgi elementni olib tashlaydi va qaytaradi; shift() boshidan oladi; push() oxiriga qo‘shadi.",
+      "wrongReasons": [
+          "push() oxiriga qo‘shadi.",
+          null,
+          "shift() boshidan oladi.",
+          "slice() asl massivni o‘zgartirmaydi."
+      ],
+      "walkthrough": [
+          "a dastlab [10, 20, 30].",
+          "a.pop() oxirgi 30 ni olib tashlab qaytaradi; a esa [10, 20] bo‘lib qoladi."
+      ]
+  },
+  {
+      "id": "q-arrays-basics-3",
+      "lessonId": "arrays-basics",
+      "topic": "Massivlar",
+      "level": "o‘rta",
+      "question": "const a = [1, 2, 3]; a.splice(1, 1, 99); bajarilgandan keyin a nima bo‘ladi?",
+      "code": "const a = [1, 2, 3];\na.splice(1, 1, 99);\nconsole.log(a);",
+      "options": [
+          "[1, 2, 3]",
+          "[1, 99, 3]",
+          "[99, 2, 3]",
+          "[1, 99, 2, 3]"
+      ],
+      "answer": 1,
+      "explain": "splice asl massivni o‘zgartiradi: 1-indeksdan 1 ta elementni (2 ni) o‘chirib, o‘rniga 99 qo‘yadi.",
+      "wrongReasons": [
+          "splice asl massivni mutatsiya qiladi.",
+          null,
+          "Indeks 1 bu ikkinchi element.",
+          "1 ta element o‘chiriladi."
+      ],
+      "walkthrough": [
+          "1-indeksdagi element: 2.",
+          "1 ta o‘chiriladi va 99 qo‘yiladi → [1, 99, 3]."
+      ]
+  },
+  {
+      "id": "q-object-reference-3",
+      "lessonId": "object-reference",
+      "topic": "Object Reference",
+      "level": "o‘rta",
+      "question": "Quyidagi kodda console.log(a.manzil.shahar) nima chiqaradi?",
+      "code": "const a = { ism: \"Ali\", manzil: { shahar: \"Toshkent\" } };\nconst b = { ...a };\nb.ism = \"Vali\";\nb.manzil.shahar = \"Samarqand\";\nconsole.log(a.ism, a.manzil.shahar);",
+      "options": [
+          "\"Ali\", \"Toshkent\"",
+          "\"Vali\", \"Samarqand\"",
+          "\"Ali\", \"Samarqand\"",
+          "\"Vali\", \"Toshkent\""
+      ],
+      "answer": 2,
+      "explain": "Spread ({ ...a }) faqat birinchi qavatni sayoz (shallow) nusxalaydi; ichki manzil obyekti ikkalasida ham bitta reference ga qaraydi.",
+      "wrongReasons": [
+          "Ichki obyekt nusxalanmagani uchun shahar o‘zgaradi.",
+          "ism primitive va 1-qavatda, shuning uchun a.ism \"Ali\" qoladi.",
+          null,
+          "b.manzil === a.manzil true."
+      ],
+      "walkthrough": [
+          "b.ism = \"Vali\" faqat b ni o‘zgartiradi → a.ism = \"Ali\".",
+          "b.manzil va a.manzil bir obyekt → a.manzil.shahar = \"Samarqand\"."
+      ]
+  },
+  {
+      "id": "q-object-reference-4",
+      "lessonId": "object-reference",
+      "topic": "Object Reference",
+      "level": "o‘rta",
+      "question": "const x = { n: 1 }; const y = { n: 1 }; console.log(x === y); natijasi nima?",
+      "code": "const x = { n: 1 };\nconst y = { n: 1 };\nconsole.log(x === y);",
+      "options": [
+          "true",
+          "false",
+          "undefined",
+          "TypeError"
+      ],
+      "answer": 1,
+      "explain": "Obyektlarda === ichki tarkibni emas, ikkala o‘zgaruvchi aynan bir xil obyektga ishora qilayotganini tekshiradi. Bu yerda ikkita alohida obyekt yaratilgan.",
+      "wrongReasons": [
+          "Tarkibi bir xil bo‘lsa ham obyektlar xotirada alohida.",
+          null,
+          "=== doim boolean qaytaradi.",
+          "Xato bermaydi."
+      ],
+      "walkthrough": [
+          "{ n: 1 } har yozilganda yangi obyekt yaratiladi.",
+          "x va y boshqa-boshqa obyektlar → false."
+      ]
+  },
+  {
+      "id": "q-object-reference-5",
+      "lessonId": "object-reference",
+      "topic": "Object Reference",
+      "level": "o‘rta",
+      "question": "const user = { ball: 10 }; user.ball = 20; nega TypeError bermaydi?",
+      "code": "const user = { ball: 10 };\nuser.ball = 20;\nconsole.log(user.ball);",
+      "options": [
+          "const obyektlarda ishlamaydi",
+          "const faqat user binding ini qayta tayinlashni taqiqlaydi, obyekt xususiyatini mutatsiya qilishni emas",
+          "ball avtomatik let bo‘ladi",
+          "Non-strict rejim tufayli"
+      ],
+      "answer": 1,
+      "explain": "const user = ... faqat user o‘zgaruvchisiga boshqa qiymat (user = {...}) berishni taqiqlaydi; obyektning ichki xususiyatlarini o‘zgartirish mumkin.",
+      "wrongReasons": [
+          "const user = {} ga ruxsat bermaydi.",
+          null,
+          "Property const/let bo‘lmaydi.",
+          "Strict rejimda ham user.ball = 20 ishlaydi."
+      ],
+      "walkthrough": [
+          "user o‘zgaruvchisi o‘sha obyektga bog‘langan holda qoldi.",
+          "Faqat obyekt ichidagi ball yangilandi → 20."
+      ]
+  },
+  {
+      "id": "q-json-basics-2",
+      "lessonId": "json-basics",
+      "topic": "JSON",
+      "level": "oson",
+      "question": "JSON.stringify({ a: 1, b: undefined, fn() {} }) natijasi qanday satr bo‘ladi?",
+      "code": "console.log(JSON.stringify({ a: 1, b: undefined, fn() {} }));",
+      "options": [
+          "'{\"a\":1,\"b\":undefined}'",
+          "'{\"a\":1}'",
+          "'{\"a\":1,\"b\":null}'",
+          "TypeError"
+      ],
+      "answer": 1,
+      "explain": "JSON.stringify obyekt xususiyati qiymati undefined yoki funksiya bo‘lsa ularni natijadan tushirib qoldiradi.",
+      "wrongReasons": [
+          "JSON da undefined tipi yo‘q.",
+          null,
+          "Massiv elementi bo‘lsa null bo‘lardi, obyekt property si esa tushib qoladi.",
+          "Xato otmaydi."
+      ],
+      "walkthrough": [
+          "a: 1 saqlanadi.",
+          "b: undefined va fn() JSON da qo‘llab-quvvatlanmaydi va o‘tkazib yuboriladi → '{\"a\":1}'."
+      ]
+  },
+  {
+      "id": "q-json-basics-3",
+      "lessonId": "json-basics",
+      "topic": "JSON",
+      "level": "o‘rta",
+      "question": "Noto‘g‘ri JSON matnini JSON.parse(\"{ism: 'Ali'}\") qilsak nima yuz beradi?",
+      "code": "try { JSON.parse(\"{ism: 'Ali'}\"); } catch (e) { console.log(e.name); }",
+      "options": [
+          "{ ism: \"Ali\" } qaytaradi",
+          "null qaytaradi",
+          "SyntaxError tashlaydi",
+          "undefined qaytaradi"
+      ],
+      "answer": 2,
+      "explain": "JSON qoidasiga ko‘ra kalitlar va matnlar faqat ikki qo‘shtirnoq (\"...\") da bo‘lishi shart; noto‘g‘ri JSON da JSON.parse SyntaxError otadi.",
+      "wrongReasons": [
+          "JS obyekt literali sintaksisi JSON emas.",
+          "Xato holatda null qaytmaydi.",
+          null,
+          "Exception tashlanadi."
+      ],
+      "walkthrough": [
+          "Kalit ism va 'Ali' ikki qo‘shtirnoqda emas.",
+          "JSON.parse SyntaxError beradi, shuning uchun try/catch kerak."
+      ]
+  },
+  {
+      "id": "q-map-set-2",
+      "lessonId": "map-set",
+      "topic": "Map va Set",
+      "level": "oson",
+      "question": "new Set([1, 2, 2, 3, 1]).size qiymati necha bo‘ladi?",
+      "code": "const s = new Set([1, 2, 2, 3, 1]);\nconsole.log(s.size);",
+      "options": [
+          "5",
+          "3",
+          "4",
+          "undefined"
+      ],
+      "answer": 1,
+      "explain": "Set faqat takrorlanmas (unique) qiymatlarni saqlaydi: 1, 2, 3 → jami 3 ta element.",
+      "wrongReasons": [
+          "Takroriy 2 va 1 qo‘shilmaydi.",
+          null,
+          "1 ham takrorlangan.",
+          "Set da length emas, size ishlatiladi."
+      ],
+      "walkthrough": [
+          "Set 1, 2, 3 ni saqlaydi.",
+          "s.size === 3."
+      ]
+  },
+  {
+      "id": "q-map-set-3",
+      "lessonId": "map-set",
+      "topic": "Map va Set",
+      "level": "o‘rta",
+      "question": "Map bilan oddiy {} obyektining asosiy farqi nimada?",
+      "code": "const m = new Map();\nconst keyObj = { id: 1 };\nm.set(keyObj, \"Ali\");\nconsole.log(m.get(keyObj));",
+      "options": [
+          "Map kaliti faqat string bo‘ladi",
+          "Map har qanday turdagi qiymatni (jumladan obyektlarni ham) kalit qilib saqlay oladi va size xususiyatiga ega",
+          "Map JSON.stringify bilan to‘g‘ridan-to‘g‘ri saqlanadi",
+          "Map da get() yo‘q"
+      ],
+      "answer": 1,
+      "explain": "Oddiy obyekt kalitlari faqat string/Symbol bo‘ladi; Map esa obyekt, funksiya, son kabi har qanday kalitni saqlaydi.",
+      "wrongReasons": [
+          "Bu oddiy obyekt cheklovi.",
+          null,
+          "JSON.stringify(new Map()) \"{}\" beradi.",
+          "Map da get/set/has/delete metodlari bor."
+      ],
+      "walkthrough": [
+          "keyObj obyekt kaliti sifatida m ga qo‘yildi.",
+          "m.get(keyObj) → \"Ali\"."
+      ]
+  },
+  {
+      "id": "q-callbacks-2",
+      "lessonId": "callbacks",
+      "topic": "Callback",
+      "level": "oson",
+      "question": "setTimeout(salom(), 1000) yozilsa qanday xato yuz beradi?",
+      "code": "function salom() { console.log(\"Salom\"); }\n// setTimeout(salom(), 1000);",
+      "options": [
+          "1 soniyadan keyin Salom chiqadi",
+          "salom() darhol 0 ms da chaqiriladi va uning qaytargan undefined qiymati setTimeout ga uzatiladi",
+          "SyntaxError chiqadi",
+          "Hech qachon ishlamaydi"
+      ],
+      "answer": 1,
+      "explain": "salom() qavsi funksiyani darhol bajaradi; callback sifatida qavssiz salom uzatilishi kerak.",
+      "wrongReasons": [
+          "salom() darhol ishlab bo‘ladi.",
+          null,
+          "Sintaksis jihatdan xato emas, lekin mantiqiy xato.",
+          "salom() darhol ishga tushadi."
+      ],
+      "walkthrough": [
+          "salom() darhol \"Salom\" ni chiqaradi va undefined qaytaradi.",
+          "To‘g‘risi: setTimeout(salom, 1000)."
+      ]
+  },
+  {
+      "id": "q-callbacks-3",
+      "lessonId": "callbacks",
+      "topic": "Callback",
+      "level": "o‘rta",
+      "question": "Quyidagi kodda qaysi tartibda konsolga chiqadi?",
+      "code": "function ishla(cb) {\n  console.log(\"1\");\n  cb();\n  console.log(\"3\");\n}\nishla(() => console.log(\"2\"));",
+      "options": [
+          "1, 3, 2",
+          "1, 2, 3",
+          "2, 1, 3",
+          "Faqat 1, 3"
+      ],
+      "answer": 1,
+      "explain": "cb bu yerda sinxron callback: ishla uni aynan 2-qator o‘rnida darhol chaqiradi, shuning uchun 1, 2, 3 chiqadi.",
+      "wrongReasons": [
+          "Sinxron callback keyinga surilmaydi.",
+          null,
+          "ishla ichida avval 1 chiqadi.",
+          "cb() chaqirilgani uchun 2 ham chiqadi."
+      ],
+      "walkthrough": [
+          "console.log(\"1\") → 1.",
+          "cb() → 2.",
+          "console.log(\"3\") → 3."
+      ]
+  },
+  {
+      "id": "q-callbacks-4",
+      "lessonId": "callbacks",
+      "topic": "Callback",
+      "level": "o‘rta",
+      "question": "\"use strict\" rejimda [1].forEach(function() { console.log(this); }) nimani chiqaradi?",
+      "code": "\"use strict\";\nconst obj = {\n  x: 10,\n  run() { [1].forEach(function() { console.log(this); }); }\n};\nobj.run();",
+      "options": [
+          "obj obyektini",
+          "undefined",
+          "1",
+          "window"
+      ],
+      "answer": 1,
+      "explain": "forEach ga berilgan oddiy callback funksiya thisArg berilmasa strict rejimda this === undefined bilan chaqiriladi.",
+      "wrongReasons": [
+          "Oddiy funksiya tashqi run ning this ini meros olmaydi.",
+          null,
+          "1 — element argumenti, this emas.",
+          "Strict rejimda default this window bo‘lmaydi."
+      ],
+      "walkthrough": [
+          "forEach ichidagi oddiy funksiya mustaqil chaqiriladi.",
+          "Strict rejimda this === undefined."
+      ]
+  },
+  {
+      "id": "q-callbacks-5",
+      "lessonId": "callbacks",
+      "topic": "Callback",
+      "level": "o‘rta",
+      "question": "Quyidagi filtrlash HOF i qanday natija beradi?",
+      "code": "function filtr(arr, shart) {\n  const out = [];\n  for (const x of arr) if (shart(x)) out.push(x);\n  return out;\n}\nconsole.log(filtr([1, 2, 3, 4], n => n % 2 === 0));",
+      "options": [
+          "[1, 3]",
+          "[2, 4]",
+          "[false, true, false, true]",
+          "undefined"
+      ],
+      "answer": 1,
+      "explain": "shart(x) har element uchun chaqiriladi; 2 va 4 da true qaytganda out ga qo‘shiladi → [2, 4].",
+      "wrongReasons": [
+          "n % 2 === 0 juft sonlarni tanlaydi.",
+          null,
+          "out ga boolean emas, x elementining o‘zi qo‘shiladi.",
+          "out qaytarilgan."
+      ],
+      "walkthrough": [
+          "1→false, 2→true (push 2), 3→false, 4→true (push 4).",
+          "Natija: [2, 4]."
+      ]
+  },
+  {
+      "id": "q-array-methods-5",
+      "lessonId": "array-methods",
+      "topic": "Array metodlari",
+      "level": "o‘rta",
+      "question": "Quyidagi kod konsolga nima chiqaradi?",
+      "code": "const arr = [1, 2, 3];\nconst a = arr.map(x => { x * 2; });\nconst b = [].reduce((s, x) => s + x, 0);\nconsole.log(a[0], b);",
+      "options": [
+          "2, 0",
+          "undefined, 0",
+          "undefined, TypeError",
+          "2, undefined"
+      ],
+      "answer": 1,
+      "explain": "map callbackida { } blok yozilgan, lekin return yo‘q → a = [undefined, undefined, undefined]. Bo‘sh massivda initialValue = 0 berilgani uchun reduce 0 qaytaradi.",
+      "wrongReasons": [
+          "{ x * 2; } return qilmaydi.",
+          null,
+          "initialValue=0 berilgani uchun TypeError chiqmaydi.",
+          "a[0] undefined bo‘ladi."
+      ],
+      "walkthrough": [
+          "{ x * 2; } → return yo‘q → a[0] === undefined.",
+          "[].reduce(..., 0) → boshlang‘ich qiymat 0 qaytadi."
+      ]
+  },
+  {
+      "id": "q-scope-3",
+      "lessonId": "scope",
+      "topic": "Scope",
+      "level": "oson",
+      "question": "var bilan e’lon qilingan o‘zgaruvchi if bloki ichida yozilsa, tashqarida ko‘rinadimi?",
+      "code": "if (true) {\n  var x = 10;\n  let y = 20;\n}\nconsole.log(x, typeof y);",
+      "options": [
+          "ReferenceError, ReferenceError",
+          "10, \"undefined\"",
+          "10, 20",
+          "undefined, \"undefined\""
+      ],
+      "answer": 1,
+      "explain": "var block scope ga ega emas (funksiya/global scope ga chiqadi); let esa block scope da qoladi va tashqarida typeof y === \"undefined\".",
+      "wrongReasons": [
+          "var if blokidan tashqarida ham mavjud.",
+          null,
+          "y blok tashqarisida ko‘rinmaydi.",
+          "x ga 10 tayinlangan."
+      ],
+      "walkthrough": [
+          "var x = 10 blokdan tashqariga chiqadi → 10.",
+          "let y = 20 faqat if blokida → tashqarida typeof y === \"undefined\"."
+      ]
+  },
+  {
+      "id": "q-scope-4",
+      "lessonId": "scope",
+      "topic": "Scope",
+      "level": "o‘rta",
+      "question": "Lexical scope nimani anglatadi?",
+      "code": "const x = 1;\nfunction f() { return x; }\nfunction g() { const x = 99; return f(); }\nconsole.log(g());",
+      "options": [
+          "99 — f() chaqirilgan g ichidagi x olinadi",
+          "1 — f() yozilgan joydagi tashqi x olinadi",
+          "undefined",
+          "ReferenceError"
+      ],
+      "answer": 1,
+      "explain": "JavaScript lexical (static) scope ishlatadi: funksiya o‘zgaruvchilarni chaqirilgan joydan emas, kodda yozilgan (e’lon qilingan) tashqi muhitidan qidiradi.",
+      "wrongReasons": [
+          "Bu dynamic scope bo‘lardi, JS da esa lexical scope.",
+          null,
+          "Tashqi x = 1 topiladi.",
+          "x globalda mavjud."
+      ],
+      "walkthrough": [
+          "f globalda yozilgan → uning tashqi scope i global.",
+          "g() ichidan chaqirilganda ham f tashqi x = 1 ni oladi."
+      ]
+  },
+  {
+      "id": "q-scope-5",
+      "lessonId": "scope",
+      "topic": "Scope",
+      "level": "o‘rta",
+      "question": "Shadowing (soyalash) natijasida tashqi x o‘zgaradimi?",
+      "code": "let x = 5;\nfunction test() { let x = 20; return x; }\nconsole.log(test(), x);",
+      "options": [
+          "20, 20",
+          "20, 5",
+          "5, 5",
+          "SyntaxError"
+      ],
+      "answer": 1,
+      "explain": "test() ichidagi let x = 20 alohida lokal o‘zgaruvchi yaratadi va faqat ichkarida tashqi x ni soyada qoldiradi; tashqi x 5 ligicha qoladi.",
+      "wrongReasons": [
+          "let x = 20 yangi lokal o‘zgaruvchi ochadi.",
+          null,
+          "test() o‘zining lokal 20 sini qaytaradi.",
+          "Turli scopelarda bir xil nom mumkin."
+      ],
+      "walkthrough": [
+          "test() ichida lokal x = 20 → 20 qaytadi.",
+          "Tashqaridagi x o‘zgarmagan → 5."
+      ]
+  },
+  {
+      "id": "q-hoisting-tdz-3",
+      "lessonId": "hoisting-tdz",
+      "topic": "Hoisting va TDZ",
+      "level": "o‘rta",
+      "question": "Quyidagi kodda typeof nima natija beradi?",
+      "code": "console.log(typeof yoqNom);\ntry {\n  console.log(typeof borLet);\n  let borLet = 1;\n} catch (e) { console.log(e.name); }",
+      "options": [
+          "\"undefined\", \"undefined\"",
+          "\"undefined\", \"ReferenceError\"",
+          "ReferenceError, ReferenceError",
+          "\"undefined\", \"number\""
+      ],
+      "answer": 1,
+      "explain": "Umuman e’lon qilinmagan nomga typeof \"undefined\" beradi, lekin TDZ ichidagi let nomiga typeof ishlatish ReferenceError otadi!",
+      "wrongReasons": [
+          "TDZ dagi nomga typeof ham xato beradi.",
+          null,
+          "Birinchisi e’lon qilinmagan nom → typeof xavfsiz \"undefined\".",
+          "borLet hali qiymat olmagan."
+      ],
+      "walkthrough": [
+          "typeof yoqNom → \"undefined\".",
+          "try blokida borLet TDZ da → typeof borLet ReferenceError beradi."
+      ]
+  },
+  {
+    "id": "q-hoisting-tdz-4",
+    "lessonId": "hoisting-tdz",
+    "topic": "Hoisting va TDZ",
+    "level": "o‘rta",
+    "question": "Function declaration va var bilan yozilgan function expression ni oldin chaqirganda nima farq bo‘ladi?",
+    "code": "console.log(a());\nfunction a() { return 1; }\nb();\nvar b = function() { return 2; };",
+    "options": [
+      "Ikkalasi ham 1 va 2 qaytaradi",
+      "a() 1 qaytaradi; b() esa b undefined bo‘lgani uchun TypeError beradi",
+      "Ikkalasi ham ReferenceError beradi",
+      "b() 2 qaytaradi, a() xato beradi"
+    ],
+    "answer": 1,
+    "explain": "Function declaration tanasi bilan ko‘tariladi; var b esa undefined bilan boshlangani uchun b() chaqirilganda TypeError: b is not a function chiqadi.",
+    "wrongReasons": [
+      "var b hali funksiya emas, undefined.",
+      null,
+      "Function declaration oldindan tayyor.",
+      "Teskari berilgan."
+    ],
+    "walkthrough": [
+      "a() declaration bo‘lgani uchun ishlaydi → 1.",
+      "var b = ... da b dastlab undefined → b() TypeError beradi."
+    ]
+  },
+  {
+      "id": "q-hoisting-tdz-5",
+      "lessonId": "hoisting-tdz",
+      "topic": "Hoisting va TDZ",
+      "level": "qiyin",
+      "question": "Skript ichida qiymatsiz const x; yozilsa, undan OLDINGI console.log(\"start\") ishlaydimi?",
+      "code": "// console.log(\"start\");\n// const x;",
+      "options": [
+          "Ha, \"start\" chiqadi, keyin ReferenceError bo‘ladi",
+          "Yo‘q, SyntaxError parse bosqichida yuz beradi va skript umuman boshlanmaydi",
+          "Ha, \"start\" va undefined chiqadi",
+          "const qiymatsiz ham ruxsat etiladi"
+      ],
+      "answer": 1,
+      "explain": "Qiymatsiz const x; — SyntaxError. Sintaksis xatosi kod bajarilishidan oldin (parse bosqichida) aniqlanadi va butun skript bajarilishini to‘xtatadi.",
+      "wrongReasons": [
+          "SyntaxError runtime xatosi emas, parse-time xato.",
+          null,
+          "const uchun boshlang‘ich qiymat majburiy.",
+          "const x; taqiqlangan."
+      ],
+      "walkthrough": [
+          "Engine avval skriptni parse qiladi.",
+          "SyntaxError topilsa birorta ham qator ishga tushmaydi."
+      ]
+  },
+  {
+      "id": "q-execution-context-stack-2",
+      "lessonId": "execution-context-stack",
+      "topic": "Execution context va call stack",
+      "level": "o‘rta",
+      "question": "Call Stack qaysi tamoyil bo‘yicha ishlaydi?",
+      "code": "function a() { return 1; }\nfunction b() { return a() + 2; }\nconsole.log(b());",
+      "options": [
+          "FIFO (birinchi kirgan birinchi chiqadi)",
+          "LIFO (oxirgi kirgan birinchi chiqadi)",
+          "Tasodifiy tartibda",
+          "Faqat asinxron navbatda"
+      ],
+      "answer": 1,
+      "explain": "Call Stack LIFO (Last-In, First-Out) stekidir: b() a() ni chaqirsa, avval oxirgi kirgan a() tugab stackdan chiqadi, keyin b() davom etadi.",
+      "wrongReasons": [
+          "FIFO queue (navbat) ga xos, stackka emas.",
+          null,
+          "Tartib qat’iy deterministik.",
+          "Call Stack sinxron chaqiruvlar uchun."
+      ],
+      "walkthrough": [
+          "b() stackka kiradi → a() stackka kiradi.",
+          "a() tugab chiqadi → b() 1 + 2 = 3 qaytarib chiqadi."
+      ]
+  },
+  {
+      "id": "q-execution-context-stack-3",
+      "lessonId": "execution-context-stack",
+      "topic": "Execution context va call stack",
+      "level": "o‘rta",
+      "question": "Bir xil funksiya ketma-ket ikki marta chaqirilganda uning ichidagi lokal o‘zgaruvchilar saqlanib qoladimi?",
+      "code": "function f(n) { let x = 10; x += n; return x; }\nconsole.log(f(1), f(2));",
+      "options": [
+          "11, 13",
+          "11, 12",
+          "10, 10",
+          "ReferenceError"
+      ],
+      "answer": 1,
+      "explain": "Har chaqirishda yangi Execution Context yaratiladi; f(1) tugagach uning lokal x i yo‘qoladi va f(2) yana x = 10 dan boshlaydi.",
+      "wrongReasons": [
+          "Oldingi chaqirishdagi x keyingi chaqirishga o‘tmaydi.",
+          null,
+          "x += n bajariladi.",
+          "Lokal o‘zgaruvchi to‘g‘ri e’lon qilingan."
+      ],
+      "walkthrough": [
+          "f(1) → x=10+1=11.",
+          "f(2) → yangi kontekstda x=10+2=12."
+      ]
+  },
+  {
+      "id": "q-lexical-environment-2",
+      "lessonId": "lexical-environment",
+      "topic": "Lexical environment",
+      "level": "o‘rta",
+      "question": "Ichki blokda TDZ dagi nom tashqaridagi bir xil nomni to‘sib qo‘ysa nima bo‘ladi?",
+      "code": "let a = 10;\ntry {\n  console.log(a);\n  let a = 20;\n} catch (e) { console.log(e.name); }",
+      "options": [
+          "10",
+          "20",
+          "ReferenceError",
+          "undefined"
+      ],
+      "answer": 2,
+      "explain": "Ichki blokda let a borligi uchun ichki Lexical Environment da a band qilingan; tashqi 10 ga o‘tilmaydi va TDZ sabab ReferenceError chiqadi.",
+      "wrongReasons": [
+          "Ichki let tashqi a ni soyada qoldiradi.",
+          "console.log deklaratsiyadan oldin turibdi.",
+          null,
+          "let TDZ da undefined bermaydi."
+      ],
+      "walkthrough": [
+          "Blok muhitida a topiladi, lekin u hali initialized emas.",
+          "ReferenceError ushlanib, nomi konsolga chiqadi."
+      ]
+  },
+  {
+      "id": "q-lexical-environment-3",
+      "lessonId": "lexical-environment",
+      "topic": "Lexical environment",
+      "level": "o‘rta",
+      "question": "Quyidagi kod konsolga nima chiqaradi?",
+      "code": "function yarat() { let n = 0; return () => ++n; }\nconst a = yarat(); const b = yarat();\nconsole.log(a(), a(), b());",
+      "options": [
+          "1, 2, 3",
+          "1, 2, 1",
+          "1, 1, 1",
+          "0, 1, 0"
+      ],
+      "answer": 1,
+      "explain": "yarat() ning har bir chaqiruvi yangi Lexical Environment yaratadi; a va b alohida n binding lariga bog‘langan.",
+      "wrongReasons": [
+          "a va b bitta n ni bo‘lishmaydi.",
+          null,
+          "a ikkinchi chaqirishda 2 qaytaradi.",
+          "++n avval oshirib keyin qaytaradi."
+      ],
+      "walkthrough": [
+          "a() → 1, a() → 2.",
+          "b() mustaqil muhitda → 1."
+      ]
+  },
+  {
+      "id": "q-closures-2",
+      "lessonId": "closures",
+      "topic": "Closure",
+      "level": "o‘rta",
+      "question": "Closure tashqi o‘zgaruvchining muzlatilgan nusxasini oladimi yoki jonli binding ni kuzatadimi?",
+      "code": "let son = 5;\nconst ol = () => son;\nson = 15;\nconsole.log(ol());",
+      "options": [
+          "5 (muzlatilgan nusxa)",
+          "15 (jonli binding)",
+          "undefined",
+          "ReferenceError"
+      ],
+      "answer": 1,
+      "explain": "Closure tashqi o‘zgaruvchining o‘sha paytdagi qiymat suratini emas, binding ini saqlaydi; son = 15 bo‘lgach ol() 15 qaytaradi.",
+      "wrongReasons": [
+          "Qiymat yaratilish paytida muzlatilmaydi.",
+          null,
+          "son binding i mavjud.",
+          "Tashqi scope ochiq."
+      ],
+      "walkthrough": [
+          "ol yaratilganda son binding ga bog‘lanadi.",
+          "son 15 ga yangilangach ol() 15 qaytaradi."
+      ]
+  },
+  {
+      "id": "q-closures-3",
+      "lessonId": "closures",
+      "topic": "Closure",
+      "level": "o‘rta",
+      "question": "Quyidagi sikl konsolga nima chiqaradi?",
+      "code": "const arr = [];\nfor (var i = 0; i < 3; i++) arr.push(() => i);\nconsole.log(arr[0](), arr[1](), arr[2]());",
+      "options": [
+          "0, 1, 2",
+          "3, 3, 3",
+          "2, 2, 2",
+          "undefined, undefined, undefined"
+      ],
+      "answer": 1,
+      "explain": "var sikl uchun bitta umumiy binding yaratadi; sikl i = 3 bo‘lganda tugagani uchun barcha 3 funksiya 3 qaytaradi.",
+      "wrongReasons": [
+          "let i bo‘lganda 0, 1, 2 chiqardi.",
+          null,
+          "Sikl i = 3 bo‘lganda to‘xtaydi.",
+          "var i qiymati mavjud."
+      ],
+      "walkthrough": [
+          "var i bitta xotira bog‘lanishi.",
+          "Sikl oxirida i === 3 → arr[0](), arr[1](), arr[2]() hammasi 3."
+      ]
+  },
+  {
+      "id": "q-closures-4",
+      "lessonId": "closures",
+      "topic": "Closure",
+      "level": "o‘rta",
+      "question": "Closure orqali private state (yashirin holat) yaratishning asosiy foydasi nimada?",
+      "code": "function hamyon() {\n  let balans = 100;\n  return { korish: () => balans };\n}",
+      "options": [
+          "balans ni tashqaridan to‘g‘ridan-to‘g‘ri buzib bo‘lmaydi, faqat ruxsat etilgan metodlar orqali boshqariladi",
+          "Kod tezroq yuklanadi",
+          "balans globalga chiqadi",
+          "Obyekt xotiradan darhol o‘chadi"
+      ],
+      "answer": 0,
+      "explain": "Tashqi kod balans o‘zgaruvchisiga to‘g‘ridan-to‘g‘ri kira olmaydi; faqat qaytarilgan metodlar orqali tekshirilgan holda o‘zgartirish mumkin.",
+      "wrongReasons": [
+          null,
+          "Bu xavfsiz inkapsulyatsiya uchun.",
+          "Globalga chiqmaydi, lokalda qoladi.",
+          "Closure balans ni kerakli vaqtgacha saqlaydi."
+      ],
+      "walkthrough": [
+          "let balans hamyon ichida qoladi.",
+          "Qaytgan obyekt korish() orqali faqat o‘qish imkonini beradi."
+      ]
+  },
+  {
+      "id": "q-closures-5",
+      "lessonId": "closures",
+      "topic": "Closure",
+      "level": "qiyin",
+      "question": "Closure xotira oqishiga (memory leak) qanday sabab bo‘lishi mumkin?",
+      "code": "// Tashqi scope da katta massiv bor va ichki callback globalda saqlanib qolgan",
+      "options": [
+          "Closure har doim xotira oqishiga olib keladi",
+          "Tirik closure o‘z lexical muhitidagi katta obyektlarga reference ni ushlab qolsa, GC ularni tozalay olmaydi",
+          "Closure sonlarni ko‘paytirib yuboradi",
+          "Garbage Collector closure larni ko‘rmaydi"
+      ],
+      "answer": 1,
+      "explain": "Agar uzoq yashovchi listener yoki taymer ichidagi closure katta ma’lumot/DOM reference larini ushlab tursa, kerak bo‘lmaganda reference ni tozalash (null yoki listener remove) lozim.",
+      "wrongReasons": [
+          "Oddiy kichik closure lar xavfsiz.",
+          null,
+          "Sonlarga aloqasi yo‘q.",
+          "GC reachability bo‘yicha tekshiradi."
+      ],
+      "walkthrough": [
+          "Globalda qolgan closure tashqi muhitni tirik ushlab turadi.",
+          "Keraksiz listenerni o‘chirish yoki katta reference ni null qilish xotirani bo‘shatadi."
+      ]
+  },
+  {
+      "id": "q-iife-pure-2",
+      "lessonId": "iife-pure",
+      "topic": "IIFE va Pure function",
+      "level": "oson",
+      "question": "Quyidagi funksiyalardan qaysi biri pure function (sof funksiya) hisoblanadi?",
+      "code": "let k = 2;\nconst f1 = (x) => x * k;\nconst f2 = (x, y) => x + y;",
+      "options": [
+          "f1",
+          "f2",
+          "Ikkalasi ham",
+          "Hech qaysisi"
+      ],
+      "answer": 1,
+      "explain": "f2 faqat o‘z argumentlariga bog‘liq va tashqi holatni o‘zgartirmaydi; f1 esa tashqi o‘zgaruvchi k ga bog‘liq (k o‘zgarsa natija o‘zgaradi).",
+      "wrongReasons": [
+          "f1 tashqi k ga tayanadi.",
+          null,
+          "f1 sof emas.",
+          "f2 sof funksiya."
+      ],
+      "walkthrough": [
+          "Pure function: bir xil kirishga doim bir xil chiqish va yon ta’sir yo‘q.",
+          "f2(2, 3) har doim 5 beradi."
+      ]
+  },
+  {
+      "id": "q-iife-pure-3",
+      "lessonId": "iife-pure",
+      "topic": "IIFE va Pure function",
+      "level": "o‘rta",
+      "question": "const x = ((a, b) => a * b)(3, 4); kodi nima natija beradi?",
+      "code": "const x = ((a, b) => a * b)(3, 4);\nconsole.log(x);",
+      "options": [
+          "function",
+          "12",
+          "undefined",
+          "SyntaxError"
+      ],
+      "answer": 1,
+      "explain": "IIFE yaratilishi bilan darhol (3, 4) argumentlari bilan chaqiriladi va x ga 12 tayinlanadi.",
+      "wrongReasons": [
+          "Funksiya darhol chaqirilgan.",
+          null,
+          "Arrow implicit return 12 qaytaradi.",
+          "Qavsga olingan arrow IIFE to‘g‘ri sintaksis."
+      ],
+      "walkthrough": [
+          "((a, b) => a * b) ifodasi darhol (3, 4) bilan ishga tushadi.",
+          "x = 12."
+      ]
+  },
+  {
+      "id": "q-this-keyword-4",
+      "lessonId": "this-keyword",
+      "topic": "this kalit so‘zi",
+      "level": "o‘rta",
+      "question": "bind bilan bog‘langan funksiyaning this ini keyin call bilan o‘zgartirib bo‘ladimi?",
+      "code": "function f() { return this.x; }\nconst b = f.bind({ x: 10 });\nconsole.log(b.call({ x: 99 }));",
+      "options": [
+          "99",
+          "10",
+          "undefined",
+          "TypeError"
+      ],
+      "answer": 1,
+      "explain": "bind bir marta bog‘lagan this ni keyingi call, apply yoki qayta bind ham o‘zgartira olmaydi — 10 qaytadi.",
+      "wrongReasons": [
+          "bind qilingan funksiyada call yangi this ni bera olmaydi.",
+          null,
+          "this { x: 10 } ga bog‘langan.",
+          "Xato otmaydi."
+      ],
+      "walkthrough": [
+          "f.bind({ x: 10 }) doimiy bog‘langan yangi funksiya qaytaradi.",
+          "b.call({ x: 99 }) ham { x: 10 } ni ishlatadi → 10."
+      ]
+  },
+  {
+      "id": "q-this-keyword-5",
+      "lessonId": "this-keyword",
+      "topic": "this kalit so‘zi",
+      "level": "qiyin",
+      "question": "ES module (.mjs) va Browser classic scriptda top-level (eng tashqi qatordagi) this qanday farq qiladi?",
+      "code": "// ES module vs Browser classic script: console.log(this);",
+      "options": [
+          "Ikkalasida ham window chiqadi",
+          "ES modulda top-level this undefined, browser classic scriptda esa global obyekt (window)",
+          "Ikkalasida ham undefined chiqadi",
+          "ES modulda document chiqadi"
+      ],
+      "answer": 1,
+      "explain": "Top-level this muhitga bog‘liq: ES modulda undefined, browser classic scriptda window, Node CommonJS faylda module.exports.",
+      "wrongReasons": [
+          "ES modullarda top-level this undefined.",
+          null,
+          "Classic scriptda top-level this window bo‘ladi.",
+          "document emas, window."
+      ],
+      "walkthrough": [
+          "Muhitni ko‘rsatmasdan top-level this bitta qiymat deb bo‘lmaydi.",
+          "ESM → undefined; Browser classic → window; Node CJS → module.exports."
+      ]
+  },
+  {
+      "id": "q-strict-mode-asi-2",
+      "lessonId": "strict-mode-asi",
+      "topic": "Strict mode va ASI",
+      "level": "o‘rta",
+      "question": "\"use strict\" rejimida oddiy mustaqil f() chaqirilganda ichidagi this nima bo‘ladi?",
+      "code": "\"use strict\";\nfunction f() { return this; }\nconsole.log(f());",
+      "options": [
+          "window / globalThis",
+          "undefined",
+          "null",
+          "ReferenceError"
+      ],
+      "answer": 1,
+      "explain": "Strict rejimda oddiy f() chaqirilganda this global obyektga aylanmaydi, undefined bo‘lib qoladi.",
+      "wrongReasons": [
+          "Bu non-strict xatti-harakati.",
+          null,
+          "null emas, undefined.",
+          "Xato chiqarmaydi, undefined qaytaradi."
+      ],
+      "walkthrough": [
+          "\"use strict\" yoqilgan.",
+          "f() obyekt orqali chaqirilmagani uchun this === undefined."
+      ]
+  },
+  {
+      "id": "q-strict-mode-asi-3",
+      "lessonId": "strict-mode-asi",
+      "topic": "Strict mode va ASI",
+      "level": "o‘rta",
+      "question": "Qaysi holatda ASI (nuqtali vergul qo‘shilishi) return dan kutilgan qiymatni yo‘qotmaydi?",
+      "code": "function a() { return\n  { ism: \"Ali\" }; }\nfunction b() { return {\n  ism: \"Ali\" }; }",
+      "options": [
+          "a() da",
+          "b() da",
+          "Ikkalasida ham",
+          "Hech birida"
+      ],
+      "answer": 1,
+      "explain": "b() da ochuvchi { qavs return bilan bir satrda turibdi; a() da esa yangi qatorga tushgani uchun ASI return; deb tugatadi va undefined qaytadi.",
+      "wrongReasons": [
+          "a() return; deb tugaydi va undefined qaytaradi.",
+          null,
+          "a() ishlamaydi.",
+          "b() to‘g‘ri { ism: \"Ali\" } qaytaradi."
+      ],
+      "walkthrough": [
+          "return dan keyingi yangi qator darhol ; ga aylanadi.",
+          "Obyekt/qavs return bilan bir satrda boshlanishi shart."
+      ]
+  },
+  {
+      "id": "q-errors-try-catch-2",
+      "lessonId": "errors-try-catch",
+      "topic": "Xatolar va try/catch",
+      "level": "oson",
+      "question": "try blokida return bajarilsa, finally bloki ishlaydimi?",
+      "code": "function test() {\n  try { return \"ok\"; }\n  finally { console.log(\"tozalandi\"); }\n}\nconsole.log(test());",
+      "options": [
+          "Yo‘q, return darhol chiqib ketadi",
+          "Ha, avval finally ishlaydi (\"tozalandi\"), keyin \"ok\" qaytadi",
+          "SyntaxError",
+          "Faqat xato bo‘lsagina finally ishlaydi"
+      ],
+      "answer": 1,
+      "explain": "finally bloki try ichida return yoki throw bo‘lsa ham har doim bajariladi.",
+      "wrongReasons": [
+          "finally return dan oldin bajariladi.",
+          null,
+          "try...finally to‘g‘ri sintaksis.",
+          "catch dan farqli o‘laroq finally xatosiz holatda ham ishlaydi."
+      ],
+      "walkthrough": [
+          "try \"ok\" ni tayyorlaydi.",
+          "Chiqishdan oldin finally ishlaydi (\"tozalandi\").",
+          "So‘ng test() \"ok\" qaytaradi."
+      ]
+  },
+  {
+      "id": "q-errors-try-catch-3",
+      "lessonId": "errors-try-catch",
+      "topic": "Xatolar va try/catch",
+      "level": "o‘rta",
+      "question": "Sinxron try/catch blokining ichida setTimeout callbacki xato otsa nima bo‘ladi?",
+      "code": "try {\n  setTimeout(() => { throw new Error(\"kech\"); }, 0);\n} catch (e) {\n  console.log(\"Ushlandi\");\n}",
+      "options": [
+          "\"Ushlandi\" chiqadi",
+          "Tashqi try/catch uni USHLAY OLMAYDI, chunki callback keyinroq bo‘sh stackda ishlaydi",
+          "undefined chiqadi",
+          "Error avtomatik o‘chiriladi"
+      ],
+      "answer": 1,
+      "explain": "Sinxron try/catch faqat shu chaqirish paytida otilgan xatolarni tutadi; asinxron callback ichida try/catch alohida yozilishi kerak.",
+      "wrongReasons": [
+          "setTimeout callbacki run qilganda try/catch allaqachon tugagan bo‘ladi.",
+          null,
+          "Xato ushlanmasdan qoladi.",
+          "Avtomatik o‘chirilmaydi."
+      ],
+      "walkthrough": [
+          "try faqat setTimeout ni ro‘yxatga oladi va darhol tugaydi.",
+          "Keyinroq callback ishlaganda xatoni tutish uchun callback ichida try/catch kerak."
+      ]
+  },
+  {
+      "id": "q-debugger-code-reading-2",
+      "lessonId": "debugger-code-reading",
+      "topic": "Debugger",
+      "level": "oson",
+      "question": "DevTools Debuggerda \"Step Into\" va \"Step Over\" tugmalari nimasi bilan farq qiladi?",
+      "code": "const javob = hisobla(5);",
+      "options": [
+          "Ikkalasi bir xil ishlaydi",
+          "Step Into chaqirilayotgan funksiya ichiga kiradi; Step Over esa funksiyani bajarib keyingi qatorga o‘tadi",
+          "Step Over xatolarni o‘chiradi",
+          "Step Into faqat HTML ni ko‘rsatadi"
+      ],
+      "answer": 1,
+      "explain": "Step Into funksiya tanasi ichidagi satrlarni tekshirish uchun ichkariga kiradi; Step Over esa funksiya ichiga kirmasdan natijasini olib keyingi satrga o‘tadi.",
+      "wrongReasons": [
+          "Step Into ichkariga kiradi, Step Over ustidan sakrab o‘tadi.",
+          null,
+          "Debugger xatoni o‘chirmaydi.",
+          "JS funksiyalari uchun ishlaydi."
+      ],
+      "walkthrough": [
+          "Funksiya ichidagi xatoni topish uchun Step Into.",
+          "Funksiyaga ishonchingiz komil bo‘lsa keyingi satrga Step Over."
+      ]
+  },
+  {
+      "id": "q-debugger-code-reading-3",
+      "lessonId": "debugger-code-reading",
+      "topic": "Debugger",
+      "level": "o‘rta",
+      "question": "Breakpoint qatorida to‘xtaganda o‘sha qatordagi const natija = a + b; allaqachon hisoblangan bo‘ladimi?",
+      "code": "const a = 2;\nconst b = 3;\n// breakpoint shu qatorda: const natija = a + b;",
+      "options": [
+          "Ha, natija = 5 bo‘lib turadi",
+          "Yo‘q, debugger odatda pauza qo‘yilgan satr bajarilishidan OLDIN to‘xtaydi",
+          "natija null bo‘ladi",
+          "a va b hali undefined"
+      ],
+      "answer": 1,
+      "explain": "Breakpoint satr bajarilishidan oldin to‘xtaydi: oldingi qatorlar (a, b) tayyor, lekin joriy qatordagi natija hali TDZ da turadi.",
+      "wrongReasons": [
+          "Qator hali bajarilmagan.",
+          null,
+          "TDZ da null emas.",
+          "a va b oldingi satrlarda bajarilgan."
+      ],
+      "walkthrough": [
+          "Breakpoint — qatordan oldingi to‘xtash nuqtasi.",
+          "Bir qadam (Step Over) bosilgach natija = 5 paydo bo‘ladi."
+      ]
+  },
+  {
+    "id": "q-debugger-code-reading-4",
+    "lessonId": "debugger-code-reading",
+    "topic": "Debugger",
+    "level": "o‘rta",
+    "question": "Debuggerda yordamchi funksiya ichida to‘xtab qoldingiz. Uni oxirigacha bajarib chaqirgan funksiyaga qaytish uchun qaysi amal kerak?",
+    "code": "function hisobla(x) {\n  const natija = x * 2; // Shu yerda pauza\n  return natija;\n}\nconst s = hisobla(5);",
+    "options": [
+      "Step Over",
+      "Step Into",
+      "Step Out",
+      "Resume"
+    ],
+    "answer": 2,
+    "explain": "Step Out joriy funksiyaning qolgan qismini bajarib, uni chaqirgan joyga qaytadi; yo‘ldagi boshqa breakpoint to‘xtatishi mumkin.",
+    "wrongReasons": [
+      "Step Over faqat navbatdagi qadamni bajaradi.",
+      "Step Into ichki chaqiruvga kiradi.",
+      null,
+      "Resume keyingi breakpoint yoki dastur tugashigacha davom etadi."
+    ],
+    "walkthrough": [
+      "Hozir hisobla funksiyasi ichidamiz.",
+      "Step Out tanlansa return bajarilib, boshqaruv chaqiruvchiga qaytadi."
+    ]
+  },
+  {
+      "id": "q-debugger-code-reading-5",
+      "lessonId": "debugger-code-reading",
+      "topic": "Debugger",
+      "level": "o‘rta",
+      "question": "Katta massivdagi aylanishda faqat id === 42 bo‘lganda to‘xtash uchun qaysi vosita eng qulay?",
+      "code": "for (const item of items) {\n  processItem(item);\n}",
+      "options": [
+          "1000 marta Resume bosish",
+          "Conditional breakpoint (shartli to‘xtash nuqtasi: item.id === 42)",
+          "Har satrga alert() qo‘yish",
+          "Barcha fayllarni o‘chirish"
+      ],
+      "answer": 1,
+      "explain": "Conditional breakpoint faqat berilgan shart true bo‘lgandagina pauza qiladi, bu minglab iteratsiyani qo‘lda o‘tkazishdan qutqaradi.",
+      "wrongReasons": [
+          "Vaqt yo‘qotiladi va kerakli holatdan o‘tib ketish oson.",
+          null,
+          "alert() oqimni bloklaydi va holatni yaxshi ko‘rsatmaydi.",
+          "Aloqasi yo‘q."
+      ],
+      "walkthrough": [
+          "Breakpoint ustiga o‘ng tugma → Edit breakpoint / Add conditional breakpoint.",
+          "Shartga item.id === 42 yozilsa, faqat o‘sha elementda to‘xtaydi."
+      ]
+  },
+  {
+      "id": "q-common-pitfalls-2",
+      "lessonId": "common-pitfalls",
+      "topic": "Ko‘p uchraydigan tuzoqlar",
+      "level": "o‘rta",
+      "question": "0.1 + 0.2 === 0.3 nega false qaytaradi?",
+      "code": "console.log(0.1 + 0.2 === 0.3);",
+      "options": [
+          "JavaScriptda + noto‘g‘ri ishlaydi",
+          "IEEE 754 ikkilik kasr sonlarida 0.1 va 0.2 aniq ifodalanmaydi (0.30000000000000004)",
+          "0.3 string hisoblanadi",
+          "=== kasr sonlarda ishlamaydi"
+      ],
+      "answer": 1,
+      "explain": "Ikkilik (binary) suzuvchi vergulli arifmetikada 0.1 + 0.2 aniq 0.3 ga teng emas; pul hisoblarida butun tiyin/sentlarda yoki kichik farq (Number.EPSILON) bilan tekshiriladi.",
+      "wrongReasons": [
+          "Bu barcha IEEE 754 tillaridagi (Python, Java, C) xususiyat.",
+          null,
+          "0.3 son.",
+          "=== aniq bitlarni solishtiradi."
+      ],
+      "walkthrough": [
+          "0.1 + 0.2 === 0.30000000000000004.",
+          "Shuning uchun === 0.3 false beradi."
+      ]
+  },
+  {
+      "id": "q-common-pitfalls-3",
+      "lessonId": "common-pitfalls",
+      "topic": "Ko‘p uchraydigan tuzoqlar",
+      "level": "o‘rta",
+      "question": "const items = []; if (items) { ... } sharti nega har doim ishlaydi?",
+      "code": "const items = [];\nif (items) console.log(\"kirdi\");",
+      "options": [
+          "Bo‘sh massiv truthy obyekt bo‘lgani uchun",
+          "Massiv uzunligi 1 ga teng",
+          "[] false ga teng",
+          "SyntaxError"
+      ],
+      "answer": 0,
+      "explain": "Barcha obyektlar (jumladan bo‘sh [] va {}) truthy hisoblanadi! Element borligini tekshirish uchun items.length > 0 yozish kerak.",
+      "wrongReasons": [
+          null,
+          "items.length === 0.",
+          "if da Boolean([]) true, == false da esa coercion ishlaydi.",
+          "To‘g‘ri sintaksis."
+      ],
+      "walkthrough": [
+          "Boolean([]) === true.",
+          "Element borligini tekshirish: if (items.length > 0)."
+      ]
+  },
+  {
+      "id": "q-modules-2",
+      "lessonId": "modules",
+      "topic": "ES Modullar",
+      "level": "o‘rta",
+      "question": "ES modullarda export default va named export (export function f) import qilinishida qaysi farq to‘g‘ri?",
+      "code": "// export default function() {}\n// export function qosh() {}",
+      "options": [
+          "Ikkalasi ham jingalak qavs { } bilan import qilinadi",
+          "Named export ayni nomi bilan { qosh } shaklida, default export esa qavssiz istalgan nom bilan import qilinadi",
+          "Default export bir faylda 5 ta bo‘lishi mumkin",
+          "Named export faqat bitta bo‘ladi"
+      ],
+      "answer": 1,
+      "explain": "Bir faylda faqat 1 ta default export bo‘lishi mumkin (qavssiz import qilinadi), named exportlar esa ko‘p bo‘lishi mumkin va { nom } bilan import qilinadi.",
+      "wrongReasons": [
+          "Default export { } siz import qilinadi.",
+          null,
+          "Faqat 1 ta export default ruxsat etiladi.",
+          "Named export cheksiz bo‘lishi mumkin."
+      ],
+      "walkthrough": [
+          "import MyFn from \"./a.js\" → default export.",
+          "import { qosh } from \"./a.js\" → named export."
+      ]
+  },
+  {
+      "id": "q-modules-3",
+      "lessonId": "modules",
+      "topic": "ES Modullar",
+      "level": "qiyin",
+      "question": "ES modulda import qilingan let o‘zgaruvchi eksport qilgan modul ichida o‘zgartirilsa (live binding), import qilgan faylda nima ko‘rinadi?",
+      "code": "// counter.mjs: export let n = 0; export function inc() { n++; }\n// main.mjs: import { n, inc } from \"./counter.mjs\"; inc(); console.log(n);",
+      "options": [
+          "0 (eski nusxa saqlanadi)",
+          "1 (live binding yangi qiymatni ko‘rsatadi)",
+          "TypeError",
+          "undefined"
+      ],
+      "answer": 1,
+      "explain": "ES modul importlari qiymat nusxasi emas, jonli bog‘lanish (live read-only binding) hisoblanadi; eksport qiluvchi modulda n o‘zgarsa import qilgan joyda ham 1 ko‘rinadi.",
+      "wrongReasons": [
+          "CommonJS nusxa olishi mumkin, ES modul esa live binding.",
+          null,
+          "O‘qish xato bermaydi (import qilingan tomondan n = 5 deb yozib bo‘lmaydi xolos).",
+          "Qiymat mavjud."
+      ],
+      "walkthrough": [
+          "inc() counter.mjs ichidagi n ni 1 qiladi.",
+          "main.mjs da console.log(n) 1 chiqaradi."
+      ]
+  },
+  {
+      "id": "q-git-npm-2",
+      "lessonId": "git-npm",
+      "topic": "Git va npm",
+      "level": "oson",
+      "question": "package-lock.json faylining loyihadagi asosiy vazifasi nima?",
+      "code": "// npm install / npm ci",
+      "options": [
+          "Brauzerda JavaScript kodini tezlashtirish",
+          "Barcha jamoa va serverlarda kutubxonalarning aynan bir xil aniq versiyalari o‘rnatilishini ta’minlash",
+          "API kalitlarini saqlash",
+          "CSS fayllarni birlashtirish"
+      ],
+      "answer": 1,
+      "explain": "package-lock.json o‘rnatilgan barcha paketlar va ularning bog‘liqliklarining aniq versiyalarini qulflaydi.",
+      "wrongReasons": [
+          "Runtime tezligiga aloqasi yo‘q.",
+          null,
+          "Maxfiy kalitlar hech qachon lock faylga yozilmaydi.",
+          "Bundler vazifasi emas."
+      ],
+      "walkthrough": [
+          "package.json diapazon (^1.2.0) yozadi.",
+          "package-lock.json esa aniq o‘rnatilgan versiyani (1.2.3) saqlaydi."
+      ]
+  },
+  {
+      "id": "q-git-npm-3",
+      "lessonId": "git-npm",
+      "topic": "Git va npm",
+      "level": "oson",
+      "question": "Gitda git status va git diff buyruqlari nima ko‘rsatadi?",
+      "code": "git status\ngit diff",
+      "options": [
+          "Internetga kodni yuklaydi",
+          "git status o‘zgargan/tayyorlangan fayllar holatini, git diff esa fayllar ichidagi satrma-satr farqni ko‘rsatadi",
+          "Yangi branch yaratadi",
+          "node_modules ni o‘chiradi"
+      ],
+      "answer": 1,
+      "explain": "git status ishchi papka holatini, git diff esa o‘zgarishlarning aniq qatorlarini ko‘rsatadi.",
+      "wrongReasons": [
+          "git push yuklaydi.",
+          null,
+          "git checkout -b / git switch -c branch yaratadi.",
+          "O‘chirmaydi."
+      ],
+      "walkthrough": [
+          "git status qaysi fayllar o‘zgarganini yoki staged ekanini ko‘rsatadi.",
+          "git diff esa o‘sha fayllar ichidagi qatorlar farqini chiqaradi."
+      ]
+  },
+  {
+      "id": "q-events-advanced-2",
+      "lessonId": "events-advanced",
+      "topic": "DOM Eventlar",
+      "level": "o‘rta",
+      "question": "Event delegatsiyada e.target va e.currentTarget farqi nimada?",
+      "code": "ul.addEventListener(\"click\", (e) => {\n  console.log(e.target, e.currentTarget);\n});",
+      "options": [
+          "Ikkalasi har doim bir xil element",
+          "e.target — haqiqatan bosilgan ichki element; e.currentTarget — listener biriktirilgan element (ul)",
+          "e.currentTarget har doim document",
+          "e.target faqat button bo‘ladi"
+      ],
+      "answer": 1,
+      "explain": "e.target foydalanuvchi bosgan eng ichki element (masalan <span>), e.currentTarget esa addEventListener qo‘yilgan element (<ul>) bo‘ladi.",
+      "wrongReasons": [
+          "Ichki bola bosilganda target va currentTarget farq qiladi.",
+          null,
+          "Listener ul ga qo‘yilgan bo‘lsa currentTarget ul bo‘ladi.",
+          "Har qanday bosilgan element bo‘lishi mumkin."
+      ],
+      "walkthrough": [
+          "Bosish <span> dan boshlanadi → e.target = span.",
+          "Event ul ga ko‘tariladi → listener ishlaganda e.currentTarget = ul."
+      ]
+  },
+  {
+      "id": "q-events-advanced-3",
+      "lessonId": "events-advanced",
+      "topic": "DOM Eventlar",
+      "level": "o‘rta",
+      "question": "removeEventListener bilan qo‘shilgan listenerni o‘chirishda qaysi xato ko‘p uchraydi?",
+      "code": "btn.addEventListener(\"click\", () => console.log(1));\nbtn.removeEventListener(\"click\", () => console.log(1));",
+      "options": [
+          "Hech qanday xato yo‘q, o‘chiriladi",
+          "Ikkinchi () => ... yangi funksiya bo‘lgani uchun birinchisini o‘chirmaydi",
+          "removeEventListener faqat mouseover da ishlaydi",
+          "SyntaxError beradi"
+      ],
+      "answer": 1,
+      "explain": "Ikkita alohida arrow funksiya turli reference hisoblanadi; removeEventListener ishlashi uchun funksiyani o‘zgaruvchiga saqlab aynan o‘sha reference ni berish (yoki AbortController ishlatish) kerak.",
+      "wrongReasons": [
+          "Ikki alohida funksiya reference i bir xil emas.",
+          null,
+          "Barcha eventlarda ishlaydi.",
+          "Sintaksis xatosi yo‘q."
+      ],
+      "walkthrough": [
+          "const fn = () => ...; addEventListener(\"click\", fn); removeEventListener(\"click\", fn);",
+          "Yoki { signal: controller.signal } ishlatiladi."
+      ]
+  },
+  {
+      "id": "q-dom-forms-2",
+      "lessonId": "dom-forms",
+      "topic": "DOM Formalar",
+      "level": "oson",
+      "question": "HTML <input type=\"number\"> elementining .value xususiyati JS da qaysi turda qaytadi?",
+      "code": "const val = numberInput.value; // masalan foydalanuvchi 25 kiritdi",
+      "options": [
+          "number (25)",
+          "string (\"25\")",
+          "boolean",
+          "BigInt"
+      ],
+      "answer": 1,
+      "explain": "DOM input.value har doim string qaytaradi (\"25\"); hisoblashdan oldin Number(val) yoki numberInput.valueAsNumber ishlatish va bo‘sh satrni tekshirish lozim.",
+      "wrongReasons": [
+          "type=\"number\" bo‘lsa ham .value string bo‘ladi.",
+          null,
+          "Checkboxda .checked boolean bo‘ladi.",
+          "BigInt emas."
+      ],
+      "walkthrough": [
+          "input.value === \"25\" (string).",
+          "Number(\"\") 0 bo‘lib qolmasligi uchun bo‘sh maydonni avval trim() bilan tekshiring."
+      ]
+  },
+  {
+      "id": "q-dom-forms-3",
+      "lessonId": "dom-forms",
+      "topic": "DOM Formalar",
+      "level": "o‘rta",
+      "question": "Forma ichidagi yordamchi tugma formani tasodifan submit qilib yubormasligi uchun nima yoziladi?",
+      "code": "<form><button type=\"button\">Bekor qilish</button></form>",
+      "options": [
+          "type=\"button\"",
+          "type=\"submit\"",
+          "disabled=\"false\"",
+          "action=\"none\""
+      ],
+      "answer": 0,
+      "explain": "Forma ichida type ko‘rsatilmagan <button> standart bo‘yicha type=\"submit\" bo‘ladi; oddiy tugma uchun type=\"button\" yozilishi shart.",
+      "wrongReasons": [
+          null,
+          "submit formani yuboradi.",
+          "disabled=\"false\" atributi mavjudligi tufayli tugmani o‘chirib qo‘yishi mumkin.",
+          "action formaga tegishli."
+      ],
+      "walkthrough": [
+          "<button> default turi form ichida submit.",
+          "Yordamchi tugmalarga aniq type=\"button\" bering."
+      ]
+  },
+  {
+      "id": "q-storage-2",
+      "lessonId": "storage",
+      "topic": "Web Storage",
+      "level": "oson",
+      "question": "localStorage ga obyekt ({ ism: \"Ali\" }) to‘g‘ridan-to‘g‘ri saqlansa nima bo‘ladi?",
+      "code": "// localStorage.setItem(\"u\", { ism: \"Ali\" });",
+      "options": [
+          "Obyekt avtomatik JSON bo‘lib saqlanadi",
+          "\"[object Object]\" satriga aylanib saqlanadi",
+          "TypeError otadi",
+          "Son sifatida saqlanadi"
+      ],
+      "answer": 1,
+      "explain": "localStorage faqat string saqlaydi; obyekt berilsa String(obj) → \"[object Object]\" ga aylanadi. Shuning uchun JSON.stringify va JSON.parse ishlatiladi.",
+      "wrongReasons": [
+          "Avtomatik JSON qilmaydi.",
+          null,
+          "Xato otmaydi, toString chaqiradi.",
+          "String bo‘ladi."
+      ],
+      "walkthrough": [
+          "Saqlash: localStorage.setItem(\"u\", JSON.stringify(obj)).",
+          "O‘qish: JSON.parse(localStorage.getItem(\"u\"))."
+      ]
+  },
+  {
+      "id": "q-storage-3",
+      "lessonId": "storage",
+      "topic": "Web Storage",
+      "level": "o‘rta",
+      "question": "localStorage va sessionStorage orasidagi asosiy farq nimada?",
+      "code": "// Brauzer tabini yopib qayta ochganda",
+      "options": [
+          "sessionStorage kattaroq hajmga ega",
+          "localStorage brauzer/tab yopilganda ham saqlanadi; sessionStorage esa shu tab sessiyasi tugaganda o‘chadi",
+          "localStorage serverga yuboriladi",
+          "sessionStorage sonlarni saqlaydi"
+      ],
+      "answer": 1,
+      "explain": "Ikkalasi ham faqat string saqlaydi va origin ga bog‘liq, lekin sessionStorage tab/sessiya yopilganda tozalanadi.",
+      "wrongReasons": [
+          "Hajmi ikkalasida ham odatda ~5 MB atrofida.",
+          null,
+          "Ikkalasi ham brauzerda lokal turadi.",
+          "Ikkalasi ham string saqlaydi."
+      ],
+      "walkthrough": [
+          "localStorage: doimiy (qo‘lda o‘chirilguncha).",
+          "sessionStorage: joriy tab yopilguncha."
+      ]
+  },
+  {
+      "id": "q-dates-2",
+      "lessonId": "dates",
+      "topic": "Date va vaqt",
+      "level": "o‘rta",
+      "question": "new Date(\"2026-01-01\").getMonth() qaysi sonni qaytaradi?",
+      "code": "const d = new Date(\"2026-01-01T00:00:00Z\");\nconsole.log(d.getUTCMonth());",
+      "options": [
+          "1",
+          "0",
+          "12",
+          "\"January\""
+      ],
+      "answer": 1,
+      "explain": "JavaScript Date da oylar 0 dan boshlanadi (0 = Yanvar, 11 = Dekabr)!",
+      "wrongReasons": [
+          "1 bu Fevral.",
+          null,
+          "0 dan 11 gacha raqamlanadi.",
+          "Raqam qaytaradi."
+      ],
+      "walkthrough": [
+          "Yanvar = 0, Fevral = 1, ..., Dekabr = 11.",
+          "getUTCDate() esa 1 dan 31 gacha kunni beradi."
+      ]
+  },
+  {
+      "id": "q-dates-3",
+      "lessonId": "dates",
+      "topic": "Date va vaqt",
+      "level": "o‘rta",
+      "question": "Ikki sana orasidagi farqni (millisekundlarda) qanday topish mumkin?",
+      "code": "const a = new Date(\"2026-01-01T00:00:00Z\");\nconst b = new Date(\"2026-01-02T00:00:00Z\");\nconsole.log((b - a) / 3600000);",
+      "options": [
+          "1",
+          "24",
+          "NaN",
+          "TypeError"
+      ],
+      "answer": 1,
+      "explain": "Ayirish (-) Date obyektlarini millisekund timestampiga aylantiradi: 1 kun = 24 * 60 * 60 * 1000 ms, 3600000 ga bo‘lsak 24 soat chiqadi.",
+      "wrongReasons": [
+          "1 kun = 24 soat.",
+          null,
+          "Date.valueOf() timestamp qaytaradi.",
+          "Arifmetik ayirish ishlaydi."
+      ],
+      "walkthrough": [
+          "b - a = 86400000 ms.",
+          "86400000 / 3600000 = 24."
+      ]
+  },
+  {
+      "id": "q-regex-basics-2",
+      "lessonId": "regex-basics",
+      "topic": "Regex",
+      "level": "oson",
+      "question": "/\\d/.test(\"abc1\") va /^\\d+$/.test(\"abc1\") natijalari nima?",
+      "code": "console.log(/\\d/.test(\"abc1\"), /^\\d+$/.test(\"abc1\"));",
+      "options": [
+          "true, true",
+          "true, false",
+          "false, false",
+          "false, true"
+      ],
+      "answer": 1,
+      "explain": "/\\d/ matn ichida kamida bitta raqam borligini tekshiradi (true); /^\\d+$/ esa boshidan (^) oxirigacha ($) faqat raqamlardan iboratligini tekshiradi (false).",
+      "wrongReasons": [
+          "\"abc1\" to‘liq raqam emas.",
+          null,
+          "\"1\" raqami borligi uchun /\\d/ true.",
+          "Anchorsiz /\\d/ qisman moslikni topadi."
+      ],
+      "walkthrough": [
+          "/\\d/.test(\"abc1\") → \"1\" bor → true.",
+          "/^\\d+$/.test(\"abc1\") → \"abc\" bor → false."
+      ]
+  },
+  {
+      "id": "q-regex-basics-3",
+      "lessonId": "regex-basics",
+      "topic": "Regex",
+      "level": "qiyin",
+      "question": "g bayroqli regex (/a/g) bilan .test() ketma-ket chaqirilsa qanday tuzoqqa tushish mumkin?",
+      "code": "const re = /a/g;\nconsole.log(re.test(\"ab\"), re.test(\"ab\"));",
+      "options": [
+          "true, true",
+          "true, false",
+          "false, false",
+          "SyntaxError"
+      ],
+      "answer": 1,
+      "explain": "g bayrog‘i regexda lastIndex ni saqlaydi: birinchi .test(\"ab\") 0-indeksda \"a\" ni topib lastIndex = 1 qiladi; ikkinchisi 1-indeks (\"b\") dan qidirib false qaytaradi!",
+      "wrongReasons": [
+          "lastIndex oldinga siljigani uchun ikkinchisi false bo‘ladi.",
+          null,
+          "Birinchi marta 0-indeksda topadi.",
+          "To‘g‘ri sintaksis."
+      ],
+      "walkthrough": [
+          "Birinchi re.test(\"ab\"): 0-indeks \"a\" → true, re.lastIndex = 1.",
+          "Ikkinchi re.test(\"ab\"): 1-indeks \"b\" → false, re.lastIndex = 0."
+      ]
+  },
+  {
+      "id": "q-web-apis-2",
+      "lessonId": "web-apis",
+      "topic": "Web API lar",
+      "level": "oson",
+      "question": "URL query parametrlarini xavfsiz yig‘ish va kodlash uchun qaysi standart API ishlatiladi?",
+      "code": "const p = new URLSearchParams({ q: \"js dars\", page: \"2\" });\nconsole.log(p.toString());",
+      "options": [
+          "JSON.stringify",
+          "URLSearchParams",
+          "Math.random",
+          "localStorage"
+      ],
+      "answer": 1,
+      "explain": "URLSearchParams bo‘shliq va maxsus belgilarni avtomatik percent-encode qilib to‘g‘ri query satr (\"q=js+dars&page=2\") yasaydi.",
+      "wrongReasons": [
+          "JSON query formatida emas.",
+          null,
+          "Tasodifiy son uchun.",
+          "Xotira uchun."
+      ],
+      "walkthrough": [
+          "new URLSearchParams({ q: \"js dars\", page: \"2\" }) obyekt juftliklarini oladi.",
+          "p.toString() bo‘shliqlarni kodlab \"q=js+dars&page=2\" qaytaradi."
+      ]
+  },
+  {
+      "id": "q-web-apis-3",
+      "lessonId": "web-apis",
+      "topic": "Web API lar",
+      "level": "o‘rta",
+      "question": "navigator.clipboard.writeText() ning xususiyati qaysi?",
+      "code": "// navigator.clipboard.writeText(\"matn\")",
+      "options": [
+          "Sinxron string qaytaradi",
+          "Promise qaytaradi va xavfsiz kontekst (HTTPS/localhost) hamda foydalanuvchi harakati (click) talab qilishi mumkin",
+          "Node.js da ham standart ishlaydi",
+          "Faqat CSS ni nusxalaydi"
+      ],
+      "answer": 1,
+      "explain": "Clipboard API asinxron (Promise qaytaradi) va brauzer xavfsizligi sababli HTTPS/localhost hamda foydalanuvchi ruxsatini talab qiladi.",
+      "wrongReasons": [
+          "Clipboard API asinxron.",
+          null,
+          "Bu brauzer Web API si.",
+          "Matn va ma’lumot nusxalaydi."
+      ],
+      "walkthrough": [
+          "writeText() Promise qaytaradi, shuning uchun await/catch bilan ishlatiladi.",
+          "Xavfsizlik sababli HTTPS yoki localhost kontekstida foydalanuvchi harakati kerak bo‘ladi."
+      ]
+  },
+  {
+      "id": "q-async-timers-2",
+      "lessonId": "async-timers",
+      "topic": "Taymerlar",
+      "level": "oson",
+      "question": "setInterval bilan ochilgan takroriy taymerni qanday to‘xtatish kerak?",
+      "code": "const id = setInterval(() => {}, 1000);\nclearInterval(id);",
+      "options": [
+          "stopInterval(id)",
+          "clearInterval(id)",
+          "delete id",
+          "id.stop()"
+      ],
+      "answer": 1,
+      "explain": "setInterval qaytargan ID ni clearInterval(id) ga uzatish orqali taymer to‘xtatiladi (setTimeout uchun esa clearTimeout).",
+      "wrongReasons": [
+          "Bunday funksiya yo‘q.",
+          null,
+          "O‘zgaruvchini o‘chirish taymerni to‘xtatmaydi.",
+          "ID oddiy raqam/obyekt, unda stop() yo‘q."
+      ],
+      "walkthrough": [
+          "const id = setInterval(...);",
+          "Kerak bo‘lganda clearInterval(id) chaqiriladi."
+      ]
+  },
+  {
+      "id": "q-async-timers-3",
+      "lessonId": "async-timers",
+      "topic": "Taymerlar",
+      "level": "o‘rta",
+      "question": "setTimeout(fn, 100) da 100 ms nimani bildiradi?",
+      "code": "setTimeout(() => console.log(\"ishladi\"), 100);",
+      "options": [
+          "Aynan 100.0 ms da bajarilish kafolati",
+          "Kamida 100 ms o‘tishi — Call Stack va microtasklar bo‘sh bo‘lgandagina bajariladi",
+          "100 soniya kutish",
+          "100 marta takrorlash"
+      ],
+      "answer": 1,
+      "explain": "Kechikish (ms) — bu minimal kutish muddati; agar asosiy oqim band bo‘lsa callback 100 ms dan kechroq bajariladi.",
+      "wrongReasons": [
+          "JS single-threaded, aniq vaqt kafolatlanmaydi.",
+          null,
+          "100 millisekund, soniya emas.",
+          "setTimeout faqat bir marta bajariladi."
+      ],
+      "walkthrough": [
+          "Kamida 100 ms o‘tgach callback Task queue ga qo‘shiladi.",
+          "Call Stack va microtasklar bo‘shagandagina bajariladi."
+      ]
+  },
+  {
+      "id": "q-promises-async-5",
+      "lessonId": "promises-async",
+      "topic": "Promise va async/await",
+      "level": "o‘rta",
+      "question": "Quyidagi kod konsolga nima chiqaradi?",
+      "code": "new Promise((resolve) => {\n  console.log(\"1\");\n  resolve(\"2\");\n}).then(v => console.log(v));\nconsole.log(\"3\");",
+      "options": [
+          "3, 1, 2",
+          "1, 3, 2",
+          "1, 2, 3",
+          "2, 1, 3"
+      ],
+      "answer": 1,
+      "explain": "Promise konstruktoridagi executor funksiyasi darhol sinxron bajariladi (\"1\"), keyin tashqi console.log(\"3\"), oxirida .then microtask (\"2\") bajariladi.",
+      "wrongReasons": [
+          "Executor asinxron emas, darhol ishlaydi.",
+          null,
+          ".then microtask bo‘lgani uchun \"3\" dan keyin ishlaydi.",
+          "resolve dan keyin .then darhol chiqmaydi."
+      ],
+      "walkthrough": [
+          "new Promise executor sinxron → \"1\".",
+          "console.log(\"3\") → \"3\".",
+          "Microtask .then → \"2\"."
+      ]
+  },
+  {
+      "id": "q-event-loop-4",
+      "lessonId": "event-loop",
+      "topic": "Event loop",
+      "level": "qiyin",
+      "question": "Microtask (Promise.then) ichida yana bir queueMicrotask chaqirilsa, u oldin rejalashtirilgan setTimeout(..., 0) dan oldin ishlaydimi?",
+      "code": "setTimeout(() => console.log(\"T\"), 0);\nPromise.resolve().then(() => {\n  console.log(\"M1\");\n  queueMicrotask(() => console.log(\"M2\"));\n});",
+      "options": [
+          "M1, T, M2",
+          "M1, M2, T",
+          "T, M1, M2",
+          "M2, M1, T"
+      ],
+      "answer": 1,
+      "explain": "Event Loop keyingi macrotask (setTimeout) ni olishdan oldin Microtask navbatini TO‘LIQ bo‘shatadi — shu jumladan microtask davomida qo‘shilgan yangi microtasklarni ham!",
+      "wrongReasons": [
+          "Microtask navbati tugamaguncha macrotaskka o‘tilmaydi.",
+          null,
+          "Microtasklar macrotaskdan ustun.",
+          "M1 ichida M2 qo‘shiladi."
+      ],
+      "walkthrough": [
+          "Stack bo‘sh → M1 ishlaydi va M2 ni microtask navbatiga qo‘shadi.",
+          "Navbat hali bo‘sh emas → M2 ishlaydi.",
+          "Endi microtasklar 0 → T ishlaydi."
+      ]
+  },
+  {
+      "id": "q-event-loop-5",
+      "lessonId": "event-loop",
+      "topic": "Event loop",
+      "level": "o‘rta",
+      "question": "Nima uchun brauzer event loop modelini Node.js ichki tafsilotlari bilan aralashtirmaslik kerak?",
+      "code": "// Brauzerda: Stack → Microtask → Task → Render imkoniyati",
+      "options": [
+          "Brauzerda Event Loop yo‘q",
+          "Node.js da libuv fazalari va process.nextTick kabi qo‘shimcha navbatlar bor; brauzer HTML modelida esa Task, Microtask va Render bosqichlari ishlaydi",
+          "Node.js da Promise ishlamaydi",
+          "Brauzerda setTimeout sinxron"
+      ],
+      "answer": 1,
+      "explain": "Asosiy prinsip (sinxron → microtask → task) o‘xshash bo‘lsa-da, Node.js ning libuv fazalari (timers, poll, check, process.nextTick) brauzer render siklidan farq qiladi.",
+      "wrongReasons": [
+          "Brauzerda ham Event Loop bor.",
+          null,
+          "Node.js da Promise to‘liq ishlaydi.",
+          "setTimeout hamma joyda asinxron."
+      ],
+      "walkthrough": [
+          "Brauzer: Stack → barcha microtasklar → bitta task / render.",
+          "Node.js da qo‘shimcha process.nextTick va libuv bosqichlari mavjud."
+      ]
+  },
+  {
+      "id": "q-fetch-api-2",
+      "lessonId": "fetch-api",
+      "topic": "Fetch API",
+      "level": "o‘rta",
+      "question": "Server 404 Not Found qaytarganda fetch() qanday holatda tugaydi?",
+      "code": "const res = await fetch(\"/mavjud-emas\");",
+      "options": [
+          "Avtomatik catch ga tushadi (reject bo‘ladi)",
+          "Promise fulfilled bo‘ladi, lekin res.ok === false va res.status === 404 bo‘ladi",
+          "undefined qaytaradi",
+          "CORS xatosi chiqadi"
+      ],
+      "answer": 1,
+      "explain": "fetch faqat tarmoq xatosi (ulanish uzilishi, DNS, CORS bloklash) yoki abort bo‘lganda reject qiladi; 404/500 HTTP javoblari fulfilled bo‘ladi va !res.ok bilan tekshiriladi.",
+      "wrongReasons": [
+          "HTTP 404/500 tarmoq xatosi emas, server javobidir.",
+          null,
+          "Response obyekti qaytadi.",
+          "404 CORS degani emas."
+      ],
+      "walkthrough": [
+          "fetch javob olsa fulfilled bo‘ladi.",
+          "if (!res.ok) throw new Error(res.status) qo‘lda yozilishi shart."
+      ]
+  },
+  {
+      "id": "q-fetch-api-3",
+      "lessonId": "fetch-api",
+      "topic": "Fetch API",
+      "level": "o‘rta",
+      "question": "response.json() metodini bir xil Response obyektida ikki marta chaqirsak nima bo‘ladi?",
+      "code": "const r = new Response('{\"a\":1}');\nawait r.json();\n// await r.json();",
+      "options": [
+          "Ikkinchi marta ham { a: 1 } beradi",
+          "TypeError: Body has already been used (tana faqat bir marta o‘qiladi)",
+          "null qaytaradi",
+          "Keshdan tezroq beradi"
+      ],
+      "answer": 1,
+      "explain": "Response tanasi stream bo‘lib, faqat bir marta iste’mol qilinadi (r.bodyUsed === true bo‘lib qoladi).",
+      "wrongReasons": [
+          "Stream bir marta o‘qiladi.",
+          null,
+          "TypeError otadi.",
+          "Ikkinchi marta o‘qish uchun r.clone() kerak bo‘ladi."
+      ],
+      "walkthrough": [
+          "Birinchi r.json() bodyUsed = true qiladi.",
+          "Ikkinchi urinish TypeError beradi."
+      ]
+  },
+  {
+      "id": "q-fetch-api-4",
+      "lessonId": "fetch-api",
+      "topic": "Fetch API",
+      "level": "qiyin",
+      "question": "Tez qidiruv inputida 1-so‘rov kech qolib, 2-so‘rovdan keyin javob qaytarsa eski natija ekranni bosib ketmasligi uchun nima qilinadi?",
+      "code": "// AbortController yoki requestId tekshiruvi",
+      "options": [
+          "mode: \"no-cors\" qo‘yiladi",
+          "Avvalgi so‘rov AbortController bilan bekor qilinadi yoki requestId solishtiriladi",
+          "setTimeout(0) qo‘yiladi",
+          "response.json() ikki marta chaqiriladi"
+      ],
+      "answer": 1,
+      "explain": "AbortController yangi so‘rov ketganda eskisini to‘xtatadi, requestId esa faqat eng oxirgi so‘rov javobini UI ga chiqaradi.",
+      "wrongReasons": [
+          "no-cors javob tanasini o‘qitmaydi, race condition ga aloqasi yo‘q.",
+          null,
+          "setTimeout poygani hal qilmaydi.",
+          "Ikki marta .json() xato beradi."
+      ],
+      "walkthrough": [
+          "controller?.abort() bilan eski so‘rov to‘xtatiladi.",
+          "Yoki if (id !== latestId) return; bilan eski javob rad etiladi."
+      ]
+  },
+  {
+      "id": "q-fetch-api-5",
+      "lessonId": "fetch-api",
+      "topic": "Fetch API",
+      "level": "o‘rta",
+      "question": "CORS xatosini tuzatish uchun fetch da mode: \"no-cors\" ishlatish nega umumiy yechim emas?",
+      "code": "// fetch(url, { mode: \"no-cors\" })",
+      "options": [
+          "U brauzer xavfsizligini o‘chirib tashlaydi",
+          "Javob opaque (yopiq) bo‘lib qoladi: status === 0 va JS dan javob tanasini (JSON) o‘qib bo‘lmaydi",
+          "Serverni o‘chirib qo‘yadi",
+          "Faqat POST da ishlaydi"
+      ],
+      "answer": 1,
+      "explain": "mode: \"no-cors\" server ruxsatini ochmaydi — u javobni opaque qiladi va JavaScript undan ma’lumot o‘qiy olmaydi; to‘g‘ri yechim serverda CORS headerlarini sozlashdir.",
+      "wrongReasons": [
+          "Brauzer xavfsizligini chetlab o‘tmaydi.",
+          null,
+          "Serverga zarar qilmaydi.",
+          "GET/POST cheklovi emas."
+      ],
+      "walkthrough": [
+          "Opaque response da response.ok === false, status === 0.",
+          "JSON o‘qish mumkin emas; CORS server tomondan ruxsat berilishi kerak."
+      ]
+  },
+  {
+      "id": "q-promise-combinators-3",
+      "lessonId": "promise-combinators",
+      "topic": "Promise kombinatorlari",
+      "level": "o‘rta",
+      "question": "Promise.race([p1, p2]) bittasi g‘olib bo‘lgach qolgan Promise ishini avtomatik bekor qiladimi?",
+      "code": "Promise.race([p1, p2]);",
+      "options": [
+          "Ha, darhol AbortController chaqiradi",
+          "Yo‘q, race birinchi natijani oladi xolos; qolgan ishlar fonda tugaguncha davom etadi",
+          "Ha, barchasini reject qiladi",
+          "Faqat setTimeout ni to‘xtatadi"
+      ],
+      "answer": 1,
+      "explain": "Promise.race natija kutishni birinchisida to‘xtatadi, lekin boshqa Promise ichidagi fetch yoki taymerlarni avtomatik bekor qilmaydi; buning uchun AbortController kerak.",
+      "wrongReasons": [
+          "Promise da avtomatik bekor qilish yo‘q.",
+          null,
+          "Reject qilmaydi.",
+          "Taymerni ham to‘xtatmaydi."
+      ],
+      "walkthrough": [
+          "Birinchi settled (fulfilled yoki rejected) bo‘lgan Promise natijasi olinadi.",
+          "Qolgan ishlarni to‘xtatish uchun alohida AbortController ishlatiladi."
+      ]
+  },
+  {
+      "id": "q-dynamic-import-async-iteration-2",
+      "lessonId": "dynamic-import-async-iteration",
+      "topic": "Dynamic import va async iteratsiya",
+      "level": "o‘rta",
+      "question": "import(\"./mod.mjs\") statik import x from \"./mod.mjs\" dan nimasi bilan farq qiladi?",
+      "code": "const m = await import(\"./mod.mjs\");",
+      "options": [
+          "Statik import Promise qaytaradi",
+          "Dynamic import() funksiya chaqirig‘iga o‘xshash bo‘lib, shart ichida va kerak paytda chaqiriladi hamda Promise qaytaradi",
+          "Dynamic import faqat CSS yuklaydi",
+          "Ikkalasi mutlaqo bir xil"
+      ],
+      "answer": 1,
+      "explain": "Statik import fayl boshida bo‘lishi shart; dynamic import() esa ixtiyoriy joyda (masalan click paytida) modulni yuklab Promise qaytaradi.",
+      "wrongReasons": [
+          "Statik import sinxron bog‘lanadi.",
+          null,
+          "JS modullarni yuklaydi.",
+          "Yuklanish vaqti va joylashuvi farqli."
+      ],
+      "walkthrough": [
+          "import(\"./mod.mjs\") kodning istalgan joyida chaqirilishi mumkin.",
+          "U Promise qaytaradi va await bilan modul eksportlarini beradi."
+      ]
+  },
+  {
+      "id": "q-dynamic-import-async-iteration-3",
+      "lessonId": "dynamic-import-async-iteration",
+      "topic": "Dynamic import va async iteratsiya",
+      "level": "qiyin",
+      "question": "for await (const chunk of stream) siklida keyingi qadam qachon boshlanadi?",
+      "code": "// for await (const item of asyncSource) { ... }",
+      "options": [
+          "Barcha elementlar parallel o‘qiladi",
+          "Joriy item ning Promise i hal bo‘lgandan keyin ketma-ket navbatdagisi so‘raladi",
+          "Sinxron for...of dan farqi yo‘q",
+          "Faqat massivlarda ishlaydi"
+      ],
+      "answer": 1,
+      "explain": "for await...of Symbol.asyncIterator dan foydalanib har qadamda Promise ni kutadi va ketma-ket ishlaydi.",
+      "wrongReasons": [
+          "Parallel emas, ketma-ket kutadi.",
+          null,
+          "Oddiy for...of Promise larni avtomatik await qilmaydi.",
+          "Async iterable obyektlarda ishlaydi."
+      ],
+      "walkthrough": [
+          "Sikl Symbol.asyncIterator ni oladi.",
+          "Har iteratsiyada .next() qaytargan Promise await qilingach keyingisiga o‘tiladi."
+      ]
+  },
+  {
+      "id": "q-debounce-throttle-3",
+      "lessonId": "debounce-throttle",
+      "topic": "Debounce va Throttle",
+      "level": "o‘rta",
+      "question": "Scroll hodisasida foydalanuvchi aylantirib turgan paytda har 200ms da ko‘pi bilan bir marta ishlatish uchun qaysi usul mos?",
+      "code": "// scroll listener",
+      "options": [
+          "Debounce",
+          "Throttle",
+          "Promise.all",
+          "JSON.parse"
+      ],
+      "answer": 1,
+      "explain": "Throttle uzluksiz hodisalar davomida ham belgilangan oraliqda (masalan har 200ms da) muntazam bir marta ishlashni kafolatlaydi; debounce esa foydalanuvchi to‘xtaguncha kutadi.",
+      "wrongReasons": [
+          "Debounce foydalanuvchi to‘xtamaguncha ishlamaydi.",
+          null,
+          "Asinxron kombinator.",
+          "JSON parseri."
+      ],
+      "walkthrough": [
+          "Search input (to‘xtagandan keyin) → Debounce.",
+          "Scroll/resize (ma’lum intervalda) → Throttle."
+      ]
+  },
+  {
+      "id": "q-prototypes-2",
+      "lessonId": "prototypes",
+      "topic": "Prototype",
+      "level": "o‘rta",
+      "question": "Object.hasOwn(obj, \"toString\") va \"toString\" in obj natijalari oddiy {} obyektda nima beradi?",
+      "code": "const o = {};\nconsole.log(Object.hasOwn(o, \"toString\"), \"toString\" in o);",
+      "options": [
+          "true, true",
+          "false, true",
+          "false, false",
+          "true, false"
+      ],
+      "answer": 1,
+      "explain": "Object.hasOwn faqat obyektning shaxsiy xususiyatini tekshiradi (false); in operatori esa prototip zanjirini (Object.prototype) ham tekshiradi (true).",
+      "wrongReasons": [
+          "toString o ning o‘zida emas, Object.prototype da.",
+          null,
+          "Prototipda toString bor.",
+          "Teskari."
+      ],
+      "walkthrough": [
+          "o bo‘sh obyekt → shaxsiy toString yo‘q → false.",
+          "in prototip zanjiridan topadi → true."
+      ]
+  },
+  {
+      "id": "q-prototypes-3",
+      "lessonId": "prototypes",
+      "topic": "Prototype",
+      "level": "o‘rta",
+      "question": "Obyekt metodlarini har bir nusxa ichiga emas, Prototype ga qo‘yishning asosiy ustunligi nimada?",
+      "code": "function User(ism) { this.ism = ism; }\nUser.prototype.salom = function() { return this.ism; };",
+      "options": [
+          "Metodlar tezroq o‘chiriladi",
+          "Barcha nusxalar bitta umumiy metod funksiyasini bo‘lishadi va xotira tejaladi",
+          "Private maydon yaratadi",
+          "Prototipni o‘chirib tashlaydi"
+      ],
+      "answer": 1,
+      "explain": "1000 ta User yaratilsa ham salom metodi xotirada faqat bir marta User.prototype da saqlanadi.",
+      "wrongReasons": [
+          "O‘chirishga aloqasi yo‘q.",
+          null,
+          "Private maydon # bilan qilinadi.",
+          "Aksincha prototipdan foydalanadi."
+      ],
+      "walkthrough": [
+          "Har bir nusxaning __proto__ havolasi User.prototype ga ishora qiladi.",
+          "u1.salom === u2.salom → true (bitta umumiy funksiya)."
+      ]
+  },
+  {
+      "id": "q-classes-2",
+      "lessonId": "classes",
+      "topic": "Classlar",
+      "level": "oson",
+      "question": "class ichidagi static metod qayerda chaqiriladi?",
+      "code": "class Hisob { static qosh(a, b) { return a + b; } }\nconsole.log(Hisob.qosh(2, 3));",
+      "options": [
+          "Faqat new Hisob() instansiyasida",
+          "To‘g‘ridan-to‘g‘ri class ning o‘zida (Hisob.qosh)",
+          "Faqat constructor ichida",
+          "Global funksiyadek qosh()"
+      ],
+      "answer": 1,
+      "explain": "static metodlar instance (new Hisob()) ga emas, class konstruktorining o‘ziga tegishli bo‘ladi.",
+      "wrongReasons": [
+          "new Hisob().qosh undefined bo‘ladi.",
+          null,
+          "Tashqaridan Hisob.qosh() deb chaqiriladi.",
+          "Class nomi kerak."
+      ],
+      "walkthrough": [
+          "static metodlar Hisob konstruktor funksiyasining o‘ziga biriktiriladi.",
+          "Natija: Hisob.qosh(2, 3) → 5, new Hisob().qosh → undefined."
+      ]
+  },
+  {
+    "id": "q-classes-3",
+    "lessonId": "classes",
+    "topic": "Classlar",
+    "level": "o‘rta",
+    "question": "extends bilan meros olgan class constructorida super() ni chaqirmasdan this ishlatilsa nima bo‘ladi?",
+    "code": "class A {}\nclass B extends A { constructor() { this.x = 1; } }\nnew B();",
+    "options": [
+      "Ishlaydi",
+      "ReferenceError (this dan oldin super() chaqirilishi shart)",
+      "undefined qaytaradi",
+      "TypeError"
+    ],
+    "answer": 1,
+    "explain": "Derived (extends) class constructorida this obyektini super() yaratadi; super() chaqirilmasdan this ga murojaat ReferenceError beradi.",
+    "wrongReasons": [
+      "super() siz this hali mavjud emas.",
+      null,
+      "Constructor xato beradi.",
+      "ReferenceError otadi."
+    ],
+    "walkthrough": [
+      "extends ishlatilgan classda avval ota-ona konstruktori (super()) this ni yaratishi kerak.",
+      "To‘g‘ri tartib: constructor() { super(); this.x = 1; }."
+    ]
+  },
+  {
+      "id": "q-class-private-2",
+      "lessonId": "class-private",
+      "topic": "Class private va getter/setter",
+      "level": "o‘rta",
+      "question": "Class tashqarisidan #balans private maydonini o‘qishga urinilsa nima yuz beradi?",
+      "code": "class Hamyon { #balans = 10; }\n// const h = new Hamyon(); console.log(h.#balans);",
+      "options": [
+          "undefined chiqadi",
+          "SyntaxError (private maydon class tashqarisida ko‘rinmaydi)",
+          "10 chiqadi",
+          "null chiqadi"
+      ],
+      "answer": 1,
+      "explain": "# bilan boshlangan private maydonlar qat’iy class tanasi ichida himoyalangan; tashqaridan h.#balans yozish SyntaxError beradi.",
+      "wrongReasons": [
+          "Oddiy yo‘q property undefined beradi, # esa SyntaxError.",
+          null,
+          "Tashqaridan o‘qib bo‘lmaydi.",
+          "SyntaxError beradi."
+      ],
+      "walkthrough": [
+          "#balans nomi faqat Hamyon class skopi ichida taniladi.",
+          "Tashqarida h.#balans parse/compile bosqichida SyntaxError beradi."
+      ]
+  },
+  {
+      "id": "q-class-private-3",
+      "lessonId": "class-private",
+      "topic": "Class private va getter/setter",
+      "level": "o‘rta",
+      "question": "Class da get yosh() { ... } qanday ishlatiladi?",
+      "code": "class User {\n  #y = 20;\n  get yosh() { return this.#y; }\n}\nconsole.log(new User().yosh);",
+      "options": [
+          "new User().yosh() qavslar bilan",
+          "new User().yosh — oddiy xususiyatdek qavssiz o‘qiladi",
+          "User.yosh",
+          "set yosh() orqali"
+      ],
+      "answer": 1,
+      "explain": "Getter xususiyat sifatida o‘qiladi (u.yosh), chaqirilganda esa get yosh() funksiyasi ishlaydi.",
+      "wrongReasons": [
+          "u.yosh() yozilsa 20() kabi TypeError bo‘ladi.",
+          null,
+          "static bo‘lmagani uchun instansiyada chaqiriladi.",
+          "set yozish uchun, get o‘qish uchun."
+      ],
+      "walkthrough": [
+          "new User().yosh o‘qilganda JavaScript yashirincha get yosh() ni chaqiradi.",
+          "Natija: this.#y qaytadi → 20."
+      ]
+  },
+  {
+      "id": "q-object-descriptors-2",
+      "lessonId": "object-descriptors",
+      "topic": "Property descriptorlar",
+      "level": "o‘rta",
+      "question": "Object.defineProperty(o, \"id\", { value: 1 }) bilan qo‘shilgan xususiyat Object.keys(o) da chiqadimi?",
+      "code": "const o = {};\nObject.defineProperty(o, \"id\", { value: 1 });\nconsole.log(Object.keys(o).length);",
+      "options": [
+          "1 (chiqadi)",
+          "0 (chiqmaydi, chunki defineProperty da enumerable defaulti false)",
+          "TypeError",
+          "undefined"
+      ],
+      "answer": 1,
+      "explain": "Object.defineProperty da ko‘rsatilmagan boolean bayroqlar (writable, enumerable, configurable) false bo‘ladi; shu sababli id Object.keys da chiqmaydi.",
+      "wrongReasons": [
+          "Oddiy o.id = 1 da enumerable true, defineProperty da esa false.",
+          null,
+          "Xato bermaydi.",
+          "length son qaytaradi."
+      ],
+      "walkthrough": [
+          "defineProperty da enumerable ko‘rsatilmasa false bo‘ladi.",
+          "Object.keys(o) faqat enumerable xususiyatlarni oladi → [] → length === 0."
+      ]
+  },
+  {
+      "id": "q-object-descriptors-3",
+      "lessonId": "object-descriptors",
+      "topic": "Property descriptorlar",
+      "level": "qiyin",
+      "question": "Object.freeze(o) va Object.seal(o) orasidagi asosiy farq nimada?",
+      "code": "const s = Object.seal({ a: 1 });\ns.a = 2;\nconsole.log(s.a);",
+      "options": [
+          "Ikkalasi ham s.a ni o‘zgartirishni taqiqlaydi",
+          "Object.seal mavjud writable xususiyat qiymatini o‘zgartirishga ruxsat beradi; Object.freeze esa uni ham readonly qiladi",
+          "Object.seal yangi xususiyat qo‘shishga ruxsat beradi",
+          "Object.freeze chuqur muzlatadi"
+      ],
+      "answer": 1,
+      "explain": "Ikkalasi ham yangi kalit qo‘shish va mavjudini o‘chirishni taqiqlaydi, lekin seal mavjud writable qiymatni yangilashga ruxsat beradi (s.a = 2 ishlaydi).",
+      "wrongReasons": [
+          "seal da s.a = 2 ishlaydi.",
+          null,
+          "seal ham yangi kalit qo‘shishni taqiqlaydi.",
+          "Ikkalasi ham sayoz (shallow)."
+      ],
+      "walkthrough": [
+          "seal → configurable: false (qo‘shib/o‘chirib bo‘lmaydi, writable saqlanadi).",
+          "freeze → configurable: false VA writable: false."
+      ]
+  },
+  {
+      "id": "q-design-patterns-3",
+      "lessonId": "design-patterns",
+      "topic": "Design patternlar",
+      "level": "o‘rta",
+      "question": "Observer patterni (subscribe/emit) qanday muammoni hal qiladi?",
+      "code": "// store.subscribe(listener); store.notify(data);",
+      "options": [
+          "Faqat bitta obyekt yaratishni",
+          "Holat o‘zgarganda bir nechta bog‘liq qismlarni (obunachilarni) ularni qattiq bog‘lamasdan xabardor qilishni",
+          "Massivlarni saralashni",
+          "CSS ni siqishni"
+      ],
+      "answer": 1,
+      "explain": "Observer patterni hodisa/holat manbai bilan unga javob beruvchi obunachilarni ajratib (decoupling), ko‘p tinglovchilarni boshqarish imkonini beradi.",
+      "wrongReasons": [
+          "Bu Singleton vazifasi.",
+          null,
+          "Saralashga aloqasi yo‘q.",
+          "Dizayn patterni."
+      ],
+      "walkthrough": [
+          "Obunachilar subscribe orqali ro‘yxatga olinadi.",
+          "Hodisa yuz berganda notify barcha obunachilarni qattiq bog‘lanishsiz chaqiradi."
+      ]
+  },
+  {
+      "id": "q-testing-basics-2",
+      "lessonId": "testing-basics",
+      "topic": "Unit testlar",
+      "level": "oson",
+      "question": "assert.deepStrictEqual([1, 2], [1, 2]) va assert.strictEqual([1, 2], [1, 2]) nimasi bilan farq qiladi?",
+      "code": "// node:assert/strict",
+      "options": [
+          "Ikkalasi ham o‘tadi",
+          "deepStrictEqual ichki elementlarni tekshirib o‘tadi; strictEqual esa ikkita har xil massiv reference i bo‘lgani uchun yiqiladi",
+          "deepStrictEqual faqat stringda ishlaydi",
+          "strictEqual ichini tekshiradi"
+      ],
+      "answer": 1,
+      "explain": "Obyekt va massivlar tarkibini solishtirish uchun deepStrictEqual (yoki Jest/Vitestda toEqual) kerak; strictEqual (=== / Object.is) reference larni solishtiradi.",
+      "wrongReasons": [
+          "[1, 2] === [1, 2] false.",
+          null,
+          "deepStrictEqual obyekt/massivlar uchun.",
+          "Teskari."
+      ],
+      "walkthrough": [
+          "strictEqual → Object.is([1,2], [1,2]) → false.",
+          "deepStrictEqual → tarkibi bir xil → pass."
+      ]
+  },
+  {
+      "id": "q-testing-basics-3",
+      "lessonId": "testing-basics",
+      "topic": "Unit testlar",
+      "level": "o‘rta",
+      "question": "Testlarda tashqi tarmoq (fetch) o‘rniga mock/fixture ishlatishning sababi nima?",
+      "code": "// mock fetch javobi bilan test qilish",
+      "options": [
+          "Tarmoq kodini umuman yozmaslik uchun",
+          "Testlar tez, oflayn va deterministik (tashqi server holatiga bog‘liq bo‘lmay) ishlashi uchun",
+          "Brauzerda test ishlamagani uchun",
+          "Kod hajmini oshirish uchun"
+      ],
+      "answer": 1,
+      "explain": "Haqiqiy tarmoqqa tayanadigan unit testlar sekin va beqaror (flaky) bo‘ladi; mock esa 200, 404, 500 va tarmoq uzilishini aniq tekshirishga imkon beradi.",
+      "wrongReasons": [
+          "Asosiy mantiqni (status, parse, xato) sinash uchun.",
+          null,
+          "Sabab tezlik va determinizm.",
+          "Aksincha sifat uchun."
+      ],
+      "walkthrough": [
+          "Mock haqiqiy tarmoqqa chiqmasdan tezkor javob qaytaradi.",
+          "404, 500 yoki uzilish holatlarini deterministik sinash mumkin."
+      ]
+  },
+  {
+      "id": "q-lint-format-2",
+      "lessonId": "lint-format",
+      "topic": "ESLint va Prettier",
+      "level": "oson",
+      "question": "ESLint va Prettier ning vazifalari qanday ajratiladi?",
+      "code": "// ESLint vs Prettier",
+      "options": [
+          "Ikkalasi ham faqat bo‘sh joylarni to‘g‘rilaydi",
+          "Prettier — kod formatini (bo‘shliq, qator uzunligi, qo‘shtirnoq); ESLint — kod sifati va potensial mantiqiy xatolarni tekshiradi",
+          "ESLint kodni kompilyatsiya qiladi",
+          "Prettier unit test yozadi"
+      ],
+      "answer": 1,
+      "explain": "Prettier faqat ko‘rinish (formatting) bilan shug‘ullanadi; ESLint esa ishlatilmagan o‘zgaruvchi, no-undef, === kabi xatolar va qoidalarni tekshiradi.",
+      "wrongReasons": [
+          "ESLint mantiqiy qoidalarni ham tekshiradi.",
+          null,
+          "ESLint kompilyator emas, linter.",
+          "Test yozmaydi."
+      ],
+      "walkthrough": [
+          "Formatlash → Prettier.",
+          "Kod sifati va xato qoidalari → ESLint."
+      ]
+  },
+  {
+      "id": "q-lint-format-3",
+      "lessonId": "lint-format",
+      "topic": "ESLint va Prettier",
+      "level": "o‘rta",
+      "question": "ESLint dagi \"no-unused-vars\" yoki \"eqeqeq\" qoidalari nimaga foydali?",
+      "code": "// if (x == 5) -> === ishlatish tavsiyasi",
+      "options": [
+          "Fayl nomini o‘zgartirishga",
+          "Yashirin tur o‘zgarishi (==) tuzoqlarini va keraksiz o‘zgaruvchilarni oldindan aniqlashga",
+          "Kodga API kalit qo‘shishga",
+          "Brauzerni yangilashga"
+      ],
+      "answer": 1,
+      "explain": "eqeqeq == o‘rniga === ishlatishni talab qiladi, no-unused-vars esa unutilgan/xato yozilgan o‘zgaruvchilarni darhol ko‘rsatadi.",
+      "wrongReasons": [
+          "Fayl nomiga aloqasi yo‘q.",
+          null,
+          "API kalitlarga aloqasi yo‘q.",
+          "Statik tahlil qoidasi."
+      ],
+      "walkthrough": [
+          "ESLint kodni bajarishdan oldin AST bo‘yicha tekshiradi.",
+          "eqeqeq == tuzoqlarini, no-unused-vars esa ortiqcha nomlarni topadi."
+      ]
+  },
+  {
+      "id": "q-core-type-coercion-deep-2",
+      "lessonId": "core-type-coercion-deep",
+      "topic": "Type Coercion",
+      "level": "o‘rta",
+      "question": "console.log(\"5\" + 2 - 1) natijasi nima bo‘ladi?",
+      "code": "console.log(\"5\" + 2 - 1);",
+      "options": [
+          "\"51\"",
+          "51",
+          "\"521\"",
+          "NaN"
+      ],
+      "answer": 1,
+      "explain": "+ va - chapdan o‘ngga teng ustuvorlikda bajariladi: avval \"5\" + 2 → \"52\" (string), keyin \"52\" - 1 → 51 (number)!",
+      "wrongReasons": [
+          "- operatori natijani number ga aylantiradi.",
+          null,
+          "\"52\" - 1 ayiradi, birlashtirmaydi.",
+          "\"52\" songa to‘g‘ri aylanadi."
+      ],
+      "walkthrough": [
+          "\"5\" + 2 → \"52\" (string).",
+          "\"52\" - 1 → 52 - 1 = 51 (number)."
+      ]
+  },
+  {
+      "id": "q-core-type-coercion-deep-3",
+      "lessonId": "core-type-coercion-deep",
+      "topic": "Type Coercion",
+      "level": "qiyin",
+      "question": "[] == ![] nega true qaytaradi?",
+      "code": "console.log([] == ![]);",
+      "options": [
+          "Massiv boolean ga teng emas, false qaytishi kerak",
+          "![] avval false bo‘ladi; keyin [] == false da ikkalasi ham 0 ga aylanib 0 == 0 true beradi",
+          "[] falsy bo‘lgani uchun",
+          "SyntaxError"
+      ],
+      "answer": 1,
+      "explain": "![] birinchi bajariladi ([] truthy → ![] = false). Keyin [] == false → [] == 0 → \"\" == 0 → 0 == 0 → true.",
+      "wrongReasons": [
+          "== turlarni aylantiradi.",
+          null,
+          "[] aslida truthy, lekin == taqqoslashda ToPrimitive + ToNumber ishlaydi.",
+          "Qonuniy ifoda."
+      ],
+      "walkthrough": [
+          "![] === false.",
+          "[] == false → ToNumber(false)=0 → ToPrimitive([])=\"\" → ToNumber(\"\")=0 → true."
+      ]
+  },
+  {
+      "id": "q-core-pass-by-ref-deep-2",
+      "lessonId": "core-pass-by-ref-deep",
+      "topic": "Argument uzatish va Mutatsiya",
+      "level": "o‘rta",
+      "question": "Quyidagi kodda console.log(a.x) nima chiqaradi?",
+      "code": "function reset(o) { o = { x: 0 }; }\nconst a = { x: 5 };\nreset(a);\nconsole.log(a.x);",
+      "options": [
+          "0",
+          "5",
+          "undefined",
+          "TypeError"
+      ],
+      "answer": 1,
+      "explain": "o = { x: 0 } parametrni yangi obyektga qayta tayinlaydi (reassignment); tashqi a binding i esa hali ham { x: 5 } ga ishora qilib turadi.",
+      "wrongReasons": [
+          "Parametrga yangi obyekt berish tashqi o‘zgaruvchini almashtirmaydi.",
+          null,
+          "a.x 5 bo‘lib qoladi.",
+          "Xato yo‘q."
+      ],
+      "walkthrough": [
+          "reset(a) da o a ning reference qiymatini oldi.",
+          "o = { x: 0 } faqat mahalliy o ni o‘zgartirdi → a.x === 5."
+      ]
+  },
+  {
+      "id": "q-core-pass-by-ref-deep-3",
+      "lessonId": "core-pass-by-ref-deep",
+      "topic": "Argument uzatish va Mutatsiya",
+      "level": "o‘rta",
+      "question": "JavaScript argumentlarni qanday uzatadi va \"Stack/Heap\" chizmalari nimani bildiradi?",
+      "code": "// Call-by-value modeli",
+      "options": [
+          "Primitivlar qiymat bo‘yicha, obyektlar esa ECMAScript kafolati sifatida doim Heap manzili bilan uzatiladi",
+          "JavaScript barcha argumentlarni qiymat bo‘yicha uzatadi (obyektda bu qiymat reference qiymatidir); Stack/Heap esa faqat konseptual modeldir",
+          "Hamma narsa faqat Stackda saqlanadi",
+          "Hamma narsa pass-by-reference"
+      ],
+      "answer": 1,
+      "explain": "ECMAScript spetsifikatsiyasi Stack/Heap joylashuvini kafolatlamaydi; JS hamma argumentni qiymat bo‘yicha uzatadi (obyektda reference qiymati nusxalanadi).",
+      "wrongReasons": [
+          "Stack/Heap ECMAScript kafolati emas.",
+          null,
+          "Obyektlar dinamik saqlanishi mumkin.",
+          "Parametrni qayta tayinlash tashqini o‘zgartirmaydi, shuning uchun pass-by-reference emas."
+      ],
+      "walkthrough": [
+          "All arguments passed by value.",
+          "Obyektda nusxalanadigan qiymat — obyektga reference."
+      ]
+  },
+  {
+      "id": "q-core-hoisting-tdz-deep-2",
+      "lessonId": "core-hoisting-tdz-deep",
+      "topic": "Hoisting va TDZ",
+      "level": "o‘rta",
+      "question": "Quyidagi kod konsolga nima chiqaradi?",
+      "code": "var a = 1;\nfunction test() {\n  console.log(a);\n  var a = 2;\n}\ntest();",
+      "options": [
+          "1",
+          "2",
+          "undefined",
+          "ReferenceError"
+      ],
+      "answer": 2,
+      "explain": "test() ichidagi var a funksiya scope i boshida undefined bilan ko‘tariladi va tashqi a = 1 ni soyada qoldiradi.",
+      "wrongReasons": [
+          "Ichki var a tashqi 1 ni soyada qoldirdi.",
+          "a = 2 hali bajarilmagan.",
+          null,
+          "var TDZ da emas, undefined beradi."
+      ],
+      "walkthrough": [
+          "test() ichida var a; ko‘tarildi (undefined).",
+          "console.log(a) → undefined, keyin a = 2."
+      ]
+  },
+  {
+      "id": "q-core-hoisting-tdz-deep-3",
+      "lessonId": "core-hoisting-tdz-deep",
+      "topic": "Hoisting va TDZ",
+      "level": "qiyin",
+      "question": "Default parametrda TDZ qanday ishlaydi? function f(a = b, b = 2) {} chaqirilganda nima bo‘ladi?",
+      "code": "function f(a = b, b = 2) { return a + b; }\ntry { f(); } catch (e) { console.log(e.name); }",
+      "options": [
+          "4",
+          "NaN",
+          "ReferenceError (b hali TDZ da)",
+          "undefined"
+      ],
+      "answer": 2,
+      "explain": "Parametrlar chapdan o‘ngga baholanadi; a = b hisoblanayotganda b hali initialize qilinmagan va TDZ da turadi → ReferenceError!",
+      "wrongReasons": [
+          "b hali tayyor emas.",
+          "Xato otadi.",
+          null,
+          "Parametrlar TDZ qoidasiga bo‘ysunadi."
+      ],
+      "walkthrough": [
+          "a = b bajarilayotganda b o‘ng tomonda va hali TDZ da.",
+          "ReferenceError yuz beradi."
+      ]
+  },
+  {
+      "id": "q-core-scope-closure-loops-2",
+      "lessonId": "core-scope-closure-loops",
+      "topic": "Scope va Closure sikllari",
+      "level": "o‘rta",
+      "question": "Eski kodda var i bilan yozilgan siklda har bir callback o‘z i qiymatini saqlab qolishi uchun nima qilinardi?",
+      "code": "const fns = [];\nfor (var i = 0; i < 3; i++) {\n  ((n) => fns.push(() => n))(i);\n}\nconsole.log(fns.map(f => f()));",
+      "options": [
+          "[3, 3, 3]",
+          "[0, 1, 2]",
+          "ReferenceError",
+          "[undefined, undefined, undefined]"
+      ],
+      "answer": 1,
+      "explain": "IIFE har iteratsiyada i qiymatini n parametriga nusxalab yangi funksiya scope i yaratadi (zamonaviy JS da shunchaki for (let i = ...) yetarli).",
+      "wrongReasons": [
+          "IIFE n parametri har gal yangi scope ochdi.",
+          null,
+          "To‘g‘ri kod.",
+          "n har iteratsiyada 0, 1, 2 bo‘ladi."
+      ],
+      "walkthrough": [
+          "IIFE (0), (1), (2) bilan chaqiriladi → n = 0, 1, 2.",
+          "Natija: [0, 1, 2]."
+      ]
+  },
+  {
+      "id": "q-core-scope-closure-loops-3",
+      "lessonId": "core-scope-closure-loops",
+      "topic": "Scope va Closure sikllari",
+      "level": "o‘rta",
+      "question": "for (let i = 0; i < 3; i++) siklida nima uchun har callback o‘z sonini ko‘radi?",
+      "code": "const arr = [];\nfor (let i = 0; i < 3; i++) arr.push(() => i);",
+      "options": [
+          "let qiymatni stringga aylantiradi",
+          "let har bir sikl iteratsiyasi uchun alohida leksik binding (per-iteration binding) yaratadi",
+          "let global bo‘ladi",
+          "arr.push closure yaratmaydi"
+      ],
+      "answer": 1,
+      "explain": "ECMAScript for(let ...) siklida har bir iteratsiya uchun yangi lexical environment va alohida i binding ini yaratadi.",
+      "wrongReasons": [
+          "Sonligicha qoladi.",
+          null,
+          "let block scope da.",
+          "Callback i ga bog‘langan closure yaratadi."
+      ],
+      "walkthrough": [
+          "0, 1, 2 iteratsiyalarining har biri alohida i binding ga ega bo‘ladi.",
+          "Har bir callback o‘z iteratsiyasining i sini closure orqali saqlaydi."
+      ]
+  },
+  {
+      "id": "q-core-this-arrow-deep-2",
+      "lessonId": "core-this-arrow-deep",
+      "topic": "this va Arrow funksiyalar",
+      "level": "o‘rta",
+      "question": "Arrow funksiya ichida new chaqirish (const F = () => {}; new F()) qanday natija beradi?",
+      "code": "const F = () => {};\ntry { new F(); } catch (e) { console.log(e.name); }",
+      "options": [
+          "Bo‘sh {} obyekt qaytaradi",
+          "TypeError (arrow funksiya konstruktor emas)",
+          "undefined qaytaradi",
+          "SyntaxError"
+      ],
+      "answer": 1,
+      "explain": "Arrow funksiyalarda ichki [[Construct]] metodi va prototype xususiyati yo‘q; ularni new bilan chaqirish TypeError beradi.",
+      "wrongReasons": [
+          "Arrow new bilan ishlamaydi.",
+          null,
+          "Xato otadi.",
+          "Runtime da TypeError chiqadi."
+      ],
+      "walkthrough": [
+          "Arrow funksiyada [[Construct]] va prototype yo‘q.",
+          "new F() chaqirilganda TypeError tashlanadi."
+      ]
+  },
+  {
+      "id": "q-core-this-arrow-deep-3",
+      "lessonId": "core-this-arrow-deep",
+      "topic": "this va Arrow funksiyalar",
+      "level": "qiyin",
+      "question": "Quyidagi kod konsolga nima chiqaradi?",
+      "code": "const obj = {\n  x: 42,\n  getFn() { return () => this.x; }\n};\nconst fn = obj.getFn();\nconsole.log(fn());",
+      "options": [
+          "undefined",
+          "42",
+          "TypeError",
+          "ReferenceError"
+      ],
+      "answer": 1,
+      "explain": "obj.getFn() chaqirilganda getFn ning this i obj bo‘ladi; ichida yaratilgan arrow funksiya aynan shu getFn ning this ini lexical meros qilib oladi → 42!",
+      "wrongReasons": [
+          "Arrow funksiya obj.getFn() chaqirilgan paytdagi this ni olgan.",
+          null,
+          "this obj ga teng.",
+          "xato yo‘q."
+      ],
+      "walkthrough": [
+          "obj.getFn() da this === obj.",
+          "Qaytgan arrow fn() lexical ota this (obj) ni o‘qiydi → 42."
+      ]
+  },
+  {
+      "id": "q-core-event-loop-deep-2",
+      "lessonId": "core-event-loop-deep",
+      "topic": "Event Loop",
+      "level": "qiyin",
+      "question": "Quyidagi async funksiya chaqirilganda qaysi tartibda chiqadi?",
+      "code": "async function run() {\n  console.log(\"1\");\n  await Promise.resolve();\n  console.log(\"2\");\n}\nrun();\nPromise.resolve().then(() => console.log(\"3\"));\nconsole.log(\"4\");",
+      "options": [
+          "1, 2, 3, 4",
+          "1, 4, 2, 3",
+          "1, 4, 3, 2",
+          "4, 1, 2, 3"
+      ],
+      "answer": 1,
+      "explain": "1 sinxron chiqadi, await Promise.resolve() davomi (\"2\") microtaskka qo‘yiladi; keyin \"3\" ham microtaskka qo‘yiladi; \"4\" sinxron chiqadi; navbatda avval \"2\", keyin \"3\" ishlaydi.",
+      "wrongReasons": [
+          "await dan keyingi qator \"4\" dan keyin ishlaydi.",
+          null,
+          "run() ichidagi await birinchi microtaskni qo‘ygan, \"3\" undan keyin qo‘shilgan.",
+          "run() ichidagi 1 sinxron."
+      ],
+      "walkthrough": [
+          "run() ichida \"1\" sinxron chiqadi va await microtask (\"2\") qo‘shadi.",
+          "Promise.resolve().then navbatga \"3\" ni qo‘shadi; \"4\" sinxron chiqadi, so‘ng microtasklar tartib bilan \"2\", \"3\"."
+      ]
+  },
+  {
+      "id": "q-iterators-generators-2",
+      "lessonId": "iterators-generators",
+      "topic": "Iterator va Generator",
+      "level": "o‘rta",
+      "question": "Generator funksiyada return qiymatidan farqli o‘laroq yield nima qiladi?",
+      "code": "function* gen() { yield 1; yield 2; }\nconst g = gen();\nconsole.log(g.next(), g.next(), g.next());",
+      "options": [
+          "Funksiyani butunlay tugatadi",
+          "Funksiyani pauzalab { value, done: false } qaytaradi va keyingi next() da davom etadi",
+          "Promise qaytaradi",
+          "Massiv qaytaradi"
+      ],
+      "answer": 1,
+      "explain": "yield generatorni to‘xtatib qiymat beradi (done: false); oxiriga yetganda { value: undefined, done: true } qaytadi.",
+      "wrongReasons": [
+          "return tugatadi, yield esa pauzalaydi.",
+          null,
+          "Oddiy generator sinxron iterator qaytaradi.",
+          "Bitta-bitta lazy qaytaradi."
+      ],
+      "walkthrough": [
+          "g.next() → { value: 1, done: false }.",
+          "g.next() → { value: 2, done: false }.",
+          "g.next() → { value: undefined, done: true }."
+      ]
+  },
+  {
+      "id": "q-symbol-bigint-2",
+      "lessonId": "symbol-bigint",
+      "topic": "Symbol va BigInt",
+      "level": "o‘rta",
+      "question": "10n + 5 bajarilsa nima sodir bo‘ladi?",
+      "code": "try { console.log(10n + 5); } catch (e) { console.log(e.name); }",
+      "options": [
+          "15n",
+          "15",
+          "TypeError (BigInt va Number ni to‘g‘ridan-to‘g‘ri aralashtirib bo‘lmaydi)",
+          "NaN"
+      ],
+      "answer": 2,
+      "explain": "BigInt va oddiy Number ni + bilan aralashtirish TypeError: Cannot mix BigInt and other types beradi; BigInt(5) bilan o‘tkazish kerak.",
+      "wrongReasons": [
+          "Avtomatik BigInt ga o‘tmaydi.",
+          "Number ga ham o‘tmaydi.",
+          null,
+          "Xato tashlaydi."
+      ],
+      "walkthrough": [
+          "10n (bigint) + 5 (number) → TypeError.",
+          "To‘g‘risi: 10n + 5n === 15n."
+      ]
+  },
+  {
+      "id": "q-weakmap-weakset-2",
+      "lessonId": "weakmap-weakset",
+      "topic": "WeakMap va WeakSet",
+      "level": "o‘rta",
+      "question": "Nima uchun WeakMap da .size, .keys() yoki for...of mavjud emas?",
+      "code": "// const wm = new WeakMap();",
+      "options": [
+          "Ular hali qo‘shilmagan",
+          "GC kalitni istalgan paytda tozalashi mumkinligi sababli deterministik iteratsiyaga ruxsat berilmagan",
+          "WeakMap faqat 1 ta element saqlaydi",
+          "WeakMap faqat string kalit oladi"
+      ],
+      "answer": 1,
+      "explain": "Garbage Collector qachon ishlashi oldindan noma’lum; agar keys() bo‘lganida natija GC vaqtiga qarab o‘zgarib qolar edi.",
+      "wrongReasons": [
+          "Bu ataylab qilingan spetsifikatsiya qarori.",
+          null,
+          "Ko‘p obyekt kalitlarini saqlaydi.",
+          "WeakMap kaliti faqat obyekt (yoki ro‘yxatdan o‘tmagan Symbol) bo‘ladi."
+      ],
+      "walkthrough": [
+          "GC istalgan payt kalitni o‘chirishi mumkin.",
+          "Shu sababli WeakMap iteratsiya qilinmaydi; faqat get/set/has/delete mavjud."
+      ]
+  },
+  {
+      "id": "q-proxy-reflect-2",
+      "lessonId": "proxy-reflect",
+      "topic": "Proxy va Reflect",
+      "level": "qiyin",
+      "question": "Proxy traplari ichida asl amalni bajarishda nima uchun Reflect.get(target, prop, receiver) ishlatiladi?",
+      "code": "const p = new Proxy({ _x: 1, get x() { return this._x; } }, {\n  get(target, prop, receiver) {\n    return Reflect.get(target, prop, receiver);\n  }\n});",
+      "options": [
+          "Reflect kodni qisqartirish uchungina kerak",
+          "Getter/setterlarda this ni target ga emas, receiver (Proxy) ga to‘g‘ri bog‘lash uchun",
+          "Reflect Proxy ni o‘chiradi",
+          "Reflect faqat Array da ishlaydi"
+      ],
+      "answer": 1,
+      "explain": "Reflect.get receiver argumentini uzatib, getter ichidagi this ning Proxy obyektiga ishora qilishini saqlab qoladi.",
+      "wrongReasons": [
+          "receiver bog‘lanishi to‘g‘ri ishlashi uchun muhim.",
+          null,
+          "O‘chirmaydi, delegatsiya qiladi.",
+          "Barcha obyektlarda ishlaydi."
+      ],
+      "walkthrough": [
+          "target[prop] da this target bo‘lib qoladi.",
+          "Reflect.get(target, prop, receiver) da this receiver bo‘ladi."
+      ]
+  },
+  {
+      "id": "q-currying-2",
+      "lessonId": "currying",
+      "topic": "Currying",
+      "level": "o‘rta",
+      "question": "const add = a => b => a + b; const add10 = add(10); console.log(add10(5)); natijasi nima?",
+      "code": "const add = a => b => a + b;\nconst add10 = add(10);\nconsole.log(add10(5));",
+      "options": [
+          "10",
+          "5",
+          "15",
+          "TypeError"
+      ],
+      "answer": 2,
+      "explain": "add(10) b => 10 + b funksiyasini qaytaradi (partial application); add10(5) esa 15 qaytaradi.",
+      "wrongReasons": [
+          "add(10) funksiya qaytaradi.",
+          "10 + 5 = 15.",
+          null,
+          "To‘g‘ri currying."
+      ],
+      "walkthrough": [
+          "add(10) closure da a = 10 ni saqlab funksiya qaytaradi.",
+          "add10(5) → 10 + 5 = 15."
+      ]
+  },
+  {
+      "id": "q-memoization-2",
+      "lessonId": "memoization",
+      "topic": "Memoization",
+      "level": "o‘rta",
+      "question": "Memoization qaysi turdagi funksiyalar uchun XAVFSIZ ishlaydi?",
+      "code": "// cache.has(key) ? cache.get(key) : ...",
+      "options": [
+          "Random son yoki joriy vaqtni qaytaradigan funksiyalar uchun",
+          "Bir xil argumentga doim bir xil natija beradigan sof (pure) funksiyalar uchun",
+          "DOM ni o‘zgartiradigan funksiyalar uchun",
+          "API ga POST yuboradigan funksiyalar uchun"
+      ],
+      "answer": 1,
+      "explain": "Memoization eski natijani keshdan qaytaradi; agar funksiya sof bo‘lmasa (vaqt, tasodifiy son, yon ta’sir), kesh eski/noto‘g‘ri xulq beradi.",
+      "wrongReasons": [
+          "Random har gal boshqa natija berishi kerak.",
+          null,
+          "Kesh DOM yangilanishini o‘tkazib yuboradi.",
+          "POST yon ta’sirli amal."
+      ],
+      "walkthrough": [
+          "Kesh bir xil argument uchun avvalgi natijani qaytaradi.",
+          "Funksiya sof va deterministik bo‘lsagina natija to‘g‘ri bo‘ladi."
+      ]
+  },
+  {
+    "id": "q-memory-management-2",
+    "lessonId": "memory-management",
+    "topic": "Xotira boshqaruvi",
+    "level": "o‘rta",
+    "question": "Brauzer ilovasida xotira sizishining (memory leak) eng keng tarqalgan sababi qaysi?",
+    "code": "// setInterval yoki window.addEventListener o‘chirilmagan",
+    "options": [
+      "Lokal let o‘zgaruvchilari",
+      "To‘xtatilmagan taymerlar (setInterval), o‘chirilmagan event listenerlar va cheksiz global keshlar",
+      "Kichik funksiyalar",
+      "const primitivlar"
+    ],
+    "answer": 1,
+    "explain": "GC rootlardan yetib boriladigan obyektlar saqlanadi. Funksiya tugashi uning lokal obyektlarini darhol tozalashni kafolatlamaydi: tirik closure ularga ishora qilishi mumkin.",
+    "wrongReasons": [
+      "Lokal bindingning o‘zi leak degani emas; closure orqali saqlangan katta obyekt esa reachable bo‘lib qolishi mumkin.",
+      null,
+      "Funksiya kichikligi xotira sizishi bor-yo‘qligini aniqlamaydi.",
+      "const primitive bindingning o‘zi bu misoldagi saqlanib qolgan resurs muammosi emas."
+    ],
+    "walkthrough": [
+      "Tashqi ildizlarga ulangan listener va intervallar obyektlarni tirik saqlaydi.",
+      "Komponent/element o‘chirilganda uning listeneri va intervali tozalanishi kerak."
+    ]
+  },
+  {
+      "id": "q-object-to-primitive-2",
+      "lessonId": "object-to-primitive",
+      "topic": "Object to Primitive",
+      "level": "qiyin",
+      "question": "Obyektda Symbol.toPrimitive ham, valueOf ham bo‘lsa, o + 1 hisoblanganda qaysi biri birinchi chaqiriladi?",
+      "code": "const o = {\n  [Symbol.toPrimitive]() { return 10; },\n  valueOf() { return 99; }\n};\nconsole.log(o + 1);",
+      "options": [
+          "100 (valueOf)",
+          "11 (Symbol.toPrimitive)",
+          "NaN",
+          "TypeError"
+      ],
+      "answer": 1,
+      "explain": "ToPrimitive algoritmi birinchi bo‘lib [Symbol.toPrimitive] metodini tekshiradi; u mavjud bo‘lsa valueOf va toString chaqirilmaydi.",
+      "wrongReasons": [
+          "Symbol.toPrimitive valueOf dan ustun.",
+          null,
+          "10 + 1 = 11.",
+          "Xato yo‘q."
+      ],
+      "walkthrough": [
+          "o[Symbol.toPrimitive](\"default\") → 10.",
+          "10 + 1 = 11."
+      ]
+  },
+  {
+      "id": "q-node-basics-2",
+      "lessonId": "node-basics",
+      "topic": "Node.js asoslari",
+      "level": "oson",
+      "question": "Node.js muhitida brauzerdagi document yoki window obyektlari mavjudmi?",
+      "code": "// Node.js script",
+      "options": [
+          "Ha, har doim mavjud",
+          "Yo‘q, Node.js da DOM/window yo‘q; global obyekt globalThis (yoki global), server uchun process, fs, http modullari mavjud",
+          "Faqat document mavjud",
+          "Faqat window mavjud"
+      ],
+      "answer": 1,
+      "explain": "Node.js server/CLI runtime bo‘lib DOM ni o‘z ichiga olmaydi; process.argv, process.env va node:* modullari ishlatiladi.",
+      "wrongReasons": [
+          "Node.js da brauzer DOM yo‘q.",
+          null,
+          "document mavjud emas.",
+          "window mavjud emas."
+      ],
+      "walkthrough": [
+          "Brauzer muhiti: window, document, DOM API lari.",
+          "Node.js muhiti: globalThis, process, node:fs, node:http."
+      ]
+  },
+  {
+    "id": "q-node-fs-path-2",
+    "lessonId": "node-fs-path",
+    "topic": "Node.js fs va path",
+    "level": "o‘rta",
+    "question": "Fayl yo‘llarini qo‘lda \"/\" bilan ulash o‘rniga nima uchun path.join(...) ishlatiladi?",
+    "code": "const path = require(\"node:path\");\npath.join(\"papka\", \"fayl.json\");",
+    "options": [
+      "Faylni avtomatik yaratadi",
+      "Operatsion tizimga mos ajratgichlar bilan yo‘lni birlashtiradi va normalizatsiya qiladi",
+      "Faylni internetga yuklaydi",
+      "JSON ni parse qiladi"
+    ],
+    "answer": 1,
+    "explain": "path.join yo‘l qismlarini birlashtirib normalizatsiya qiladi. U foydalanuvchi yo‘lidagi .. orqali ruxsat etilgan papkadan chiqishni avtomatik taqiqlamaydi.",
+    "wrongReasons": [
+      "path.join fayl yaratmaydi, faqat yo‘l satrini tuzadi.",
+      null,
+      "Tarmoqqa aloqasi yo‘q.",
+      "fs o‘qiydi, path yo‘l tuzadi."
+    ],
+    "walkthrough": [
+      "node:path tizimga mos ajratgichlardan foydalanadi.",
+      "Foydalanuvchi yo‘li uchun ruxsat etilgan katalog chegarasi alohida tekshiriladi."
+    ]
+  },
+  {
+      "id": "q-node-streams-2",
+      "lessonId": "node-streams",
+      "topic": "Node.js Streams",
+      "level": "o‘rta",
+      "question": "Katta (masalan 2 GB) faylni o‘qib yozishda readFile o‘rniga Stream (pipeline) ishlatishning afzalligi nimada?",
+      "code": "// await pipeline(createReadStream(src), createWriteStream(dest));",
+      "options": [
+          "Faylni qismlarga (chunk) bo‘lib qayta ishlaydi va butun faylni birdan RAM ga yuklamaydi",
+          "Faylni o‘chirib yuboradi",
+          "Faqat matnli fayllar uchun",
+          "Sinxron ishlaydi"
+      ],
+      "answer": 0,
+      "explain": "Stream ma’lumotlarni kichik bo‘laklarda (chunks) uzatadi va backpressure ni boshqarib xotirani tejaydi.",
+      "wrongReasons": [
+          null,
+          "O‘chirmaydi.",
+          "Binary va matnli fayllar uchun ishlaydi.",
+          "Stream asinxron/event asosida ishlaydi."
+      ],
+      "walkthrough": [
+          "readFile butun faylni RAM ga yuklaydi.",
+          "Stream esa kichik chunklar bilan o‘qib yozadi va xotirani tejaydi."
+      ]
+  },
+  {
+      "id": "q-node-http-2",
+      "lessonId": "node-http",
+      "topic": "Node.js HTTP",
+      "level": "o‘rta",
+      "question": "node:http serverida JSON javob yuborishda qaysi header va metod to‘g‘ri?",
+      "code": "res.writeHead(200, { \"Content-Type\": \"application/json\" });\nres.end(JSON.stringify({ ok: true }));",
+      "options": [
+          "res.send(\"ok\") chaqirish (node:http da tayyor bor)",
+          "writeHead bilan Content-Type: application/json qo‘yib, res.end(JSON.stringify(...)) bilan tugatish",
+          "Faqat console.log qilish",
+          "JSON.parse(res) qilish"
+      ],
+      "answer": 1,
+      "explain": "Sof node:http da Express dagi res.json() yo‘q; headerlar res.writeHead bilan, tana esa res.end(string) bilan yuboriladi.",
+      "wrongReasons": [
+          "res.send Express ga xos, sof node:http da yo‘q.",
+          null,
+          "console.log mijozga javob yubormaydi.",
+          "Noto‘g‘ri."
+      ],
+      "walkthrough": [
+          "Status va Content-Type → writeHead.",
+          "Javob matni va yakunlash → res.end(...)."
+      ]
+  },
+  {
+      "id": "q-mdn-prototypes-deep-2",
+      "lessonId": "mdn-prototypes-deep",
+      "topic": "MDN: Prototip zanjiri",
+      "level": "qiyin",
+      "question": "class Admin extends User {} yozilganda Object.getPrototypeOf(Admin.prototype) nimaga teng bo‘ladi?",
+      "code": "class User {}\nclass Admin extends User {}\nconsole.log(Object.getPrototypeOf(Admin.prototype) === User.prototype);",
+      "options": [
+          "Object.prototype",
+          "User.prototype",
+          "null",
+          "Function.prototype"
+      ],
+      "answer": 1,
+      "explain": "extends Admin.prototype ning [[Prototype]] ini User.prototype ga bog‘laydi, shuning uchun Admin nusxalari User metodlaridan meros oladi.",
+      "wrongReasons": [
+          "extends bo‘lmaganda Object.prototype bo‘lardi.",
+          null,
+          "null emas.",
+          "Admin konstruktorining o‘zi User ga bog‘lanadi, prototype i esa User.prototype ga."
+      ],
+      "walkthrough": [
+          "new Admin() ning [[Prototype]] i Admin.prototype ga ulanadi.",
+          "Admin.prototype ning [[Prototype]] i esa extends orqali User.prototype ga bog‘lanadi."
+      ]
+  },
+  {
+      "id": "q-mdn-memory-management-2",
+      "lessonId": "mdn-memory-management",
+      "topic": "MDN: Xotira boshqaruvi va GC",
+      "level": "qiyin",
+      "question": "WeakRef va FinalizationRegistry haqida qaysi fikr TO‘G‘RI?",
+      "code": "// const ref = new WeakRef(obj);",
+      "options": [
+          "FinalizationRegistry fayllarni yopish uchun 100% kafolatlangan mexanizm",
+          "WeakRef.deref() obyekt tozalangan bo‘lsa undefined qaytarishi mumkin; GC vaqti esa kafolatlanmaydi, shuning uchun FinalizationRegistry ishonchli cleanup o‘rnini bosa olmaydi",
+          "WeakRef obyektni xotirada qattiq ushlab turadi",
+          "GC har soniyada ishlaydi"
+      ],
+      "answer": 1,
+      "explain": "ECMAScript GC ishga tushish vaqtini kafolatlamaydi; ishonchli resurs tozalash uchun try...finally yoki using ishlatilishi kerak.",
+      "wrongReasons": [
+          "Callback umuman chaqirilmasligi ham mumkin.",
+          null,
+          "WeakRef zaif ushlaydi.",
+          "GC vaqti dvigatelga bog‘liq va oldindan aytib bo‘lmaydi."
+      ],
+      "walkthrough": [
+          "ref.deref() → obyekt yoki undefined.",
+          "Ishonchli tozalash → try/finally yoki using."
+      ]
+  },
+  {
+      "id": "q-mdn-typed-arrays-2",
+      "lessonId": "mdn-typed-arrays",
+      "topic": "MDN: TypedArray va Binary xotira",
+      "level": "qiyin",
+      "question": "new Uint16Array(buf, 2, 2) ko‘rinishining byteOffset va byteLength qiymatlari necha bo‘ladi?",
+      "code": "const buf = new ArrayBuffer(8);\nconst view = new Uint16Array(buf, 2, 2);\nconsole.log(view.byteOffset, view.byteLength);",
+      "options": [
+          "2, 2",
+          "2, 4",
+          "0, 8",
+          "4, 4"
+      ],
+      "answer": 1,
+      "explain": "Ikkinchi argument byteOffset = 2 (bayt), uchinchi argument elementlar soni = 2 ta Uint16; har bir Uint16 2 bayt bo‘lgani uchun byteLength = 2 * 2 = 4 bayt.",
+      "wrongReasons": [
+          "2 bu elementlar soni, baytlar soni esa 4.",
+          null,
+          "0, 8 bu to‘liq buf uchun.",
+          "Offset 2 berilgan."
+      ],
+      "walkthrough": [
+          "byteOffset = 2.",
+          "length = 2 ta 16-bit son → byteLength = 4 bayt."
+      ]
+  },
+  {
+      "id": "q-mdn-resource-management-2",
+      "lessonId": "mdn-resource-management",
+      "topic": "MDN: Explicit Resource Management",
+      "level": "qiyin",
+      "question": "Bir blok ichida ketma-ket \"using a = ...\" va \"using b = ...\" e’lon qilinsa, blok tugaganda ular qaysi tartibda tozalanadi?",
+      "code": "// { using a = ...; using b = ...; }",
+      "options": [
+          "Avval a, keyin b (FIFO)",
+          "Avval b, keyin a (LIFO — teskari tartibda)",
+          "Faqat oxirgisi tozalanadi",
+          "Tasodifiy tartibda"
+      ],
+      "answer": 1,
+      "explain": "using va DisposableStack resurslarni ochilishiga teskari tartibda (LIFO) tozalaydi: b a ga bog‘liq bo‘lishi mumkinligi uchun avval b, keyin a yopiladi.",
+      "wrongReasons": [
+          "FIFO emas, LIFO.",
+          null,
+          "Barchasi tozalanadi.",
+          "Tartib qat’iy deterministik (LIFO)."
+      ],
+      "walkthrough": [
+          "Ochilish: a → b.",
+          "Yopilish (dispose): b → a."
+      ]
+  },
+  {
+    "id": "q-mdn-intl-2",
+    "lessonId": "mdn-intl",
+    "topic": "MDN: Intl API",
+    "level": "o‘rta",
+    "question": "Intl.DateTimeFormat da { timeZone: \"Asia/Tashkent\" } ko‘rsatilmasa qaysi vaqt mintaqasi ishlatiladi?",
+    "code": "const fmt = new Intl.DateTimeFormat(\"en-GB\");\nconsole.log(fmt.resolvedOptions().timeZone);",
+    "options": [
+      "Har doim UTC",
+      "Foydalanuvchi/muhitning mahalliy (default) timeZone i ishlatiladi, shuning uchun test va formatlashda muhitga bog‘liq bo‘ladi",
+      "America/New_York",
+      "Xato beradi"
+    ],
+    "answer": 1,
+    "explain": "timeZone ko‘rsatilmasa muhitning joriy vaqt mintaqasi olinadi; shuning uchun turli kompyuterlarda bir xil natija olish uchun timeZone aniq berilishi kerak.",
+    "wrongReasons": [
+      "Default UTC emas, lokal muhit timezone i.",
+      null,
+      "Tizimga bog‘liq.",
+      "Ixtiyoriy parametr."
+    ],
+    "walkthrough": [
+      "timeZone berilmasa tizimning default vaqt mintaqasi olinadi.",
+      "Barqaror natija uchun { timeZone: \"UTC\" } yoki { timeZone: \"Asia/Tashkent\" } bering."
+    ]
+  },
+  {
+      "id": "q-mdn-operators-deep-2",
+      "lessonId": "mdn-operators-deep",
+      "topic": "MDN: Operatorlar chuqur tahlili",
+      "level": "qiyin",
+      "question": "ol(\"a\", 2) + ol(\"b\", 3) * ol(\"c\", 4) ifodasida funksiyalar qaysi tartibda chaqiriladi?",
+      "code": "const log = [];\nconst ol = (k, v) => { log.push(k); return v; };\nol(\"a\", 2) + ol(\"b\", 3) * ol(\"c\", 4);\nconsole.log(log.join(\"-\"));",
+      "options": [
+          "\"b-c-a\" (* ustuvor bo‘lgani uchun)",
+          "\"a-b-c\" (operandlar chapdan o‘ngga baholanadi)",
+          "\"c-b-a\"",
+          "Aniqlanmagan"
+      ],
+      "answer": 1,
+      "explain": "Operator precedence (* ning + dan ustunligi) amallarning guruhlanishini belgilaydi, lekin operandlarning baholanish tartibi (evaluation order) har doim chapdan o‘ngga: a, b, c!",
+      "wrongReasons": [
+          "Precedence chaqirish tartibini teskariga aylantirmaydi.",
+          null,
+          "Chapdan o‘ngga baholanadi.",
+          "JS da evaluation order qat’iy chapdan o‘ngga."
+      ],
+      "walkthrough": [
+          "1) ol(\"a\", 2) → 2. 2) ol(\"b\", 3) → 3. 3) ol(\"c\", 4) → 4.",
+          "So‘ng 3 * 4 = 12, keyin 2 + 12 = 14."
+      ]
+  },
+  {
+      "id": "q-mdn-statements-declarations-2",
+      "lessonId": "mdn-statements-declarations",
+      "topic": "MDN: Statement va Declaration",
+      "level": "qiyin",
+      "question": "Labeled statement (outer: for (...) { ... break outer; }) haqida qaysi fikr to‘g‘ri?",
+      "code": "outer: for (let i = 0; i < 2; i++) {\n  for (let j = 0; j < 2; j++) { if (i === 1) break outer; }\n}",
+      "options": [
+          "break outer faqat ichki siklni to‘xtatadi",
+          "break outer tashqi belgilangan siklni ham to‘xtatadi; bu advanced xususiyat bo‘lib, kundalik kodda funksiya va return afzalroq",
+          "label: const x = 1; to‘g‘ri ishlaydi",
+          "Label faqat while da ishlaydi"
+      ],
+      "answer": 1,
+      "explain": "Label ichma-ich sikllardan birdan chiqishga imkon beradi, lekin label faqat statementga bog‘lanadi (label: const x = 1 SyntaxError) va kundalik kodda funksiya + return tushunarliroq.",
+      "wrongReasons": [
+          "Label ko‘rsatilgan tashqi siklni to‘xtatadi.",
+          null,
+          "const declaration ga bevosita label qo‘yib bo‘lmaydi.",
+          "for, while va bloklarda ishlaydi."
+      ],
+      "walkthrough": [
+          "outer: tashqi for sikliga berilgan belgi.",
+          "i === 1 bo‘lganda break outer tashqi for siklini ham to‘xtatadi."
+      ]
+  },
+  {
+      "id": "q-mdn-functions-deep-2",
+      "lessonId": "mdn-functions-deep",
+      "topic": "MDN: Funksiyalar chuqur tahlili",
+      "level": "qiyin",
+      "question": "new Function(\"return x\") lokal closure o‘zgaruvchilarini ko‘radimi va nima uchun kundalik kodda tavsiya etilmaydi?",
+      "code": "globalThis.x = \"global\";\nfunction f() { const x = \"lokal\"; return (new Function(\"return x\"))(); }\nconsole.log(f());",
+      "options": [
+          "\"lokal\" qaytaradi va eng tez usul",
+          "\"global\" qaytaradi; lokal closure ga kirmaydi va xavfsizlik (CSP/inyeksiya) sababli kundalik tavsiya emas",
+          "SyntaxError beradi",
+          "undefined qaytaradi"
+      ],
+      "answer": 1,
+      "explain": "new Function lokal scope ga emas, faqat global scope ga bog‘lanadi; shuningdek satrdan kod bajarish CSP va xavfsizlik xavflarini tug‘diradi.",
+      "wrongReasons": [
+          "Lokal x ni ko‘rmaydi.",
+          null,
+          "Ishlaydi, lekin tavsiya etilmaydi.",
+          "globalThis.x ni topadi."
+      ],
+      "walkthrough": [
+          "f() ichidagi x = \"lokal\" new Function uchun ko‘rinmaydi.",
+          "U faqat globalThis.x ni o‘qib \"global\" qaytaradi; xavfsizlik sabab kundalik tavsiya emas."
+      ]
+  },
+  {
+      "id": "q-mdn-web-workers-atomics-2",
+      "lessonId": "mdn-web-workers-atomics",
+      "topic": "MDN: Web Workers va Atomics",
+      "level": "qiyin",
+      "question": "Brauzerda SharedArrayBuffer ishlashi uchun qanday xavfsizlik talabi va Atomics cheklovi mavjud?",
+      "code": "// crossOriginIsolated === true",
+      "options": [
+          "Hech qanday talab yo‘q, har doim ishlaydi",
+          "COOP/COEP headerlari orqali cross-origin isolation kerak; shuningdek Atomics.load + Atomics.store orasidagi bo‘lingan hisob-kitob hali ham race condition ga olib kelishi mumkin",
+          "Worker DOM ga to‘g‘ridan-to‘g‘ri kira oladi",
+          "postMessage faqat JSON yuboradi"
+      ],
+      "answer": 1,
+      "explain": "Spectre himoyasi sababli brauzer COOP (same-origin) + COEP (require-corp) talab qiladi; murakkab yangilashlarda esa Atomics.add / compareExchange kerak.",
+      "wrongReasons": [
+          "Brauzerda cross-origin isolation majburiy.",
+          null,
+          "Worker DOM ga kira olmaydi.",
+          "postMessage Structured Clone (Date, Map, ArrayBuffer va transfer) ni qo‘llaydi."
+      ],
+      "walkthrough": [
+          "COOP + COEP → crossOriginIsolated.",
+          "Yakka atomar operatsiya uchun Atomics.add / compareExchange."
+      ]
+  },
+  {
+      "id": "q-mdn-structured-clone-2",
+      "lessonId": "mdn-structured-clone",
+      "topic": "MDN: structuredClone()",
+      "level": "qiyin",
+      "question": "structuredClone({ buf }, { transfer: [buf] }) bajarilgandan keyin asl buf.byteLength necha bo‘ladi?",
+      "code": "const buf = new ArrayBuffer(16);\nconst res = structuredClone({ buf }, { transfer: [buf] });\nconsole.log(buf.byteLength, res.buf.byteLength);",
+      "options": [
+          "16, 16",
+          "0, 16",
+          "16, 0",
+          "TypeError"
+      ],
+      "answer": 1,
+      "explain": "Transferable obyektlar nusxalanmasdan egaligi yangi tomonga ko‘chiriladi (zero-copy): asl buf detached bo‘lib byteLength === 0 qoladi, res.buf esa 16 baytga ega bo‘ladi.",
+      "wrongReasons": [
+          "Transfer qilmasdan klonlanganda 16, 16 bo‘lardi.",
+          null,
+          "Egalik res.buf ga o‘tadi.",
+          "To‘g‘ri transfer sintaksisi."
+      ],
+      "walkthrough": [
+          "transfer: [buf] buferni nusxalamasdan ko‘chiradi.",
+          "Natijada asl buf.byteLength 0 bo‘ladi, res.buf.byteLength esa 16 qoladi."
+      ]
+  },
+  {
+      "id": "q-mdn-equality-sameness-2",
+      "lessonId": "mdn-equality-sameness",
+      "topic": "MDN Equality and Sameness",
+      "level": "qiyin",
+      "question": "new Set([+0, -0, NaN, NaN]).size qiymati necha bo‘ladi va qaysi algoritm ishlaydi?",
+      "code": "const s = new Set([+0, -0, NaN, NaN]);\nconsole.log(s.size);",
+      "options": [
+          "4 (=== ishlaydi)",
+          "2 (SameValueZero: +0 va -0 teng, NaN va NaN teng)",
+          "3 (Object.is: +0 !== -0)",
+          "1"
+      ],
+      "answer": 1,
+      "explain": "Set va Map SameValueZero algoritmini ishlatadi: +0 va -0 bir xil deb sanaladi (1 ta), NaN va NaN ham bir xil deb sanaladi (1 ta) → jami 2.",
+      "wrongReasons": [
+          "Set === ishlatmaydi.",
+          null,
+          "Object.is +0 va -0 ni ajratardi, Set esa SameValueZero bilan birlashtiradi.",
+          "+0 va NaN har xil."
+      ],
+      "walkthrough": [
+          "+0 va -0 → bitta element.",
+          "NaN va NaN → bitta element.",
+          "s.size === 2."
+      ]
   }
 ];
 
@@ -13879,7 +19349,16 @@ window.codeLabs = [
         "note": "Natija: 1 2"
       }
     ],
-    "takeaway": "O'qish qoidasi: const ko'rsang \"ichi o'zgarishi mumkinmi?\" deb so'ra. Primitive bo'lsa yo'q, obyekt bo'lsa ha."
+    "takeaway": "O'qish qoidasi: const ko'rsang \"ichi o'zgarishi mumkinmi?\" deb so'ra. Primitive bo'lsa yo'q, obyekt bo'lsa ha.",
+    "predict": {
+      "prompt": "obyekt = { x: 3 } qatorini ochmasdan, obyekt.x = 2 bajarilgach konsolga nima chiqishini ayting.",
+      "answer": "1 va 2 chiqadi: const o‘zgaruvchini qayta tayinlashni cheklaydi, lekin obyekt ichki xususiyati mutatsiya qilinishi mumkin."
+    },
+    "modify": {
+      "task": "obyekt.x ni o‘zgartirib bo‘lmaydigan qilish uchun Object.freeze(obyekt) qo‘shib ko‘ring.",
+      "solution": "const obyekt = Object.freeze({ x: 1 });\n// strict mode da obyekt.x = 2 TypeError beradi",
+      "explanation": "Object.freeze birinchi darajali xususiyatlarni writable: false qiladi."
+    }
   },
   {
     "id": "lab-2",
@@ -13919,7 +19398,16 @@ window.codeLabs = [
         "note": "Chaqirish natijasi: Mahalliy"
       }
     ],
-    "takeaway": "Nom qidirish doim ichkaridan tashqariga. Birinchi topilgan nom yutadi (shadowing)."
+    "takeaway": "Nom qidirish doim ichkaridan tashqariga. Birinchi topilgan nom yutadi (shadowing).",
+    "predict": {
+      "prompt": "if (true) ichida console.log(ism) qaysi qiymatni chiqaradi: \"Global\" mi yoki \"Mahalliy\"?",
+      "answer": "\"Mahalliy\" chiqadi: if blokida ism yo‘q, shuning uchun tashqi salom funksiyasidagi ism topiladi va Global ga chiqilmaydi."
+    },
+    "modify": {
+      "task": "if bloki ichiga ham const ism = \"Blok\"; qo‘shib natija qanday o‘zgarishini tekshiring.",
+      "solution": "if (true) {\n  const ism = \"Blok\";\n  console.log(ism); // Blok\n}",
+      "explanation": "Eng ichki scope birinchi tekshiriladi va tashqilarni soyada qoldiradi (shadowing)."
+    }
   },
   {
     "id": "lab-3",
@@ -13947,7 +19435,16 @@ window.codeLabs = [
         "note": "NaN hech narsaga teng emas, hatto o'ziga ham → false."
       }
     ],
-    "takeaway": "Intervyuda === ishlat. == so'ralsa, avval tur o'zgarishini og'zaki aytib ber."
+    "takeaway": "Intervyuda === ishlat. == so'ralsa, avval tur o'zgarishini og'zaki aytib ber.",
+    "predict": {
+      "prompt": "\"5\" == 5, [] == false va NaN === NaN natijalarini oldindan yozing.",
+      "answer": "true, true, true, true, false chiqadi: [] == false da ikkala tomon 0 ga aylanadi, NaN esa o‘ziga ham teng emas."
+    },
+    "modify": {
+      "task": "NaN === NaN o‘rniga Object.is(NaN, NaN) yozib natijani solishtiring.",
+      "solution": "console.log(Object.is(NaN, NaN)); // true",
+      "explanation": "Object.is SameValue algoritmi bo‘yicha NaN ni o‘ziga teng deb hisoblaydi."
+    }
   },
   {
     "id": "lab-4",
@@ -13983,7 +19480,16 @@ window.codeLabs = [
         "note": "Tashqi a yana ko'rinadi. Natija: 1"
       }
     ],
-    "takeaway": "TDZ block boshidan boshlanadi, satrdan emas. Ichki nom bo'lsa, tashqariga qidirilmaydi."
+    "takeaway": "TDZ block boshidan boshlanadi, satrdan emas. Ichki nom bo'lsa, tashqariga qidirilmaydi.",
+    "predict": {
+      "prompt": "Ichki blok tugagach oxirgi console.log(a) necha chiqaradi?",
+      "answer": "Ichki blokda 2, tashqarida esa 1 chiqadi (tashqi a o‘zgarmagan)."
+    },
+    "modify": {
+      "task": "Blok ichidagi let a = 2 o‘rniga shunchaki a = 2 yozilsa oxirgi log necha chiqishini yozing.",
+      "solution": "{\n  a = 2;\n  console.log(a); // 2\n}\nconsole.log(a); // 2",
+      "explanation": "let olib tashlansa yangi lokal a yaratilmaydi va tashqi a qiymati 2 ga o‘zgaradi."
+    }
   },
   {
     "id": "lab-5",
@@ -14019,7 +19525,16 @@ window.codeLabs = [
         "note": "Natija: 99 (0 emas)."
       }
     ],
-    "takeaway": "Funksiyaga obyekt berganda ichki o'zgarish tashqariga ko'rinadi; parametrni qayta biriktirish esa ko'rinmaydi."
+    "takeaway": "Funksiyaga obyekt berganda ichki o'zgarish tashqariga ko'rinadi; parametrni qayta biriktirish esa ko'rinmaydi.",
+    "predict": {
+      "prompt": "o'zgartir(user) tugagach user.x 99 bo‘ladimi yoki 0?",
+      "answer": "99 bo‘ladi: obj.x = 99 umumiy obyektni mutatsiya qiladi, obj = { x: 0 } esa faqat lokal parametrni almashtiradi."
+    },
+    "modify": {
+      "task": "obj.x = 99 dan oldin obj = { x: 0 } yozilsa user.x necha bo‘lishini tushuntiring.",
+      "solution": "function ozgartir(obj) {\n  obj = { x: 0 };\n  obj.x = 99;\n}\n// user.x 1 ligicha qoladi",
+      "explanation": "Avval reassignment qilinsa, obj endi yangi obyektga qaraydi va keyingi mutatsiya tashqi user ga ta’sir qilmaydi."
+    }
   },
   {
     "id": "lab-6",
@@ -14047,7 +19562,16 @@ window.codeLabs = [
         "note": "Sinxron → mikro → makro qoidasi."
       }
     ],
-    "takeaway": "Kodni o'qishda avval \"bu satr darhol bajariladimi yoki navbatgami?\" deb so'ra."
+    "takeaway": "Kodni o'qishda avval \"bu satr darhol bajariladimi yoki navbatgami?\" deb so'ra.",
+    "predict": {
+      "prompt": "A, B, C, D harflari qaysi tartibda konsolga chiqadi?",
+      "answer": "A, D (sinxron) → C (microtask) → B (macrotask)."
+    },
+    "modify": {
+      "task": "Promise.resolve().then(...) ichida yana bir queueMicrotask(() => console.log(\"C2\")) qo‘shsangiz B dan oldin chiqadimi yoki keyin?",
+      "solution": "Promise.resolve().then(() => {\n  console.log(\"C\");\n  queueMicrotask(() => console.log(\"C2\"));\n}); // A, D, C, C2, B",
+      "explanation": "Event loop keyingi macrotaskka o‘tishdan oldin microtask navbatini oxirigacha bo‘shatadi."
+    }
   },
   {
     "id": "lab-7",
@@ -14083,7 +19607,16 @@ window.codeLabs = [
         "note": "Ochilsa: strict mode da this = undefined → TypeError."
       }
     ],
-    "takeaway": "this metod qayerda yozilganiga emas, qanday chaqirilganiga bog'liq."
+    "takeaway": "this metod qayerda yozilganiga emas, qanday chaqirilganiga bog'liq.",
+    "predict": {
+      "prompt": "user.salom() chaqirilganda va const f = user.salom; f() chaqirilganda nima farq bo‘ladi?",
+      "answer": "user.salom() \"Ali\" qaytaradi; f() esa strict rejimda this undefined bo‘lgani uchun TypeError beradi."
+    },
+    "modify": {
+      "task": "const f = user.salom.bind(user) qilib f() chaqiring va natijani tekshiring.",
+      "solution": "const f = user.salom.bind(user);\nconsole.log(f()); // Ali",
+      "explanation": "bind this ni user obyektiga qat’iy bog‘laydi."
+    }
   },
   {
     "id": "lab-8",
@@ -14111,7 +19644,16 @@ window.codeLabs = [
         "note": "[1,2,3], [6,2,4], [3,2]"
       }
     ],
-    "takeaway": "map/filter yangi beradi; sort/reverse/push/splice aslni o'zgartiradi."
+    "takeaway": "map/filter yangi beradi; sort/reverse/push/splice aslni o'zgartiradi.",
+    "predict": {
+      "prompt": "map, filter va sort dan keyin asl a massivi qanday ko‘rinishda bo‘ladi?",
+      "answer": "a.sort(...) asl massivni joyida tartiblaydi: a = [1, 2, 3], b = [6, 2, 4], c = [3, 2]."
+    },
+    "modify": {
+      "task": "a massivini mutatsiya qilmaslik uchun a.sort(...) o‘rniga a.toSorted(...) ishlating.",
+      "solution": "const tartibli = a.toSorted((x, y) => x - y);\nconsole.log(a, tartibli); // [3, 1, 2], [1, 2, 3]",
+      "explanation": "toSorted() yangi saralangan massiv qaytaradi va asl massivni o‘zgartirmaydi."
+    }
   },
   {
     "id": "lab-9",
@@ -14147,7 +19689,16 @@ window.codeLabs = [
         "note": ""
       }
     ],
-    "takeaway": "Debounce = closure + clearTimeout + setTimeout. Oxirgi chaqiruvgina bajariladi."
+    "takeaway": "Debounce = closure + clearTimeout + setTimeout. Oxirgi chaqiruvgina bajariladi.",
+    "predict": {
+      "prompt": "Debounce qilingan funksiya 100ms ichida 3 marta chaqirilsa, fn necha marta ishlaydi?",
+      "answer": "Faqat 1 marta — oxirgi chaqirishdan 100ms (yoki belgilangan ms) o‘tgach."
+    },
+    "modify": {
+      "task": "setTimeout ichidagi arrow o‘rniga oddiy function(){} yozilsa fn ning arguments va this i bilan nima bo‘lishini o‘ylang.",
+      "solution": "timer = setTimeout(() => fn.apply(this, args), ms);",
+      "explanation": "Arrow tashqi this ni saqlaydi va apply orqali metod chaqirish kontekstini ham uzatish mumkin."
+    }
   },
   {
     "id": "lab-10",
@@ -14179,31 +19730,45 @@ window.codeLabs = [
         "note": "Ikkinchisining xato sababi."
       }
     ],
-    "takeaway": "allSettled hech qachon rad etilmaydi: har bir elementda status va value/reason bor."
+    "takeaway": "allSettled hech qachon rad etilmaydi: har bir elementda status va value/reason bor.",
+    "predict": {
+      "prompt": "Promise.allSettled ichida bitta Promise reject bo‘lsa, allSettled o‘zi reject bo‘ladimi?",
+      "answer": "Yo‘q, allSettled barchasini kutadi va har birining { status: \"fulfilled\"|\"rejected\", value|reason } obyektini qaytaradi."
+    },
+    "modify": {
+      "task": "allSettled o‘rniga Promise.all qo‘yilsa va try/catch yozilsa nima qaytishini tekshiring.",
+      "solution": "try { await Promise.all([Promise.resolve(1), Promise.reject(\"xato\")]); } catch (e) { console.log(e); } // \"xato\"",
+      "explanation": "Promise.all birinchi rad etilishdayoq catch ga tushadi."
+    }
   },
   {
     "id": "lab-expressions-statements",
     "title": "Expression va statement: kod qiymati va amali",
-    "hint": "Avval har bir satrning vazifasini ayting. Keyin izohlar bilan solishtiring.",
+    "hint": "Avval har bir satrning qiymat berishini yoki buyruq ekanini ayting. Keyin izohlar bilan solishtiring.",
     "lines": [
       {
-        "code": "const a = x => x + 1;",
-        "note": "a ga ifoda tanali arrow bog‘landi; hali chaqirilmadi."
+        "code": "const n = 2 + 3;",
+        "note": "2 + 3 — ifoda (5); const n = ... — o‘zgaruvchi e’lon qilish buyrug‘i."
       },
       {
-        "code": "const b = x => { x + 1; };",
-        "note": "b ga blok tanali arrow bog‘landi; return yo‘q."
+        "code": "const qaytgan = console.log(n);",
+        "note": "console.log(5) konsolga 5 chiqaradi va undefined qaytaradi."
       },
       {
-        "code": "console.log(a(2));",
-        "note": "a(2) 3 qaytaradi, log 3 chiqaradi."
-      },
-      {
-        "code": "console.log(b(2));",
-        "note": "b(2) undefined qaytaradi; hisoblangan 3 tashqariga uzatilmagan."
+        "code": "console.log(qaytgan);",
+        "note": "qaytgan o‘zgaruvchisidagi undefined konsolga chiqadi."
       }
     ],
-    "takeaway": "Ifoda qiymat hisoblaydi. Buyruq kod tuzilishi va bajarilishini tashkil qiladi. Arrow ning { } tanasida qiymat qaytarish uchun return kerak."
+    "takeaway": "Ifoda qiymat hisoblaydi; buyruq kod tuzilishi va bajarilishini tashkil qiladi. console.log konsolga yozadi, lekin undefined qaytaradi.",
+    "predict": {
+      "prompt": "console.log(n) konsolga 5 chiqargandan keyin qaytgan o‘zgaruvchisiga nima saqlanadi?",
+      "answer": "undefined saqlanadi, chunki console.log ekranga yozadi, lekin qiymat sifatida undefined qaytaradi."
+    },
+    "modify": {
+      "task": "const matn = n > 3 ? \"katta\" : \"kichik\"; qo‘shib ternary ifoda natijasini ham log qiling.",
+      "solution": "const n = 2 + 3;\nconst matn = n > 3 ? \"katta\" : \"kichik\";\nconsole.log(matn); // katta",
+      "explanation": "Ternary ifoda qiymat qaytaradi, shuning uchun uni const matn = ... ga tayinlash mumkin."
+    }
   },
   {
     "id": "lab-execution-context-stack",
@@ -14239,7 +19804,16 @@ window.codeLabs = [
         "note": "jami(3) → ikki(3) → 6 → 7; konsolda 7."
       }
     ],
-    "takeaway": "Chaqirish → ichki ish → return → chaqirishdan keyingi davom. Stackdagi faol chaqirishlar tartibi lexical scope zanjiri bilan bir xil tushuncha emas."
+    "takeaway": "Chaqirish → ichki ish → return → chaqirishdan keyingi davom. Stackdagi faol chaqirishlar tartibi lexical scope zanjiri bilan bir xil tushuncha emas.",
+    "predict": {
+      "prompt": "jami(3) chaqirilganda Call Stackka qaysi funksiyalar qaysi tartibda kirib-chiqadi?",
+      "answer": "jami(3) kiradi → ikki(3) kiradi → ikki 6 qaytarib chiqadi → jami 6+1=7 qaytarib chiqadi."
+    },
+    "modify": {
+      "task": "ikki ichidan return so‘zini olib tashlasangiz jami(3) nima qaytaradi?",
+      "solution": "// return bo‘lmasa ikki(3) undefined qaytaradi; undefined + 1 = NaN",
+      "explanation": "Return bo‘lmagan funksiya undefined qaytaradi, undefined + 1 esa NaN beradi."
+    }
   },
   {
     "id": "lab-lexical-environment",
@@ -14275,7 +19849,16 @@ window.codeLabs = [
         "note": "Natija tashqi: chaqirish joyidagi ichki x ol ning muhitini almashtirmaydi."
       }
     ],
-    "takeaway": "Nom qidirishda joriy scope → lexical tashqi scope lar. Chaqirilgan joy muhit zanjirini almashtirmaydi. Closure tashqi binding bilan bog‘liq."
+    "takeaway": "Nom qidirishda joriy scope → lexical tashqi scope lar. Chaqirilgan joy muhit zanjirini almashtirmaydi. Closure tashqi binding bilan bog‘liq.",
+    "predict": {
+      "prompt": "ishgaTushir() ichida x = \"ichki\" bor; ol() chaqirilganda \"ichki\" qaytadimi yoki \"tashqi\"?",
+      "answer": "\"tashqi\" qaytadi, chunki ol tashqi muhitda yozilgan (lexical scope)."
+    },
+    "modify": {
+      "task": "ol funksiyasini ishgaTushir ichida e’lon qilsangiz natija nima bo‘lishini tekshiring.",
+      "solution": "function ishgaTushir() {\n  const x = \"ichki\";\n  function ol() { return x; }\n  return ol();\n} // \"ichki\"",
+      "explanation": "Endi ol ning yozilgan tashqi muhiti ishgaTushir bo‘lgani uchun \"ichki\" olinadi."
+    }
   },
   {
     "id": "lab-evaluation-order",
@@ -14291,7 +19874,16 @@ window.codeLabs = [
         "note": "ol(2), ol(3), ol(4) ketma-ket log qiladi; so‘ng 3*4 va 2+12 hisoblanib 14 log qilinadi."
       }
     ],
-    "takeaway": "Avval guruhlashni, so‘ng operandlarning ketma-ket bajarilishini ko‘ring. Short-circuit bo‘lsa o‘ng operand umuman bajarilmasligi mumkin."
+    "takeaway": "Avval guruhlashni, so‘ng operandlarning ketma-ket bajarilishini ko‘ring. Short-circuit bo‘lsa o‘ng operand umuman bajarilmasligi mumkin.",
+    "predict": {
+      "prompt": "ol(2) + ol(3) * ol(4) da birinchi 3*4 bajariladimi yoki ol(2) log qilinadimi?",
+      "answer": "Avval operandlar chapdan o‘ngga baholanadi (2, 3, 4 log qilinadi), keyin 3*4=12 va 2+12=14 hisoblanadi."
+    },
+    "modify": {
+      "task": "0 && ol(5) ifodasida ol(5) chaqiriladimi?",
+      "solution": "console.log(0 && ol(5)); // faqat 0 chiqadi, ol(5) chaqirilmaydi",
+      "explanation": "Short-circuit tufayli && chapda falsy ko‘rsa o‘ng operandni baholamaydi."
+    }
   },
   {
     "id": "lab-functions-as-values",
@@ -14323,7 +19915,16 @@ window.codeLabs = [
         "note": "f chaqirildi, 2+1 natijasi 3."
       }
     ],
-    "takeaway": "fn — funksiya qiymati; fn() — hozirgi chaqirish natijasi. return fn va return fn() bir xil emas. Har bir qavsdan keyin natijaning turini yozing."
+    "takeaway": "fn — funksiya qiymati; fn() — hozirgi chaqirish natijasi. return fn va return fn() bir xil emas. Har bir qavsdan keyin natijaning turini yozing.",
+    "predict": {
+      "prompt": "typeof f va f() natijalari nima bo‘ladi?",
+      "answer": "\"function\" va 3 chiqadi."
+    },
+    "modify": {
+      "task": "const f = yarat(2)(); deb ikkinchi qavs darhol qo‘yilsa typeof f nima bo‘lishini tekshiring.",
+      "solution": "const f = yarat(2)();\nconsole.log(typeof f, f); // \"number\" 3",
+      "explanation": "yarat(2) qaytargan funksiyani darhol () bilan chaqirsak natija 3 soni bo‘ladi."
+    }
   },
   {
     "id": "lab-strict-mode-asi",
@@ -14351,7 +19952,16 @@ window.codeLabs = [
         "note": "ol() undefined qaytaradi; log uni chiqaradi."
       }
     ],
-    "takeaway": "return qiymatini shu satrda boshlang. ASI grammatik qoidalarga bog‘liq. Strict mode e’lon qilinmagan nomga yozish kabi ayrim xatolarni aniq ko‘rsatadi."
+    "takeaway": "return qiymatini shu satrda boshlang. ASI grammatik qoidalarga bog‘liq. Strict mode e’lon qilinmagan nomga yozish kabi ayrim xatolarni aniq ko‘rsatadi.",
+    "predict": {
+      "prompt": "return dan keyin yangi qatorga 5 yozilsa ol() 5 qaytaradimi?",
+      "answer": "Yo‘q, ASI sababli return; deb tushuniladi va undefined qaytadi."
+    },
+    "modify": {
+      "task": "5 ni return bilan bir qatorga qo‘yib yoki qavs bilan return (\\n 5\\n); yozib sinang.",
+      "solution": "function ol() { return (\n  5\n); }\nconsole.log(ol()); // 5",
+      "explanation": "Ochilgan qavs ( return bilan bir qatorda bo‘lsa ASI nuqtali vergul qo‘ymaydi."
+    }
   },
   {
     "id": "lab-object-to-primitive",
@@ -14383,7 +19993,16 @@ window.codeLabs = [
         "note": "String hint da toString → narx matni."
       }
     ],
-    "takeaway": "Avval ToPrimitive yo‘lini, keyin operator qoidasini kuzating. Symbol.toPrimitive bor bo‘lsa birinchi shu ishlaydi. Fallback tartibi hint ga bog‘liq; + string bilan birlashtirishi mumkin."
+    "takeaway": "Avval ToPrimitive yo‘lini, keyin operator qoidasini kuzating. Symbol.toPrimitive bor bo‘lsa birinchi shu ishlaydi. Fallback tartibi hint ga bog‘liq; + string bilan birlashtirishi mumkin.",
+    "predict": {
+      "prompt": "narx + 2 va String(narx) mos ravishda qaysi metodni chaqiradi?",
+      "answer": "narx + 2 default hintda valueOf() ni (12), String(narx) esa string hintda toString() ni (\"narx\") chaqiradi."
+    },
+    "modify": {
+      "task": "Obyektga [Symbol.toPrimitive](hint) { return hint === \"string\" ? \"matn\" : 100; } qo‘shib ko‘ring.",
+      "solution": "narx[Symbol.toPrimitive] = (hint) => hint === \"string\" ? \"matn\" : 100;",
+      "explanation": "Symbol.toPrimitive mavjud bo‘lsa u valueOf va toString dan ustun turadi."
+    }
   },
   {
     "id": "lab-debugger-code-reading",
@@ -14423,7 +20042,16 @@ window.codeLabs = [
         "note": "Konsolda 6; bu satrgacha log bajarilmagan edi."
       }
     ],
-    "takeaway": "Taxmin → breakpoint → Scope/Call Stack → bitta qadam → yangi qiymat. Natijani ko‘rish bilan cheklanmang: birinchi noto‘g‘ri qiymat qayerda paydo bo‘lganini aniqlang."
+    "takeaway": "Taxmin → breakpoint → Scope/Call Stack → bitta qadam → yangi qiymat. Natijani ko‘rish bilan cheklanmang: birinchi noto‘g‘ri qiymat qayerda paydo bo‘lganini aniqlang.",
+    "predict": {
+      "prompt": "debugger pauzasida natija va javob o‘zgaruvchilarining holati qanday bo‘ladi?",
+      "answer": "debugger qatorida kirish = 3, javob esa hali TDZ da (const javob satriga yetilmagan)."
+    },
+    "modify": {
+      "task": "kirish qiymatini \"3\" matniga almashtirib ikki(kirish) natijasini solishtiring.",
+      "solution": "const kirish = \"3\"; console.log(ikki(kirish)); // 6 (* songa aylantiradi)",
+      "explanation": "Debugger da typeof kirish string ekanini ko‘rib, hisoblashdan oldin Number bilan aylantirish xavfsizroq."
+    }
   },
   {
     "id": "lab-core-event-loop-deep",
@@ -14447,7 +20075,16 @@ window.codeLabs = [
         "note": "Sinxron: darhol 4 chiqadi. Stack bo‘shadi."
       }
     ],
-    "takeaway": "Sinxron kod tugagach, avval hamma microtasklar, keyin macrotasklar bajariladi."
+    "takeaway": "Sinxron kod tugagach, avval hamma microtasklar, keyin macrotasklar bajariladi.",
+    "predict": {
+      "prompt": "1, 2, 3, 4 raqamlari konsolga qaysi tartibda chiqadi?",
+      "answer": "1, 4 (Stack) → 3 (Microtask) → 2 (Macrotask)."
+    },
+    "modify": {
+      "task": "Promise.resolve().then(...) oldiga queueMicrotask(() => console.log(\"M\")) qo‘ysangiz 3 dan oldin chiqadimi?",
+      "solution": "queueMicrotask(() => console.log(\"M\"));\nPromise.resolve().then(() => console.log(\"3\")); // M, keyin 3",
+      "explanation": "Ikkalasi ham microtask navbatiga FIFO (navbatga tushish) tartibida kiradi."
+    }
   },
   {
     "id": "lab-core-hoisting-tdz-deep",
@@ -14467,7 +20104,16 @@ window.codeLabs = [
         "note": "5 chiqadi."
       }
     ],
-    "takeaway": "var o‘zgaruvchisi ko‘tarilib undefined bo‘ladi; let esa TDZ da qoladi."
+    "takeaway": "var o‘zgaruvchisi ko‘tarilib undefined bo‘ladi; let esa TDZ da qoladi.",
+    "predict": {
+      "prompt": "Birinchi console.log(a) va ikkinchi console.log(a) nima chiqaradi?",
+      "answer": "undefined, keyin 5."
+    },
+    "modify": {
+      "task": "var a = 5 o‘rniga let a = 5 qo‘ysangiz birinchi console.log(a) da nima yuz beradi?",
+      "solution": "try { console.log(a); let a = 5; } catch (e) { console.log(e.name); } // ReferenceError",
+      "explanation": "let TDZ da turgani uchun deklaratsiyadan oldin o‘qish ReferenceError beradi."
+    }
   },
   {
     "id": "lab-core-scope-closure-loops",
@@ -14495,7 +20141,16 @@ window.codeLabs = [
         "note": "Har bir funksiya o‘z qiymatini qaytaradi: [0, 1, 2]."
       }
     ],
-    "takeaway": "Sikllarda let per-iteration binding yaratadi, var esa bitta umumiy xotirada qoladi."
+    "takeaway": "Sikllarda let per-iteration binding yaratadi, var esa bitta umumiy xotirada qoladi.",
+    "predict": {
+      "prompt": "for (let i = 0; i < 3; i++) da natijalar.map(fn => fn()) nima qaytaradi?",
+      "answer": "[0, 1, 2] qaytaradi."
+    },
+    "modify": {
+      "task": "let i o‘rniga var i qo‘yilsa natija qanday o‘zgaradi?",
+      "solution": "for (var i = 0; i < 3; i++) { ... } // [3, 3, 3]",
+      "explanation": "var butun scope uchun bitta binding yaratadi; sikl tugagach i = 3 bo‘lib qoladi."
+    }
   },
   {
     "id": "lab-core-this-arrow-deep",
@@ -14531,7 +20186,16 @@ window.codeLabs = [
         "note": "Mustaqil chaqirildi: this undefined, qaytgani undefined."
       }
     ],
-    "takeaway": "Metod obyektdan uzilganda this yo‘qoladi. Arrow funksiya esa leksik ota this ni oladi."
+    "takeaway": "Metod obyektdan uzilganda this yo‘qoladi. Arrow funksiya esa leksik ota this ni oladi.",
+    "predict": {
+      "prompt": "user.salom() va typeof f() natijalari nima bo‘ladi?",
+      "answer": "\"Ali\" va \"undefined\" (yoki strict rejimda TypeError)."
+    },
+    "modify": {
+      "task": "user.salom.call({ ism: \"Hasan\" }) chaqiruvida nima chiqishini yozing.",
+      "solution": "console.log(user.salom.call({ ism: \"Hasan\" })); // Hasan",
+      "explanation": "Explicit call bilan this ko‘rsatilgan obyektga bog‘lanadi."
+    }
   },
   {
     "id": "lab-core-type-coercion-deep",
@@ -14551,51 +20215,442 @@ window.codeLabs = [
         "note": "Boolean songa aylanadi: 1 + 0 = 1."
       }
     ],
-    "takeaway": "+ matnga birlashtiradi; -, *, / har doim songa aylantiradi."
+    "takeaway": "+ matnga birlashtiradi; -, *, / har doim songa aylantiradi.",
+    "predict": {
+      "prompt": "'5' + 2, '5' - 2 va true + false natijalarini ayting.",
+      "answer": "\"52\", 3 va 1."
+    },
+    "modify": {
+      "task": "Number('5') + 2 bilan '5' + 2 farqini yozib tekshiring.",
+      "solution": "console.log(Number(\"5\") + 2); // 7",
+      "explanation": "Aniq Number() konvertatsiyasi + ni matn birlashtirishdan saqlaydi."
+    }
   },
   {
     "id": "lab-core-pass-by-ref-deep",
-    "title": "Pass by Value vs Reference",
-    "hint": "Primitiv nusxasi va obyekt reference nusxasi farqini ko‘ring.",
+    "title": "Qiymat nusxasi, Reference va Mutatsiya",
+    "hint": "Primitiv qiymat nusxasi bilan obyektga reference qiymati nusxalanishi farqini ko‘ring.",
     "lines": [
       {
         "code": "let x = 10; let y = x; y = 20;",
-        "note": "Primitiv nusxalandi, x o‘zgarmaydi (10)."
+        "note": "Primitiv qiymat nusxalandi; y ni o‘zgartirish x ga ta’sir qilmaydi (x = 10)."
       },
       {
         "code": "const obj1 = { ball: 50 };",
-        "note": "Obyekt yaratildi."
+        "note": "Yangi obyekt yaratildi va obj1 ga uning reference qiymati berildi."
       },
       {
         "code": "const obj2 = obj1;",
-        "note": "Faqat manzil nusxalandi."
+        "note": "Reference qiymati nusxalandi: endi ikkala o‘zgaruvchi bitta obyektga ishora qiladi."
       },
       {
         "code": "obj2.ball = 100;",
-        "note": "Ayni bitta obyekt mutatsiya qilindi."
+        "note": "Umumiy obyekt xususiyati mutatsiya qilindi."
       },
       {
         "code": "console.log(x, obj1.ball);",
         "note": "x = 10, obj1.ball = 100."
       }
     ],
-    "takeaway": "Primitivlar qiymati nusxalanadi, obyektlar bitta xotira manziliga bog‘lanadi."
+    "takeaway": "JavaScriptda primitiv ham, obyekt reference i ham qiymat bo‘yicha nusxalanadi; obyekt ichidagi mutatsiya barcha ishoralarda ko‘rinadi, qayta tayinlash esa faqat shu o‘zgaruvchini almashtiradi.",
+    "predict": {
+      "prompt": "y = 20 va obj2.ball = 100 dan keyin x va obj1.ball necha chiqadi?",
+      "answer": "10 va 100."
+    },
+    "modify": {
+      "task": "const obj2 = { ...obj1 }; qilib obj2.ball = 100 qo‘ysangiz obj1.ball necha qoladi?",
+      "solution": "const obj2 = { ...obj1 }; obj2.ball = 100; console.log(obj1.ball); // 50",
+      "explanation": "Spread yangi obyekt yaratadi, shuning uchun obj1.ball 50 ligicha qoladi."
+    }
+  },
+  {
+    "id": "lab-array-chain",
+    "title": "map, filter va reduce zanjiri",
+    "hint": "Har bir bosqichda kiruvchi massiv, return qiymati va chiqishni alohida kuzating.",
+    "predict": {
+      "prompt": "Narxi 20 dan katta mahsulotlarni filter qilib, 2 ga ko‘paytirib, reduce bilan yig‘sak yakuniy jami necha chiqadi?",
+      "answer": "filter [25, 30] beradi → map [50, 60] beradi → reduce 0 + 50 + 60 = 110 chiqaradi. Asl savat massivi o‘zgarmaydi."
+    },
+    "lines": [
+      {
+        "code": "const narxlar = [10, 25, 30];",
+        "note": "Kiruvchi massiv yaratildi (asl massiv o‘zgarmaydi)."
+      },
+      {
+        "code": "const katta = narxlar.filter(n => n > 20);",
+        "note": "filter har elementni tekshiradi: 10→false, 25→true, 30→true → [25, 30]."
+      },
+      {
+        "code": "const ikkilangan = katta.map(n => n * 2);",
+        "note": "map har elementni 2 ga ko‘paytirib qaytaradi → [50, 60]."
+      },
+      {
+        "code": "const jami = ikkilangan.reduce((sum, n) => sum + n, 0);",
+        "note": "reduce initialValue=0 dan boshlab 50 va 60 ni qo‘shadi → 110."
+      },
+      {
+        "code": "console.log(jami);",
+        "note": "Konsolga 110 chiqadi."
+      }
+    ],
+    "takeaway": "filter uzunlikni kamaytirishi mumkin, map uzunlikni saqlaydi, reduce esa bitta yakuniy qiymatga yig‘adi.",
+    "modify": {
+      "task": "reduce dagi initialValue (0) o‘rniga 100 boshlang‘ich to‘lov qo‘shilsa va map o‘rniga faqat 10% chegirma (n * 0.9) qilinsa natija nima bo‘lishini yozing.",
+      "solution": "const jami = narxlar.filter(n => n > 20).map(n => n * 0.9).reduce((sum, n) => sum + n, 100);\nconsole.log(jami); // 100 + 22.5 + 27 = 149.5",
+      "explanation": "initialValue boshlang‘ich akkumulyator sifatida ishlatiladi; bo‘sh massivda ham TypeError bermaslik uchun initialValue har doim berilishi ma’qul."
+    }
+  },
+  {
+    "id": "lab-closure-counters",
+    "title": "Closure bilan mustaqil counterlar",
+    "hint": "Har factory chaqiruvi qaysi lexical muhitni yaratishini kuzating.",
+    "predict": {
+      "prompt": "c1() ikki marta, c2() bir marta chaqirilsa va oxirida c1() chaqirilsa qaysi sonlar chiqadi?",
+      "answer": "c1 va c2 mustaqil muhitga ega: 1, 2, 1, 3 chiqadi."
+    },
+    "lines": [
+      {
+        "code": "function hisobYarat(boshlangich = 0) {",
+        "note": "Factory funksiyasi e’lon qilindi."
+      },
+      {
+        "code": "  let sanoq = boshlangich;",
+        "note": "Har hisobYarat() chaqiruvida alohida sanoq binding yaratiladi."
+      },
+      {
+        "code": "  return () => ++sanoq;",
+        "note": "Qaytgan funksiya shu muhitdagi sanoq binding ga bog‘lanadi (closure)."
+      },
+      {
+        "code": "}",
+        "note": "Factory tugadi."
+      },
+      {
+        "code": "const c1 = hisobYarat(); const c2 = hisobYarat();",
+        "note": "Ikkita mustaqil closure muhiti yaratildi."
+      },
+      {
+        "code": "console.log(c1(), c1(), c2(), c1());",
+        "note": "c1 o‘z sanoq ini 1→2→3 ga, c2 esa o‘zinikini 1 ga oshiradi."
+      }
+    ],
+    "takeaway": "Closure qiymatning muzlatilgan nusxasi emas, balki har factory chaqiruvida yaratilgan jonli binding ga bog‘lanishdir.",
+    "modify": {
+      "task": "hisobYarat ichidan faqat bitta funksiya emas, { oshir, nolgaTushir } metodli obyekt qaytaring.",
+      "solution": "function hisobYarat(b = 0) {\n  let s = b;\n  return { oshir: () => ++s, nolgaTushir: () => { s = b; return s; } };\n}",
+      "explanation": "Ikkala metod bir xil factory chaqiruvida yaratilgani uchun ayni bitta s binding ni bo‘lishadi."
+    }
+  },
+  {
+    "id": "lab-this-bind",
+    "title": "this yo‘qolishi va bind bilan tiklash",
+    "hint": "Metodni obyektdan uzib olinganda call-site qanday o‘zgarishini kuzating.",
+    "predict": {
+      "prompt": "Koddagi boglangan.call({ ism: \"Vali\" }) nima chiqaradi? uzilgan() alohida chaqirilsa nima bo‘ladi?",
+      "answer": "Kod Ali chiqaradi. uzilgan() hozir chaqirilmagan; alohida chaqirilsa strict rejimda this undefined bo‘lgani uchun TypeError beradi."
+    },
+    "lines": [
+      {
+        "code": "\"use strict\";",
+        "note": "Oddiy funksiya chaqiruvida this undefined bo‘ladi."
+      },
+      {
+        "code": "const user = { ism: \"Ali\", salom() { return this.ism; } };",
+        "note": "salom oddiy metod; this call-site ga bog‘liq."
+      },
+      {
+        "code": "const uzilgan = user.salom;",
+        "note": "Faqat funksiya qiymati olindi; nuqtadan chapdagi user yo‘qoldi."
+      },
+      {
+        "code": "const boglangan = user.salom.bind(user);",
+        "note": "bind this ni user ga doimiy bog‘lagan yangi funksiya yaratdi."
+      },
+      {
+        "code": "console.log(boglangan.call({ ism: \"Vali\" }));",
+        "note": "bind qaytargan funksiyaning this ini call ham o‘zgartira olmaydi: \"Ali\"."
+      }
+    ],
+    "takeaway": "Callback sifatida uzatilgan metod this ini yo‘qotmasligi uchun bind yoki wrapper arrow (() => user.salom()) ishlating.",
+    "modify": {
+      "task": "uzilgan funksiyasini try/catch ichida chaqirib xato turini (TypeError) log qiling, keyin user.salom.call({ ism: \"Vali\" }) natijasini solishtiring.",
+      "solution": "try { uzilgan(); } catch (e) { console.log(e.name); }\nconsole.log(user.salom.call({ ism: \"Vali\" })); // Vali",
+      "explanation": "uzilgan da bind yo‘q, shuning uchun call/apply bilan istalgan this berish mumkin; bind qilingan funksiyada esa birinchi bog‘langan this o‘zgarmaydi."
+    }
+  },
+  {
+    "id": "lab-promise-chain",
+    "title": "Promise chain da return unutilishi va catch tiklanishi",
+    "hint": ".then ichida return bo‘lmasa keyingi .then nima olishini kuzating.",
+    "predict": {
+      "prompt": "Birinchi .then return bermasa, ikkinchi .then ga x nima bo‘lib keladi?",
+      "answer": "undefined keladi, chunki .then callbacki return bermasa Promise undefined bilan resolve bo‘ladi."
+    },
+    "lines": [
+      {
+        "code": "Promise.resolve(10)",
+        "note": "10 qiymati bilan fulfilled Promise yaratildi."
+      },
+      {
+        "code": "  .then(n => { n * 2; })",
+        "note": "DIQQAT: return yo‘q! 20 hisoblandi, lekin tashlab yuborildi → keyingi Promise undefined oladi."
+      },
+      {
+        "code": "  .then(x => console.log(\"1-zanjir:\", x));",
+        "note": "x = undefined chiqadi."
+      },
+      {
+        "code": "Promise.reject(new Error(\"xato\"))",
+        "note": "Rad etilgan Promise."
+      },
+      {
+        "code": "  .catch(() => \"tiklandi\")",
+        "note": "catch xatoni ushlab oddiy qiymat qaytardi → zanjir yana fulfilled holatga o‘tdi."
+      },
+      {
+        "code": "  .then(v => console.log(\"2-zanjir:\", v));",
+        "note": "v = \"tiklandi\" chiqadi."
+      }
+    ],
+    "takeaway": "Har bir .then yangi Promise qaytaradi; qiymatni uzatish uchun albatta return yozing. catch dan keyingi .then ham davom etadi.",
+    "modify": {
+      "task": "Birinchi zanjirning .then(n => { n * 2; }) qismini 20 chiqadigan qilib tuzating va oxiriga natijani o‘zgartirmaydigan .finally qo‘shing.",
+      "solution": "Promise.resolve(10).then(n => n * 2).finally(() => console.log(\"tugadi\")).then(x => console.log(x));",
+      "explanation": "return n * 2 (yoki implicit return) 20 ni keyingi qadamga uzatadi; finally esa qiymatni saqlab qoladi."
+    }
+  },
+  {
+    "id": "lab-async-await-order",
+    "title": "async/await bajarilish tartibi",
+    "hint": "await gacha bo‘lgan qism sinxron, await dan keyingi qism microtask ekanini kuzating.",
+    "predict": {
+      "prompt": "test() chaqirilganda console.log larning chiqish tartibi qanday bo‘ladi?",
+      "answer": "1 (sinxron) → 2 (await gacha sinxron) → 4 (tashqi sinxron) → 3 (await dan keyingi microtask)."
+    },
+    "lines": [
+      {
+        "code": "async function test() {",
+        "note": "async funksiya doim Promise qaytaradi."
+      },
+      {
+        "code": "  console.log(\"2: await dan oldin\");",
+        "note": "Birinchi await gacha bo‘lgan qatorlar darhol sinxron ishlaydi."
+      },
+      {
+        "code": "  await Promise.resolve();",
+        "note": "Funksiya shu yerda pauzalanadi; davomi microtaskka navbatga qo‘yiladi."
+      },
+      {
+        "code": "  console.log(\"3: await dan keyin\");",
+        "note": "Tashqi sinxron kod tugagach microtask sifatida ishlaydi."
+      },
+      {
+        "code": "}",
+        "note": "Funksiya ta’rifi tugadi."
+      },
+      {
+        "code": "console.log(\"1: boshlandi\"); test(); console.log(\"4: tashqari\");",
+        "note": "1 → 2 → 4 sinxron bajariladi, so‘ng 3 chiqadi."
+      }
+    ],
+    "takeaway": "await butun JavaScript oqimini to‘xtatmaydi — faqat joriy async funksiyaning qolgan qismini keyinga suradi.",
+    "modify": {
+      "task": "3-logdan keyin return \"tayyor\" qo‘shing. Tashqi test() chaqirig‘ini bitta test().then(...) bilan almashtiring; ikkinchi marta chaqirmang.",
+      "solution": "async function test() {\n  console.log(\"2: await dan oldin\");\n  await Promise.resolve();\n  console.log(\"3: await dan keyin\");\n  return \"tayyor\";\n}\nconsole.log(\"1: boshlandi\");\ntest().then(v => console.log(\"5:\", v));\nconsole.log(\"4: tashqari\");",
+      "explanation": "Bitta chaqiruv natijasi: 1, 2, 4, 3, 5: tayyor. return 3-logdan keyin bo‘lgani uchun u log ham bajariladi."
+    }
+  },
+  {
+    "id": "lab-mutation-reassignment",
+    "title": "Mutation va Reassignment farqi",
+    "hint": "Funksiya parametri property ni o‘zgartirishi bilan parametrga yangi obyekt berishni ajrating.",
+    "predict": {
+      "prompt": "update(original) chaqirilgandan keyin original.score necha bo‘ladi?",
+      "answer": "20 — user.score = 20 umumiy obyektni mutatsiya qiladi, user = { score: 99 } esa faqat mahalliy parametrni almashtiradi."
+    },
+    "lines": [
+      {
+        "code": "function update(user) {",
+        "note": "original dagi reference qiymati user parametriga nusxalanadi."
+      },
+      {
+        "code": "  user.score = 20;",
+        "note": "Mutation: user va original bitta obyektga qaraganligi uchun o‘sha obyekt o‘zgardi."
+      },
+      {
+        "code": "  user = { score: 99 };",
+        "note": "Reassignment: faqat mahalliy user yangi obyektga bog‘landi; original o‘zgarmadi."
+      },
+      {
+        "code": "}",
+        "note": "Funksiya tugadi; mahalliy { score: 99 } yo‘qoladi."
+      },
+      {
+        "code": "const original = { score: 10 }; update(original); console.log(original.score);",
+        "note": "original.score 20 chiqadi."
+      }
+    ],
+    "takeaway": "Property ni o‘zgartirish (mutation) tashqarida ko‘rinadi; parametrga = bilan yangi qiymat berish (reassignment) tashqi binding ni almashtirmaydi.",
+    "modify": {
+      "task": "Yangi boshlang‘ich obyekt bilan updatePure(user) yozing: asl score 10 qolib, qaytgan obyekt score 20 bo‘lsin.",
+      "solution": "function updatePure(user) { return { ...user, score: 20 }; }\nconst source = { score: 10 };\nconst next = updatePure(source);\nconsole.log(source.score, next.score); // 10, 20",
+      "explanation": "source alohida yangi fixture. Oldingi labdagi original esa update orqali allaqachon 20 ga o‘zgartirilgan."
+    }
+  },
+  {
+    "id": "lab-fetch-stale-response",
+    "title": "Fetch da eski javob yangisini bosib ketishi",
+    "hint": "Tarmoqda 1-so‘rov 2-so‘rovdan kechroq qaytishi mumkinligini kuzating.",
+    "predict": {
+      "prompt": "1-so‘rov 30ms, 2-so‘rov 5ms ketsa va tekshiruv bo‘lmasa ekranda oxirgi bo‘lib qaysi natija qoladi?",
+      "answer": "Tekshiruv bo‘lmasa 1-so‘rov oxirida kelib yangi natijani bosib ketadi; latestId bilan esa faqat oxirgi so‘rov qabul qilinadi."
+    },
+    "lines": [
+      {
+        "code": "let latestId = 0; let ui = \"\";",
+        "note": "So‘nggi yuborilgan so‘rov raqami va UI holati."
+      },
+      {
+        "code": "async function search(q, delay) {",
+        "note": "Har qidiruvga tartib raqami beriladi."
+      },
+      {
+        "code": "  const id = ++latestId;",
+        "note": "Bu so‘rovning shaxsiy ID si saqlandi."
+      },
+      {
+        "code": "  await new Promise(r => setTimeout(r, delay));",
+        "note": "Tarmoq kechikishi simulyatsiyasi."
+      },
+      {
+        "code": "  if (id !== latestId) return;",
+        "note": "Agar orada yangi so‘rov ketgan bo‘lsa, eskirgan javob tashlab yuboriladi."
+      },
+      {
+        "code": "  ui = q;",
+        "note": "Faqat eng oxirgi so‘rov natijasi UI ga yoziladi."
+      },
+      {
+        "code": "}",
+        "note": "Funksiya tugadi."
+      },
+      {
+        "code": "Promise.all([search(\"eski\", 30), search(\"yangi\", 5)]).then(() => console.log(ui));",
+        "note": "Ikkala ish tugagach yangi chiqadi; eski javob ID tekshiruvida tashlanadi."
+      }
+    ],
+    "takeaway": "Tez qidiruv va filtrlarda har doim AbortController yoki Request ID bilan eskirgan javoblarni bekor qiling.",
+    "modify": {
+      "task": "Request ID o‘rniga AbortController yordamida avvalgi so‘rovni bekor qilish sxemasini qo‘shing.",
+      "solution": "let controller;\nasync function onSearch(url) {\n  controller?.abort();\n  const current = new AbortController();\n  controller = current;\n  try {\n    const response = await fetch(url, { signal: current.signal });\n    if (!response.ok) throw new Error(`HTTP ${response.status}`);\n    const data = await response.json();\n    if (controller === current) return data;\n  } catch (error) {\n    if (error.name !== \"AbortError\") throw error;\n  }\n}",
+      "explanation": "Bekor qilingan so‘rov xatosi kutilgan holat sifatida yutiladi. HTTP/parsing/tarmoq xatolari chaqiruvchiga uzatiladi; ularni UI da ko‘rsatish kerak. IDga teng controller tekshiruvi eskirgan natijani qaytarmaydi."
+    }
+  },
+  {
+    "id": "lab-dom-delegation",
+    "title": "DOM event delegatsiya va closest chegarasi",
+    "hint": "Tugma ichidagi <span> bosilganda e.target va closest() qanday ishlashini kuzating.",
+    "predict": {
+      "prompt": "Foydalanuvchi <button><span>O‘chirish</span></button> ichidagi matnni bossa e.target nima bo‘ladi?",
+      "answer": "e.target <span> bo‘ladi; shuning uchun e.target.closest('button[data-id]') tugmani topib beradi."
+    },
+    "lines": [
+      {
+        "code": "const list = document.querySelector(\"#todo-list\");",
+        "note": "Umumiy ota elementga bitta listener qo‘yiladi."
+      },
+      {
+        "code": "list?.addEventListener(\"click\", (e) => {",
+        "note": "Yangi qo‘shilgan elementlar ham shu listenerga ko‘tariladi (bubbling)."
+      },
+      {
+        "code": "  const btn = e.target.closest(\"button[data-id]\");",
+        "note": "Ichki span bosilsa ham yuqoridan eng yaqin tugma topiladi."
+      },
+      {
+        "code": "  if (!btn || !list.contains(btn)) return;",
+        "note": "Tugma topilmasa yoki bu ro‘yxatga tegishli bo‘lmasa chiqiladi."
+      },
+      {
+        "code": "  console.log(btn.dataset.id);",
+        "note": "data-id atributidan xavfsiz ID olinadi."
+      },
+      {
+        "code": "});",
+        "note": "Delegatsiya listeneri tugadi."
+      }
+    ],
+    "takeaway": "Delegatsiyada har doim e.target.closest(...) dan foydalaning va element list konteyneri ichidaligini tekshiring.",
+    "modify": {
+      "task": "Agar tugmada data-action=\"delete\" bo‘lsa, tegishli <li> ni btn.closest(\"li\")?.remove() bilan o‘chiring.",
+      "solution": "if (btn.dataset.action === \"delete\") btn.closest(\"li\")?.remove();",
+      "explanation": "btn.closest('li') tugmani o‘rab turgan qatorni topib o‘chiradi."
+    }
+  },
+  {
+    "id": "lab-debugger-bugfix",
+    "title": "Debugger bilan yashirin tur xatosini topish",
+    "hint": "Formadan kelgan qiymat turi string ekanini breakpointda qanday ko‘rishni kuzating.",
+    "predict": {
+      "prompt": "jami(\"100\", \"2\"), jami(\"abc\", \"2\") va jami(\"\", \"2\") nima qaytaradi? Bo‘sh satr qaysi qadamda 0 bo‘ladi?",
+      "answer": "200, 0, 0. Number(\"\") 0 beradi, u finite bo‘lgani uchun guarddan o‘tadi. \"abc\" esa NaN bo‘lib guardda 0 qaytaradi."
+    },
+    "lines": [
+      {
+        "code": "function jami(narxText, donaText) {",
+        "note": "DOM input.value dan matn keladi."
+      },
+      {
+        "code": "  debugger;",
+        "note": "Scope oynasida typeof narxText === 'string' ekani ko‘rinadi."
+      },
+      {
+        "code": "  const narx = Number(narxText); const dona = Number(donaText);",
+        "note": "Kirish chegarasida songa aylantirish bajarildi."
+      },
+      {
+        "code": "  if (!Number.isFinite(narx) || !Number.isFinite(dona)) return 0;",
+        "note": "Yaroqsiz (NaN/Infinity) kirish guard clause bilan to‘xtatildi."
+      },
+      {
+        "code": "  return narx * dona;",
+        "note": "Endi aniq sonli ko‘paytma qaytadi."
+      },
+      {
+        "code": "}",
+        "note": "Funksiya tugadi."
+      }
+    ],
+    "takeaway": "Xatoni taxmin bilan emas, breakpointda kiruvchi o‘zgaruvchining qiymati va typeof turini ko‘rib toping.",
+    "modify": {
+      "task": "Bo‘sh narxni haqiqiy nol narxdan ajrating: bo‘sh yoki yaroqsiz kirishda null, aks holda ko‘paytma qaytaring.",
+      "solution": "function jami(narxText, donaText) {\n  if (!String(narxText).trim() || !String(donaText).trim()) return null;\n  const narx = Number(narxText), dona = Number(donaText);\n  if (!Number.isFinite(narx) || !Number.isFinite(dona)) return null;\n  return narx * dona;\n}\nconsole.log(jami(\"\", \"2\"), jami(\"0\", \"2\")); // null, 0",
+      "explanation": "null yaroqsiz kirishni, 0 esa to‘g‘ri hisoblangan nol natijani bildiradi."
+    }
   }
 ];
 
 window.lessonStages = [
   {
-    "title": "1-bosqich: Boshlash",
-    "desc": "Brauzerda birinchi koddan shart va tsikllargacha.",
-    "project": "Konsolda ishlaydigan narx va chegirma hisoblagich.",
+    "title": "1-bosqich: Console, qiymatlar, o‘zgaruvchilar va turlar",
+    "desc": "Brauzerda birinchi kod, console.log, o‘zgaruvchilar va asosiy ma’lumot turlari.",
+    "project": "Konsolda foydalanuvchi profili, sonlar va matnlarni formatlab chiqaruvchi skript yozing.",
     "ids": [
       "js-intro",
       "var-let-const",
       "data-types",
       "typeof",
       "numbers-math",
-      "strings",
+      "strings"
+    ]
+  },
+  {
+    "title": "2-bosqich: Operatorlar, expression/statement, shartlar va tsikllar",
+    "desc": "Hisoblash, ifoda bilan buyruq farqi, tenglik qoidalari, shart tarmoqlari va takrorlash tsikllari.",
+    "project": "Konsolda ishlaydigan narx, chegirma va takroriy hisoblagich yozing.",
+    "ids": [
       "operators",
+      "expressions-statements",
       "coercion-equality",
       "truthy-falsy",
       "conditionals",
@@ -14603,49 +20658,76 @@ window.lessonStages = [
     ]
   },
   {
-    "title": "2-bosqich: Ma’lumot tuzilmalari",
-    "desc": "Obyekt, massiv va ularning qiymatlari bilan ishlash.",
-    "project": "Todo vazifalarini massivda saqlang, filter va map bilan boshqaring. DOM ni o‘rgangach unga sahifa qo‘shing.",
+    "title": "3-bosqich: Funksiyalar, bajarilish tartibi va funksiya qiymat sifatida",
+    "desc": "Parametr, argument, return, operandlar tartibi, funksiyani qiymat sifatida uzatish va rekursiya.",
+    "project": "Narx, chegirma va hisob-kitob funksiyalarini yozib, birini ikkinchisiga qiymat sifatida uzating.",
+    "ids": [
+      "functions",
+      "evaluation-order",
+      "functions-as-values",
+      "recursion"
+    ]
+  },
+  {
+    "title": "4-bosqich: Obyekt va massiv asoslari, reference va destructuring",
+    "desc": "Obyekt, massiv, reference qiymati, sayoz/chuqur nusxa, destructuring, JSON va Map/Set.",
+    "project": "Mahsulotlar ro‘yxatini obyekt va massivlarda saqlab, nusxalab va destructuring bilan ajratib ishlang.",
     "ids": [
       "objects-basics",
       "arrays-basics",
       "object-reference",
-      "array-methods",
       "destructuring-spread",
       "json-basics",
       "map-set"
     ]
   },
   {
-    "title": "3-bosqich: Funksiyalar va scope",
-    "desc": "Parametr va return dan closure, this va sof funksiyalargacha.",
-    "project": "Hisob-kitob yordamchilari: jami, chegirma va qidiruv funksiyalarini yozing.",
+    "title": "5-bosqich: Callback, map/filter/reduce va massiv metodlari",
+    "desc": "Callback mexanizmi va massiv metodlari orqali ma’lumotlarni mutatsiyasiz qayta ishlash.",
+    "project": "Todo va mahsulotlar ro‘yxatini filter, map va reduce bilan saralab jami hisoblang.",
     "ids": [
-      "functions",
+      "callbacks",
+      "array-methods"
+    ]
+  },
+  {
+    "title": "6-bosqich: Scope, hoisting, TDZ, call stack, lexical environment va closure",
+    "desc": "Nomlarning ko‘rinish doirasi, ko‘tarilish, TDZ, chaqiruvlar steki va closure xotirasi.",
+    "project": "Har chaqirilganda mustaqil holat saqlaydigan hisoblagich va closure factory yozing.",
+    "ids": [
       "scope",
       "hoisting-tdz",
-      "callbacks",
+      "execution-context-stack",
+      "lexical-environment",
       "closures",
-      "this-keyword",
-      "recursion",
       "iife-pure"
     ]
   },
   {
-    "title": "4-bosqich: Xatolar va modullar",
-    "desc": "Xatoni boshqarish, fayllarni ajratish va loyiha vositalari.",
-    "project": "Hisoblagichni modullarga ajrating, noto‘g‘ri kirishni tekshiring va Gitda saqlang.",
+    "title": "7-bosqich: this, call/apply/bind, arrow va strict mode",
+    "desc": "Chaqiruv kontekstiga ko‘ra this, call/apply/bind, arrow lexical this, strict mode va ASI.",
+    "project": "Metodni obyektdan ajratib olib bind bilan bog‘lang va strict mode xatolarini tekshiring.",
+    "ids": [
+      "this-keyword",
+      "strict-mode-asi"
+    ]
+  },
+  {
+    "title": "8-bosqich: Error handling, debugger va modullar",
+    "desc": "Xatolarni try/catch bilan boshqarish, DevTools debugger bilan qadamma-qadam tekshirish va ES modullar.",
+    "project": "Hisoblagichni ES modullarga ajrating, noto‘g‘ri kirishni tekshiring va debugger da kuzating.",
     "ids": [
       "errors-try-catch",
+      "debugger-code-reading",
       "common-pitfalls",
       "modules",
       "git-npm"
     ]
   },
   {
-    "title": "5-bosqich: Brauzer va DOM",
-    "desc": "Sahifa, forma, eventlar va brauzer xotirasi.",
-    "project": "Forma orqali qo‘shiladigan, o‘chiriladigan va localStorage da saqlanadigan todo ro‘yxati.",
+    "title": "9-bosqich: Brauzer, DOM, eventlar, formalar va storage",
+    "desc": "Sahifa elementlari, formalar, event delegatsiya, localStorage, sana, regex va Web API lar.",
+    "project": "Forma orqali qo‘shiladigan, delegatsiya bilan o‘chiriladigan va localStorage da saqlanadigan todo ro‘yxati.",
     "ids": [
       "dom-basics",
       "events-advanced",
@@ -14657,23 +20739,23 @@ window.lessonStages = [
     ]
   },
   {
-    "title": "6-bosqich: Asinxron JavaScript",
-    "desc": "Taymer, Promise, Fetch va event loop.",
-    "project": "API ma’lumotlarini ko‘rsatadigan ilova: yuklanish, xato va bo‘sh natija holatlarini ham ko‘rsating.",
+    "title": "10-bosqich: Timer, Promise, async/await, event loop va Fetch",
+    "desc": "Taymerlar, Promise zanjiri, async/await, event loop navbatlari, Fetch va AbortController.",
+    "project": "API ma’lumotlarini ko‘rsatadigan ilova: yuklanish, xato, bo‘sh natija va bekor qilish holatlari bilan.",
     "ids": [
       "async-timers",
       "promises-async",
-      "fetch-api",
       "event-loop",
+      "fetch-api",
       "promise-combinators",
       "dynamic-import-async-iteration",
       "debounce-throttle"
     ]
   },
   {
-    "title": "7-bosqich: OOP",
-    "desc": "Prototype va class orqali obyektlar tuzish.",
-    "project": "Private balansli Hamyon classi va uning vorisini yarating.",
+    "title": "11-bosqich: Prototype, class va property descriptorlar",
+    "desc": "Prototype zanjiri, class, private maydonlar (#) va property descriptorlar.",
+    "project": "Private balansli Hamyon classi, vorislik va readonly descriptorlar bilan ishlang.",
     "ids": [
       "prototypes",
       "classes",
@@ -14682,9 +20764,26 @@ window.lessonStages = [
     ]
   },
   {
-    "title": "8-bosqich: Chuqur mavzular",
-    "desc": "Iteratsiya, maxsus turlar, reference va xotira.",
-    "project": "Hajmi chegaralangan memoization keshi yozing va keraksiz yozuvlarni tozalang.",
+    "title": "12-bosqich: Amaliy patternlar, testlar, vositalar va Core tahlil",
+    "desc": "Design patternlar, unit testlar, ESLint/Prettier hamda intervyuda eng ko‘p tushadigan 6 ta core mavzu tahlili.",
+    "project": "Oldingi loyihaga unit testlar, linter qoidalari va 6 ta core ustun bo‘yicha tahlil qo‘shing.",
+    "ids": [
+      "design-patterns",
+      "testing-basics",
+      "lint-format",
+      "core-type-coercion-deep",
+      "core-pass-by-ref-deep",
+      "core-hoisting-tdz-deep",
+      "core-scope-closure-loops",
+      "core-this-arrow-deep",
+      "core-event-loop-deep"
+    ]
+  },
+  {
+    "title": "13-bosqich: Ixtiyoriy chuqur mavzular, Node.js va MDN standartlari",
+    "desc": "Ixtiyoriy (Advanced): generatorlar, WeakMap/Proxy, Node.js server yo‘nalishi va chuqur MDN standartlari.",
+    "optionalAdvanced": true,
+    "project": "Node.js fayl va HTTP serveri yozing hamda ixtiyoriy MDN standartlari bo‘yicha amaliy misollar tuzing.",
     "ids": [
       "iterators-generators",
       "symbol-bigint",
@@ -14692,63 +20791,12 @@ window.lessonStages = [
       "proxy-reflect",
       "currying",
       "memoization",
-      "memory-management"
-    ]
-  },
-  {
-    "title": "9-bosqich: Node.js",
-    "desc": "Server muhiti, fayllar, stream va HTTP.",
-    "project": "Fayldan o‘qilgan ma’lumotni JSON qilib qaytaradigan kichik HTTP server.",
-    "ids": [
+      "memory-management",
+      "object-to-primitive",
       "node-basics",
       "node-fs-path",
       "node-streams",
-      "node-http"
-    ]
-  },
-  {
-    "title": "10-bosqich: Patternlar va test",
-    "desc": "Kod tuzilishi, testlar va sifat vositalari.",
-    "project": "Oldingi loyihaga unit testlar, ESLint va Prettier tekshiruvlarini qo‘shing.",
-    "ids": [
-      "design-patterns",
-      "testing-basics",
-      "lint-format"
-    ]
-  },
-  {
-    "title": "11-bosqich: JS core — kodni tushunish",
-    "desc": "Qiymat, nom, chaqirish va bajarilish tartibini satrma-satr kuzatish. Asosiy darslardan keyin shu yerda bilimni mustahkamlang.",
-    "project": "15–25 qatorli JavaScript kodni tanlang. Natija, o‘zgaruvchi qiymatlari va chaqirishlar jadvalini tuzing, debugger bilan tekshiring va bir xatoni tuzating.",
-    "ids": [
-      "expressions-statements",
-      "execution-context-stack",
-      "lexical-environment",
-      "evaluation-order",
-      "functions-as-values",
-      "strict-mode-asi",
-      "object-to-primitive",
-      "debugger-code-reading"
-    ]
-  },
-  {
-    "title": "12-bosqich: Intervyu tuzoqlari: 6 Core Ustun",
-    "desc": "Event Loop, TDZ, Closure sikllari, this, Coercion va Reference xotira modellari bo‘yicha intervyuda eng ko‘p tushadigan holatlar.",
-    "project": "6 ta core ustun bo‘yicha kod tahlili va intervyu testlarini 100% ga o‘zlashtirish.",
-    "ids": [
-      "core-event-loop-deep",
-      "core-hoisting-tdz-deep",
-      "core-scope-closure-loops",
-      "core-this-arrow-deep",
-      "core-type-coercion-deep",
-      "core-pass-by-ref-deep"
-    ]
-  },
-  {
-    "title": "13-bosqich: Zamonaviy va Chuqur MDN Standartlari",
-    "desc": "MDN Guide bo‘yicha Prototip zanjiri, Mark-and-sweep va WeakRef, TypedArray va Binar xotira, Explicit Resource Management va Intl standartlari.",
-    "project": "Chuqurlashtirilgan MDN standartlari bo‘yicha kod tahlili va interaktiv bilimlarni mustahkamlash.",
-    "ids": [
+      "node-http",
       "mdn-prototypes-deep",
       "mdn-memory-management",
       "mdn-typed-arrays",
@@ -14761,5 +20809,1607 @@ window.lessonStages = [
       "mdn-structured-clone",
       "mdn-equality-sameness"
     ]
+  }
+];
+
+// Integrated reading practice: no user code is executed by the UI.
+window.readingChallenges = [
+  {
+    "id": "stage-1",
+    "stage": 1,
+    "title": "Qiymat va uning turi",
+    "kind": "checkpoint",
+    "runtime": "javascript",
+    "prompt": "Kodni bajarmasdan console.log natijalarini tartib bilan yozing. Har natijaga sabab keltiring. So‘ng o‘zgartirish topshirig‘ini bajaring.",
+    "code": "let price = '12';\nconst count = 3;\nconsole.log(typeof price);\nprice = Number(price);\nconsole.log(price * count);\nconsole.log(typeof price);",
+    "expected": [
+      "string",
+      36,
+      "number"
+    ],
+    "explain": "price boshida matn. Number yangi son beradi va price shu songa qayta bog‘lanadi. count o‘zgarmaydi.",
+    "checks": [
+      {
+        "text": "Matn va son turini farqladim",
+        "lesson": "data-types"
+      },
+      {
+        "text": "Qayta qiymat berish qayerda ekanini topdim",
+        "lesson": "var-let-const"
+      }
+    ],
+    "modify": "price ni \"12.5\" qiling. Yangi ko‘paytma va turini yozing.",
+    "modifyAnswer": "37.5; price turi number."
+  },
+  {
+    "id": "stage-2",
+    "stage": 2,
+    "title": "Shart va siklni kuzatish",
+    "kind": "checkpoint",
+    "runtime": "javascript",
+    "prompt": "Kodni bajarmasdan console.log natijalarini tartib bilan yozing. Har natijaga sabab keltiring. So‘ng o‘zgartirish topshirig‘ini bajaring.",
+    "code": "let total = 0;\nfor (let i = 0; i < 4; i++) {\n  if (i % 2 === 0) total += i;\n}\nconsole.log(total);\nconsole.log('0' ? 'bor' : 'yoq');",
+    "expected": [
+      2,
+      "bor"
+    ],
+    "explain": "Sikl 0, 1, 2, 3 ni ko‘radi. Faqat 0 va 2 qo‘shiladi. Bo‘sh bo‘lmagan \"0\" matni truthy.",
+    "checks": [
+      {
+        "text": "Har iteratsiyadagi i va total ni yozdim",
+        "lesson": "loops"
+      },
+      {
+        "text": "\"0\" nega truthy ekanini tushuntirdim",
+        "lesson": "truthy-falsy"
+      }
+    ],
+    "modify": "i < 4 o‘rniga i <= 4 yozilsa total nechchi?",
+    "modifyAnswer": "6: 0 + 2 + 4."
+  },
+  {
+    "id": "stage-3",
+    "stage": 3,
+    "title": "Funksiya qaytargan funksiya",
+    "kind": "checkpoint",
+    "runtime": "javascript",
+    "prompt": "Kodni bajarmasdan console.log natijalarini tartib bilan yozing. Har natijaga sabab keltiring. So‘ng o‘zgartirish topshirig‘ini bajaring.",
+    "code": "function makeDouble() {\n  return function (n) { return n * 2; };\n}\nconst double = makeDouble();\nconsole.log(typeof double);\nconsole.log(double(double(3)));",
+    "expected": [
+      "function",
+      12
+    ],
+    "explain": "makeDouble chaqiruvi son emas, funksiya beradi. Ichki double(3) 6; tashqi double(6) 12.",
+    "checks": [
+      {
+        "text": "Funksiya qiymatini uning natijasidan ajratdim",
+        "lesson": "functions-as-values"
+      },
+      {
+        "text": "Ichki chaqiruv natijasini keyingi argument sifatida kuzatdim",
+        "lesson": "evaluation-order"
+      }
+    ],
+    "modify": "return n * 2 ni return n + 2 ga almashtiring.",
+    "modifyAnswer": "typeof hali function; ichki 5, tashqi 7."
+  },
+  {
+    "id": "stage-4",
+    "stage": 4,
+    "title": "Nusxa va umumiy ichki obyekt",
+    "kind": "checkpoint",
+    "runtime": "javascript",
+    "prompt": "Kodni bajarmasdan console.log natijalarini tartib bilan yozing. Har natijaga sabab keltiring. So‘ng o‘zgartirish topshirig‘ini bajaring.",
+    "code": "const first = { info: { count: 1 } };\nconst second = { ...first };\nsecond.info.count = 4;\nconsole.log(first.info.count);\nsecond.info = { count: 8 };\nconsole.log(first.info.count, second.info.count);",
+    "expected": [
+      4,
+      [
+        4,
+        8
+      ]
+    ],
+    "explain": "Spread faqat tashqi obyektni nusxalaydi. Dastlab info umumiy. second.info ga yangi obyekt berilgach ikki info ajraladi.",
+    "checks": [
+      {
+        "text": "Mutatsiya bilan qayta qiymat berishni ajratdim",
+        "lesson": "object-reference"
+      },
+      {
+        "text": "Sayoz nusxa chegarasini tushuntirdim",
+        "lesson": "destructuring-spread"
+      }
+    ],
+    "modify": "second yaratilayotganda ichki info ni ham nusxalang.",
+    "modifyAnswer": "const second = { ...first, info: { ...first.info } }; Endi loglar 1 va 1, 8."
+  },
+  {
+    "id": "stage-5",
+    "stage": 5,
+    "title": "Massiv oqimi",
+    "kind": "checkpoint",
+    "runtime": "javascript",
+    "prompt": "Kodni bajarmasdan console.log natijalarini tartib bilan yozing. Har natijaga sabab keltiring. So‘ng o‘zgartirish topshirig‘ini bajaring.",
+    "code": "const values = [1, 2, 3, 4];\nconst result = values.filter(n => n > 2).map(n => n * 3);\nconsole.log(result);\nconsole.log(result.reduce((sum, n) => sum + n, 1));\nconsole.log(values);",
+    "expected": [
+      [
+        9,
+        12
+      ],
+      22,
+      [
+        1,
+        2,
+        3,
+        4
+      ]
+    ],
+    "explain": "filter [3,4], map [9,12] beradi. reduce 1 dan boshlanib 22 bo‘ladi. Bu callbacklar asl massivni o‘zgartirmaydi.",
+    "checks": [
+      {
+        "text": "Har metoddan chiqqan massivni yozdim",
+        "lesson": "array-methods"
+      },
+      {
+        "text": "reduce boshlang‘ich qiymatini hisobga oldim",
+        "lesson": "callbacks"
+      }
+    ],
+    "modify": "Filtrni n > 10 qiling. Natija va yig‘indi qanday?",
+    "modifyAnswer": "[] va 1: bo‘sh massiv uchun reduce boshlang‘ich qiymatni qaytaradi."
+  },
+  {
+    "id": "stage-6",
+    "stage": 6,
+    "title": "Alohida va umumiy closure",
+    "kind": "checkpoint",
+    "runtime": "javascript",
+    "prompt": "Kodni bajarmasdan console.log natijalarini tartib bilan yozing. Har natijaga sabab keltiring. So‘ng o‘zgartirish topshirig‘ini bajaring.",
+    "code": "function counter() {\n  let n = 0;\n  return () => ++n;\n}\nconst a = counter();\nconst b = a;\nconst c = counter();\nconsole.log(a(), b(), c());",
+    "expected": [
+      [
+        1,
+        2,
+        1
+      ]
+    ],
+    "explain": "a va b bir funksiyaga, demak bir n ga bog‘langan. Ikkinchi counter() c uchun yangi n yaratadi.",
+    "checks": [
+      {
+        "text": "Ikki factory chaqiruvi uchun alohida n chizdim",
+        "lesson": "closures"
+      },
+      {
+        "text": "b = a yangi closure yaratmasligini tushuntirdim",
+        "lesson": "lexical-environment"
+      }
+    ],
+    "modify": "const b = counter() qiling.",
+    "modifyAnswer": "1, 1, 1: uchala hisoblagich mustaqil."
+  },
+  {
+    "id": "stage-7",
+    "stage": 7,
+    "title": "this ni kim belgilaydi?",
+    "kind": "checkpoint",
+    "runtime": "javascript",
+    "prompt": "Kodni bajarmasdan console.log natijalarini tartib bilan yozing. Har natijaga sabab keltiring. So‘ng o‘zgartirish topshirig‘ini bajaring.",
+    "code": "'use strict';\nconst user = { n: 5, read() { return this.n; } };\nconst fixed = user.read.bind(user);\nconsole.log(fixed.call({ n: 9 }));\nconsole.log(user.read.call({ n: 9 }));",
+    "expected": [
+      5,
+      9
+    ],
+    "explain": "bind yaratgan funksiyaning this qiymatini keyingi call almashtirmaydi. Asl metodga call qo‘llansa this yangi obyekt bo‘ladi.",
+    "checks": [
+      {
+        "text": "Bound va oddiy metodni ajratdim",
+        "lesson": "this-keyword"
+      },
+      {
+        "text": "Har chaqiruv uchun this obyektini aniqladim",
+        "lesson": "this-keyword"
+      }
+    ],
+    "modify": "user.n = 7 ni loglardan oldin yozing.",
+    "modifyAnswer": "7 va 9. bind n qiymatini muzlatmaydi; user obyektiga bog‘laydi."
+  },
+  {
+    "id": "stage-8",
+    "stage": 8,
+    "title": "Xatodan keyingi oqim",
+    "kind": "checkpoint",
+    "runtime": "javascript",
+    "prompt": "Kodni bajarmasdan console.log natijalarini tartib bilan yozing. Har natijaga sabab keltiring. So‘ng o‘zgartirish topshirig‘ini bajaring.",
+    "code": "function parse(text) {\n  try {\n    return JSON.parse(text).n;\n  } catch (error) {\n    return 'xato';\n  } finally {\n    console.log('yakun');\n  }\n}\nconsole.log(parse('{\"n\":4}'));\nconsole.log(parse('{'));",
+    "expected": [
+      "yakun",
+      4,
+      "yakun",
+      "xato"
+    ],
+    "explain": "finally funksiyadan qiymat tashqariga qaytishidan oldin bajariladi. Ikkinchi JSON noto‘g‘ri va catch ishlaydi.",
+    "checks": [
+      {
+        "text": "try/catch/finally ketma-ketligini izohladim",
+        "lesson": "errors-try-catch"
+      },
+      {
+        "text": "Xatoga sabab bo‘lgan kirishni ajratdim",
+        "lesson": "debugger-code-reading"
+      }
+    ],
+    "modify": "finally ichiga return 0 qo‘shilsa nima bo‘ladi?",
+    "modifyAnswer": "yakun, 0, yakun, 0. finally dagi return oldingi qaytish qiymatini almashtiradi."
+  },
+  {
+    "id": "stage-9",
+    "stage": 9,
+    "title": "Forma qiymatini tekshirish",
+    "kind": "checkpoint",
+    "runtime": "javascript",
+    "prompt": "Kodni bajarmasdan console.log natijalarini tartib bilan yozing. Har natijaga sabab keltiring. So‘ng o‘zgartirish topshirig‘ini bajaring.",
+    "code": "const raw = '  Ali  ';\nconst name = raw.trim();\nconst valid = /^[A-Za-z]{3,}$/.test(name);\nconsole.log(name, valid);\nconsole.log(JSON.parse(JSON.stringify({ name })).name);",
+    "expected": [
+      [
+        "Ali",
+        true
+      ],
+      "Ali"
+    ],
+    "explain": "Input qiymatini ishlatishdan oldin trim qilamiz. Bu sodda regex faqat kamida uchta lotin harfini qabul qiladi; barcha haqiqiy ismlar uchun mos emas. JSON saqlash/o‘qishdagi matn chegarasini ko‘rsatadi.",
+    "checks": [
+      {
+        "text": "Tekshiruvdan oldin matn tozalanganini ko‘rdim",
+        "lesson": "dom-forms"
+      },
+      {
+        "text": "Regex chegarasini va JSON aylanishini tushuntirdim",
+        "lesson": "regex-basics"
+      }
+    ],
+    "modify": "raw = \" Al \" bo‘lsa natijani yozing. Formada valid false bo‘lsa saqlashni to‘xtatish shartini yozing.",
+    "modifyAnswer": "Al, false; keyingi log Al. if (!valid) return; — submit handler ichida saqlashdan oldin. Handler boshida event.preventDefault() kerak."
+  },
+  {
+    "id": "stage-10",
+    "stage": 10,
+    "title": "Promise va await navbati",
+    "kind": "checkpoint",
+    "runtime": "async",
+    "prompt": "Kodni bajarmasdan console.log natijalarini tartib bilan yozing. Har natijaga sabab keltiring. So‘ng o‘zgartirish topshirig‘ini bajaring.",
+    "code": "async function run() {\n  console.log('A');\n  await Promise.resolve();\n  console.log('B');\n}\nrun();\nPromise.resolve().then(() => console.log('C'));\nconsole.log('D');",
+    "expected": [
+      "A",
+      "D",
+      "B",
+      "C"
+    ],
+    "explain": "run awaitgacha darhol ishlaydi. B davomi mikro-navbatga C dan avval qo‘yiladi. Sinxron D ulardan oldin chiqadi.",
+    "checks": [
+      {
+        "text": "Sinxron va microtask qismlarni ajratdim",
+        "lesson": "event-loop"
+      },
+      {
+        "text": "awaitdan keyingi davomni to‘g‘ri joylashtirdim",
+        "lesson": "promises-async"
+      }
+    ],
+    "modify": "run() ni Promise.resolve().then(...) satridan keyinga o‘tkazing.",
+    "modifyAnswer": "A, D, C, B. C microtaski B davomidan oldin navbatga kiradi."
+  },
+  {
+    "id": "stage-11",
+    "stage": 11,
+    "title": "Getter va prototype",
+    "kind": "checkpoint",
+    "runtime": "javascript",
+    "prompt": "Kodni bajarmasdan console.log natijalarini tartib bilan yozing. Har natijaga sabab keltiring. So‘ng o‘zgartirish topshirig‘ini bajaring.",
+    "code": "class Counter {\n  constructor() { this.n = 1; }\n  get doubled() { return this.n * 2; }\n}\nconst c = new Counter();\nconsole.log(c.doubled);\nc.n = 4;\nconsole.log(c.doubled);\nconsole.log(Object.hasOwn(c, 'doubled'));",
+    "expected": [
+      2,
+      8,
+      false
+    ],
+    "explain": "Getter har o‘qishda ishga tushadi. Class getter prototype ustida, n esa instansiyaning o‘zida.",
+    "checks": [
+      {
+        "text": "Getter saqlangan natija emasligini tushuntirdim",
+        "lesson": "object-descriptors"
+      },
+      {
+        "text": "Instansiya va prototype propertylarini ajratdim",
+        "lesson": "classes"
+      }
+    ],
+    "modify": "Object.hasOwn(c, \"n\") nima beradi?",
+    "modifyAnswer": "true: constructor this.n ni instansiyaning o‘zida yaratgan."
+  },
+  {
+    "id": "stage-12",
+    "stage": 12,
+    "title": "Sof funksiya va regressiya",
+    "kind": "checkpoint",
+    "runtime": "javascript",
+    "prompt": "Kodni bajarmasdan console.log natijalarini tartib bilan yozing. Har natijaga sabab keltiring. So‘ng o‘zgartirish topshirig‘ini bajaring.",
+    "code": "function add(items, item) {\n  return [...items, item];\n}\nconst original = [1];\nconst result = add(original, 2);\nconsole.log(original.length, result.length);\nconsole.log(original === result);",
+    "expected": [
+      [
+        1,
+        2
+      ],
+      false
+    ],
+    "explain": "Yangi tashqi massiv yaratiladi. Eski massiv uzunligi 1 qoladi. Aynan shu xulq uchun test mutatsiya regressiyasini topadi.",
+    "checks": [
+      {
+        "text": "Natija bilan birga asl qiymatni ham tekshirdim",
+        "lesson": "testing-basics"
+      },
+      {
+        "text": "Reference tengligini tushuntirdim",
+        "lesson": "core-pass-by-ref-deep"
+      }
+    ],
+    "modify": "Funksiya items.push(item); return items; bo‘lsa qaysi tekshiruvlar buziladi?",
+    "modifyAnswer": "original.length 2 bo‘ladi va original === result true. Natija uzunligi 2 bo‘lib qolishi mutatsiyani yashiradi."
+  },
+  {
+    "id": "stage-13",
+    "stage": 13,
+    "title": "Generatorning tugash qiymati",
+    "kind": "checkpoint",
+    "runtime": "javascript",
+    "prompt": "Kodni bajarmasdan console.log natijalarini tartib bilan yozing. Har natijaga sabab keltiring. So‘ng o‘zgartirish topshirig‘ini bajaring.",
+    "code": "function* numbers() {\n  yield 2;\n  yield 4;\n  return 9;\n}\nconst it = numbers();\nconsole.log(it.next().value);\nconsole.log([...it]);\nconsole.log([...numbers()]);",
+    "expected": [
+      2,
+      [
+        4
+      ],
+      [
+        2,
+        4
+      ]
+    ],
+    "explain": "Birinchi next 2 ni iste’mol qiladi. Shu iteratorning qolgan yield qiymati 4. Yangi generator yana boshidan boshlanadi. return 9 spreadga kirmaydi.",
+    "checks": [
+      {
+        "text": "Iteratorning joriy holatini kuzatdim",
+        "lesson": "iterators-generators"
+      },
+      {
+        "text": "yield bilan return farqini tushuntirdim",
+        "lesson": "iterators-generators"
+      }
+    ],
+    "modify": "Yangi iteratorning uchinchi next() natijasini yozing.",
+    "modifyAnswer": "{ value: 9, done: true }. Bu tugash natijasi, navbatdagi yield emas."
+  },
+  {
+    "id": "mixed-cart",
+    "stage": 6,
+    "title": "Aralash 1: savat, closure va mutation",
+    "kind": "mixed",
+    "runtime": "javascript",
+    "prompt": "Kodni bajarmasdan console.log natijalarini tartib bilan yozing. Har natijaga sabab keltiring. So‘ng o‘zgartirish topshirig‘ini bajaring.",
+    "code": "function makeCart() {\n  const items = [];\n  return {\n    add(item) { items.push(item); },\n    total() { return items.map(x => x.price).reduce((a, b) => a + b, 0); }\n  };\n}\nconst cart = makeCart();\nconst book = { price: 10 };\ncart.add(book);\nbook.price = 15;\nconsole.log(cart.total());",
+    "expected": [
+      15
+    ],
+    "explain": "items closure orqali yashaydi. add obyekt reference qiymatini massivga qo‘yadi. book.price o‘zgarsa massivdagi ayni obyekt ham yangilanadi; total 15 ni o‘qiydi.",
+    "checks": [
+      {
+        "text": "Closure ichidagi items yashashini tushuntirdim",
+        "lesson": "closures"
+      },
+      {
+        "text": "Obyekt almashmasdan price mutatsiya bo‘lganini ko‘rdim",
+        "lesson": "object-reference"
+      },
+      {
+        "text": "map/reduce oraliq qiymatlarini yozdim",
+        "lesson": "array-methods"
+      }
+    ],
+    "modify": "add ichida items.push({ ...item }) ishlatilsa natija qanday?",
+    "modifyAnswer": "10: price son qiymati yangi obyektga nusxalanadi. Ichki obyektlar bo‘lsa bu hali ham sayoz nusxa."
+  },
+  {
+    "id": "mixed-async",
+    "stage": 10,
+    "title": "Aralash 2: async callback va umumiy holat",
+    "kind": "mixed",
+    "runtime": "async",
+    "prompt": "Kodni bajarmasdan console.log natijalarini tartib bilan yozing. Har natijaga sabab keltiring. So‘ng o‘zgartirish topshirig‘ini bajaring.",
+    "code": "let total = 0;\nconst jobs = [1, 2].map(async n => {\n  await Promise.resolve();\n  total += n;\n  return total;\n});\nconsole.log(total);\nPromise.all(jobs).then(values => console.log(values, total));",
+    "expected": [
+      0,
+      [
+        [
+          1,
+          3
+        ],
+        3
+      ]
+    ],
+    "explain": "map ikkita Promise beradi. Sinxron logda hali total 0. Davomlar navbatda 1 va 2 ni qo‘shib, 1 va 3 qaytaradi. Promise.all natijalarni kirish tartibida yig‘adi.",
+    "checks": [
+      {
+        "text": "map natijasi Promise massivi ekanini aytdim",
+        "lesson": "array-methods"
+      },
+      {
+        "text": "Umumiy total o‘zgarishini qadamlar bilan yozdim",
+        "lesson": "event-loop"
+      }
+    ],
+    "modify": "total += n; return total; o‘rniga return n * 2 yozing.",
+    "modifyAnswer": "Birinchi log 0, ikkinchi log [2,4] va 0. Umumiy total endi o‘zgarmaydi."
+  },
+  {
+    "id": "mixed-this",
+    "stage": 11,
+    "title": "Aralash 3: metodni callback sifatida berish",
+    "kind": "mixed",
+    "runtime": "javascript",
+    "prompt": "Kodni bajarmasdan console.log natijalarini tartib bilan yozing. Har natijaga sabab keltiring. So‘ng o‘zgartirish topshirig‘ini bajaring.",
+    "code": "class Price {\n  constructor(rate) { this.rate = rate; }\n  convert(n) { return n * this.rate; }\n}\nconst price = new Price(2);\nconst convert = price.convert.bind(price);\nconsole.log([3, 4].map(convert));\nprice.rate = 3;\nconsole.log(convert(3));",
+    "expected": [
+      [
+        6,
+        8
+      ],
+      9
+    ],
+    "explain": "map callback sifatida bound funksiyani chaqiradi. bind this ni pricega bog‘laydi. rate keyin o‘qiladi, shu sabab oxirgi natija 9.",
+    "checks": [
+      {
+        "text": "Callback chaqiruvining this xavfini tushuntirdim",
+        "lesson": "this-keyword"
+      },
+      {
+        "text": "Class metodi va instansiya holatini ajratdim",
+        "lesson": "classes"
+      }
+    ],
+    "modify": "bind olib tashlansa nima yuz beradi? Arrow wrapper bilan tuzating.",
+    "modifyAnswer": "Class metodi strict: mapning thisArg qiymati berilmasa this undefined, this.rate o‘qishda TypeError. [3,4].map(n => price.convert(n)) ishlaydi."
+  },
+  {
+    "id": "project-checkout",
+    "stage": 10,
+    "title": "4 faylli loyiha: buyurtma narxini kuzatish",
+    "kind": "project",
+    "runtime": "module",
+    "prompt": "Fayllarni shu nomlarda bitta papkaga saqlang. Avval taxmin qiling, keyin terminalda node main.mjs bajaring. Qaysi fayl qaysi vazifani bajaradi? Ikki console.log natijasini va ma’lumot oqimini yozing.",
+    "code": "",
+    "expected": [
+      20,
+      [
+        20,
+        "ready"
+      ]
+    ],
+    "explain": "main.mjs kirish nuqtasi. products ma’lumot beradi; createCart har chaqiruvda yangi lines yaratadi. add sayoz nusxa olgani uchun price keyingi 99 ga o‘zgarishidan ta’sirlanmaydi. total matnni songa aylantiradi. checkout amountni awaitdan oldin hisoblab, keyin obyekt qaytaradi.",
+    "checks": [
+      {
+        "text": "Kirish nuqtasi va uchta import vazifasini aytdim",
+        "lesson": "modules"
+      },
+      {
+        "text": "add → lines → total → checkout → result oqimini yozdim",
+        "lesson": "closures"
+      },
+      {
+        "text": "price nusxasi va Number konversiyasini tushuntirdim",
+        "lesson": "object-reference"
+      },
+      {
+        "text": "await qayerda davomni to‘xtatishini topdim",
+        "lesson": "promises-async"
+      }
+    ],
+    "files": [
+      {
+        "name": "products.mjs",
+        "code": "export const products = [{ id: 1, price: '10' }, { id: 2, price: '5' }];"
+      },
+      {
+        "name": "cart.mjs",
+        "code": "export function createCart() {\n  const lines = [];\n  return {\n    add(product, quantity) { lines.push({ ...product, quantity }); },\n    total() { return lines.reduce((sum, x) => sum + Number(x.price) * x.quantity, 0); }\n  };\n}"
+      },
+      {
+        "name": "checkout.mjs",
+        "code": "export async function checkout(cart) {\n  const amount = cart.total();\n  await Promise.resolve();\n  return { amount, status: 'ready' };\n}"
+      },
+      {
+        "name": "main.mjs",
+        "code": "import { products } from './products.mjs';\nimport { createCart } from './cart.mjs';\nimport { checkout } from './checkout.mjs';\nconst cart = createCart();\ncart.add(products[0], 2);\nproducts[0].price = '99';\nconsole.log(cart.total());\nconst result = await checkout(cart);\nconsole.log(result.amount, result.status);"
+      }
+    ],
+    "modify": "main.mjs da checkoutdan oldin cart.add(products[1], 3) qo‘shing. Yangi totalni hisoblang. So‘ng cart.mjs dagi Numberni olib tashlash bu ko‘paytma uchun natijani o‘zgartiradimi, tushuntiring.",
+    "modifyAnswer": "Total va amount 35. Bu yerda * operatori ham matnni songa aylantiradi, shuning uchun Number olib tashlansa ayni misol o‘zgarmaydi. Lekin + bilan to‘g‘ridan-to‘g‘ri yig‘ishda string birlashtirish xavfi bor."
+  },
+  {
+    "id": "debug-session",
+    "stage": 8,
+    "title": "Debugger: birinchi noto‘g‘ri qiymatni topish",
+    "kind": "debug",
+    "runtime": "javascript",
+    "prompt": "Kodni bajarmasdan console.log natijalarini tartib bilan yozing. Har natijaga sabab keltiring. So‘ng o‘zgartirish topshirig‘ini bajaring.",
+    "code": "function subtotal(price, count) {\n  const result = price + count;\n  return result;\n}\nfunction checkout() {\n  const price = '10';\n  const count = 2;\n  return subtotal(price, count);\n}\nconsole.log(checkout());",
+    "expected": [
+      "102"
+    ],
+    "explain": "Muammo checkout qaytargan natijada ko‘rinadi, lekin birinchi noto‘g‘ri hisob subtotal ichidagi + da yuz beradi. Maqsad dona narxi × dona soni: Number(price) * count.",
+    "checks": [
+      {
+        "text": "Birinchi noto‘g‘ri hisob satrini topdim",
+        "lesson": "debugger-code-reading"
+      },
+      {
+        "text": "String qo‘shilishini ko‘paytirishdan farqladim",
+        "lesson": "coercion-equality"
+      }
+    ],
+    "modify": "subtotal funksiyasini tuzating va price=\"7.5\", count=4 bilan tekshiring.",
+    "modifyAnswer": "const result = Number(price) * count; Dastlabki misol 20, yangi kirish 30.",
+    "debugSteps": [
+      "Kodni DevTools Sources ichida yangi Snippetga joylang. Ishga tushirishdan avval checkout ichidagi return subtotal(price, count) satriga breakpoint qo‘ying.",
+      "Snippetni ishga tushiring. Scope panelida price=\"10\", count=2. Watchga typeof price, count va price + count yozing: string, 2, \"102\".",
+      "Step Into bilan subtotal ichiga kiring. Call Stackda eng yuqorida subtotal, uning ostida checkout va chaqiruvchi snippet ko‘rinadi.",
+      "const result satrida Step Over bosing. Scope yoki Watchda result=\"102\" ekanini tekshiring. Breakpoint satri bajarilishidan oldin to‘xtashini yodda tuting.",
+      "Step Out bilan subtotaldan chiqing: checkoutga qaytasiz. Resume bilan qolgan kodni bajaring.",
+      "Hisobni Number(price) * count ga tuzating, qayta ishga tushiring va 20 ni tekshiring. So‘ng yangi kirish 7.5 va 4 uchun 30 ni tekshiring."
+    ]
+  }
+];
+
+// Public channel challenges, reviewed with original post attribution.
+window.telegramChallenges = [
+  {
+    "id": "tg-javascript-3616",
+    "kind": "telegram",
+    "stage": 6,
+    "title": "Optional chaining: zanjir to‘xtaganda nima ishlaydi?",
+    "runtime": "javascript",
+    "level": "O‘rta",
+    "source": {
+      "name": "@javascript",
+      "url": "https://t.me/javascript/3616"
+    },
+    "prompt": "Har bir console.log natijasini va uning sababini yozing. Keyin pastdagi o‘zgartirishni mustaqil tahlil qiling.",
+    "code": "const obj = { a: { b: null, getC: () => 42 } };\nlet calls = 0;\nfunction sideEffect() {\n  calls++;\n  return 10;\n}\nconst result = obj.a?.b?.getC?.() ?? sideEffect();\nconst result2 = obj.a?.z?.getC?.() ?? sideEffect();\nconsole.log(result, result2, calls);",
+    "expected": [
+      [
+        10,
+        10,
+        2
+      ]
+    ],
+    "explain": "Birinchi ifodada b null: ?.getC qismi undefined beradi. a ichidagi getC bu zanjirda chaqirilmaydi. ?? chap tomonda undefined ko‘rgani uchun sideEffect ishlaydi: 10 qaytaradi, calls 1. Ikkinchi ifodada z yo‘q: zanjir yana undefined. sideEffect yana ishlaydi va calls 2 bo‘ladi.",
+    "walkthrough": [
+      "Birinchi ifodada b null: ?.getC qismi undefined beradi. a ichidagi getC bu zanjirda chaqirilmaydi.",
+      "?? chap tomonda undefined ko‘rgani uchun sideEffect ishlaydi: 10 qaytaradi, calls 1.",
+      "Ikkinchi ifodada z yo‘q: zanjir yana undefined. sideEffect yana ishlaydi va calls 2 bo‘ladi."
+    ],
+    "checks": [
+      {
+        "text": "Natijani qadamlar bilan tushuntirdim",
+        "lesson": "operators"
+      },
+      {
+        "text": "O‘zgartirilgan holatni ham tahlil qildim",
+        "lesson": "operators"
+      }
+    ],
+    "modify": "b ni { getC: () => 0 } qiling. Natija qanday bo‘ladi?",
+    "modifyAnswer": "0, 10, 1. ?? uchun 0 nullish emas; birinchi sideEffect chaqirilmaydi."
+  },
+  {
+    "id": "tg-javascript-3618",
+    "kind": "telegram",
+    "stage": 13,
+    "title": "Iterator obyektning count qiymatini o‘zgartiradi",
+    "runtime": "module",
+    "level": "Murakkab",
+    "source": {
+      "name": "@javascript",
+      "url": "https://t.me/javascript/3618"
+    },
+    "prompt": "Har bir console.log natijasini va uning sababini yozing. Keyin pastdagi o‘zgartirishni mustaqil tahlil qiling.",
+    "code": "const counter = {\n  count: 0,\n  *[Symbol.iterator]() {\n    yield this.count++;\n    yield this.count++;\n    yield this.count++;\n  }\n};\nconsole.log([...counter], counter.count);\nexport {};",
+    "expected": [
+      [
+        [
+          0,
+          1,
+          2
+        ],
+        3
+      ]
+    ],
+    "explain": "Spread counter[Symbol.iterator]() orqali iterator oladi. Generator chaqirilishi hali tanasini bajarmaydi. Har next() da postfix ++ eski qiymatni yield qiladi, keyin count oshgan bo‘ladi: 0, 1, 2. Spread tugagach count 3. console.log ning ikkinchi argumenti shundan keyin o‘qiladi.",
+    "walkthrough": [
+      "Spread counter[Symbol.iterator]() orqali iterator oladi. Generator chaqirilishi hali tanasini bajarmaydi.",
+      "Har next() da postfix ++ eski qiymatni yield qiladi, keyin count oshgan bo‘ladi: 0, 1, 2.",
+      "Spread tugagach count 3. console.log ning ikkinchi argumenti shundan keyin o‘qiladi."
+    ],
+    "checks": [
+      {
+        "text": "Natijani qadamlar bilan tushuntirdim",
+        "lesson": "iterators-generators"
+      },
+      {
+        "text": "O‘zgartirilgan holatni ham tahlil qildim",
+        "lesson": "iterators-generators"
+      }
+    ],
+    "modify": "Keyingi satrda yana console.log([...counter], counter.count) yozing.",
+    "modifyAnswer": "[3,4,5] va 6. Yangi iterator yaratiladi, lekin obyektning count holati saqlanadi.",
+    "environment": "Manbadagi export {} saqlangan. Kodni demo.mjs fayliga yozib node demo.mjs bilan bajaring."
+  },
+  {
+    "id": "tg-javascript-3621",
+    "kind": "telegram",
+    "stage": 6,
+    "title": "Closure va default parametrdagi count++",
+    "runtime": "javascript",
+    "level": "O‘rta",
+    "source": {
+      "name": "@javascript",
+      "url": "https://t.me/javascript/3621"
+    },
+    "prompt": "Har bir console.log natijasini va uning sababini yozing. Keyin pastdagi o‘zgartirishni mustaqil tahlil qiling.",
+    "code": "function makeCounter() {\n  let count = 0;\n  return function increment(step = count++) {\n    return (count += step);\n  };\n}\nconst counter = makeCounter();\nconsole.log(counter(), counter(), counter(5));",
+    "expected": [
+      [
+        1,
+        3,
+        8
+      ]
+    ],
+    "explain": "Birinchi counter(): step uchun count++ eski 0 ni beradi, count 1 bo‘ladi. count += 0 natijasi 1. Ikkinchi counter(): step eski 1, count avval 2 ga oshadi; 2 + 1 = 3. counter(5) aniq argument olgan: default ifoda ishlamaydi. count 3 + 5 = 8. Argumentlar chapdan o‘ngga hisoblanadi.",
+    "walkthrough": [
+      "Birinchi counter(): step uchun count++ eski 0 ni beradi, count 1 bo‘ladi. count += 0 natijasi 1.",
+      "Ikkinchi counter(): step eski 1, count avval 2 ga oshadi; 2 + 1 = 3.",
+      "counter(5) aniq argument olgan: default ifoda ishlamaydi. count 3 + 5 = 8. Argumentlar chapdan o‘ngga hisoblanadi."
+    ],
+    "checks": [
+      {
+        "text": "Natijani qadamlar bilan tushuntirdim",
+        "lesson": "closures"
+      },
+      {
+        "text": "O‘zgartirilgan holatni ham tahlil qildim",
+        "lesson": "closures"
+      }
+    ],
+    "modify": "Oxirgi counter(5) o‘rniga counter(undefined) yozing.",
+    "modifyAnswer": "1, 3, 7. undefined defaultni ishga tushiradi: step=3, count=4, so‘ng 4+3=7."
+  },
+  {
+    "id": "tg-javascript-3623",
+    "kind": "telegram",
+    "stage": 13,
+    "title": "yield*: ichki generatorning return qiymati",
+    "runtime": "javascript",
+    "level": "Murakkab",
+    "source": {
+      "name": "@javascript",
+      "url": "https://t.me/javascript/3623"
+    },
+    "prompt": "Har bir console.log natijasini va uning sababini yozing. Keyin pastdagi o‘zgartirishni mustaqil tahlil qiling.",
+    "code": "function* inner() {\n  yield 1;\n  yield 2;\n  return 100;\n}\nfunction* outer() {\n  const result = yield* inner();\n  yield result;\n  yield 3;\n}\nconst it = outer();\nconsole.log(it.next().value, it.next().value, it.next().value, it.next().value);",
+    "expected": [
+      [
+        1,
+        2,
+        100,
+        3
+      ]
+    ],
+    "explain": "Birinchi ikki next() yield* orqali innerdan 1 va 2 ni oladi. Uchinchi next() innerni tugatadi. Uning return 100 qiymati yield* ifodasining natijasi sifatida resultga tushadi. outerdagi yield result shu 100 ni tashqariga beradi. To‘rtinchi next() yield 3 ga keladi.",
+    "walkthrough": [
+      "Birinchi ikki next() yield* orqali innerdan 1 va 2 ni oladi.",
+      "Uchinchi next() innerni tugatadi. Uning return 100 qiymati yield* ifodasining natijasi sifatida resultga tushadi.",
+      "outerdagi yield result shu 100 ni tashqariga beradi. To‘rtinchi next() yield 3 ga keladi."
+    ],
+    "checks": [
+      {
+        "text": "Natijani qadamlar bilan tushuntirdim",
+        "lesson": "iterators-generators"
+      },
+      {
+        "text": "O‘zgartirilgan holatni ham tahlil qildim",
+        "lesson": "iterators-generators"
+      }
+    ],
+    "modify": "yield result satrini olib tashlang. To‘rtta .value qanday?",
+    "modifyAnswer": "1, 2, 3, undefined. 100 resultga tushadi, lekin tashqariga yield qilinmaydi."
+  },
+  {
+    "id": "tg-javascript-3625",
+    "kind": "telegram",
+    "stage": 7,
+    "title": "Arrow, metod va bind: muhitni aniq belgilash",
+    "runtime": "module",
+    "level": "O‘rta",
+    "source": {
+      "name": "@javascript",
+      "url": "https://t.me/javascript/3625"
+    },
+    "prompt": "Har bir console.log natijasini va uning sababini yozing. Keyin pastdagi o‘zgartirishni mustaqil tahlil qiling.",
+    "code": "const machine = {\n  state: 'idle',\n  start() {\n    this.state = 'running';\n    return this.state;\n  },\n  arrowStart: () => {\n    return this?.state;\n  }\n};\nconst bound = machine.start.bind(machine);\nconsole.log(machine.start(), machine.arrowStart(), bound(), machine.state);",
+    "expected": [
+      [
+        "running",
+        {
+          "$undefined": true
+        },
+        "running",
+        "running"
+      ]
+    ],
+    "explain": "machine.start() metod sifatida chaqiriladi: this=machine, state runningga o‘zgaradi. ES modulning yuqori darajasida this undefined. Arrow shu tashqi thisni oladi; this?.state xavfsiz undefined beradi. bound machinega bog‘langan va running qaytaradi. Oxirida machine.state ham running.",
+    "walkthrough": [
+      "machine.start() metod sifatida chaqiriladi: this=machine, state runningga o‘zgaradi.",
+      "ES modulning yuqori darajasida this undefined. Arrow shu tashqi thisni oladi; this?.state xavfsiz undefined beradi.",
+      "bound machinega bog‘langan va running qaytaradi. Oxirida machine.state ham running."
+    ],
+    "checks": [
+      {
+        "text": "Natijani qadamlar bilan tushuntirdim",
+        "lesson": "this-keyword"
+      },
+      {
+        "text": "O‘zgartirilgan holatni ham tahlil qildim",
+        "lesson": "this-keyword"
+      }
+    ],
+    "modify": "arrowStart ni arrowStart() { return this.state; } metodiga almashtiring.",
+    "modifyAnswer": "To‘rtala argument running bo‘ladi.",
+    "environment": "Bu javob ES modul uchun: kodni demo.mjs sifatida node demo.mjs bilan bajaring. Manbada muhit belgilanmagan. Brauzerning oddiy scriptida arrow tashqi global thisni oladi; global state bo‘lsa ikkinchi natija o‘zgarishi mumkin."
+  },
+  {
+    "id": "tg-javascript-3627",
+    "kind": "telegram",
+    "stage": 5,
+    "title": "reduce va ?? bilan kalitlar bo‘yicha yig‘ish",
+    "runtime": "javascript",
+    "level": "O‘rta",
+    "source": {
+      "name": "@javascript",
+      "url": "https://t.me/javascript/3627"
+    },
+    "prompt": "Har bir console.log natijasini va uning sababini yozing. Keyin pastdagi o‘zgartirishni mustaqil tahlil qiling.",
+    "code": "const data = [\n  { key: 'a', value: 1 },\n  { key: 'b', value: null },\n  { key: 'a', value: 3 },\n];\nconst result = data.reduce((acc, { key, value }) => {\n  acc[key] = (acc[key] ?? 0) + (value ?? 0);\n  return acc;\n}, {});\nconsole.log(JSON.stringify(result));",
+    "expected": [
+      "{\"a\":4,\"b\":0}"
+    ],
+    "explain": "Boshlang‘ich accumulator {}. Birinchi a uchun mavjud qiymat undefined: 0 + 1 = 1. b uchun null qiymat ?? orqali 0 bo‘ladi. acc.b baribir yaratiladi: 0. Oxirgi a mavjud 1 ga 3 qo‘shadi. JSON.stringify natijasi matn: {\"a\":4,\"b\":0}.",
+    "walkthrough": [
+      "Boshlang‘ich accumulator {}. Birinchi a uchun mavjud qiymat undefined: 0 + 1 = 1.",
+      "b uchun null qiymat ?? orqali 0 bo‘ladi. acc.b baribir yaratiladi: 0.",
+      "Oxirgi a mavjud 1 ga 3 qo‘shadi. JSON.stringify natijasi matn: {\"a\":4,\"b\":0}."
+    ],
+    "checks": [
+      {
+        "text": "Natijani qadamlar bilan tushuntirdim",
+        "lesson": "array-methods"
+      },
+      {
+        "text": "O‘zgartirilgan holatni ham tahlil qildim",
+        "lesson": "array-methods"
+      }
+    ],
+    "modify": "b qiymatini 2 ga, oxirgi a qiymatini nullga almashtiring.",
+    "modifyAnswer": "{\"a\":1,\"b\":2}. Null 0 sifatida qo‘shiladi; mavjud a yo‘qolmaydi."
+  },
+  {
+    "id": "tg-javascript-3629",
+    "kind": "telegram",
+    "stage": 13,
+    "title": "structuredClone va spread: ichki obyektlar",
+    "runtime": "javascript",
+    "level": "Murakkab",
+    "source": {
+      "name": "@javascript",
+      "url": "https://t.me/javascript/3629"
+    },
+    "prompt": "Har bir console.log natijasini va uning sababini yozing. Keyin pastdagi o‘zgartirishni mustaqil tahlil qiling.",
+    "code": "const original = { a: 1, nested: { b: 2 } };\nconst shallow = { ...original };\nconst deep = structuredClone(original);\nshallow.nested.b = 99;\ndeep.nested.b = 100;\nconsole.log(original.nested.b, shallow.nested.b, deep.nested.b);",
+    "expected": [
+      [
+        99,
+        99,
+        100
+      ]
+    ],
+    "explain": "Spread yangi tashqi obyekt yaratadi, nested esa original bilan umumiy reference. structuredClone bu misoldagi oddiy ichki obyektni ham mustaqil nusxalaydi; nusxa mutatsiyadan oldin olingan. shallow.nested.b=99 originalga ham ta’sir qiladi. deep.nested.b=100 faqat deepga ta’sir qiladi.",
+    "walkthrough": [
+      "Spread yangi tashqi obyekt yaratadi, nested esa original bilan umumiy reference.",
+      "structuredClone bu misoldagi oddiy ichki obyektni ham mustaqil nusxalaydi; nusxa mutatsiyadan oldin olingan.",
+      "shallow.nested.b=99 originalga ham ta’sir qiladi. deep.nested.b=100 faqat deepga ta’sir qiladi."
+    ],
+    "checks": [
+      {
+        "text": "Natijani qadamlar bilan tushuntirdim",
+        "lesson": "mdn-structured-clone"
+      },
+      {
+        "text": "O‘zgartirilgan holatni ham tahlil qildim",
+        "lesson": "mdn-structured-clone"
+      }
+    ],
+    "modify": "shallow.nested.b=99 o‘rniga shallow.nested={b:99} yozing.",
+    "modifyAnswer": "2, 99, 100. Endi umumiy nested mutatsiya qilinmaydi; shallow boshqa obyektga bog‘lanadi."
+  },
+  {
+    "id": "tg-javascript-3631",
+    "kind": "telegram",
+    "stage": 13,
+    "title": "Proxy: get va has turli operatsiyalar",
+    "runtime": "javascript",
+    "level": "Murakkab",
+    "source": {
+      "name": "@javascript",
+      "url": "https://t.me/javascript/3631"
+    },
+    "prompt": "Har bir console.log natijasini va uning sababini yozing. Keyin pastdagi o‘zgartirishni mustaqil tahlil qiling.",
+    "code": "const target = { a: 1, b: 2 };\nconst handler = {\n  get(obj, prop, receiver) {\n    if (prop in obj) return Reflect.get(obj, prop, receiver);\n    return `missing:${String(prop)}`;\n  },\n  has(obj, prop) {\n    if (typeof prop === 'string' && prop.startsWith('a')) return true;\n    return prop in obj;\n  }\n};\nconst proxy = new Proxy(target, handler);\nconsole.log(proxy.a, proxy.c, 'a' in proxy, 'z' in proxy, 'abc' in proxy);",
+    "expected": [
+      [
+        1,
+        "missing:c",
+        true,
+        false,
+        true
+      ]
+    ],
+    "explain": "proxy.a va proxy.c get trapini chaqiradi. a mavjud: 1; c yo‘q: missing:c. in operatori has trapini ishlatadi. a bilan boshlanuvchi nomlar uchun true qaytadi. z mavjud emas: false. abc mavjud bo‘lmasa ham has sharti true beradi; bu property yaratilganini anglatmaydi.",
+    "walkthrough": [
+      "proxy.a va proxy.c get trapini chaqiradi. a mavjud: 1; c yo‘q: missing:c.",
+      "in operatori has trapini ishlatadi. a bilan boshlanuvchi nomlar uchun true qaytadi.",
+      "z mavjud emas: false. abc mavjud bo‘lmasa ham has sharti true beradi; bu property yaratilganini anglatmaydi."
+    ],
+    "checks": [
+      {
+        "text": "Natijani qadamlar bilan tushuntirdim",
+        "lesson": "proxy-reflect"
+      },
+      {
+        "text": "O‘zgartirilgan holatni ham tahlil qildim",
+        "lesson": "proxy-reflect"
+      }
+    ],
+    "modify": "console.log(proxy.abc, Object.hasOwn(target, \"abc\")) qo‘shing.",
+    "modifyAnswer": "missing:abc va false. has orqali mavjud deb ko‘rsatish get yoki targetning o‘z propertylarini o‘zgartirmaydi."
+  },
+  {
+    "id": "tg-javascript-3633",
+    "kind": "telegram",
+    "stage": 4,
+    "title": "Optional zanjir va fallback qiymatlar",
+    "runtime": "javascript",
+    "level": "O‘rta",
+    "source": {
+      "name": "@javascript",
+      "url": "https://t.me/javascript/3633"
+    },
+    "prompt": "Har bir console.log natijasini va uning sababini yozing. Keyin pastdagi o‘zgartirishni mustaqil tahlil qiling.",
+    "code": "const org = { team: null, members: [1, 2, 3] };\nconst leadName = org.team?.lead.name ?? 'N/A';\nconst firstCall = org.getTeam?.().lead ?? 'none';\nconst score = org.members?.[10]?.toFixed(2) ?? 'NA';\nconst count = org.members?.length ?? 0;\nconsole.log(leadName, firstCall, score, count);",
+    "expected": [
+      [
+        "N/A",
+        "none",
+        "NA",
+        3
+      ]
+    ],
+    "explain": "team null bo‘lgani uchun uzluksiz ?.lead.name zanjiri to‘xtaydi; natija N/A. getTeam mavjud emas: optional chaqiruv bajarilmaydi, shu zanjirdagi .lead ham o‘qilmaydi. Natija none. 10-indeks yo‘q, toFixed chaqirilmaydi: NA. members esa mavjud va uzunligi 3.",
+    "walkthrough": [
+      "team null bo‘lgani uchun uzluksiz ?.lead.name zanjiri to‘xtaydi; natija N/A.",
+      "getTeam mavjud emas: optional chaqiruv bajarilmaydi, shu zanjirdagi .lead ham o‘qilmaydi. Natija none.",
+      "10-indeks yo‘q, toFixed chaqirilmaydi: NA. members esa mavjud va uzunligi 3."
+    ],
+    "checks": [
+      {
+        "text": "Natijani qadamlar bilan tushuntirdim",
+        "lesson": "operators"
+      },
+      {
+        "text": "O‘zgartirilgan holatni ham tahlil qildim",
+        "lesson": "operators"
+      }
+    ],
+    "modify": "org.team = {} qiling. Birinchi ifoda xavfsiz qoladimi?",
+    "modifyAnswer": "Yo‘q. team mavjud, lekin lead undefined: oddiy .name TypeError beradi. org.team?.lead?.name deb tuzatish kerak."
+  },
+  {
+    "id": "tg-javascript-3596",
+    "kind": "telegram",
+    "stage": 8,
+    "title": "IIFE: umumiy instances, alohida count",
+    "runtime": "module",
+    "level": "O‘rta",
+    "source": {
+      "name": "@javascript",
+      "url": "https://t.me/javascript/3596"
+    },
+    "prompt": "Har bir console.log natijasini va uning sababini yozing. Keyin pastdagi o‘zgartirishni mustaqil tahlil qiling.",
+    "code": "const createCounterModule = (() => {\n  let instances = 0;\n  return function() {\n    instances++;\n    let count = 0;\n    return {\n      increment() { count++; return count; },\n      id: instances\n    };\n  };\n})();\nconst a = createCounterModule();\nconst b = createCounterModule();\nconsole.log(a.increment(), a.increment(), b.increment(), a.id, b.id);\nexport {};",
+    "expected": [
+      [
+        1,
+        2,
+        1,
+        1,
+        2
+      ]
+    ],
+    "explain": "IIFE bir marta ishlaydi: instances ikkala factory chaqiruvi uchun umumiy. Har factory chaqiruvi yangi count yaratadi. a ikki marta 1 va 2, b bir marta 1 qaytaradi. id yaratish paytidagi son nusxasi: a.id=1, b.id=2. Bu getter yoki live binding emas.",
+    "walkthrough": [
+      "IIFE bir marta ishlaydi: instances ikkala factory chaqiruvi uchun umumiy.",
+      "Har factory chaqiruvi yangi count yaratadi. a ikki marta 1 va 2, b bir marta 1 qaytaradi.",
+      "id yaratish paytidagi son nusxasi: a.id=1, b.id=2. Bu getter yoki live binding emas."
+    ],
+    "checks": [
+      {
+        "text": "Natijani qadamlar bilan tushuntirdim",
+        "lesson": "closures"
+      },
+      {
+        "text": "O‘zgartirilgan holatni ham tahlil qildim",
+        "lesson": "closures"
+      }
+    ],
+    "modify": "Yana const c = createCounterModule() yarating. a.id va c.id qanday?",
+    "modifyAnswer": "a.id 1 qoladi; c.id 3. Umumiy instances oshishi oldingi id sonini yangilamaydi.",
+    "environment": "Manbadagi export {} saqlangan. demo.mjs faylida node demo.mjs bilan bajaring."
+  },
+  {
+    "id": "tg-javascript-3598",
+    "kind": "telegram",
+    "stage": 11,
+    "title": "Prototype zanjirida metod va this",
+    "runtime": "javascript",
+    "level": "O‘rta",
+    "source": {
+      "name": "@javascript",
+      "url": "https://t.me/javascript/3598"
+    },
+    "prompt": "Har bir console.log natijasini va uning sababini yozing. Keyin pastdagi o‘zgartirishni mustaqil tahlil qiling.",
+    "code": "const base = {\n  greet() { return `Hello, ${this.name}`; }\n};\nconst mid = Object.create(base);\nmid.name = 'Mid';\nconst child = Object.create(mid);\nchild.name = 'Child';\nconsole.log(\n  child.greet(),\n  mid.greet(),\n  Object.getPrototypeOf(child) === mid,\n  child.hasOwnProperty('greet')\n);",
+    "expected": [
+      [
+        "Hello, Child",
+        "Hello, Mid",
+        true,
+        false
+      ]
+    ],
+    "explain": "greet base ustida topiladi, lekin child.greet() da this child bo‘ladi. mid.greet() da this mid; shu sabab ikki xil name o‘qiladi. childning bevosita prototypei mid. greet merosdan olingan, o‘z propertysi emas.",
+    "walkthrough": [
+      "greet base ustida topiladi, lekin child.greet() da this child bo‘ladi.",
+      "mid.greet() da this mid; shu sabab ikki xil name o‘qiladi.",
+      "childning bevosita prototypei mid. greet merosdan olingan, o‘z propertysi emas."
+    ],
+    "checks": [
+      {
+        "text": "Natijani qadamlar bilan tushuntirdim",
+        "lesson": "prototypes"
+      },
+      {
+        "text": "O‘zgartirilgan holatni ham tahlil qildim",
+        "lesson": "prototypes"
+      }
+    ],
+    "modify": "delete child.name bajaring. child.greet() nima beradi?",
+    "modifyAnswer": "Hello, Mid: name qidiruvi childdan midga o‘tadi. this hali child bo‘lib qoladi."
+  },
+  {
+    "id": "tg-javascript-3600",
+    "kind": "telegram",
+    "stage": 11,
+    "title": "Template literal va ketma-ket mutatsiya",
+    "runtime": "javascript",
+    "level": "O‘rta",
+    "source": {
+      "name": "@javascript",
+      "url": "https://t.me/javascript/3600"
+    },
+    "prompt": "Har bir console.log natijasini va uning sababini yozing. Keyin pastdagi o‘zgartirishni mustaqil tahlil qiling.",
+    "code": "class StringBuilder {\n  #parts = [];\n  append(s) {\n    this.#parts.push(s);\n    return this;\n  }\n  toString() {\n    return this.#parts.join('');\n  }\n}\nconst sb = new StringBuilder().append('a').append('b').append('c');\nconsole.log(`${sb}-${sb.append('d')}`);",
+    "expected": [
+      "abc-abcd"
+    ],
+    "explain": "append this qaytaradi, shu sabab chaqiruvlarni zanjirlash mumkin. Dastlab parts a,b,c. Birinchi interpolatsiya sbni matnga aylantirib abc ni oladi. Keyingi interpolatsiyada append d ni qo‘shadi; obyekt endi abcd matniga aylanadi. Oldingi abc matni qayta hisoblanmaydi.",
+    "walkthrough": [
+      "append this qaytaradi, shu sabab chaqiruvlarni zanjirlash mumkin. Dastlab parts a,b,c.",
+      "Birinchi interpolatsiya sbni matnga aylantirib abc ni oladi.",
+      "Keyingi interpolatsiyada append d ni qo‘shadi; obyekt endi abcd matniga aylanadi. Oldingi abc matni qayta hisoblanmaydi."
+    ],
+    "checks": [
+      {
+        "text": "Natijani qadamlar bilan tushuntirdim",
+        "lesson": "class-private"
+      },
+      {
+        "text": "O‘zgartirilgan holatni ham tahlil qildim",
+        "lesson": "class-private"
+      }
+    ],
+    "modify": "Logdan keyin console.log(String(sb)) qo‘shing.",
+    "modifyAnswer": "abcd. Birinchi interpolatsiyaning abc natijasi obyektni muzlatmaydi."
+  },
+  {
+    "id": "tg-javascript-3602",
+    "kind": "telegram",
+    "stage": 13,
+    "title": "Currying va function.length chegarasi",
+    "runtime": "javascript",
+    "level": "Murakkab",
+    "source": {
+      "name": "@javascript",
+      "url": "https://t.me/javascript/3602"
+    },
+    "prompt": "Har bir console.log natijasini va uning sababini yozing. Keyin pastdagi o‘zgartirishni mustaqil tahlil qiling.",
+    "code": "function curry(fn) {\n  return function curried(...args) {\n    if (args.length >= fn.length) return fn.apply(this, args);\n    return (...more) => curried.apply(this, [...args, ...more]);\n  };\n}\nfunction multiply(a, b, c = 1, ...rest) {\n  return a * b * c * (rest.reduce((s, n) => s + n, 0) || 1);\n}\nconst curried = curry(multiply);\nconsole.log(curried(2)(3), multiply.length);",
+    "expected": [
+      [
+        6,
+        2
+      ]
+    ],
+    "explain": "Function.length birinchi default parametrgacha bo‘lgan parametrlarni sanaydi: a va b, ya’ni 2. Rest parametr ham hisoblanmaydi. curried(2) yana funksiya qaytaradi. Keyingi (3) bilan ikki argument yig‘iladi va multiply ishlaydi. c default 1, rest bo‘sh, reduce 0 va ||1 natijasi 1: 2×3×1×1=6.",
+    "walkthrough": [
+      "Function.length birinchi default parametrgacha bo‘lgan parametrlarni sanaydi: a va b, ya’ni 2. Rest parametr ham hisoblanmaydi.",
+      "curried(2) yana funksiya qaytaradi. Keyingi (3) bilan ikki argument yig‘iladi va multiply ishlaydi.",
+      "c default 1, rest bo‘sh, reduce 0 va ||1 natijasi 1: 2×3×1×1=6."
+    ],
+    "checks": [
+      {
+        "text": "Natijani qadamlar bilan tushuntirdim",
+        "lesson": "currying"
+      },
+      {
+        "text": "O‘zgartirilgan holatni ham tahlil qildim",
+        "lesson": "currying"
+      }
+    ],
+    "modify": "curried(2)(3)(4) ishlaydimi?",
+    "modifyAnswer": "Yo‘q. curried(2)(3) allaqachon 6 sonini qaytargan; 6 ni funksiya sifatida chaqirish TypeError beradi. Uch argument uchun curried(2)(3,4) 24 beradi."
+  },
+  {
+    "id": "tg-javascript-3604",
+    "kind": "telegram",
+    "stage": 13,
+    "title": "Proxy set: yozish va o‘qish alohida",
+    "runtime": "javascript",
+    "level": "Murakkab",
+    "source": {
+      "name": "@javascript",
+      "url": "https://t.me/javascript/3604"
+    },
+    "prompt": "Har bir console.log natijasini va uning sababini yozing. Keyin pastdagi o‘zgartirishni mustaqil tahlil qiling.",
+    "code": "const target = { a: 1, b: 2 };\nconst handler = {\n  get(obj, prop, receiver) {\n    if (prop in obj) return Reflect.get(obj, prop, receiver);\n    return `missing:${String(prop)}`;\n  },\n  set(obj, prop, value, receiver) {\n    if (typeof value === 'number') return Reflect.set(obj, prop, value * 2, receiver);\n    return Reflect.set(obj, prop, value, receiver);\n  }\n};\nconst p = new Proxy(target, handler);\np.c = 5;\np.d = 'hello';\nconsole.log(p.a, p.c, p.d, p.z);",
+    "expected": [
+      [
+        1,
+        10,
+        "hello",
+        "missing:z"
+      ]
+    ],
+    "explain": "targetdagi a oldindan 1 edi: Proxy yaratish mavjud qiymatlarni o‘zgartirmaydi. p.c=5 set trapidan o‘tib 10 saqlaydi. Matn hello ikki baravar qilinmaydi. get mavjud qiymatlarni qaytaradi; z yo‘q bo‘lgani uchun missing:z beradi.",
+    "walkthrough": [
+      "targetdagi a oldindan 1 edi: Proxy yaratish mavjud qiymatlarni o‘zgartirmaydi.",
+      "p.c=5 set trapidan o‘tib 10 saqlaydi. Matn hello ikki baravar qilinmaydi.",
+      "get mavjud qiymatlarni qaytaradi; z yo‘q bo‘lgani uchun missing:z beradi."
+    ],
+    "checks": [
+      {
+        "text": "Natijani qadamlar bilan tushuntirdim",
+        "lesson": "proxy-reflect"
+      },
+      {
+        "text": "O‘zgartirilgan holatni ham tahlil qildim",
+        "lesson": "proxy-reflect"
+      }
+    ],
+    "modify": "p.c = p.c + 1 qo‘shilsa c nechchi bo‘ladi?",
+    "modifyAnswer": "22: get 10 beradi, +1 11 qiladi, set esa 11 ni ikki baravar qilib saqlaydi."
+  },
+  {
+    "id": "tg-javascript-3606",
+    "kind": "telegram",
+    "stage": 13,
+    "title": "Symbol va yashirin propertylarni sanash",
+    "runtime": "javascript",
+    "level": "Murakkab",
+    "source": {
+      "name": "@javascript",
+      "url": "https://t.me/javascript/3606"
+    },
+    "prompt": "Har bir console.log natijasini va uning sababini yozing. Keyin pastdagi o‘zgartirishni mustaqil tahlil qiling.",
+    "code": "const sym = Symbol('id');\nconst target = { a: 1, [sym]: 2 };\nReflect.defineProperty(target, 'b', { value: 3, enumerable: false });\nconst handler = {\n  get(obj, prop, receiver) {\n    if (prop === 'a') return Reflect.get(obj, prop, receiver) * 10;\n    return Reflect.get(obj, prop, receiver);\n  }\n};\nconst proxy = new Proxy(target, handler);\nconsole.log(proxy.a, proxy.b, Reflect.ownKeys(target).length, Object.keys(target).length);",
+    "expected": [
+      [
+        10,
+        3,
+        3,
+        1
+      ]
+    ],
+    "explain": "get a ni 10 qilib ko‘rsatadi, target.a ning o‘zi 1 qoladi. b oddiy o‘qishda 3. Reflect.ownKeys o‘zining barcha kalitlarini oladi: a, b va Symbol(id), jami 3. Object.keys faqat enumerable string kalitlarni oladi: a. b yashirin, symbol esa string emas.",
+    "walkthrough": [
+      "get a ni 10 qilib ko‘rsatadi, target.a ning o‘zi 1 qoladi. b oddiy o‘qishda 3.",
+      "Reflect.ownKeys o‘zining barcha kalitlarini oladi: a, b va Symbol(id), jami 3.",
+      "Object.keys faqat enumerable string kalitlarni oladi: a. b yashirin, symbol esa string emas."
+    ],
+    "checks": [
+      {
+        "text": "Natijani qadamlar bilan tushuntirdim",
+        "lesson": "proxy-reflect"
+      },
+      {
+        "text": "O‘zgartirilgan holatni ham tahlil qildim",
+        "lesson": "proxy-reflect"
+      }
+    ],
+    "modify": "defineProperty dagi enumerable ni true qiling.",
+    "modifyAnswer": "10, 3, 3, 2. Object.keys endi a va b ni sanaydi; symbol hali kirmaydi."
+  },
+  {
+    "id": "tg-javascript-3608",
+    "kind": "telegram",
+    "stage": 2,
+    "title": "Mantiqiy assignment: ||=, ??=, &&=",
+    "runtime": "javascript",
+    "level": "O‘rta",
+    "source": {
+      "name": "@javascript",
+      "url": "https://t.me/javascript/3608"
+    },
+    "prompt": "Har bir console.log natijasini va uning sababini yozing. Keyin pastdagi o‘zgartirishni mustaqil tahlil qiling.",
+    "code": "let a = 0;\nlet b = null;\nlet c = '';\nlet d;\na ||= 10;\nb ??= 20;\nc &&= 'changed';\nd ??= a + b;\nconsole.log(a, b, c, d);",
+    "expected": [
+      [
+        10,
+        20,
+        "",
+        30
+      ]
+    ],
+    "explain": "a=0 falsy: ||= 10 yozadi. b=null nullish: ??= 20 yozadi. c bo‘sh matn falsy. &&= o‘ng tomonini ishlatmaydi va c bo‘shligicha qoladi. d undefined: a+b hisoblanadi va 30 yoziladi. Bo‘sh matn natijada \"\" bilan ko‘rsatilgan.",
+    "walkthrough": [
+      "a=0 falsy: ||= 10 yozadi. b=null nullish: ??= 20 yozadi.",
+      "c bo‘sh matn falsy. &&= o‘ng tomonini ishlatmaydi va c bo‘shligicha qoladi.",
+      "d undefined: a+b hisoblanadi va 30 yoziladi. Bo‘sh matn natijada \"\" bilan ko‘rsatilgan."
+    ],
+    "checks": [
+      {
+        "text": "Natijani qadamlar bilan tushuntirdim",
+        "lesson": "operators"
+      },
+      {
+        "text": "O‘zgartirilgan holatni ham tahlil qildim",
+        "lesson": "operators"
+      }
+    ],
+    "modify": "a ||= 10 ni a ??= 10 ga o‘zgartiring.",
+    "modifyAnswer": "0, 20, \"\", 20. 0 nullish emas, shuning uchun a o‘zgarmaydi."
+  },
+  {
+    "id": "tg-javascript-3610",
+    "kind": "telegram",
+    "stage": 6,
+    "title": "Default parametrlar qachon hisoblanadi?",
+    "runtime": "javascript",
+    "level": "O‘rta",
+    "source": {
+      "name": "@javascript",
+      "url": "https://t.me/javascript/3610"
+    },
+    "prompt": "Har bir console.log natijasini va uning sababini yozing. Keyin pastdagi o‘zgartirishni mustaqil tahlil qiling.",
+    "code": "function build(a, b = a + 1, c = (() => a + b)()) {\n  a = 100;\n  return [a, b, c];\n}\nconsole.log(build(1), build(1, 2), build(5, 5, 5));",
+    "expected": [
+      [
+        [
+          100,
+          2,
+          3
+        ],
+        [
+          100,
+          2,
+          3
+        ],
+        [
+          100,
+          5,
+          5
+        ]
+      ]
+    ],
+    "explain": "Default parametrlar funksiya tanasidan oldin hisoblanadi. build(1): b=2, c=3. build(1,2): b tayyor argument, c default orqali 3. Keyingi a=100 b yoki c sonlarini qayta hisoblamaydi. build(5,5,5) barcha argumentlarni olgan: defaultlar ishlamaydi, faqat a 100ga o‘zgaradi.",
+    "walkthrough": [
+      "Default parametrlar funksiya tanasidan oldin hisoblanadi. build(1): b=2, c=3.",
+      "build(1,2): b tayyor argument, c default orqali 3. Keyingi a=100 b yoki c sonlarini qayta hisoblamaydi.",
+      "build(5,5,5) barcha argumentlarni olgan: defaultlar ishlamaydi, faqat a 100ga o‘zgaradi."
+    ],
+    "checks": [
+      {
+        "text": "Natijani qadamlar bilan tushuntirdim",
+        "lesson": "functions"
+      },
+      {
+        "text": "O‘zgartirilgan holatni ham tahlil qildim",
+        "lesson": "functions"
+      }
+    ],
+    "modify": "build(2, undefined, 0) nima qaytaradi?",
+    "modifyAnswer": "[100,3,0]. undefined b defaultini ishga tushiradi, 0 esa c defaultini ishlatmaydi."
+  },
+  {
+    "id": "tg-javascript-3612",
+    "kind": "telegram",
+    "stage": 8,
+    "title": "Blok ichidagi funksiya: ES modul scope",
+    "runtime": "module",
+    "level": "O‘rta",
+    "source": {
+      "name": "@javascript",
+      "url": "https://t.me/javascript/3612"
+    },
+    "prompt": "Har bir console.log natijasini va uning sababini yozing. Keyin pastdagi o‘zgartirishni mustaqil tahlil qiling.",
+    "code": "let outerType;\n{\n  function greet() {\n    return 'inner';\n  }\n  outerType = typeof greet;\n}\nconsole.log(outerType, typeof greet);",
+    "expected": [
+      [
+        "function",
+        "undefined"
+      ]
+    ],
+    "explain": "Bu masala ES modul muhitida bajariladi: modul avtomatik strict rejimda. Blok ichidagi greet funksiya bo‘lgani uchun outerType=\"function\". Blok tashqarisida greet mavjud emas. E’lon qilinmagan nomga typeof xavfsiz \"undefined\" matnini qaytaradi.",
+    "walkthrough": [
+      "Bu masala ES modul muhitida bajariladi: modul avtomatik strict rejimda.",
+      "Blok ichidagi greet funksiya bo‘lgani uchun outerType=\"function\".",
+      "Blok tashqarisida greet mavjud emas. E’lon qilinmagan nomga typeof xavfsiz \"undefined\" matnini qaytaradi."
+    ],
+    "checks": [
+      {
+        "text": "Natijani qadamlar bilan tushuntirdim",
+        "lesson": "scope"
+      },
+      {
+        "text": "O‘zgartirilgan holatni ham tahlil qildim",
+        "lesson": "scope"
+      }
+    ],
+    "modify": "console.log ni blok ichiga ko‘chiring.",
+    "modifyAnswer": "function, function. Blok ichida greet ikkala joyda ham ko‘rinadi.",
+    "environment": "Asl post muhitni belgilamagan. Bu yerda demo.mjs sifatida bajaring. Non-strict oddiy scriptdagi eski block-function qoidalari boshqa natija berishi mumkin."
+  },
+  {
+    "id": "tg-javascript-3614",
+    "kind": "telegram",
+    "stage": 13,
+    "title": "BigInt bo‘lish va matnga aylanish",
+    "runtime": "javascript",
+    "level": "Murakkab",
+    "source": {
+      "name": "@javascript",
+      "url": "https://t.me/javascript/3614"
+    },
+    "prompt": "Har bir console.log natijasini va uning sababini yozing. Keyin pastdagi o‘zgartirishni mustaqil tahlil qiling.",
+    "code": "const x = 2n ** 10n;\nconst y = 7n / 2n;\nconst z = -7n / 2n;\nconst w = BigInt(3.0) === 3n;\nconsole.log(`${x} ${y} ${z} ${typeof x} ${w}`);",
+    "expected": [
+      "1024 3 -3 bigint true"
+    ],
+    "explain": "2n ning 10n darajasi 1024n. BigInt bo‘lish kasr qismini nolga qarab tashlaydi: 3n va -3n. BigInt(3.0) 3n: 3.0 butun son qiymati. Qat’iy tenglik true. Template literal BigIntni matnga aylantiradi: n suffiksi chiqmaydi. typeof x esa bigint matni.",
+    "walkthrough": [
+      "2n ning 10n darajasi 1024n. BigInt bo‘lish kasr qismini nolga qarab tashlaydi: 3n va -3n.",
+      "BigInt(3.0) 3n: 3.0 butun son qiymati. Qat’iy tenglik true.",
+      "Template literal BigIntni matnga aylantiradi: n suffiksi chiqmaydi. typeof x esa bigint matni."
+    ],
+    "checks": [
+      {
+        "text": "Natijani qadamlar bilan tushuntirdim",
+        "lesson": "symbol-bigint"
+      },
+      {
+        "text": "O‘zgartirilgan holatni ham tahlil qildim",
+        "lesson": "symbol-bigint"
+      }
+    ],
+    "modify": "BigInt(3.0) ni BigInt(3.5) ga almashtiring.",
+    "modifyAnswer": "RangeError yuz beradi: kasr Number qiymatini BigIntga bevosita aylantirib bo‘lmaydi. console.log gacha yetib bormaydi."
+  },
+  {
+    "id": "tg-javascript-3586",
+    "kind": "telegram",
+    "stage": 2,
+    "title": "1. Matn va String obyekti",
+    "runtime": "javascript",
+    "level": "Asosiy",
+    "source": {
+      "name": "@javascript",
+      "url": "https://t.me/javascript/3586"
+    },
+    "prompt": "Har bir console.log natijasini va uning sababini yozing. Keyin pastdagi o‘zgartirishni mustaqil tahlil qiling.",
+    "code": "const s = \"JavaScript\";\nconst str = new String(s);\nconsole.log(str === s, str == s, typeof str, str.at(-1), s.at(-1));",
+    "expected": [
+      [
+        false,
+        true,
+        "object",
+        "t",
+        "t"
+      ]
+    ],
+    "explain": "s oddiy string, new String(s) esa obyekt. Turlari boshqa: === false. == obyektni primitive matnga aylantirib solishtiradi: true. typeof str object. at(-1) ikkala holatda ham oxirgi belgi t ni oladi. Oddiy matn uchun new String ishlatish shart emas.",
+    "walkthrough": [
+      "s oddiy string, new String(s) esa obyekt. Turlari boshqa: === false.",
+      "== obyektni primitive matnga aylantirib solishtiradi: true. typeof str object.",
+      "at(-1) ikkala holatda ham oxirgi belgi t ni oladi. Oddiy matn uchun new String ishlatish shart emas."
+    ],
+    "checks": [
+      {
+        "text": "Natijani qadamlar bilan tushuntirdim",
+        "lesson": "coercion-equality"
+      },
+      {
+        "text": "O‘zgartirilgan holatni ham tahlil qildim",
+        "lesson": "coercion-equality"
+      }
+    ],
+    "modify": "new String(s) o‘rniga String(s) yozing.",
+    "modifyAnswer": "true, true, \"string\", \"t\", \"t\". String(s) primitive matn qaytaradi.",
+    "hint": "Avval s va str turlarini alohida yozing. Keyin === va == ni solishtiring.",
+    "currentLevel": true
+  },
+  {
+    "id": "tg-javascript-3563",
+    "kind": "telegram",
+    "stage": 2,
+    "title": "2. ?? va shart operatorini ajratish",
+    "runtime": "javascript",
+    "level": "Asosiy",
+    "source": {
+      "name": "@javascript",
+      "url": "https://t.me/javascript/3563"
+    },
+    "prompt": "Har bir console.log natijasini va uning sababini yozing. Keyin pastdagi o‘zgartirishni mustaqil tahlil qiling.",
+    "code": "const x = 0;\nconst y = '';\nconst z = null;\nconst r1 = x ?? y ? 'A' : 'B';\nconst r2 = z ?? y ? 'C' : 'D';\nconsole.log(r1, r2);",
+    "expected": [
+      [
+        "B",
+        "D"
+      ]
+    ],
+    "explain": "Birinchi ifoda (x ?? y) ? A : B ko‘rinishida guruhlanadi. 0 nullish emas, shu sabab ?? 0 ni beradi. 0 ternary shartida falsy, r1 B bo‘ladi. Ikkinchi ifodada null ?? bo‘sh matn natijasi bo‘sh matn. U ham falsy, r2 D.",
+    "walkthrough": [
+      "Birinchi ifoda (x ?? y) ? A : B ko‘rinishida guruhlanadi. 0 nullish emas, shu sabab ?? 0 ni beradi.",
+      "0 ternary shartida falsy, r1 B bo‘ladi.",
+      "Ikkinchi ifodada null ?? bo‘sh matn natijasi bo‘sh matn. U ham falsy, r2 D."
+    ],
+    "checks": [
+      {
+        "text": "Natijani qadamlar bilan tushuntirdim",
+        "lesson": "truthy-falsy"
+      },
+      {
+        "text": "O‘zgartirilgan holatni ham tahlil qildim",
+        "lesson": "truthy-falsy"
+      }
+    ],
+    "modify": "x ni 1 ga almashtiring. Natija qanday?",
+    "modifyAnswer": "A, D. 1 nullish emas va ternary uchun truthy.",
+    "hint": "?? faqat null/undefined ni almashtiradi. ? : esa olingan qiymatni truthy/falsy bo‘yicha tekshiradi.",
+    "currentLevel": true
+  },
+  {
+    "id": "tg-javascript-3589",
+    "kind": "telegram",
+    "stage": 4,
+    "title": "3. + va - operatorlarida tur o‘zgarishi",
+    "runtime": "javascript",
+    "level": "O‘rta",
+    "source": {
+      "name": "@javascript",
+      "url": "https://t.me/javascript/3589"
+    },
+    "prompt": "Har bir console.log natijasini va uning sababini yozing. Keyin pastdagi o‘zgartirishni mustaqil tahlil qiling.",
+    "code": "const a = [] + [];\nconst b = [] + {};\nconst c = {} + [];\nconst d = 1 + \"1\" - 1;\nconst e = \"5\" - \"2\" + \"3\";\nconst f = [1, 2] == \"1,2\";\nconsole.log(a, b, c, d, e, f);",
+    "expected": [
+      [
+        "",
+        "[object Object]",
+        "[object Object]",
+        10,
+        "33",
+        true
+      ]
+    ],
+    "explain": "Bo‘sh massiv primitivega aylanganda bo‘sh matn beradi. Oddiy obyekt bu holatda [object Object] matnini beradi: a bo‘sh, b va c bir xil matn. 1+\"1\" avval \"11\"; undan 1 ayirilsa 10 soni. \"5\"-\"2\" avval 3 soni; +\"3\" natijasi \"33\" matni. [1,2] == \"1,2\" da massiv matnga aylanadi, tenglik true. Bu yerda c assignment ifodasi: {} obyekt literalidir, alohida statement emas.",
+    "walkthrough": [
+      "Bo‘sh massiv primitivega aylanganda bo‘sh matn beradi. Oddiy obyekt bu holatda [object Object] matnini beradi: a bo‘sh, b va c bir xil matn.",
+      "1+\"1\" avval \"11\"; undan 1 ayirilsa 10 soni. \"5\"-\"2\" avval 3 soni; +\"3\" natijasi \"33\" matni.",
+      "[1,2] == \"1,2\" da massiv matnga aylanadi, tenglik true. Bu yerda c assignment ifodasi: {} obyekt literalidir, alohida statement emas."
+    ],
+    "checks": [
+      {
+        "text": "Natijani qadamlar bilan tushuntirdim",
+        "lesson": "coercion-equality"
+      },
+      {
+        "text": "O‘zgartirilgan holatni ham tahlil qildim",
+        "lesson": "coercion-equality"
+      }
+    ],
+    "modify": "e dagi oxirgi \"3\" ni 3 soniga almashtiring.",
+    "modifyAnswer": "e 6 soni bo‘ladi. Oldingi \"33\" esa string edi.",
+    "hint": "Har satrni alohida yeching. Oraliq qiymat yoniga string yoki number deb yozing.",
+    "currentLevel": true
+  },
+  {
+    "id": "tg-javascript-3569",
+    "kind": "telegram",
+    "stage": 4,
+    "title": "4. Object.keys va Object.values tartibi",
+    "runtime": "javascript",
+    "level": "Asosiy",
+    "source": {
+      "name": "@javascript",
+      "url": "https://t.me/javascript/3569"
+    },
+    "prompt": "Har bir console.log natijasini va uning sababini yozing. Keyin pastdagi o‘zgartirishni mustaqil tahlil qiling.",
+    "code": "const obj = { b: 1, 2: 'two', a: 3, 1: 'one' };\nconsole.log(Object.keys(obj).join(','), Object.values(obj).join(','));",
+    "expected": [
+      [
+        "1,2,b,a",
+        "one,two,1,3"
+      ]
+    ],
+    "explain": "1 va 2 obyekt ichida string kalit bo‘lsa ham array-index turidagi kalitlar: avval son tartibida keladi. Qolgan string kalitlar yaratilish tartibida b, a bo‘ladi. Object.values ayni kalitlar tartibiga mos qiymatlarni oladi: one, two, 1, 3.",
+    "walkthrough": [
+      "1 va 2 obyekt ichida string kalit bo‘lsa ham array-index turidagi kalitlar: avval son tartibida keladi.",
+      "Qolgan string kalitlar yaratilish tartibida b, a bo‘ladi.",
+      "Object.values ayni kalitlar tartibiga mos qiymatlarni oladi: one, two, 1, 3."
+    ],
+    "checks": [
+      {
+        "text": "Natijani qadamlar bilan tushuntirdim",
+        "lesson": "objects-basics"
+      },
+      {
+        "text": "O‘zgartirilgan holatni ham tahlil qildim",
+        "lesson": "objects-basics"
+      }
+    ],
+    "modify": "Obyekt oxiriga 0: \"zero\" qo‘shing.",
+    "modifyAnswer": "Kalitlar 0,1,2,b,a; qiymatlar zero,one,two,1,3.",
+    "hint": "Avval 1 va 2 kalitlarini, keyin b va a ni joylashtiring. Har kalit ostiga qiymatini yozing.",
+    "currentLevel": true
+  },
+  {
+    "id": "tg-javascript-3575",
+    "kind": "telegram",
+    "stage": 5,
+    "title": "5. reduce va reduceRight bilan funksiya tartibi",
+    "runtime": "javascript",
+    "level": "O‘rta",
+    "source": {
+      "name": "@javascript",
+      "url": "https://t.me/javascript/3575"
+    },
+    "prompt": "Har bir console.log natijasini va uning sababini yozing. Keyin pastdagi o‘zgartirishni mustaqil tahlil qiling.",
+    "code": "const compose = (...fns) => x => fns.reduceRight((acc, fn) => fn(acc), x);\nconst pipe = (...fns) => x => fns.reduce((acc, fn) => fn(acc), x);\nconst addOne = x => x + 1;\nconst double = x => x * 2;\nconst square = x => x * x;\nconsole.log(compose(square, double, addOne)(3), pipe(square, double, addOne)(3));",
+    "expected": [
+      [
+        64,
+        19
+      ]
+    ],
+    "explain": "...fns funksiyalarni massivga yig‘adi. Tashqi chaqiruv x ni qabul qiladigan boshqa funksiya qaytaradi; x boshlang‘ich accumulator. compose o‘ngdan chapga: addOne(3)=4, double(4)=8, square(8)=64. pipe chapdan o‘ngga: square(3)=9, double(9)=18, addOne(18)=19.",
+    "walkthrough": [
+      "...fns funksiyalarni massivga yig‘adi. Tashqi chaqiruv x ni qabul qiladigan boshqa funksiya qaytaradi; x boshlang‘ich accumulator.",
+      "compose o‘ngdan chapga: addOne(3)=4, double(4)=8, square(8)=64.",
+      "pipe chapdan o‘ngga: square(3)=9, double(9)=18, addOne(18)=19."
+    ],
+    "checks": [
+      {
+        "text": "Natijani qadamlar bilan tushuntirdim",
+        "lesson": "array-methods"
+      },
+      {
+        "text": "O‘zgartirilgan holatni ham tahlil qildim",
+        "lesson": "array-methods"
+      }
+    ],
+    "modify": "Boshlang‘ich 3 o‘rniga 2 bering.",
+    "modifyAnswer": "compose: 2→3→6→36. pipe: 2→4→8→9.",
+    "hint": "Nomlarni yodlash shart emas. reduce yo‘nalishini aniqlab, har funksiyadan chiqqan sonni keyingisiga bering.",
+    "currentLevel": true
+  },
+  {
+    "id": "tg-javascript-3557",
+    "kind": "telegram",
+    "stage": 7,
+    "title": "6. this: bind, call va apply",
+    "runtime": "javascript",
+    "level": "O‘rta",
+    "source": {
+      "name": "@javascript",
+      "url": "https://t.me/javascript/3557"
+    },
+    "prompt": "Har bir console.log natijasini va uning sababini yozing. Keyin pastdagi o‘zgartirishni mustaqil tahlil qiling.",
+    "code": "const obj = {\n  value: 42,\n  getValue: function() {\n    return this.value;\n  }\n};\nconst unboundGetValue = obj.getValue;\nconst boundGetValue = unboundGetValue.bind(obj);\nconst boundTwice = boundGetValue.bind({ value: 100 });\nconsole.log(\n  boundGetValue(),\n  boundTwice(),\n  unboundGetValue.call({ value: 7 }),\n  obj.getValue.apply({ value: 99 })\n);",
+    "expected": [
+      [
+        42,
+        42,
+        7,
+        99
+      ]
+    ],
+    "explain": "bind(obj) yangi funksiyaning this qiymatini objga bog‘laydi: 42. Oldin bound bo‘lgan funksiyani yana bind qilish uning this qiymatini almashtirmaydi: yana 42. Asl unbound funksiyaga call berilganda this yangi obyekt: 7. apply ham shu kabi thisni belgilaydi: 99.",
+    "walkthrough": [
+      "bind(obj) yangi funksiyaning this qiymatini objga bog‘laydi: 42.",
+      "Oldin bound bo‘lgan funksiyani yana bind qilish uning this qiymatini almashtirmaydi: yana 42.",
+      "Asl unbound funksiyaga call berilganda this yangi obyekt: 7. apply ham shu kabi thisni belgilaydi: 99."
+    ],
+    "checks": [
+      {
+        "text": "Natijani qadamlar bilan tushuntirdim",
+        "lesson": "this-keyword"
+      },
+      {
+        "text": "O‘zgartirilgan holatni ham tahlil qildim",
+        "lesson": "this-keyword"
+      }
+    ],
+    "modify": "Logdan oldin obj.value = 50 yozing.",
+    "modifyAnswer": "50, 50, 7, 99. bind qiymatni emas, obyektni bog‘lagan.",
+    "hint": "Har chaqiruv yoniga this qaysi obyekt ekanini yozing. Funksiya qayerda e’lon qilinganidan ko‘ra qanday chaqirilganiga qarang.",
+    "currentLevel": true
+  },
+  {
+    "id": "tg-javascript-3565",
+    "kind": "telegram",
+    "stage": 10,
+    "title": "7. allSettled: muvaffaqiyat va xatoni birga olish",
+    "runtime": "async",
+    "level": "O‘rta",
+    "source": {
+      "name": "@javascript",
+      "url": "https://t.me/javascript/3565"
+    },
+    "prompt": "Har bir console.log natijasini va uning sababini yozing. Keyin pastdagi o‘zgartirishni mustaqil tahlil qiling.",
+    "code": "async function run() {\n  const results = await Promise.allSettled([\n    Promise.resolve(1),\n    Promise.reject('error'),\n    new Promise(resolve => setTimeout(() => resolve(3), 0)),\n  ]);\n  console.log(results.map(r => r.value ?? r.reason).join(','));\n}\nrun();",
+    "expected": [
+      "1,error,3"
+    ],
+    "explain": "allSettled uchala Promisening tugashini kutadi. Bitta rejection umumiy natijani rad etmaydi. Natijalar kirish tartibida: fulfilled value=1, rejected reason=error, fulfilled value=3. map har yozuvdan value yoki reason oladi; join ularni 1,error,3 matniga birlashtiradi. Umumiy kodda statusni tekshirish aniqroq: fulfilled value null bo‘lishi ham mumkin.",
+    "walkthrough": [
+      "allSettled uchala Promisening tugashini kutadi. Bitta rejection umumiy natijani rad etmaydi.",
+      "Natijalar kirish tartibida: fulfilled value=1, rejected reason=error, fulfilled value=3.",
+      "map har yozuvdan value yoki reason oladi; join ularni 1,error,3 matniga birlashtiradi. Umumiy kodda statusni tekshirish aniqroq: fulfilled value null bo‘lishi ham mumkin."
+    ],
+    "checks": [
+      {
+        "text": "Natijani qadamlar bilan tushuntirdim",
+        "lesson": "promise-combinators"
+      },
+      {
+        "text": "O‘zgartirilgan holatni ham tahlil qildim",
+        "lesson": "promise-combinators"
+      }
+    ],
+    "modify": "Promise.reject(\"error\") ni Promise.resolve(2) bilan almashtiring.",
+    "modifyAnswer": "1,2,3. Uchala natija fulfilled bo‘ladi.",
+    "hint": "Buni oxirida yeching. results uchun 3 qator yozing: status, value yoki reason. Keyin map va join ni bajaring.",
+    "currentLevel": true
   }
 ];

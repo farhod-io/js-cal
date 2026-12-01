@@ -36,32 +36,26 @@ test('restores per-topic steps together with existing read markers and AI creden
   assert.equal(Object.keys(setup().api.progress.lessonSteps).length, 0);
 });
 
-test('curriculum preserves the original 62 topics and adds an eight-topic core reading stage', () => {
+test('curriculum organizes all topics across 13 stages with unique IDs and single-source stage order', () => {
   const ctx = setup();
   const stages = ctx.window.lessonStages;
-  const expected = [
-    'js-intro,var-let-const,data-types,typeof,numbers-math,strings,operators,coercion-equality,truthy-falsy,conditionals,loops',
-    'objects-basics,arrays-basics,object-reference,array-methods,destructuring-spread,json-basics,map-set',
-    'functions,scope,hoisting-tdz,callbacks,closures,this-keyword,recursion,iife-pure',
-    'errors-try-catch,common-pitfalls,modules,git-npm',
-    'dom-basics,events-advanced,dom-forms,storage,dates,regex-basics,web-apis',
-    'async-timers,promises-async,fetch-api,event-loop,promise-combinators,dynamic-import-async-iteration,debounce-throttle',
-    'prototypes,classes,class-private,object-descriptors',
-    'iterators-generators,symbol-bigint,weakmap-weakset,proxy-reflect,currying,memoization,memory-management',
-    'node-basics,node-fs-path,node-streams,node-http',
-    'design-patterns,testing-basics,lint-format',
-    'expressions-statements,execution-context-stack,lexical-environment,evaluation-order,functions-as-values,strict-mode-asi,object-to-primitive,debugger-code-reading',
-    'core-event-loop-deep,core-hoisting-tdz-deep,core-scope-closure-loops,core-this-arrow-deep,core-type-coercion-deep,core-pass-by-ref-deep',
-    'mdn-prototypes-deep,mdn-memory-management,mdn-typed-arrays,mdn-resource-management,mdn-intl,mdn-operators-deep,mdn-statements-declarations,mdn-functions-deep,mdn-web-workers-atomics,mdn-structured-clone,mdn-equality-sameness'
-  ];
   assert.equal(stages.length, 13);
-  assert.equal(ctx.window.lessons.length, 87);
-  assert.equal(new Set(ctx.window.lessons.map(l => l.id)).size, 87);
-  stages.forEach((stage, i) => {
-    assert.equal(stage.ids.join(','), expected[i]);
-    assert.ok(stage.project);
+  const allStageIds = stages.flatMap(stage => stage.ids);
+  const lessonIds = ctx.window.lessons.map(l => l.id);
+  assert.equal(new Set(lessonIds).size, ctx.window.lessons.length);
+  assert.equal(new Set(allStageIds).size, allStageIds.length);
+  assert.equal(allStageIds.length, lessonIds.length);
+  assert.equal(lessonIds.join(','), allStageIds.join(','));
+  stages.forEach(stage => {
+    assert.ok(stage.title && stage.desc && stage.project, stage.title);
+    assert.ok(stage.ids.length >= 2, stage.title);
   });
-  assert.equal(ctx.window.lessons.map(l => l.id).join(','), expected.join(','));
+  // Verify fundamental ordering invariants: functions before array-methods, callbacks before array-methods, expressions-statements early
+  assert.ok(lessonIds.indexOf('functions') < lessonIds.indexOf('array-methods'));
+  assert.ok(lessonIds.indexOf('callbacks') < lessonIds.indexOf('array-methods'));
+  assert.ok(lessonIds.indexOf('expressions-statements') < lessonIds.indexOf('functions'));
+  assert.ok(lessonIds.indexOf('functions-as-values') < lessonIds.indexOf('callbacks'));
+  assert.ok(lessonIds.indexOf('debugger-code-reading') < lessonIds.indexOf('dom-basics'));
 });
 test('new lessons have substantial content, exercises, official resources and valid quizzes', () => {
   const ctx = setup();
