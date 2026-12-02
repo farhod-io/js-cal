@@ -12884,6 +12884,840 @@ window.lessons = [
   }
 ];
 
+const addedTelegramChallenges = [
+  {
+    id: "tg-javascript-3517", kind: "telegram", stage: 5,
+    title: "8. Getter va destructuring: snapshot qiymat",
+    runtime: "javascript", level: "O‘rta",
+    source: { name: "@javascript", url: "https://t.me/javascript/3517" },
+    prompt: "Kodni ishlatmasdan uchta natijani toping. Getter qachon o‘qilganini alohida belgilang.",
+    code: "let counter = 0;\nconst mod = {\n  get counter() { return counter; },\n  increment() { counter++; }\n};\nconst { counter: snapshotCounter } = mod;\nmod.increment();\nmod.increment();\nconsole.log(snapshotCounter, mod.counter, counter);",
+    expected: [[0, 2, 2]],
+    explain: "Destructuring getter qiymatini shu zahoti o‘qib, snapshotCounter ga 0 ni yozadi. Keyingi ikki increment tashqi counter ni 2 qiladi. mod.counter qayta o‘qilganda getter hozirgi 2 ni qaytaradi.",
+    walkthrough: ["Destructuring paytida mod.counter getter chaqiriladi va 0 olinadi.", "increment ikki marta tashqi counter ni 0 dan 2 ga oshiradi.", "snapshotCounter eski 0 bo‘lib qoladi; mod.counter va counter esa 2."],
+    checks: [{ text: "Getter chaqirilgan joyni topdim", lesson: "destructuring-spread" }, { text: "Snapshot bilan jonli getter farqini aytdim", lesson: "objects-basics" }],
+    modify: "mod.increment() chaqiruvlaridan birini o‘chiring.",
+    modifyAnswer: "0, 1, 1. Snapshot o‘zgarmaydi, jonli counter bir marta oshadi.",
+    hint: "Har o‘qishda getter chaqiriladimi yoki oldin olingan oddiy son o‘qilyaptimi, ajrating."
+  },
+  {
+    id: "tg-javascript-3519", kind: "telegram", stage: 7,
+    title: "9. Methodni ajratib olish va arrow this",
+    runtime: "javascript", level: "O‘rta",
+    source: { name: "@javascript", url: "https://t.me/javascript/3519" },
+    prompt: "To‘rtta chaqiruvning har birida this qayerdan kelishini yozing.",
+    code: "const obj = {\n  value: 42,\n  getValue() { return this?.value; },\n  getValueArrow: () => this?.value\n};\nconst { getValue, getValueArrow } = obj;\nconsole.log(obj.getValue(), getValue(), obj.getValueArrow(), getValueArrow());",
+    expected: [[42, { "$undefined": true }, { "$undefined": true }, { "$undefined": true }]],
+    explain: "obj.getValue() method sifatida chaqiriladi va this=obj, natija 42. Ajratilgan getValue oddiy funksiya bo‘lib obyekt qabul qilmaydi. Arrow esa o‘z this ini yaratmaydi; uni obj ichida yozish obj ni this qilmaydi. Optional chaining xatoni to‘xtatib undefined qaytaradi.",
+    walkthrough: ["obj.getValue() ning chap tomonida obj bor: this obj bo‘ladi.", "getValue() ajratilgan: chaqiruvda obj yo‘q, shuning uchun value topilmaydi.", "Ikkala arrow chaqiruvi ham tashqi this dan foydalanadi va undefined beradi."],
+    checks: [{ text: "Har chaqiruvdagi this ni yozdim", lesson: "this-keyword" }, { text: "Arrow this qoidasini tushuntirdim", lesson: "core-this-arrow-deep" }],
+    modify: "getValue() o‘rniga getValue.call(obj) yozing.",
+    modifyAnswer: "Ikkinchi natija ham 42 bo‘ladi: call this ni obj qilib beradi.",
+    hint: "Nuqtaning chap tomoniga qarang. Arrow uchun esa yozilgan tashqi muhitga qarang."
+  },
+  {
+    id: "tg-javascript-3523", kind: "telegram", stage: 8,
+    title: "10. try/catch/finally va return",
+    runtime: "javascript", level: "O‘rta",
+    source: { name: "@javascript", url: "https://t.me/javascript/3523" },
+    prompt: "a va b funksiyalarida return dan keyin finally qanday ta’sir qilishini kuzating.",
+    code: "let order = [];\nfunction a() {\n  try { return 'try'; }\n  finally { order.push('a-finally'); return 'a-final-return'; }\n}\nfunction b() {\n  try { throw new Error('x'); }\n  catch (e) { order.push('b-catch'); return 'b-catch-return'; }\n  finally { order.push('b-finally'); }\n}\nconsole.log(a(), b(), order.join(','));",
+    expected: [["a-final-return", "b-catch-return", "a-finally,b-catch,b-finally"]],
+    explain: "finally return oldingi return qiymatini almashtirishi mumkin: a 'a-final-return' beradi. b da catch return tayyorlaydi, finally faqat logga yozadi va yangi return bermagani uchun 'b-catch-return' saqlanadi.",
+    walkthrough: ["a ning try returni tayyorlanadi, lekin finally baribir ishlaydi.", "a finally ichidagi return oldingi 'try' qiymatini almashtiradi.", "b catch ishlaydi, keyin finally yozuv qo‘shadi; return qiymatini almashtirmaydi."],
+    checks: [{ text: "finally doimiy qadamini ko‘rsatdim", lesson: "errors-try-catch" }, { text: "Qaysi return yakuniy ekanini topdim", lesson: "evaluation-order" }],
+    modify: "a funksiyasidagi finally returnini o‘chiring, order.push qolsin.",
+    modifyAnswer: "a() endi 'try' qaytaradi; tartib yozuvi o‘zgarmaydi.",
+    hint: "Avval qaytadigan qiymatni qalam bilan yozing, keyin finally uni almashtiradimi tekshiring."
+  },
+  {
+    id: "tg-javascript-3525", kind: "telegram", stage: 10,
+    title: "11. Event Loop: await va Promise navbati",
+    runtime: "async", level: "O‘rta",
+    source: { name: "@javascript", url: "https://t.me/javascript/3525" },
+    prompt: "Sinxron qadamlar, microtasklar va timer uchun uchta alohida navbat yozing.",
+    code: "const order = [];\norder.push('start');\nsetTimeout(() => { order.push('timeout'); console.log(order.join(',')); }, 0);\nPromise.resolve().then(() => order.push('promise1'));\nasync function foo() {\n  order.push('foo start');\n  await null;\n  order.push('foo end');\n}\nfoo();\nPromise.resolve().then(() => order.push('promise2'));\norder.push('end');",
+    expected: ["start,foo start,end,promise1,foo end,promise2,timeout"],
+    explain: "Sinxron kod start, foo start, end ni yozadi. promise1 microtaski avval ro‘yxatga tushadi; await davomi undan keyin, promise2 esa undan ham keyin. Microtasklar tugagach timer ishlaydi.",
+    walkthrough: ["Sinxron bosqich: start → foo start → end.", "Microtask ro‘yxati: promise1 → foo ning await dan keyingi davomi → promise2.", "Oxirida timer timeout ni qo‘shadi va butun tartibni chiqaradi."],
+    checks: [{ text: "Sinxron va async qadamlarni ajratdim", lesson: "event-loop" }, { text: "await davomini microtask sifatida joyladim", lesson: "promises-async" }],
+    modify: "promise2 yaratilishini foo() dan oldinga ko‘chiring.",
+    modifyAnswer: "Microtask tartibi promise1, promise2, foo end bo‘ladi; yakun: start,foo start,end,promise1,promise2,foo end,timeout.",
+    hint: "Kod bo‘ylab yurib, har microtask yaratilgan zahoti uni navbat oxiriga yozing."
+  },
+  {
+    id: "tg-javascript-3527", kind: "telegram", stage: 4,
+    title: "12. Emoji: string length va code point",
+    runtime: "javascript", level: "Asosiy+",
+    source: { name: "@javascript", url: "https://t.me/javascript/3527" },
+    prompt: "Oddiy length bilan spread orqali sanash nega turli natija berishini tushuntiring.",
+    code: "const message = 'a😀bc';\nconst codePoints = [...message];\nconst combined = { raw: message.length, points: codePoints.length, second: codePoints[1] };\nconsole.log(combined.raw, combined.points, combined.second);",
+    expected: [[5, 4, "😀"]],
+    explain: "JavaScript string length UTF-16 code unitlarni sanaydi. 😀 ikki code unit egallaydi, shuning uchun raw=5. String iteratori spread bilan Unicode code pointlarni ajratadi: a, 😀, b, c — 4 ta.",
+    walkthrough: ["a, b va c bittadan UTF-16 birlik egallaydi.", "😀 ikki birlik egallaydi; shu sabab length 5.", "Spread iteratori emojini bitta element qiladi, ikkinchi element 😀 bo‘ladi."],
+    checks: [{ text: "length nimani sanashini aytdim", lesson: "strings" }, { text: "Spread natijasini elementlarga ajratdim", lesson: "destructuring-spread" }],
+    modify: "Oxiriga yana bitta 😀 qo‘shing.",
+    modifyAnswer: "raw 7, points 5 bo‘ladi; second hali ham 😀.",
+    hint: "Emoji uchun lengthga 2, spread qilingan massivga 1 qo‘shing."
+  },
+  {
+    id: "tg-javascript-3531", kind: "telegram", stage: 6,
+    title: "13. map paytida massivga push qilish",
+    runtime: "javascript", level: "O‘rta",
+    source: { name: "@javascript", url: "https://t.me/javascript/3531" },
+    prompt: "map boshlanganda uzunlik qanday belgilanadi va push qilingan 4 nega mapga kirmaydi?",
+    code: "const arr = [1, 2, 3];\nconst log = [];\nconst result = arr.map((x, i) => {\n  if (i === 0) arr.push(4);\n  log.push(x);\n  return x * 2;\n});\nconsole.log(result.join(','), log.join(','), arr.join(','));",
+    expected: [["2,4,6", "1,2,3", "1,2,3,4"]],
+    explain: "map ish boshlaganda massivning boshlang‘ich length=3 chegarasini oladi. Birinchi callback 4 ni asl massivga qo‘shadi, lekin yangi indeks mapning shu yurishiga kirmaydi. Natija faqat 1,2,3 dan tuziladi.",
+    walkthrough: ["map boshlanishida ko‘riladigan indekslar chegarasi 0..2.", "i=0 da arr oxiriga 4 qo‘shilib, asl massiv uzayadi.", "Callback faqat 1,2,3 uchun ishlaydi: result 2,4,6; arr esa 1,2,3,4."],
+    checks: [{ text: "mapning boshlang‘ich uzunligini yozdim", lesson: "array-methods" }, { text: "Asl va yangi massivni ajratdim", lesson: "arrays-basics" }],
+    modify: "arr.push(4) o‘rniga arr[1] = 10 yozing.",
+    modifyAnswer: "result 2,20,6; log 1,10,3; arr 1,10,3. Hali ko‘rilmagan mavjud indeks yangilansa map yangi qiymatni o‘qiydi.",
+    hint: "map yangi qo‘shilgan oxirgi indeksni olmaydi, ammo hali bormagan eski indeksdagi o‘zgarishni ko‘radi."
+  },
+  {
+    id: "tg-javascript-3535", kind: "telegram", stage: 7,
+    title: "14. compose va pipe bajarilish yo‘nalishi",
+    runtime: "javascript", level: "O‘rta",
+    source: { name: "@javascript", url: "https://t.me/javascript/3535" },
+    prompt: "3 qiymatini har bir funksiya orqali alohida o‘tkazib, ikki yo‘nalishni solishtiring.",
+    code: "const compose = (...fns) => fns.reduce((f, g) => (...args) => f(g(...args)));\nconst pipe = (...fns) => fns.reduce((f, g) => (...args) => g(f(...args)));\nconst add1 = x => x + 1;\nconst double = x => x * 2;\nconst square = x => x * x;\nconst composed = compose(square, double, add1);\nconst piped = pipe(square, double, add1);\nconsole.log(composed(3), piped(3));",
+    expected: [[64, 19]],
+    explain: "compose o‘ngdan chapga: add1(3)=4, double(4)=8, square(8)=64 deb o‘ylash oson, lekin berilgan reduce formulasi f(g(x)) ni ketma-ket qurib square(double(add1(x))) qiladi — 64. pipe chapdan o‘ngga square→double→add1: 9→18→19. Console tartibi composed, piped bo‘lgani uchun 64,19 bo‘ladi.",
+    walkthrough: ["composed = square(double(add1(3))) = square(8) = 64.", "piped = add1(double(square(3))) = add1(18) = 19.", "console avval composed ni, keyin piped ni chiqaradi: 64 19."],
+    checks: [{ text: "Har oraliq qiymatni yozdim", lesson: "functions-as-values" }, { text: "Chap va o‘ng yo‘nalishni ajratdim", lesson: "callbacks" }],
+    modify: "Konsolda funksiyalarga 3 o‘rniga 2 bering.",
+    modifyAnswer: "composed 36, piped 9: (2+1)*2 keyin kvadrat; 2 kvadrat, *2, +1.",
+    hint: "Murakkab ifodani ichki qavsdan boshlab hisoblang."
+  },
+  {
+    id: "tg-javascript-3538", kind: "telegram", stage: 9,
+    title: "15. Class static blok va static field tartibi",
+    runtime: "javascript", level: "O‘rta+",
+    source: { name: "@javascript", url: "https://t.me/javascript/3538" },
+    prompt: "Base va Derived classlari qaysi tartibda yaratilishini yozing.",
+    code: "class Base {\n  static log = [];\n  static { Base.log.push('base-block'); }\n  static value = (() => { Base.log.push('base-field'); return 1; })();\n}\nclass Derived extends Base {\n  static { Derived.log.push('derived-block'); }\n  static value2 = (() => { Derived.log.push('derived-field'); return 2; })();\n}\nconsole.log(Derived.log.join(','));",
+    expected: ["base-block,base-field,derived-block,derived-field"],
+    explain: "Avval Base class tanasi static elementlari yozilgan tartibda ishlaydi. Keyin Derived yaratiladi. Derived.log meros orqali Base.log massiviga ishora qiladi, shuning uchun to‘rtta yozuv bitta massivda jamlanadi.",
+    walkthrough: ["Base.log yaratiladi, so‘ng base-block va base-field qo‘shiladi.", "Derived yaratilganda uning static blok va fieldi yozilgan tartibda ishlaydi.", "Derived.log meros bo‘lgan ayni massiv, natija to‘rtta yozuvdan iborat."],
+    checks: [{ text: "Base bosqichini oldin qo‘ydim", lesson: "classes" }, { text: "Static merosni tushuntirdim", lesson: "class-private" }],
+    modify: "Derived ichida static log = [] satrini eng boshiga qo‘shing.",
+    modifyAnswer: "Derived.log faqat derived-block,derived-field bo‘ladi; u endi o‘zining alohida massiviga ega.",
+    hint: "Class tanasini yuqoridan pastga, avval ota keyin bola deb o‘qing."
+  },
+  {
+    id: "tg-javascript-3541", kind: "telegram", stage: 10,
+    title: "16. Async generatorga qiymat yuborish",
+    runtime: "async", level: "O‘rta+",
+    source: { name: "@javascript", url: "https://t.me/javascript/3541" },
+    prompt: "Har bir next(value) qaysi yield ifodasiga qiymat yuborishini belgilang.",
+    code: "async function* gen() {\n  const x = yield 1;\n  const y = yield x + 1;\n  return x + y;\n}\nasync function main() {\n  const it = gen();\n  const a = await it.next();\n  const b = await it.next(10);\n  const c = await it.next(20);\n  console.log(`${a.value} ${b.value} ${c.value} ${c.done}`);\n}\nmain();",
+    expected: ["1 11 30 true"],
+    explain: "Birinchi next generatorni birinchi yieldgacha olib boradi va 1 oladi. Ikkinchi next(10) oldingi yield ifodasining natijasini 10 qilib, x=10 va keyingi yield=11 qiladi. next(20) y=20 qilib return 30, done=true beradi.",
+    walkthrough: ["it.next() → value 1, done false.", "it.next(10) → x=10, keyingi yield 11.", "it.next(20) → y=20, return 30 va done true."],
+    checks: [{ text: "next argumentining kirish joyini topdim", lesson: "iterators-generators" }, { text: "Async natijada await ishlatilishini ko‘rdim", lesson: "dynamic-import-async-iteration" }],
+    modify: "it.next(10) ni it.next(5) bilan almashtiring.",
+    modifyAnswer: "1 6 25 true. x=5, ikkinchi yield=6, yakun 5+20=25.",
+    hint: "Birinchi next argumenti ishlatilmaydi; keyingi argument oldingi yield ichiga qaytadi."
+  },
+  {
+    id: "tg-javascript-3543", kind: "telegram", stage: 9,
+    title: "17. Symbol kalitlari va Reflect.ownKeys",
+    runtime: "javascript", level: "O‘rta+",
+    source: { name: "@javascript", url: "https://t.me/javascript/3543" },
+    prompt: "Oddiy Symbol va global Symbol.for orasidagi farqni natijalar orqali ko‘rsating.",
+    code: "const sym1 = Symbol('id');\nconst sym2 = Symbol('id');\nconst obj = { [sym1]: 'first', [sym2]: 'second', regular: 'value' };\nconst s = Symbol.for('shared');\nconst s2 = Symbol.for('shared');\nconsole.log(sym1 === sym2, Object.keys(obj).length, Reflect.ownKeys(obj).length, s === s2, sym1.toString());",
+    expected: [[false, 1, 3, true, "Symbol(id)"]],
+    explain: "Symbol('id') har chaqirilganda yangi noyob qiymat beradi. Object.keys faqat enumerable string kalitni ko‘radi: regular. Reflect.ownKeys string va Symbol kalitlarning barchasini ko‘radi. Symbol.for bir xil global registry kalitini qayta beradi.",
+    walkthrough: ["sym1 va sym2 tavsifi bir xil, identifikatori boshqa: false.", "Object.keys uzunligi 1, Reflect.ownKeys uzunligi 3.", "Symbol.for jufti teng; toString tavsifni Symbol(id) ko‘rinishida beradi."],
+    checks: [{ text: "String va Symbol kalitlarni ajratdim", lesson: "symbol-bigint" }, { text: "Reflect natijasini sanab chiqdim", lesson: "proxy-reflect" }],
+    modify: "obj ga normal: 1 oddiy kalitini qo‘shing.",
+    modifyAnswer: "Object.keys uzunligi 2, Reflect.ownKeys uzunligi 4 bo‘ladi; qolgan natijalar o‘zgarmaydi.",
+    hint: "Object.keys dan Symbol kalitlarni olib tashlang; Reflect.ownKeys da hammasini sanang."
+  },
+  {
+    id: "tg-javascript-3545", kind: "telegram", stage: 8,
+    title: "18. Tagged template va raw matn",
+    runtime: "javascript", level: "O‘rta+",
+    source: { name: "@javascript", url: "https://t.me/javascript/3545" },
+    prompt: "strings.raw va values massivlarini alohida yozib, yakuniy matnni yig‘ing.",
+    code: "function tag(strings, ...values) {\n  return strings.raw.join('|') + '::' + values.join(',');\n}\nconst a = 5, b = 10;\nconsole.log(tag`Sum:\\n${a + b} End`);",
+    expected: ["Sum:\\n| End::15"],
+    explain: "Tagged template tag funksiyasiga matn bo‘laklari va hisoblangan qiymatlarni ajratib beradi. strings.raw escape ketma-ketligini qayta ishlamasdan \\n ko‘rinishida saqlaydi. Bitta interpolation qiymati 15.",
+    walkthrough: ["Raw matn bo‘laklari: 'Sum:\\n' va ' End'.", "join('|') ularni Sum:\\n| End qiladi.", "values faqat [15]; :: va join natijasi oxiriga qo‘shiladi."],
+    checks: [{ text: "Matn bo‘laklari va qiymatni ajratdim", lesson: "strings" }, { text: "Funksiya argumentlarini ko‘rsatdim", lesson: "functions" }],
+    modify: "Template oxiriga ${b - a} qo‘shing.",
+    modifyAnswer: "values endi 15,5 bo‘ladi; raw matn bo‘laklari esa uchta bo‘ladi.",
+    hint: "Har bir ${...} values ga bitta element, uning ikki tomoni strings ga bo‘lak beradi."
+  },
+  {
+    id: "tg-javascript-3547", kind: "telegram", stage: 6,
+    title: "19. Qoldiq, daraja va floating point",
+    runtime: "javascript", level: "Asosiy+",
+    source: { name: "@javascript", url: "https://t.me/javascript/3547" },
+    prompt: "Beshta ifodani bittadan hisoblang; ayniqsa ** yo‘nalishiga qarang.",
+    code: "const a = -7 % 3;\nconst b = 7 % -3;\nconst c = 2 ** 3 ** 2;\nconst d = (2 ** 3) ** 2;\nconst e = 0.1 + 0.2;\nconsole.log(a, b, c, d, e);",
+    expected: [[-1, 1, 512, 64, 0.30000000000000004]],
+    explain: "% natijasining ishorasi chap operandga ergashadi. Darajaga ko‘tarish o‘ngdan guruhlanadi: 2 ** (3 ** 2)=512; qavs esa (2 ** 3) ** 2=64. 0.1 va 0.2 binary floating pointda aniq saqlanmaydi.",
+    walkthrough: ["-7 % 3 = -1; 7 % -3 = 1.", "c: 3 ** 2=9, so‘ng 2 ** 9=512; d: 8 ** 2=64.", "0.1 + 0.2 taxminiy binary sonlar sabab 0.30000000000000004."],
+    checks: [{ text: "Operator guruhlanishini yozdim", lesson: "operators" }, { text: "Kasr aniqligi sababini aytdim", lesson: "numbers-math" }],
+    modify: "c ifodasini (2 ** 3) ** 2 qilib yozing.",
+    modifyAnswer: "c ham 64 bo‘ladi va d bilan tenglashadi.",
+    hint: "Qavs bo‘lmasa ** operatorini o‘ng tomondan boshlang."
+  },
+  {
+    id: "tg-javascript-3549", kind: "telegram", stage: 10,
+    title: "20. Promise.allSettled va Promise.any xatosi",
+    runtime: "async", level: "O‘rta+",
+    source: { name: "@javascript", url: "https://t.me/javascript/3549" },
+    prompt: "Ikki Promise kombinatorining muvaffaqiyat/xato qoidalarini alohida qo‘llang.",
+    code: "async function main() {\n  const settled = await Promise.allSettled([Promise.resolve(1), Promise.reject('err')]);\n  const statuses = settled.map(s => s.status).join(',');\n  let anyResult;\n  try { await Promise.any([Promise.reject('a'), Promise.reject('b')]); }\n  catch (err) { anyResult = `${err.name}:${err.errors.join(',')}`; }\n  console.log(statuses, anyResult);\n}\nmain();",
+    expected: [["fulfilled,rejected", "AggregateError:a,b"]],
+    explain: "allSettled barcha natijalarni status bilan qaytaradi, rejection umumiy awaitni yiqitmaydi. Promise.any birinchi fulfilledni kutadi; bu yerda hammasi rejected, shuning uchun tartibdagi sabablarni saqlagan AggregateError beradi.",
+    walkthrough: ["allSettled yozuvlari: fulfilled va rejected.", "Promise.any ichida fulfilled yo‘q, demak catch ishlaydi.", "err.name AggregateError, err.errors esa ['a','b']; yakun AggregateError:a,b."],
+    checks: [{ text: "allSettled statuslarini topdim", lesson: "promise-combinators" }, { text: "AggregateError sabablarini yozdim", lesson: "errors-try-catch" }],
+    modify: "Promise.any ro‘yxatining oxiriga Promise.resolve('ok') qo‘shing.",
+    modifyAnswer: "Promise.any 'ok' bilan bajariladi, catch ishlamaydi; mavjud kodda anyResult undefined bo‘lib qoladi.",
+    hint: "allSettled hech qachon bitta rejection sabab to‘xtamaydi; any esa kamida bitta fulfilled izlaydi."
+  },
+  {
+    id: "tg-javascript-3551", kind: "telegram", stage: 8,
+    title: "21. typeof, var hoisting va let TDZ",
+    runtime: "javascript", level: "O‘rta",
+    source: { name: "@javascript", url: "https://t.me/javascript/3551" },
+    prompt: "foo va bar nomlari ishlash boshida qaysi holatda ekanini yozing.",
+    code: "const output = [];\noutput.push(typeof foo);\ntry { output.push(typeof bar); }\ncatch (e) { output.push(e.message); }\nvar foo = () => 'foo';\nlet bar = () => 'bar';\nconsole.log(output.join(' | '));",
+    expected: ["undefined | Cannot access 'bar' before initialization"],
+    explain: "var foo scope boshida undefined bilan tayyorlanadi, shuning uchun typeof foo 'undefined'. let bar nomi mavjud, lekin deklaratsiyagacha TDZda; typeof ham TDZni chetlab o‘tmaydi va ReferenceError xabari catchga tushadi.",
+    walkthrough: ["foo var sabab oldindan undefined bilan initialized.", "bar let sabab deklaratsiyagacha TDZda.", "Birinchi typeof 'undefined'; ikkinchisi xato beradi va catch xabarni outputga qo‘shadi."],
+    checks: [{ text: "var va let boshlang‘ich holatini ajratdim", lesson: "hoisting-tdz" }, { text: "typeof TDZda xato berishini bildim", lesson: "core-hoisting-tdz-deep" }],
+    modify: "let bar ni var bar ga almashtiring.",
+    modifyAnswer: "undefined | undefined. Ikkala var ham o‘qish paytida undefined.",
+    hint: "typeof e’lon qilinmagan nomga xavfsiz, ammo shu scopedagi TDZ nomiga xavfsiz emas."
+  },
+  {
+    id: "tg-javascript-3553", kind: "telegram", stage: 6,
+    title: "22. flat, flat(Infinity) va flatMap",
+    runtime: "javascript", level: "O‘rta",
+    source: { name: "@javascript", url: "https://t.me/javascript/3553" },
+    prompt: "Har metod nechta qatlamni tekislashini alohida chizing.",
+    code: "const arr = [1, [2, 3], [4, [5, 6]]];\nconst a = arr.flat();\nconst b = arr.flat(Infinity);\nconst c = arr.flatMap(x => Array.isArray(x) ? x : [x, x]);\nconsole.log(a, b, c);",
+    expected: [[[1, 2, 3, 4, [5, 6]], [1, 2, 3, 4, 5, 6], [1, 1, 2, 3, 4, [5, 6]]]],
+    explain: "flat() bir qatlamni, flat(Infinity) barcha qatlamlarni tekislaydi. flatMap avval har yuqori darajadagi elementni callbackdan o‘tkazadi, keyin faqat bir qatlam tekislaydi. Oddiy 1 [1,1] ga aylanadi.",
+    walkthrough: ["a bir qatlam ochadi; [5,6] ichkarida qoladi.", "b barcha ichki massivlarni ochib 1..6 qiladi.", "c da 1 → [1,1], qolgan yuqori massivlar qaytariladi; yakunda bir qatlam ochiladi."],
+    checks: [{ text: "flat chuqurligini ko‘rsatdim", lesson: "array-methods" }, { text: "flatMap callbackini alohida bajardim", lesson: "callbacks" }],
+    modify: "arr.flat(2) natijasini ham chiqaring.",
+    modifyAnswer: "[1,2,3,4,5,6]. Bu massivda 2 qatlam yetarli.",
+    hint: "flatMap = map + flat(1), lekin faqat yuqori elementlar callbackga kiradi."
+  },
+  {
+    id: "tg-javascript-3555", kind: "telegram", stage: 10,
+    title: "23. yield* va generator return qiymati",
+    runtime: "javascript", level: "O‘rta+",
+    source: { name: "@javascript", url: "https://t.me/javascript/3555" },
+    prompt: "To‘rtta next chaqiruvining value va generator holatini ketma-ket yozing.",
+    code: "function* inner() {\n  const x = yield 1;\n  yield x + 1;\n  return 100;\n}\nfunction* outer() {\n  const result = yield* inner();\n  yield result;\n}\nconst g = outer();\nconsole.log(g.next().value, g.next(10).value, g.next().value, g.next().value);",
+    expected: [[1, 11, 100, { "$undefined": true }]],
+    explain: "yield* inner generatorining yieldlarini tashqariga uzatadi. inner return 100 qilganda bu qiymat result ga tushadi, outer uni yana yield qiladi. Keyingi next outer ni tugatadi va return yo‘qligi sabab value undefined.",
+    walkthrough: ["Birinchi next inner dan 1 oladi.", "next(10) x=10 qiladi va 11 ni oladi.", "Keyingi next inner return 100 ni resultga beradi, outer 100 ni yield qiladi; so‘nggi next undefined bilan tugaydi."],
+    checks: [{ text: "next argumentini yieldga uzatdim", lesson: "iterators-generators" }, { text: "inner return bilan outer yieldni ajratdim", lesson: "functions" }],
+    modify: "inner return 100 o‘rniga return x * 10 yozing.",
+    modifyAnswer: "1, 11, 100, undefined — x=10 bo‘lgani uchun bu chaqiruvda natija tasodifan o‘zgarmaydi.",
+    hint: "yield qilingan qiymat tashqariga chiqadi; return qiymati esa yield* ifodasining ichki natijasiga aylanadi."
+  },
+  {
+    id: "tg-javascript-3560", kind: "telegram", stage: 9,
+    title: "24. EventBus: chaining va callback natijalari",
+    runtime: "javascript", level: "O‘rta+",
+    source: { name: "@javascript", url: "https://t.me/javascript/3560" },
+    prompt: "on nega ketma-ket chaqiriladi va emit qanday massiv qaytarishini tushuntiring.",
+    code: "class EventBus {\n  #listeners = new Map();\n  on(event, cb) {\n    if (!this.#listeners.has(event)) this.#listeners.set(event, []);\n    this.#listeners.get(event).push(cb);\n    return this;\n  }\n  emit(event, ...args) {\n    const cbs = this.#listeners.get(event) || [];\n    return cbs.map(cb => cb(...args));\n  }\n}\nconst bus = new EventBus();\nbus.on('data', x => x * 2).on('data', x => x + 1);\nconst results = bus.emit('data', 5);\nconsole.log(results, bus.emit('missing', 1));",
+    expected: [[[10, 6], []]],
+    explain: "on this ni qaytargani uchun chaining ishlaydi va data uchun ikki callback saqlanadi. emit(5) map orqali ularni navbat bilan chaqirib [10,6] qaytaradi. missing uchun callback yo‘q, zaxira [] ustidagi map ham [] beradi.",
+    walkthrough: ["Birinchi on x*2, ikkinchisi x+1 callbackini bir ro‘yxatga qo‘shadi.", "emit data,5 → 10 va 6 natijalarini map massiviga yig‘adi.", "missing kaliti yo‘q: bo‘sh ro‘yxat va bo‘sh natija."],
+    checks: [{ text: "Callbacklar ro‘yxatini chizdim", lesson: "callbacks" }, { text: "Map natijasini topdim", lesson: "map-set" }],
+    modify: "Yana .on('data', x => x - 1) qo‘shing.",
+    modifyAnswer: "results [10,6,4] bo‘ladi; missing hali [].",
+    hint: "emit ichidagi mapga kirayotgan callbacklarni yozib, har biriga 5 bering."
+  },
+  {
+    id: "tg-javascript-3567", kind: "telegram", stage: 9,
+    title: "25. Private field, getter va setter validatsiyasi",
+    runtime: "javascript", level: "O‘rta+",
+    source: { name: "@javascript", url: "https://t.me/javascript/3567" },
+    prompt: "Har assignment setterga kirganda #count o‘zgaradimi yoki xato chiqadimi, belgilang.",
+    code: "class Counter {\n  #count = 0;\n  get value() { return this.#count; }\n  set value(v) {\n    if (v < this.#count) throw new RangeError('Cannot decrease');\n    this.#count = v;\n  }\n}\nconst c = new Counter();\nc.value = 5;\nlet msg;\ntry { c.value = 3; } catch (e) { msg = e.message; }\nc.value = 10;\nconsole.log(msg, c.value);",
+    expected: [["Cannot decrease", 10]],
+    explain: "Birinchi setter 5 ni qabul qiladi. 3 kichik bo‘lgani uchun assignmentdan oldin RangeError chiqadi va #count 5 bo‘lib qoladi. Catch xabarni oladi; keyingi 10 ruxsat etiladi, getter 10 qaytaradi.",
+    walkthrough: ["c.value=5 → #count 5.", "c.value=3 → shart true, xato; #count o‘zgarmaydi va msg yoziladi.", "c.value=10 → #count 10; getter 10."],
+    checks: [{ text: "Setter chaqiruvlarini kuzatdim", lesson: "classes" }, { text: "Xatodan keyingi qiymatni saqladim", lesson: "errors-try-catch" }],
+    modify: "c.value = 3 ni c.value = 7 ga almashtiring.",
+    modifyAnswer: "Xato bo‘lmaydi, msg undefined; so‘ng qiymat 10 ga oshadi.",
+    hint: "throw bo‘lgan satrdan keyingi assignment ishlamaydi."
+  },
+  {
+    id: "tg-javascript-3571", kind: "telegram", stage: 9,
+    title: "26. Static private hisoblagich va meros",
+    runtime: "javascript", level: "O‘rta+",
+    source: { name: "@javascript", url: "https://t.me/javascript/3571" },
+    prompt: "Har new chaqiruvdan keyin Counter.#total va obyekt id sini jadvalga yozing.",
+    code: "class Counter {\n  static #total = 0;\n  #id;\n  constructor() { Counter.#total++; this.#id = Counter.#total; }\n  get id() { return this.#id; }\n  static get total() { return Counter.#total; }\n}\nclass Special extends Counter {\n  #label;\n  constructor(label) { super(); this.#label = label; }\n  get label() { return `${this.#label}-${this.id}`; }\n}\nconst c1 = new Counter();\nconst c2 = new Special('x');\nconst c3 = new Special('y');\nconsole.log(c1.id, c2.id, c3.label, Counter.total);",
+    expected: [[1, 2, "y-3", 3]],
+    explain: "Har obyekt, jumladan Special, super() orqali Counter konstruktorini ishlatadi. Umumiy static total 1,2,3 bo‘lib oshadi; private id har obyektga o‘sha paytdagi sonni saqlaydi. c3 label y-3.",
+    walkthrough: ["c1 → total 1, id 1.", "c2 Special super() → total 2, id 2.", "c3 → total 3, id 3, label y-3; yakuniy total 3."],
+    checks: [{ text: "Har constructor chaqiruvini sanadim", lesson: "classes" }, { text: "Static va instance maydonni ajratdim", lesson: "class-private" }],
+    modify: "c2 va c3 orasiga new Counter() qo‘shing.",
+    modifyAnswer: "c1.id 1, c2.id 2, c3.label y-4, Counter.total 4.",
+    hint: "Special constructorida super() ham Counter obyektlari hisoblagichini oshiradi."
+  },
+  {
+    id: "tg-javascript-3573", kind: "telegram", stage: 8,
+    title: "27. Getter, object rest va spread nusxasi",
+    runtime: "javascript", level: "O‘rta+",
+    source: { name: "@javascript", url: "https://t.me/javascript/3573" },
+    prompt: "Getter necha marta chaqiriladi va count qaysi paytda nusxalanadi?",
+    code: "const source = {\n  count: 0,\n  get value() { this.count++; return this.count; }\n};\nconst { value, ...rest } = source;\nconst spread = { ...source };\nconsole.log(value, spread.value, source.count, JSON.stringify(rest));",
+    expected: [[1, 2, 2, "{\"count\":1}"]],
+    explain: "Destructuring value getterini chaqirib source.countni 1 qiladi; rest qolgan count:1 ni nusxalaydi. Spread propertylarni tartibda o‘qiydi: avval count=1 nusxalanadi, keyin value getteri source.countni 2 qilib spread.value=2 beradi.",
+    walkthrough: ["value olish getter chaqiradi: value=1, source.count=1.", "rest value ni chiqarib tashlab, count:1 ni oladi.", "spread avval count:1 ni, keyin getter natijasi value:2 ni oladi; source.count=2."],
+    checks: [{ text: "Getter chaqiruvlarini sanadim", lesson: "objects-basics" }, { text: "Rest va spread nusxalarini ajratdim", lesson: "destructuring-spread" }],
+    modify: "spread yaratishni destructuringdan oldinga ko‘chiring.",
+    modifyAnswer: "spread getterida source.count 1 bo‘ladi; keyingi destructuring value=2, rest count:2. Log: 2,1,2,{\"count\":2}.",
+    hint: "Har getter chaqirig‘ida source.count birga oshishini yoniga yozing."
+  }
+];
+
+const additionalTelegramChallengeSeeds = [
+  {
+    id: "3397", title: "28. yield* va ichki generator returni", stage: 10, lesson: "iterators-generators",
+    code: "function* inner() { yield 1; yield 2; return 10; }\nfunction* outer() { const result = yield* inner(); yield result; yield 3; }\nconst gen = outer();\nconst a = gen.next().value;\nconst b = gen.next().value;\nconst c = gen.next().value;\nconst d = gen.next().value;\nconsole.log(a, b, c, d);",
+    expected: [[1, 2, 10, 3]],
+    rule: "yield* avval inner generatorining 1 va 2 qiymatlarini uzatadi. inner return qilgan 10 outer ichidagi result ga tushadi va keyingi yield orqali chiqadi; undan so‘ng 3 chiqadi."
+  },
+  {
+    id: "3400", title: "29. Tagged template va strings.raw", stage: 8, lesson: "strings",
+    code: "function tag(strings, ...values) {\n  const rawParts = strings.raw;\n  let result = rawParts.join('|');\n  result += '::' + values.join(',');\n  return result;\n}\nconst x = 5;\nconst output = tag`Line1\\nLine2${x}End`;\nconsole.log(output);",
+    expected: ["Line1\\nLine2|End::5"],
+    rule: "strings.raw \\n ni haqiqiy yangi qatorga aylantirmaydi. Ikki raw bo‘lak | bilan, interpolation qiymati 5 esa :: dan keyin birlashtiriladi."
+  },
+  {
+    id: "3402", title: "30. ||, ??, && va optional chaining", stage: 5, lesson: "truthy-falsy",
+    code: "const config = { retries: 0, timeout: null, name: '' };\nconst a = config.retries || 5;\nconst b = config.timeout ?? 10;\nconst c = config.name || 'default';\nconst d = config.missing?.value ?? 'fallback';\nlet calls = 0;\nconst sideEffect = () => { calls++; return true; };\nconst e = config.retries && sideEffect();\nconsole.log(a, b, c, d, e, calls);",
+    expected: [[5, 10, "default", "fallback", 0, 0]],
+    rule: "|| 0 va bo‘sh matnni falsy deb almashtiradi; ?? faqat null/undefined ni almashtiradi. retries 0 bo‘lgani uchun && o‘ng tomonni bajarmaydi va calls 0 qoladi."
+  },
+  {
+    id: "3404", title: "31. Tagged template bo‘laklarini yig‘ish", stage: 8, lesson: "strings",
+    code: "function tag(strings, ...values) {\n  return strings.raw.join('|') + '=' + values.reduce((sum, v) => sum + v, 0);\n}\nconst x = 5;\nconst y = 10;\nconsole.log(tag`Sum\\n${x}and${y}end`);",
+    expected: ["Sum\\n|and|end=15"],
+    rule: "Ikki interpolation uchta raw matn bo‘lagi yaratadi. Bo‘laklar | bilan ulanadi, 5 va 10 reduce orqali 15 bo‘lib oxiriga qo‘shiladi."
+  },
+  {
+    id: "3406", title: "32. Promise qaytargan then navbati", stage: 10, lesson: "event-loop", runtime: "async",
+    code: "const order = [];\nconst log = s => order.push(s);\nlog('start');\nPromise.resolve().then(() => { log('p1'); return Promise.resolve(); }).then(() => log('p1-2'));\nasync function foo() { log('foo-start'); await null; log('foo-end'); }\nfoo();\nPromise.resolve().then(() => log('p2'));\nlog('end');\nsetTimeout(() => console.log(order.join(' ')), 0);",
+    expected: ["start foo-start end p1 foo-end p2 p1-2"],
+    rule: "Sinxron yozuvlar avval tushadi. Dastlabki microtasklar p1, foo-end, p2 tartibida; p1 qaytargan Promise bajarilgach uning keyingi theni p1-2 oxirroq ishlaydi."
+  },
+  {
+    id: "3408", title: "33. Array/object coercion va arifmetika", stage: 5, lesson: "coercion-equality",
+    code: "const a = [] + {};\nconst b = {} + [];\nconst c = 1 + '1' - 1;\nconst d = '5' + 3 - 2;\nconst e = true + true;\nconsole.log(a, b, c, d, e);",
+    expected: [["[object Object]", "[object Object]", 10, 51, 2]],
+    rule: "+ string coercionga o‘tadi, - esa son coercionini talab qiladi. Bo‘sh massiv matnda bo‘sh string, oddiy obyekt esa [object Object], true son sifatida 1 bo‘ladi."
+  },
+  {
+    id: "3410", title: "34. for ichidagi block scope shadowing", stage: 6, lesson: "scope",
+    code: "let arr = [];\nfor (let i = 0; i < 3; i++) {\n  if (i === 1) { let i = 10; arr.push(i); continue; }\n  arr.push(i);\n}\nconsole.log(arr.join('-'));",
+    expected: ["0-10-2"],
+    rule: "if blokidagi let i tashqi loop i sini vaqtincha shadow qiladi. Shu iteratsiyada 10 yoziladi, continue dan keyin loopning tashqi i si odatdagidek 2 ga o‘tadi."
+  },
+  {
+    id: "3412", title: "35. Constructor defaults va ??=", stage: 7, lesson: "classes",
+    code: "class Config {\n  constructor(options = {}) {\n    this.retries = options.retries ?? 3;\n    this.timeout = options.timeout ?? 1000;\n  }\n}\nconst cfg1 = new Config({ retries: 0, timeout: null });\nconst cfg2 = new Config({ retries: undefined, timeout: false });\ncfg1.retries ??= 99;\ncfg2.timeout ??= 99;\nconsole.log(cfg1.retries, cfg1.timeout, cfg2.retries, cfg2.timeout);",
+    expected: [[0, 1000, 3, false]],
+    rule: "?? 0 va false ni saqlaydi, null/undefined ni default bilan almashtiradi. ??= ham faqat nullish qiymatda assignment qiladi, shuning uchun 0 va false o‘zgarmaydi."
+  },
+  {
+    id: "3414", title: "36. Prototype zanjiriga mixin qo‘shish", stage: 9, lesson: "prototypes",
+    code: "const Loggable = { log() { return `[${this.constructor.name}] ${this.toString()}`; } };\nclass Base { toString() { return 'Base instance'; } }\nObject.setPrototypeOf(Base.prototype, Loggable);\nclass Derived extends Base { toString() { return 'Derived instance'; } }\nconst b = new Base();\nconst d = new Derived();\nconsole.log(b.log(), d.log(), Object.getPrototypeOf(Derived.prototype) === Base.prototype);",
+    expected: [["[Base] Base instance", "[Derived] Derived instance", true]],
+    rule: "Base.prototype Loggable dan log metodini meros oladi; Derived ham Base.prototype orqali uni ko‘radi. this haqiqiy instance bo‘lgani uchun constructor va toString polimorf ishlaydi."
+  },
+  {
+    id: "3416", title: "37. Memoization va argument kaliti", stage: 9, lesson: "memoization",
+    code: "function memoize(fn) {\n  const cache = new Map();\n  return (...args) => {\n    const key = JSON.stringify(args);\n    if (cache.has(key)) return cache.get(key);\n    const result = fn(...args);\n    cache.set(key, result);\n    return result;\n  };\n}\nlet calls = 0;\nconst add = memoize((a, b) => { calls++; return a + b; });\nconst r1 = add(1, 2);\nconst r2 = add(2, 1);\nconst r3 = add(1, 2);\nconsole.log(r1, r2, r3, calls);",
+    expected: [[3, 3, 3, 2]],
+    rule: "[1,2] va [2,1] turli JSON kalitlar, shuning uchun hisob ikki marta bajariladi. Uchinchi [1,2] cache dan olinadi va calls 2 bo‘lib qoladi."
+  },
+  {
+    id: "3419", title: "38. replace guruhlari, padStart va reverse", stage: 5, lesson: "strings",
+    code: "const str = '2024-01-15';\nconst result = str.replace(/(\\d+)-(\\d+)-(\\d+)/, '$3/$2/$1');\nconst s2 = 'abc'.padStart(6, '12');\nconst s3 = [...'hello'].reverse().join('');\nconsole.log(result, s2, s3);",
+    expected: [["15/01/2024", "121abc", "olleh"]],
+    rule: "Regexdagi $1,$2,$3 yil, oy, kun guruhlarini qayta tartiblaydi. padStart kerakli 3 belgini 12 dan takrorlab oladi; spread/reverse matnni teskari qiladi."
+  },
+  {
+    id: "3422", title: "39. Symbol.toPrimitive hintlari", stage: 9, lesson: "object-to-primitive",
+    code: "class Money {\n  #amount;\n  constructor(amount) { this.#amount = amount; }\n  [Symbol.toPrimitive](hint) {\n    if (hint === 'number') return this.#amount;\n    if (hint === 'string') return `$${this.#amount}`;\n    return `Money(${this.#amount})`;\n  }\n}\nconst m = new Money(42);\nconsole.log(`${m}`, m + 8, m == 42);",
+    expected: [["$42", "Money(42)8", false]],
+    rule: "Template literal string hint beradi va $42 oladi. + default hintdagi Money(42) ni string sifatida 8 bilan ulaydi; loose equality ham default natijani songa aylantira olmaydi."
+  },
+  {
+    id: "3425", title: "40. Array iteratorini almashtirish", stage: 9, lesson: "iterators-generators",
+    code: "const arr = [1, 2, 3, 4, 5];\narr[Symbol.iterator] = function* () {\n  for (let i = 0; i < 3; i++) yield arr[i] * 2;\n};\nconsole.log([...arr], JSON.stringify(arr));",
+    expected: [[[2, 4, 6], "[1,2,3,4,5]"]],
+    rule: "Spread custom iteratorni ishlatib faqat dastlabki uch elementning ikki baravarini oladi. JSON.stringify esa array indekslarini o‘qiydi va custom iteratorga tayanmaydi."
+  },
+  {
+    id: "3428", title: "41. Tashqi let nomining TDZ holati", stage: 8, lesson: "hoisting-tdz",
+    code: "function test() {\n  try { console.log(y); }\n  catch (e) { return e.constructor.name; }\n}\nlet result1 = test();\nlet y = 'hoisted';\nconsole.log(result1, typeof y, y);",
+    expected: [["ReferenceError", "string", "hoisted"]],
+    rule: "test chaqirilgan paytda tashqi y deklaratsiyasiga hali yetilmagan, shuning uchun TDZ ReferenceError beradi. Keyin y yaratiladi va string sifatida o‘qiladi."
+  },
+  {
+    id: "3431", title: "42. Optional chaining side effectni to‘xtatishi", stage: 7, lesson: "evaluation-order",
+    code: "const obj = { a: { b: null }, getVal: null };\nlet counter = 0;\nfunction sideEffect() { counter++; return counter; }\nconst result = obj?.a?.b?.[sideEffect()] ?? 'default1';\nconst result2 = obj.getVal?.(sideEffect()) ?? 'default2';\nconst result3 = obj?.a?.c?.d ?? sideEffect();\nconsole.log(result, result2, result3, counter);",
+    expected: [["default1", "default2", 1, 1]],
+    rule: "Birinchi ikki optional chain null qiymatda to‘xtaydi va argument/indeks sideEffect ishlamaydi. Uchinchi nullish natija ?? ning o‘ng tomonini ishga tushirib counter ni bir marta oshiradi."
+  },
+  {
+    id: "3433", title: "43. Computed method va arrow this", stage: 7, lesson: "this-keyword", runtime: "module",
+    code: "const key = 'greet';\nconst name = 'world';\nconst obj = {\n  name,\n  [key]() { return `Hello, ${this.name}`; },\n  [`${key}Arrow`]: () => `Hello, ${this?.name}`,\n};\nconsole.log(`${obj.greet()} | ${obj.greetArrow()}`);\nexport {};",
+    expected: ["Hello, world | Hello, undefined"],
+    rule: "Oddiy computed method obj orqali chaqirilganda this=obj. Arrow o‘z this ini yaratmaydi; ES modulning yuqori darajasidagi this undefined bo‘lgani uchun optional chaining undefined beradi."
+  },
+  {
+    id: "3436", title: "44. Default parametr, rest va spread", stage: 6, lesson: "destructuring-spread",
+    code: "function combine(a, b = 10, ...rest) { return JSON.stringify([a, b, rest]); }\nconst inputs = [1, undefined, 3, 4, 5];\nconsole.log(combine(...inputs));",
+    expected: ["[1,10,[3,4,5]]"],
+    rule: "Spread massiv qiymatlarini argumentlarga yoyadi. Ikkinchi argument aynan undefined bo‘lgani uchun default 10 ishlaydi; qolgan 3,4,5 rest massiviga yig‘iladi."
+  },
+  {
+    id: "3439", title: "45. Curry va function.length", stage: 9, lesson: "currying",
+    code: "function curry(fn) {\n  return function curried(...args) {\n    if (args.length >= fn.length) return fn.apply(this, args);\n    return (...more) => curried.apply(this, args.concat(more));\n  };\n}\nfunction add(a, b, c = 10) { return a + b + c; }\nconst curriedAdd = curry(add);\nconsole.log(`${curriedAdd(1)(2)} ${curriedAdd(1,2,3)} ${curriedAdd(4)(5,6)}`);",
+    expected: ["13 6 15"],
+    rule: "Default parametrdan oldingi majburiy parametrlar sabab add.length 2. Ikki argument yig‘ilgach funksiya ishlaydi; c berilmasa 10, berilsa yuborilgan qiymat olinadi."
+  },
+  {
+    id: "3442", title: "46. Parallel Promise chainlar navbati", stage: 10, lesson: "promises-async", runtime: "async",
+    code: "const log = [];\nPromise.resolve(1)\n  .then(v => { log.push('a'+v); return v+1; })\n  .then(v => { throw new Error('e'+v); })\n  .catch(e => { log.push(e.message); return 10; })\n  .then(v => { log.push('b'+v); });\nPromise.resolve()\n  .then(() => log.push('c'))\n  .then(() => log.push('d'));\nsetTimeout(() => console.log(log.join(',')), 0);",
+    expected: ["a1,c,d,e2,b10"],
+    rule: "Ikki chain microtasklari navbatma-navbat qo‘shiladi: a1, c, keyin xato hosil qiluvchi bosqich va d. Catch e2 ni yozib 10 qaytaradi, so‘ng oxirgi then b10 ni yozadi."
+  },
+  {
+    id: "3447", title: "47. EventBus unsubscribe va Set", stage: 9, lesson: "design-patterns",
+    code: "class EventBus {\n  #listeners = new Map();\n  on(event, fn) {\n    if (!this.#listeners.has(event)) this.#listeners.set(event, new Set());\n    this.#listeners.get(event).add(fn);\n    return () => this.#listeners.get(event).delete(fn);\n  }\n  emit(event, payload) { this.#listeners.get(event)?.forEach(fn => fn(payload)); }\n}\nconst bus = new EventBus();\nconst log = [];\nconst unsub = bus.on('data', v => log.push(`A:${v}`));\nbus.on('data', v => log.push(`B:${v}`));\nbus.emit('data', 1);\nunsub();\nbus.on('data', v => log.push(`C:${v}`));\nbus.emit('data', 2);\nconsole.log(log.join(','));",
+    expected: ["A:1,B:1,B:2,C:2"],
+    rule: "Birinchi emit A va B ni chaqiradi. unsub faqat A callbackini Setdan o‘chiradi; C qo‘shilgach ikkinchi emit B va C ni ro‘yxat tartibida chaqiradi."
+  },
+  {
+    id: "3449", title: "48. var va let closure farqi", stage: 8, lesson: "core-scope-closure-loops", runtime: "module",
+    code: "function makeCounters() {\n  const counters = [];\n  for (var i = 0; i < 3; i++) {\n    let j = i;\n    counters.push(() => `${i}-${j}`);\n  }\n  return counters;\n}\nconst [a, b, c] = makeCounters();\nconsole.log(a(), b(), c());\nexport {};",
+    expected: [["3-0", "3-1", "3-2"]],
+    rule: "var i uchun bitta umumiy binding bor va loopdan keyin 3. let j esa har iteratsiyada alohida binding yaratib 0,1,2 qiymatlarini closurelarda saqlaydi."
+  },
+  {
+    id: "3451", title: "49. Math chegaralari va NaN", stage: 6, lesson: "numbers-math",
+    code: "const a = Math.max();\nconst b = Math.min();\nconst c = 0.1 + 0.2 === 0.3;\nconst d = Math.max(1, NaN, 3);\nconst e = [1, 2, 3].reduce((sum, n) => sum + n, 0) / 3;\nconst f = Number.isInteger(5.0);\nconsole.log(a, b, c, d, e, f);",
+    expected: [[{ "$number": "-Infinity" }, { "$number": "Infinity" }, false, { "$number": "NaN" }, 2, true]],
+    rule: "Math.max() -Infinity, Math.min() Infinity qaytaradi. Floating point tenglik false, NaN qatnashgan max NaN, o‘rtacha 2 va 5.0 integer."
+  },
+  {
+    id: "3453", title: "50. Shallow copy va ichki reference", stage: 7, lesson: "object-reference",
+    code: "const arr = [1, [2, 3], { a: 4 }];\nconst copy = [...arr];\ncopy[1].push(99);\ncopy[2].a = 100;\narr[0] = 999;\nconsole.log(arr[0], arr[1], arr[2].a, copy[0]);",
+    expected: [[999, [2, 3, 99], 100, 1]],
+    rule: "Spread faqat tashqi arrayni nusxalaydi. Ichki array va obyekt reference sifatida umumiy qoladi, primitive birinchi element esa har tashqi arrayda mustaqil."
+  },
+  {
+    id: "3455", title: "51. Loop closure: umumiy var va alohida let", stage: 8, lesson: "closures",
+    code: "function makeFns() {\n  const result = [];\n  for (var i = 0; i < 3; i++) {\n    let j = i;\n    result.push(() => i + j);\n  }\n  return result;\n}\nconst fns = makeFns();\nconsole.log(fns.map(f => f()).join(','));",
+    expected: ["3,4,5"],
+    rule: "Barcha closurelar yakuniy var i=3 ni ko‘radi. Har bir let j esa o‘z iteratsiyasidagi 0,1,2 ni saqlaydi; yig‘indilar 3,4,5."
+  },
+  {
+    id: "3457", title: "52. Symbol.hasInstance bilan instanceof", stage: 9, lesson: "symbol-bigint",
+    code: "class Base {}\nclass Derived extends Base {\n  static [Symbol.hasInstance](instance) { return false; }\n}\nconst d = new Derived();\nconsole.log(d instanceof Derived, d instanceof Base, Object.getPrototypeOf(Derived) === Base);",
+    expected: [[false, true, true]],
+    rule: "Derived o‘z Symbol.hasInstance tekshiruvini false qilib almashtiradi. Base uchun oddiy prototype zanjiri ishlaydi; classning o‘zi ham static tomonda Base dan meros oladi."
+  },
+  {
+    id: "3459", title: "53. Generator delegation va yakuniy qiymat", stage: 10, lesson: "iterators-generators", runtime: "module",
+    code: "function* inner() { yield 1; yield 2; return 'inner-done'; }\nfunction* outer() { const result = yield* inner(); yield result; yield 3; }\nconst gen = outer();\nconst results = [];\nlet r = gen.next();\nwhile (!r.done) { results.push(r.value); r = gen.next(); }\nconsole.log(results.join(','));\nexport {};",
+    expected: ["1,2,inner-done,3"],
+    rule: "yield* innerning 1 va 2 yieldlarini uzatadi, return qiymati resultga tushadi. Outer resultni va 3 ni yana yield qilgani uchun to‘rtta qiymat yig‘iladi."
+  },
+  {
+    id: "3461", title: "54. compose va pipe: uch funksiya", stage: 8, lesson: "functions-as-values",
+    code: "const compose = (...fns) => x => fns.reduceRight((acc, fn) => fn(acc), x);\nconst pipe = (...fns) => x => fns.reduce((acc, fn) => fn(acc), x);\nconst inc = x => x + 1;\nconst double = x => x * 2;\nconst square = x => x * x;\nconst f = compose(square, double, inc);\nconst g = pipe(square, double, inc);\nconsole.log(f(2), g(2));",
+    expected: [[36, 9]],
+    rule: "compose o‘ngdan: 2→3→6→36. pipe chapdan: 2→4→8→9. Reduce yo‘nalishi funksiya bajarilish tartibini belgilaydi."
+  },
+  {
+    id: "3464", title: "55. Higher-order add va mul", stage: 8, lesson: "currying",
+    code: "const compose = (...fns) => x => fns.reduceRight((acc, fn) => fn(acc), x);\nconst pipe = (...fns) => x => fns.reduce((acc, fn) => fn(acc), x);\nconst add = n => x => x + n;\nconst mul = n => x => x * n;\nconst composed = compose(add(3), mul(2));\nconst piped = pipe(add(3), mul(2));\nconsole.log(composed(5), piped(5));",
+    expected: [[13, 16]],
+    rule: "compose avval 5*2, keyin +3 qilib 13 beradi. pipe avval 5+3, keyin *2 qilib 16 beradi. add/mul chaqiruvlari sozlangan yangi funksiyalar qaytaradi."
+  },
+  {
+    id: "3466", title: "56. Object.keys tartibi va enumerable", stage: 8, lesson: "objects-basics",
+    code: "const proto = { inherited: 'nope' };\nconst obj = Object.create(proto);\nobj.b = 2;\nobj[1] = 'one';\nobj.a = 1;\nObject.defineProperty(obj, 'hidden', { value: 'secret', enumerable: false });\nobj[Symbol('sym')] = 'symbolValue';\nconsole.log(Object.keys(obj).join(','), Object.values(obj).join(','), Object.entries(obj).length);",
+    expected: [["1,b,a", "one,2,1", 3]],
+    rule: "Object.keys/values/entries faqat own enumerable string kalitlarni oladi. Integerga o‘xshash 1 avval, keyin b va a insertion tartibida; inherited, hidden va Symbol kirmaydi."
+  },
+  {
+    id: "3468", title: "57. Partial application", stage: 8, lesson: "currying", runtime: "module",
+    code: "function partial(fn, ...presetArgs) { return (...laterArgs) => fn(...presetArgs, ...laterArgs); }\nconst add = (a, b, c) => a + b + c;\nconst addFive = partial(add, 5);\nconst addFiveTen = partial(addFive, 10);\nconsole.log(addFiveTen(1), addFive(2, 3));\nexport {};",
+    expected: [[16, 10]],
+    rule: "addFive birinchi argumentni 5 ga bog‘laydi. addFiveTen keyingi argumentni 10 ga bog‘lab 5+10+1=16; addFive(2,3) esa 5+2+3=10."
+  },
+  {
+    id: "3470", title: "58. Array.sort default string tartibi", stage: 6, lesson: "array-methods",
+    code: "const nums = [40, 100, 1, 5, 25, 10];\nnums.sort();\nconsole.log(nums.join(' '));",
+    expected: ["1 10 100 25 40 5"],
+    rule: "Comparator berilmasa sort elementlarni stringga aylantirib UTF-16 lexicographic tartibda solishtiradi. Shuning uchun 100 son jihatdan emas, '10' prefiksi bo‘yicha joylashadi."
+  },
+  {
+    id: "3472", title: "59. Qayta ishlatiladigan custom iterable", stage: 9, lesson: "iterators-generators",
+    code: "class Range {\n  #start; #end;\n  constructor(start, end) { this.#start = start; this.#end = end; }\n  [Symbol.iterator]() {\n    let current = this.#start; const end = this.#end;\n    return {\n      next() { return current < end ? { value: current++, done: false } : { value: undefined, done: true }; },\n      [Symbol.iterator]() { return this; }\n    };\n  }\n}\nconst range = new Range(1, 5);\nconst arr1 = [...range];\nconst arr2 = [...range];\nconst sum = arr1.reduce((a, b) => a + b, 0);\nconsole.log(arr1.join(','), arr2.join(','), sum);",
+    expected: [["1,2,3,4", "1,2,3,4", 10]],
+    rule: "Har Symbol.iterator chaqiruvi yangi current binding yaratadi, shuning uchun range ikki marta to‘liq iteratsiya qilinadi. Chegara end kirmaydi va yig‘indi 10."
+  },
+  {
+    id: "3474", title: "60. Ichma-ich async/await tartibi", stage: 10, lesson: "event-loop", runtime: "async",
+    code: "const log = [];\nasync function a() { log.push('a-start'); await b(); log.push('a-end'); }\nasync function b() { log.push('b-start'); await Promise.resolve(); log.push('b-end'); }\na();\nlog.push('sync-end');\nsetTimeout(() => console.log(log.join(',')), 0);",
+    expected: ["a-start,b-start,sync-end,b-end,a-end"],
+    rule: "a va b awaitgacha sinxron ishlaydi. Asosiy kod sync-end ni yozadi; b ning davomi birinchi microtask, b tugagach a ning davomi keyingi microtask bo‘ladi."
+  },
+  {
+    id: "3476", title: "61. Bound funksiyani qayta bind qilish", stage: 7, lesson: "this-keyword",
+    code: "class Counter {\n  constructor() { this.count = 0; }\n  increment() { this.count++; return this.count; }\n}\nconst counter = new Counter();\nconst boundInc = counter.increment.bind(counter);\nconst rebind = boundInc.bind({ count: 100 });\nconsole.log(boundInc(), rebind(), counter.count);",
+    expected: [[1, 2, 2]],
+    rule: "Birinchi bind thisni counterga mustahkam bog‘laydi. Bound funksiyani ikkinchi bind bilan boshqa thisga o‘tkazib bo‘lmaydi; ikkala chaqiruv counter.countni oshiradi."
+  },
+  {
+    id: "3479", title: "62. Static private field brand check", stage: 9, lesson: "class-private",
+    code: "class Base {\n  static count = 0;\n  static #secret = 42;\n  static { Base.count = 10; }\n  static getSecret() { return this.#secret; }\n}\nclass Derived extends Base { static count = Base.count + 5; }\nlet result;\ntry { result = Derived.getSecret(); } catch (e) { result = e.constructor.name; }\nconsole.log(Base.count, Derived.count, result);",
+    expected: [[10, 15, "TypeError"]],
+    rule: "Derived static metodni meros oladi, lekin this=Derived bo‘lganda Base ning #secret private brendi mos kelmaydi va TypeError chiqadi. Static countlar esa 10 va 15."
+  },
+  {
+    id: "3482", title: "63. Arrow class field va ajratilgan method", stage: 9, lesson: "core-this-arrow-deep",
+    code: "class Timer {\n  #ticks = 0;\n  tick = () => { this.#ticks++; return this.#ticks; };\n  reset() { this.#ticks = 0; return this.#ticks; }\n}\nconst t = new Timer();\nconst { tick, reset } = t;\nlet result;\ntry { result = reset(); } catch (e) { result = e.constructor.name; }\nconsole.log(tick(), tick(), result);",
+    expected: [[1, 2, "TypeError"]],
+    rule: "Arrow field tick instance thisini lexical saqlaydi va ajratilganda ham ishlaydi. Oddiy class method reset ajratilganda this yo‘qoladi; private fieldga murojaat TypeError beradi."
+  },
+  {
+    id: "3485", title: "64. Har closure uchun alohida count", stage: 8, lesson: "closures",
+    code: "function createCounters() {\n  const counters = [];\n  for (let i = 0; i < 3; i++) {\n    let count = 0;\n    counters.push(() => { count += i; return count; });\n  }\n  return counters;\n}\nconst counters = createCounters();\nconst first = counters.map(fn => fn()).join(',');\nconst second = counters.map(fn => fn()).join(',');\nconsole.log(first, second);",
+    expected: [["0,1,2", "0,2,4"]],
+    rule: "Har let iteratsiyasi i va count uchun alohida binding beradi. Birinchi chaqiruvlar 0,1,2; ikkinchi chaqiruvlar o‘sha countlarni yana i ga oshirib 0,2,4 qiladi."
+  },
+  {
+    id: "3490", title: "65. super getter/setter va assignment qiymati", stage: 9, lesson: "classes",
+    code: "class Base {\n  #value = 0;\n  get value() { return this.#value; }\n  set value(v) { this.#value = v * 2; }\n}\nclass Derived extends Base {\n  get value() { return super.value + 1; }\n  set value(v) { super.value = v + 10; }\n}\nconst d = new Derived();\nd.value = 5;\nconsole.log(d.value, d.value = 100, d.value);",
+    expected: [[31, 100, 221]],
+    rule: "5 setterlarda (5+10)*2=30 bo‘ladi, getter +1 qilib 31. Assignment ifodasi setter natijasini emas RHS 100 ni beradi; ichki qiymat esa (100+10)*2=220, getter 221."
+  },
+  {
+    id: "3492", title: "66. Prototype accessor va receiver", stage: 9, lesson: "prototypes",
+    code: "const base = {\n  get value() { return this._value ?? 'default'; },\n  set value(v) { this._value = v; }\n};\nconst derived = Object.create(base);\nderived.value = 'hello';\nconst another = Object.create(base);\nconsole.log(derived.value, another.value, derived.hasOwnProperty('_value'));",
+    expected: [["hello", "default", true]],
+    rule: "Accessor base da bo‘lsa ham this receiver obyekt bo‘ladi. Setter derivedning o‘zida _value yaratadi; anotherda qiymat yo‘q va getter default qaytaradi."
+  },
+  {
+    id: "3496", title: "67. Bo‘sh massiv va obyekt coercioni", stage: 5, lesson: "coercion-equality",
+    code: "const a = [] + [];\nconst b = [] + {};\nconst c = {} + [];\nconst d = 1 + '1' - 1;\nconsole.log(a, b, c, d);",
+    expected: [["", "[object Object]", "[object Object]", 10]],
+    rule: "Arraylar primitive stringga aylanganda bo‘sh matn beradi, obyekt [object Object]. 1+'1' avval '11', minus esa uni 11 songa aylantirib 10 qiladi."
+  },
+  {
+    id: "3498", title: "68. Short-circuit ichidagi side effect", stage: 6, lesson: "evaluation-order",
+    code: "let count = 0;\nconst inc = () => (count += 1, count);\nconst a = 0 || inc();\nconst b = null ?? inc();\nconst c = a && inc();\nconst d = b?.toString() || inc();\nconsole.log(a, b, c, d, count);",
+    expected: [[1, 2, 3, "2", 3]],
+    rule: "|| va ?? dastlab incni ikki marta chaqirib 1 va 2 beradi. a truthy bo‘lgani uchun && uchinchi chaqiruvni qiladi; b.toString() '2' truthy bo‘lgani uchun oxirgi inc ishlamaydi."
+  },
+  {
+    id: "3500", title: "69. filter-map-reduce va sparse array", stage: 7, lesson: "array-methods",
+    code: "const nums = [1, 2, 3, 4, 5];\nconst result = nums.filter(n => n % 2 !== 0).map(n => n ** 2).reduce((acc, n) => acc + n, 0);\nconst arr = [10, , 20, undefined, 30];\nconst mapped = arr.map(x => x * 2);\nconsole.log(result, mapped);",
+    expected: [[35, [20, { "$undefined": true }, 40, { "$number": "NaN" }, 60]]],
+    rule: "Toq sonlar 1,3,5 kvadratlari 1+9+25=35. map sparse hole uchun callback chaqirmaydi; explicit undefined * 2 esa NaN beradi."
+  },
+  {
+    id: "3502", title: "70. Computed property evaluation tartibi", stage: 7, lesson: "objects-basics",
+    code: "let i = 0;\nconst key = () => `k${i++}`;\nconst obj = { [key()]: i, [key()]: i, [key()]: i };\nconsole.log(Object.keys(obj).join(','), obj.k0, obj.k1, obj.k2);",
+    expected: [["k0,k1,k2", 1, 2, 3]],
+    rule: "Har propertyda avval computed key() baholanib i ni oshiradi, keyin o‘ng tomondagi i o‘qiladi. Shuning uchun k0=1, k1=2, k2=3."
+  },
+  {
+    id: "3504", title: "71. Bitwise operatorlar", stage: 8, lesson: "mdn-operators-deep",
+    code: "const a = 5 & 3;\nconst b = 5 | 2;\nconst c = ~5;\nconst d = 1 << 31;\nconst e = -1 >>> 28;\nconst f = 5 ^ 5;\nconsole.log(a, b, c, d, e, f);",
+    expected: [[1, 7, -6, -2147483648, 15, 0]],
+    rule: "Bitwise amallar 32-bit signed qiymatlar bilan ishlaydi; >>> esa unsigned siljitadi. 5&3=1, 5|2=7, ~5=-6, eng yuqori bit signed manfiy, -1>>>28=15, x^x=0."
+  },
+  {
+    id: "3506", title: "72. Strict mode va yo‘qolgan this", stage: 8, lesson: "strict-mode-asi",
+    code: "'use strict';\nfunction getValue() { return this.value; }\nconst obj = { value: 42, getValue };\nconst fn = obj.getValue;\ntry { fn(); } catch (err) { console.log(err.constructor.name, typeof this); }",
+    expected: [["TypeError", "object"]],
+    rule: "Strict oddiy funksiyani mustaqil chaqirganda this undefined, shu sabab this.value TypeError beradi. Catchning yuqori script kontekstidagi this esa global obyekt bo‘lib typeof object."
+  },
+  {
+    id: "3508", title: "73. typeof va chained comparisons", stage: 6, lesson: "operators",
+    code: "console.log(typeof typeof 1, 1 + typeof 1, 2 ** 3 ** 2, 1 + 2 + '3', 1 < 2 < 3, 3 > 2 > 1);",
+    expected: [["string", "1number", 512, "33", true, false]],
+    rule: "typeof doim string qaytaradi; ** o‘ngdan guruhlanadi; + chapdan bajarilib stringga o‘tadi. Chained comparisonda birinchi boolean 0/1 songa aylanadi."
+  },
+  {
+    id: "3510", title: "74. Constructorning object yoki primitive returni", stage: 8, lesson: "prototypes",
+    code: "function Foo(x) { this.x = x; return { x: x * 2 }; }\nfunction Bar(x) { this.x = x; return 42; }\nconst f = new Foo(5);\nconst b = new Bar(5);\nconsole.log(f.x, b.x, f instanceof Foo, b instanceof Bar);",
+    expected: [[10, 5, false, true]],
+    rule: "new bilan constructor object qaytarsa yangi instance o‘rniga o‘sha object olinadi, shuning uchun f.x=10 va instanceof false. Primitive return e’tiborsiz qoladi, b odatiy Bar instance."
+  },
+  {
+    id: "3512", title: "75. yield* return qiymatini olish", stage: 10, lesson: "iterators-generators",
+    code: "function* inner() { yield 1; yield 2; return 100; }\nfunction* outer() { const result = yield* inner(); yield result; yield 3; }\nconst it = outer();\nconsole.log(it.next().value, it.next().value, it.next().value, it.next().value);",
+    expected: [[1, 2, 100, 3]],
+    rule: "yield* 1 va 2 ni uzatadi; inner return 100 outerdagi resultga aylanadi va alohida yield qilinadi. Keyingi yield 3 ni beradi."
+  },
+  {
+    id: "3515", title: "76. Static methoddagi polymorphic this", stage: 9, lesson: "classes",
+    code: "class Base {\n  static count = 0;\n  static increment() { this.count++; return this.count; }\n}\nclass Derived extends Base { static count = 10; }\nconsole.log(Base.increment(), Derived.increment(), Base.count, Derived.count);",
+    expected: [[1, 11, 1, 11]],
+    rule: "Static method qaysi class orqali chaqirilsa this o‘sha class bo‘ladi. Base o‘z countini 1, Derived esa alohida countini 11 qiladi."
+  },
+  {
+    id: "3521", title: "77. Class field initialization tartibi", stage: 9, lesson: "classes",
+    code: "class Base {\n  value = 10;\n  getValue = () => this.value;\n  constructor() { this.value = 20; }\n}\nclass Derived extends Base { value = 30; }\nconst d = new Derived();\nconsole.log(d.getValue(), d.value);",
+    expected: [[30, 30]],
+    rule: "Base fieldlar va constructor avval 10→20 qiladi, super tugagach Derived field value=30 ishlaydi. Arrow getValue instance thisini saqlab, chaqirilganda yakuniy 30 ni o‘qiydi."
+  }
+];
+
+const additionalTelegramChallenges = additionalTelegramChallengeSeeds.map((seed, index) => ({
+  id: `tg-javascript-${seed.id}`,
+  kind: "telegram",
+  stage: seed.stage,
+  title: seed.title,
+  runtime: seed.runtime || "javascript",
+  level: seed.stage >= 9 ? "O‘rta+" : seed.stage >= 7 ? "O‘rta" : "Asosiy+",
+  source: { name: "@javascript", url: `https://t.me/javascript/${seed.id}` },
+  prompt: "Kodni ishlatmasdan console.log natijasini toping. Keyin uni qadamlar bilan tushuntiring.",
+  code: seed.code,
+  expected: seed.expected,
+  explain: seed.rule,
+  walkthrough: [
+    `1-qadam — asosiy qoida: ${seed.rule}`,
+    "2-qadam — qiymatlar, funksiya chaqiruvlari va operatorlarni bajarilish tartibida yozing; async kodda sinxron, microtask va timer bosqichlarini ajrating.",
+    `3-qadam — yakuniy natijani tekshiring: ${JSON.stringify(seed.expected)}.`
+  ],
+  checks: [
+    { text: "Natijani kodni bajarmasdan oldin yozdim", lesson: seed.lesson },
+    { text: "Har qadam sababini tushuntirdim", lesson: seed.lesson }
+  ],
+  modify: "Koddagi bitta kirish qiymatini o‘zgartiring va yangi natijani avval qog‘ozda hisoblang.",
+  modifyAnswer: `O‘zgartirilgan holatda ham shu qoida ishlaydi: ${seed.rule}`,
+  hint: `Avval ${seed.lesson} darsidagi asosiy qoidani eslang; so‘ng har qator yoniga joriy qiymatni yozing.`,
+  batchOrder: index + 1
+}));
+
+const makeTelegramChallengeSeed = (id, title, code, expected, rule, lesson = "common-pitfalls", stage = 8, runtime = "javascript") => ({ id, title, code, expected, rule, lesson, stage, runtime });
+
+const thirdTelegramChallengeSeedsA = [
+  makeTelegramChallengeSeed("3383", "78. Arrow field this qiymatini saqlaydi", "class Timer {\n  constructor() { this.seconds = 0; }\n  start() {\n    this.tick = () => { this.seconds++; return this.seconds; };\n    return this.tick;\n  }\n}\nconst t = new Timer();\nconst tick = t.start();\nconst obj = { seconds: 100, tick };\nconsole.log(tick(), obj.tick(), t.seconds);", [[1, 2, 2]], "tick arrow funksiyasi t instance thisini saqlaydi. Uni alohida yoki obj orqali chaqirish thisni o‘zgartirmaydi; t.seconds ketma-ket 1 va 2 bo‘ladi.", "core-this-arrow-deep", 7),
+  makeTelegramChallengeSeed("3386", "79. Primitive va obyektli shallow copy", "const primArr = [1, 2, 3];\nconst copyArr = [...primArr];\ncopyArr[0] = 99;\nconst objArr = [{ x: 1 }, { x: 2 }];\nconst copyObjArr = [...objArr];\ncopyObjArr[0].x = 99;\nconsole.log(primArr[0], copyArr[0], objArr[0].x, copyObjArr[0].x);", [[1, 99, 99, 99]], "Spread yangi tashqi array yaratadi, shuning uchun primitive element mustaqil. Ichki obyekt reference bo‘lib umumiy qoladi va x ikkala arrayda 99 ko‘rinadi.", "object-reference", 7),
+  makeTelegramChallengeSeed("3388", "80. flat chuqurligi va flatMap", "const arr = [1, [2, 3], [4, [5, 6]], 7];\nconst a = arr.flat();\nconst b = arr.flat(2);\nconst c = arr.flatMap(x => Array.isArray(x) ? x : [x, x]);\nconst d = [1, 2, 3].flatMap(x => [[x]]);\nconsole.log(JSON.stringify([a, b, c, d]));", ["[[1,2,3,4,[5,6],7],[1,2,3,4,5,6,7],[1,1,2,3,4,[5,6],7,7],[[1],[2],[3]]]"], "flat() bitta, flat(2) ikki qatlamni ochadi. flatMap callbackdan keyin faqat bir qatlamni tekislaydi, shu sabab [[x]] natijasida [x] ichkarida qoladi.", "array-methods", 7),
+  makeTelegramChallengeSeed("3390", "81. Getter Object.assign va spreadda", "const source = { _val: 1, get val() { return this._val; } };\nconst copy1 = Object.assign({}, source);\nsource._val = 100;\nconst copy2 = { ...source };\ncopy1._val = 999;\nconsole.log(copy1.val, copy2.val, source.val, copy1._val);", [[1, 100, 100, 999]], "Object.assign va spread getter descriptorini emas, getter qaytargan joriy qiymatni data property sifatida nusxalaydi. copy1.val 1, keyin yaratilgan copy2.val 100 bo‘ladi.", "object-descriptors", 8),
+  makeTelegramChallengeSeed("3392", "82. Constructor prototype merosi", "function Animal(name) { this.name = name; }\nAnimal.prototype.speak = function () { return `${this.name} makes a sound`; };\nfunction Dog(name) { Animal.call(this, name); }\nDog.prototype = Object.create(Animal.prototype);\nDog.prototype.constructor = Dog;\nDog.prototype.speak = function () { return `${Animal.prototype.speak.call(this)} (bark)`; };\nconst d = new Dog('Rex');\nconsole.log(d.speak(), d instanceof Animal, d.constructor === Dog, Object.getPrototypeOf(d) === Dog.prototype);\nexport {};", [["Rex makes a sound (bark)", true, true, true]], "Dog.prototype Animal.prototype dan yaratiladi va constructor qayta tiklanadi. Override speak ota metodini call bilan ishlatadi; prototype tekshiruvlarining barchasi true.", "prototypes", 9, "module"),
+  makeTelegramChallengeSeed("3394", "83. Static blok va private field", "class Base {\n  static count = 0;\n  static #secret;\n  static { Base.#secret = 10; Base.count += 1; }\n  static getSecret() { return Base.#secret; }\n}\nclass Derived extends Base { static { Base.count += 100; } }\nconsole.log(Base.count, Derived.count, Base.getSecret());", [[101, 101, 10]], "Base static bloki countni 1 qiladi, Derived static bloki Base.countga 100 qo‘shadi. Derived o‘z countiga ega emasligi uchun meros orqali 101 ni ko‘radi.", "class-private", 9),
+  makeTelegramChallengeSeed("3358", "84. Universal curry va arity", "const curry = fn => {\n  const arity = fn.length;\n  return function curried(...args) {\n    if (args.length >= arity) return fn(...args);\n    return (...moreArgs) => curried(...args, ...moreArgs);\n  };\n};\nconst volume = (l, w, h) => l * w * h;\nconst curriedVolume = curry(volume);\nconst withLength5 = curriedVolume(5);\nconst withLength5Width3 = withLength5(3);\nconsole.log(typeof withLength5);\nconsole.log(typeof withLength5Width3);\nconsole.log(withLength5Width3(2));\nconsole.log(curriedVolume(5)(3)(2) === withLength5(3)(2));", ["function", "function", 30, true], "volume.length 3 bo‘lgani uchun uch argument yig‘ilmaguncha curry funksiya qaytaradi. 5×3×2=30 va ikki xil chaqirish shakli bir xil natija beradi.", "currying", 9),
+  makeTelegramChallengeSeed("3360", "85. Regular, arrow va nested this", "const obj = {\n  name: 'Quantum',\n  regular: function () { return this.name; },\n  arrow: () => this?.name,\n  nested: function () { const inner = () => this.name; return inner(); }\n};\nconsole.log(obj.regular());\nconsole.log(obj.arrow());\nconsole.log(obj.nested());", ["Quantum", { "$undefined": true }, "Quantum"], "Regular methodda this obj. Yuqori arrow objni olmaydi va undefined beradi. nested ichidagi arrow esa tashqi method thisini lexical saqlaydi.", "this-keyword", 7),
+  makeTelegramChallengeSeed("3362", "86. Permission bitmask amallari", "const flags = { READ: 0b0001, WRITE: 0b0010, EXECUTE: 0b0100, DELETE: 0b1000 };\nconst userPermissions = flags.READ | flags.WRITE | flags.EXECUTE;\nconst adminPermissions = userPermissions | flags.DELETE;\nconst canDelete = (adminPermissions & flags.DELETE) !== 0;\nconst readOnly = userPermissions & ~flags.WRITE;\nconst toggled = userPermissions ^ flags.EXECUTE;\nconst shifted = (flags.DELETE << 2) | (flags.READ >> 0);\nconsole.log(canDelete, readOnly, toggled, shifted);", [[true, 5, 3, 33]], "OR flaglarni qo‘shadi, AND mavjudligini tekshiradi, &~ WRITE bitini olib tashlaydi, XOR EXECUTE ni o‘chiradi. 8<<2 qiymati 32 bo‘lib READ bilan 33.", "mdn-operators-deep", 8),
+  makeTelegramChallengeSeed("3364", "87. Bir-biriga bog‘liq default parametrlar", "function createUser(name, role = 'viewer', permissions = { read: true, write: false }, level = permissions.write ? 2 : 1) {\n  return { name, role, permissions, level };\n}\nconst user1 = createUser('Carlos');\nconst user2 = createUser('Diana', 'editor', { read: true, write: true });\nconst user3 = createUser('Eve', 'admin', undefined, 5);\nconsole.log(user1.role, user1.level);\nconsole.log(user2.role, user2.level);\nconsole.log(user3.role, user3.level);", [["viewer", 1], ["editor", 2], ["admin", 5]], "Defaultlar chapdan o‘ngga hisoblanadi va level oldingi permissionsga qaraydi. Explicit 5 defaultni butunlay almashtiradi.", "functions", 6),
+  makeTelegramChallengeSeed("3366", "88. Chuqur optional chaining", "const user = { profile: { name: 'Marcus', address: { city: 'Berlin', zip: '10115' } }, getSubscription: () => ({ plan: 'pro', features: ['analytics', 'exports'] }) };\nconst city = user?.profile?.address?.city;\nconst country = user?.profile?.address?.country?.toUpperCase();\nconst firstFeature = user?.getSubscription?.()?.features?.[0];\nconst adminRole = user?.roles?.[0]?.name ?? 'guest';\nconsole.log(city, country, firstFeature, adminRole);", [["Berlin", { "$undefined": true }, "analytics", "guest"]], "Mavjud yo‘l Berlin va analytics beradi. Yo‘q country optional chain sabab xatosiz undefined, yo‘q roles esa ?? orqali guest bo‘ladi.", "destructuring-spread", 6),
+  makeTelegramChallengeSeed("3370", "89. Tagged template qiymat transformatsiyasi", "const tag = (strings, ...values) => strings.reduce((result, str, i) => {\n  const value = values[i - 1];\n  const transformed = typeof value === 'number' ? value * 2 : value?.toUpperCase();\n  return result + transformed + str;\n});\nconst name = 'carlos'; const score = 42; const bonus = null;\nconsole.log(tag`Player: ${name}, Score: ${score}, Bonus: ${bonus}`);", ["Player: CARLOS, Score: 84, Bonus: undefined"], "String qiymat uppercase, son ikki baravar bo‘ladi. null?.toUpperCase() undefined qaytargani uchun yakuniy matnga undefined yozuvi qo‘shiladi.", "strings", 8),
+  makeTelegramChallengeSeed("3372", "90. Promise executor va then tartibi", "const p1 = new Promise(resolve => { console.log('A'); resolve('B'); });\nconst p2 = p1.then(val => { console.log(val); return 'C'; });\np2.then(val => console.log(val));\nconsole.log('D');", ["A", "D", "B", "C"], "Promise executor darhol sinxron ishlaydi: A. D ham sinxron chiqadi; then callbacklari microtask bo‘lib keyin B va C tartibida ishlaydi.", "promises-async", 9, "async"),
+  makeTelegramChallengeSeed("3374", "91. Tagged template formatlash", "function highlight(strings, ...values) {\n  return strings.reduce((result, str, i) => {\n    const value = values[i - 1];\n    const transformed = typeof value === 'number' ? `[${value * 2}]` : `(${String(value).toUpperCase()})`;\n    return result + transformed + str;\n  });\n}\nconst product = 'widget'; const qty = 4; const price = 12.5;\nconsole.log(highlight`Order: ${product} x${qty} @ $${price}`);", ["Order: (WIDGET) x[8] @ $[25]"], "product uppercase qavsga olinadi, qty va price ikki baravar qilinib kvadrat qavsga olinadi. Template bo‘laklari o‘z joyida saqlanadi.", "strings", 8),
+  makeTelegramChallengeSeed("3376", "92. Generator pipelinega qiymat yuborish", "function* pipeline(...fns) {\n  let value = yield;\n  for (const fn of fns) value = yield fn(value);\n  return value;\n}\nconst double = x => x * 2; const addTen = x => x + 10; const square = x => x * x;\nconst gen = pipeline(double, addTen, square);\ngen.next();\nconst r1 = gen.next(3);\nconst r2 = gen.next(r1.value);\nconst r3 = gen.next(r2.value);\nconsole.log(r1.value, r2.value, r3.value);", [[6, 16, 256]], "Generator avval prime qilinadi. 3 double orqali 6, keyingi next(6) addTen orqali 16, next(16) square orqali 256 beradi.", "iterators-generators", 10),
+  makeTelegramChallengeSeed("3336", "93. Proxy get/set/has traplari", "const handler = {\n  get(target, prop, receiver) { if (prop in target) return Reflect.get(target, prop, receiver) * 2; return `missing:${prop}`; },\n  set(target, prop, value) { if (typeof value !== 'number') throw new TypeError('Only numbers allowed'); return Reflect.set(target, prop, value * 10); },\n  has(target, prop) { return prop.startsWith('x') ? false : prop in target; }\n};\nconst store = new Proxy({ xRay: 5, score: 3 }, handler);\nstore.level = 4;\nconsole.log(store.xRay);\nconsole.log(store.score);\nconsole.log(store.level);\nconsole.log('xRay' in store);\nconsole.log('score' in store);\nconsole.log(store.missing);", [10, 6, 80, false, true, "missing:missing"], "set levelni 40 qilib saqlaydi, get barcha mavjud sonlarni ikki baravar ko‘rsatadi. has x bilan boshlangan kalitni yashiradi, yo‘q kalit maxsus matn qaytaradi.", "proxy-reflect", 10),
+  makeTelegramChallengeSeed("3339", "94. Chuqur nested destructuring", "const inventory = { warehouse: { shelves: [{ id: 'A1', items: ['bolts', 'nuts', 'washers'] }, { id: 'B2', items: ['hammers', 'wrenches'] }], manager: { name: 'Carlos', shift: 'night' } } };\nconst { warehouse: { shelves: [{ items: [firstItem, , thirdItem] }, { id: shelfId }], manager: { name, shift = 'day' } } } = inventory;\nconsole.log(`${name} | ${shift} | ${shelfId} | ${firstItem} | ${thirdItem}`);", ["Carlos | night | B2 | bolts | washers"], "Destructuring birinchi shelfning 1- va 3-elementini, ikkinchi shelf id sini hamda manager ma’lumotlarini bir ifodada oladi. Mavjud night default dayni ishlatmaydi.", "destructuring-spread", 7),
+  makeTelegramChallengeSeed("3341", "95. allSettled bilan xatoni saqlash", "async function fetchData(id) { if (id <= 0) throw new Error('Invalid ID'); return { id, value: id * 10 }; }\nasync function process() {\n  const results = await Promise.allSettled([fetchData(1), fetchData(-1), fetchData(3)]);\n  results.forEach(({ status, value, reason }) => {\n    if (status === 'fulfilled') console.log(`✅ ${value.id}: ${value.value}`);\n    else console.log(`❌ ${reason.message}`);\n  });\n}\nprocess();", ["✅ 1: 10", "❌ Invalid ID", "✅ 3: 30"], "allSettled bitta rejection sabab to‘xtamaydi va natijalarni kirish tartibida qaytaradi. Fulfilled value, rejected reason orqali chiqariladi.", "promise-combinators", 10, "async"),
+  makeTelegramChallengeSeed("3343", "96. To‘rt funksiyali compose va pipe", "const compose = (...fns) => x => fns.reduceRight((acc, fn) => fn(acc), x);\nconst pipe = (...fns) => x => fns.reduce((acc, fn) => fn(acc), x);\nconst double = x => x * 2; const addTen = x => x + 10; const square = x => x * x; const negate = x => -x;\nconsole.log(compose(negate, square, addTen, double)(3));\nconsole.log(pipe(negate, square, addTen, double)(3));", [-256, 38], "compose: 3→6→16→256→-256. pipe: 3→-3→9→19→38. Reduce yo‘nalishi funksiyalar tartibini teskarilaydi.", "functions-as-values", 8),
+  makeTelegramChallengeSeed("3345", "97. Set union va intersection", "const setA = new Set([1, 2, 3, 4, 5]);\nconst setB = new Set([3, 4, 5, 6, 7]);\nconst union = new Set([...setA, ...setB]);\nconst intersection = new Set([...setA].filter(x => setB.has(x)));\nconst differenceAB = new Set([...setA].filter(x => !setB.has(x)));\nconst symmetricDiff = new Set([...setA, ...setB].filter(x => !(setA.has(x) && setB.has(x))));\nconsole.log([...union].join(','));\nconsole.log([...intersection].join(','));\nconsole.log([...differenceAB].join(','));\nconsole.log([...symmetricDiff].join(','));", ["1,2,3,4,5,6,7", "3,4,5", "1,2", "1,2,6,7"], "Spread insertion tartibini saqlaydi. filter va has orqali umumiy, faqat A dagi va faqat bitta Setda mavjud elementlar ajratiladi.", "map-set", 8),
+  makeTelegramChallengeSeed("3348", "98. Compose va pipe takroriy tahlili", "const compose = (...fns) => x => fns.reduceRight((acc, fn) => fn(acc), x);\nconst pipe = (...fns) => x => fns.reduce((acc, fn) => fn(acc), x);\nconst double = x => x * 2; const addTen = x => x + 10; const square = x => x ** 2; const negate = x => -x;\nconsole.log(compose(negate, square, addTen, double)(3));\nconsole.log(pipe(negate, square, addTen, double)(3));", [-256, 38], "O‘ngdan chapga bajarilgan compose -256, chapdan o‘ngga bajarilgan pipe 38 beradi. Har oraliq qiymat alohida yozilsa xato kamayadi.", "functions-as-values", 8),
+  makeTelegramChallengeSeed("3353", "99. Deferred array Pipeline", "class Pipeline {\n  #value; #steps = [];\n  constructor(value) { this.#value = value; }\n  map(fn) { this.#steps.push({ type: 'map', fn }); return this; }\n  filter(fn) { this.#steps.push({ type: 'filter', fn }); return this; }\n  execute() { return this.#steps.reduce((acc, step) => step.type === 'map' ? acc.map(step.fn) : step.type === 'filter' ? acc.filter(step.fn) : acc, this.#value); }\n}\nconst result = new Pipeline([1,2,3,4,5,6]).filter(x => x % 2 === 0).map(x => x ** 2).filter(x => x > 10).map(x => x - 1).execute();\nconsole.log(result);", [[15, 35]], "Pipeline qadamlarni saqlab, execute paytida ketma-ket qo‘llaydi: juftlar 2,4,6 → kvadratlar 4,16,36 → 10 dan kattalar → 15,35.", "design-patterns", 9),
+  makeTelegramChallengeSeed("3356", "100. Microtask va timerlar navbati", "console.log('start');\nsetTimeout(() => console.log('timeout 1'), 0);\nPromise.resolve().then(() => { console.log('promise 1'); setTimeout(() => console.log('timeout 2'), 0); }).then(() => console.log('promise 2'));\nsetTimeout(() => console.log('timeout 3'), 0);\nqueueMicrotask(() => console.log('microtask'));\nconsole.log('end');", ["start", "end", "promise 1", "microtask", "promise 2", "timeout 1", "timeout 3", "timeout 2"], "Sinxron start/end avval. Microtasklar promise1, microtask, promise2; timerlar ro‘yxatga tushgan tartibda timeout1, timeout3, microtask ichida keyin yaratilgan timeout2.", "event-loop", 10, "async")
+];
+
+const thirdTelegramChallengeSeedsB = [
+  makeTelegramChallengeSeed("3315", "101. Private field brand tekshiruvi", "class BankAccount {\n  #balance; #transactionHistory = [];\n  constructor(initialBalance) { this.#balance = initialBalance; }\n  deposit(amount) { this.#balance += amount; this.#transactionHistory.push(`+${amount}`); return this; }\n  withdraw(amount) { this.#balance -= amount; this.#transactionHistory.push(`-${amount}`); return this; }\n  get summary() { return `Balance: ${this.#balance} | Transactions: ${this.#transactionHistory.join(', ')}`; }\n  static hasPrivateBalance(obj) { return #balance in obj; }\n}\nconst account = new BankAccount(100);\naccount.deposit(50).deposit(25).withdraw(30);\nconsole.log(account.summary);\nconsole.log(BankAccount.hasPrivateBalance(account));\nconsole.log(BankAccount.hasPrivateBalance({}));", ["Balance: 145 | Transactions: +50, +25, -30", true, false], "Method chaining balansni 145 qiladi. #balance in obj syntax private brend mavjudligini tekshiradi: haqiqiy instance true, oddiy obyekt false.", "class-private", 9),
+  makeTelegramChallengeSeed("3318", "102. EventEmitter once va off", "class EventEmitter {\n  #listeners = new Map();\n  on(event, listener) { if (!this.#listeners.has(event)) this.#listeners.set(event, []); this.#listeners.get(event).push(listener); return this; }\n  emit(event, ...args) { const handlers = this.#listeners.get(event) ?? []; handlers.forEach(fn => fn(...args)); return this; }\n  once(event, listener) { const wrapper = (...args) => { listener(...args); this.off(event, wrapper); }; return this.on(event, wrapper); }\n  off(event, listener) { this.#listeners.set(event, (this.#listeners.get(event) ?? []).filter(fn => fn !== listener)); return this; }\n}\nconst emitter = new EventEmitter(); const log = [];\nemitter.on('data', v => log.push(`on:${v}`));\nemitter.once('data', v => log.push(`once:${v}`));\nemitter.on('data', v => log.push(`on2:${v}`));\nemitter.emit('data', 'A'); emitter.emit('data', 'B');\nconsole.log(log.join(', '));", ["on:A, once:A, on2:A, on:B, on2:B"], "once wrapper birinchi emitda ishlaydi va o‘zini o‘chiradi. Birinchi emitning joriy handler massivi davom etadi; ikkinchi emitda faqat ikki doimiy listener qoladi.", "design-patterns", 9),
+  makeTelegramChallengeSeed("3322", "103. Closure counter va history", "function makeCounter(start = 0, step = 1) {\n  let count = start; const history = [];\n  return {\n    increment() { count += step; history.push(count); return this; },\n    decrement() { count -= step; history.push(count); return this; },\n    getHistory: () => history, getCount: () => count\n  };\n}\nconst counter = makeCounter(10, 3);\ncounter.increment().increment().decrement();\nconsole.log(counter.getCount());\nconsole.log(counter.getHistory());", [13, [13, 16, 13]], "count va history closure ichida saqlanadi. +3,+3,-3 amallari yakuniy 13 va [13,16,13] tarixini beradi.", "closures", 7),
+  makeTelegramChallengeSeed("3325", "104. reduce bilan ketma-ket async queue", "const delay = ms => new Promise(resolve => setTimeout(resolve, ms));\nasync function processQueue(items) {\n  const results = [];\n  await items.reduce(async (prevPromise, item) => { await prevPromise; await delay(0); results.push(item * 2); }, Promise.resolve());\n  return results;\n}\nprocessQueue([1,2,3,4]).then(data => console.log('Result:', data)).catch(err => console.log('Error:', err.message));\nPromise.resolve().then(() => console.log('Microtask A')).then(() => console.log('Microtask B'));", ["Microtask A", "Microtask B", ["Result:", [2, 4, 6, 8]]], "Reduce har callbackni oldingi Promise tugashiga bog‘lab queue ni ketma-ket qiladi. Mustaqil microtask A/B timerli queue natijasidan oldin tugaydi.", "promises-async", 10, "async"),
+  makeTelegramChallengeSeed("3328", "105. Tagged template son formatlash", "function highlight(strings, ...values) {\n  return strings.reduce((result, str, i) => {\n    const value = values[i - 1];\n    const formatted = typeof value === 'number' ? `[${value.toFixed(2)}]` : `<${String(value).toUpperCase()}>`;\n    return result + formatted + str;\n  });\n}\nconst item = 'sword'; const qty = 3; const price = 9.5;\nconsole.log(highlight`You bought ${qty} ${item}s for $${price} each.`);", ["You bought [3.00] <SWORD>s for $[9.50] each."], "Sonlar toFixed(2) bilan ikki kasrli va [] ichida, matn uppercase va <> ichida ko‘rsatiladi.", "strings", 8),
+  makeTelegramChallengeSeed("3333", "106. Inventory filter-map-sort-reduce", "const inventory = [{ name:'sword',type:'weapon',power:85 },{ name:'shield',type:'armor',power:60 },{ name:'bow',type:'weapon',power:72 },{ name:'helmet',type:'armor',power:45 },{ name:'dagger',type:'weapon',power:91 }];\nconst result = inventory.filter(i => i.type === 'weapon').map(i => ({...i,power:i.power*1.1})).sort((a,b)=>b.power-a.power).reduce((acc,item,index)=>{ acc[index===0?'best':'rest'] ??= []; if(index===0) acc.best=item.name; else acc.rest.push(item.name); return acc; },{});\nconsole.log(result.best, result.rest);", [["dagger", ["sword", "bow"]]], "Faqat weaponlar 10% kuchayadi va kamayish tartibida dagger, sword, bow bo‘ladi. Reduce birinchisini best, qolganlarini restga yig‘adi.", "array-methods", 8),
+  makeTelegramChallengeSeed("3295", "107. Ikki mezonli stable sort", "const data=[{name:'Zara',score:88},{name:'Liam',score:95},{name:'Maya',score:88},{name:'Omar',score:72},{name:'Nina',score:95}];\nconst sorted=[...data].sort((a,b)=>b.score!==a.score?b.score-a.score:a.name.localeCompare(b.name));\nconsole.log(sorted.map(p=>`${p.name}:${p.score}`).join(', '));", ["Liam:95, Nina:95, Maya:88, Zara:88, Omar:72"], "Avval score kamayish tartibida, teng scorelarda name alifbo tartibida solishtiriladi. Asl data spread nusxa sabab o‘zgarmaydi.", "array-methods", 7),
+  makeTelegramChallengeSeed("3297", "108. WeakSet faqat obyekt qabul qiladi", "class Session { #id; constructor(id){this.#id=id;} getId(){return this.#id;} }\nconst activeSessions=new WeakSet();\nconst s1=new Session('alpha'); const s2=new Session('beta'); let s3=new Session('gamma');\nactiveSessions.add(s1); activeSessions.add(s2); activeSessions.add(s3);\nconsole.log(activeSessions.has(s1));\nconsole.log(activeSessions.has(s3));\nactiveSessions.delete(s2);\nconsole.log(activeSessions.has(s2));\ntry{activeSessions.add('invalid');}catch(e){console.log(e instanceof TypeError);}\nconsole.log(activeSessions.has(s1));", [true, true, false, true, true], "WeakSet identity bo‘yicha obyektlarni saqlaydi. delete s2 ni olib tashlaydi; primitive string qo‘shish TypeError beradi, s1 esa saqlanib qoladi.", "weakmap-weakset", 9),
+  makeTelegramChallengeSeed("3299", "109. Template qiymatini kvadratlash", "const tag=(strings,...values)=>strings.reduce((result,str,i)=>{const val=values[i-1];const transformed=typeof val==='number'?`[${val**2}]`:`{${val?.toUpperCase()}}`;return result+transformed+str;});\nconst name='nova';const level=3;const score=97;\nconsole.log(tag`Player: ${name} | Level: ${level} | Score: ${score}`);", ["Player: {NOVA} | Level: [9] | Score: [9409]"], "Matn NOVA ga, sonlar esa kvadratga aylanadi: 3²=9 va 97²=9409. Template bo‘laklari o‘rtada saqlanadi.", "strings", 8),
+  makeTelegramChallengeSeed("3301", "110. Proxy receiver bilan set", "const handler={get(target,prop,receiver){if(prop in target)return Reflect.get(target,prop,receiver)*2;return Reflect.get(target,prop,receiver);},set(target,prop,value,receiver){if(typeof value!=='number')return false;return Reflect.set(target,prop,value*3,receiver);},has(target,prop){return prop.startsWith('x')&&Reflect.has(target,prop);}};\nconst obj=new Proxy({x1:10,y1:20},handler);obj.x2=15;obj.y2=40;\nconsole.log(obj.x1);console.log(obj.x2);console.log('x1' in obj);console.log('y1' in obj);console.log(obj.y2);", [20, 90, true, false, 240], "set sonlarni uch baravar saqlaydi, get yana ikki baravar ko‘rsatadi. has faqat x bilan boshlangan mavjud kalitlarga true beradi.", "proxy-reflect", 10),
+  makeTelegramChallengeSeed("3305", "111. Compose va pipe yo‘nalishi", "const compose=(...fns)=>x=>fns.reduceRight((a,f)=>f(a),x);const pipe=(...fns)=>x=>fns.reduce((a,f)=>f(a),x);\nconst double=x=>x*2,addTen=x=>x+10,square=x=>x**2,negate=x=>-x;\nconsole.log(compose(negate,square,addTen,double)(3));\nconsole.log(pipe(negate,square,addTen,double)(3));", [-256, 38], "compose o‘ngdan chapga 3→6→16→256→-256, pipe chapdan o‘ngga 3→-3→9→19→38.", "functions-as-values", 8),
+  makeTelegramChallengeSeed("3307", "112. yield* bilan generator pipeline", "function* range(start,end){while(start<end)yield start++;}\nfunction* labeled(prefix,gen){for(const val of gen)yield `${prefix}:${val}`;}\nfunction* pipeline(){yield* labeled('A',range(1,4));yield* labeled('B',range(10,12));}\nconst results=[...pipeline()];\nconsole.log(results.length,results[0],results[results.length-1]);", [[5, "A:1", "B:11"]], "Birinchi range 1,2,3 dan uchta, ikkinchisi 10,11 dan ikkita qiymat beradi. yield* ularni bitta besh elementli oqimga birlashtiradi.", "iterators-generators", 9),
+  makeTelegramChallengeSeed("3309", "113. Constructor va prototype method", "function Vehicle(make,model,year){this.make=make;this.model=model;this.year=year;this.describe=function(){return `${this.year} ${this.make} ${this.model}`;};}\nVehicle.prototype.age=function(currentYear){return currentYear-this.year;};\nconst car=new Vehicle('Toyota','Supra',1998);const truck=new Vehicle('Ford','Raptor',2021);\nconsole.log(car.describe());console.log(truck.age(2025));console.log(car.constructor===Vehicle);console.log(Object.getPrototypeOf(car)===Vehicle.prototype);", ["1998 Toyota Supra", 4, true, true], "describe har instancega, age esa prototypega joylashadi. truck yoshi 4; constructor va prototype bog‘lanishlari odatiy new qoidalariga mos.", "prototypes", 8),
+  makeTelegramChallengeSeed("3311", "114. BigInt safe integer chegarasi", "const balance=9007199254740991n;const fee=1n;const multiplier=2n;\nconst total=(balance+fee)*multiplier;const asNumber=Number(total);\nconst isSafe=Number.isSafeInteger(asNumber);const isExact=BigInt(asNumber)===total;\nconsole.log(`${total}n | safe: ${isSafe} | exact: ${isExact}`);", ["18014398509481984n | safe: false | exact: true"], "BigInt hisob aniq 2^54 beradi. Number uchun bu safe diapazondan tashqarida, lekin aynan shu ikki darajasi binary formatda aniq ifodalanadi.", "symbol-bigint", 9),
+  makeTelegramChallengeSeed("3313", "115. Executor microtask va timer", "console.log('1: start');\nsetTimeout(()=>console.log('2: setTimeout'),0);\nPromise.resolve().then(()=>{console.log('3: promise 1');return Promise.resolve('chained');}).then(v=>console.log(`4: ${v}`));\nqueueMicrotask(()=>console.log('5: microtask'));\nnew Promise(resolve=>{console.log('6: executor');resolve();}).then(()=>console.log('7: promise 2'));\nconsole.log('8: end');", ["1: start", "6: executor", "8: end", "3: promise 1", "5: microtask", "7: promise 2", "4: chained", "2: setTimeout"], "Executor sinxron ishlaydi. Keyin microtasklar ro‘yxatga tushish tartibida promise1, queueMicrotask, promise2 va chained; timer eng oxirida.", "event-loop", 10, "async"),
+  makeTelegramChallengeSeed("3277", "116. Memoize cache hitlari", "const memoize=fn=>{const cache=new Map();return(...args)=>{const key=JSON.stringify(args);if(cache.has(key))return cache.get(key);const result=fn(...args);cache.set(key,result);return result;};};\nlet callCount=0;const expensiveMultiply=memoize((a,b)=>{callCount++;return a*b;});\nconsole.log(expensiveMultiply(4,5));console.log(expensiveMultiply(4,5));console.log(expensiveMultiply(3,7));console.log(expensiveMultiply(4,5));console.log(`calls: ${callCount}`);", [20, 20, 21, 20, "calls: 2"], "[4,5] birinchi marta hisoblanib keyingi ikki safar cachedan olinadi. [3,7] boshqa kalit, shuning uchun asosiy funksiya jami ikki marta ishlaydi.", "memoization", 9),
+  makeTelegramChallengeSeed("3279", "117. Static initialization block", "class Registry{static #instances=new Map();static #count=0;static defaultTTL;static maxSize;static{Registry.defaultTTL=3600;Registry.maxSize=100;Registry.#instances.set('__init__',{ts:0});Registry.#count=Registry.#instances.size;}static register(key){if(Registry.#count>=Registry.maxSize)return false;Registry.#instances.set(key,{ts:Registry.defaultTTL});Registry.#count++;return true;}static info(){return `count=${Registry.#count}, ttl=${Registry.defaultTTL}, max=${Registry.maxSize}`;}}\nRegistry.register('service-a');Registry.register('service-b');console.log(Registry.info());", ["count=3, ttl=3600, max=100"], "Static blok class yaratilganda init yozuvini qo‘shib count=1 qiladi. Ikki registerdan keyin count=3; TTL va max static sozlamalar saqlanadi.", "classes", 9),
+  makeTelegramChallengeSeed("3282", "118. Proxy validation va missing value", "const handler={get(t,p,r){if(p in t)return Reflect.get(t,p,r)*2;return `missing:${p}`;},set(t,p,v){if(typeof v!=='number')throw new TypeError('Only numbers allowed');Reflect.set(t,p,v+10);return true;},has(t,p){return p.startsWith('x')?false:p in t;}};\nconst store=new Proxy({xray:5,zoom:8},handler);store.nova=3;\nconsole.log(store.xray);console.log(store.nova);console.log(store.ghost);console.log('zoom' in store);console.log('xray' in store);", [10, 26, "missing:ghost", true, false], "nova 13 qilib saqlanib getda 26 bo‘ladi. xray getda 10, lekin has trap x bilan boshlangan kalitni yashiradi; ghost maxsus matn beradi.", "proxy-reflect", 10),
+  makeTelegramChallengeSeed("3285", "119. Private bank account chaining", "class BankAccount{#balance;#transactionLog=[];constructor(initialBalance){this.#balance=initialBalance;}deposit(amount){this.#balance+=amount;this.#transactionLog.push(`+${amount}`);return this;}withdraw(amount){if(amount>this.#balance)throw new Error('Insufficient funds');this.#balance-=amount;this.#transactionLog.push(`-${amount}`);return this;}get summary(){return `Balance: ${this.#balance} | Txns: ${this.#transactionLog.join(', ')}`;}}\nconst account=new BankAccount(100);account.deposit(50).deposit(25).withdraw(30);console.log(account.summary);console.log(account.hasOwnProperty('#balance'));", ["Balance: 145 | Txns: +50, +25, -30", false], "Private #balance oddiy property emas va hasOwnProperty bilan ko‘rinmaydi. Chaining amallari balansni 145 va logni +50,+25,-30 qiladi.", "class-private", 9),
+  makeTelegramChallengeSeed("3288", "120. super bilan overridden method", "class Vehicle{#speed=0;constructor(type,maxSpeed){this.type=type;this.maxSpeed=maxSpeed;}accelerate(amount){this.#speed=Math.min(this.#speed+amount,this.maxSpeed);return this;}getStatus(){return `${this.type} going ${this.#speed}/${this.maxSpeed} km/h`;}}\nclass ElectricVehicle extends Vehicle{#battery;constructor(type,maxSpeed,battery){super(type,maxSpeed);this.#battery=battery;}accelerate(amount){this.#battery-=amount*0.5;return super.accelerate(amount);}getStatus(){return `${super.getStatus()} | Battery: ${this.#battery}%`;}}\nconst ev=new ElectricVehicle('Tesla',250,100);ev.accelerate(80).accelerate(200);console.log(ev.getStatus());console.log(ev instanceof Vehicle);console.log(ev.constructor===ElectricVehicle);", ["Tesla going 250/250 km/h | Battery: -40%", true, true], "Speed max 250 da cheklanadi. Battery 40 va 100 punkt kamayib -40 bo‘ladi; meros va constructor tekshiruvlari true.", "classes", 9),
+  makeTelegramChallengeSeed("3291", "121. Compose va pipe yana bir ko‘rinish", "const compose=(...fns)=>x=>fns.reduceRight((a,f)=>f(a),x);const pipe=(...fns)=>x=>fns.reduce((a,f)=>f(a),x);const double=x=>x*2,addTen=x=>x+10,square=x=>x**2,negate=x=>-x;const val=3;console.log(compose(negate,square,addTen,double)(val));console.log(pipe(negate,square,addTen,double)(val));", [-256, 38], "compose o‘ngdan chapga -256, pipe chapdan o‘ngga 38. Har funksiya oldingi natijani qabul qiladi.", "functions-as-values", 8),
+  makeTelegramChallengeSeed("3293", "122. Optional method call va fallback", "const company={name:'TechCorp',ceo:{name:'Morgan',address:{city:'Berlin'}},getRevenue:()=>5_000_000};\nconst cfoCity=company?.cfo?.address?.city??'Unknown';const ceoCity=company?.ceo?.address?.city??'Unknown';const ceoCountry=company?.ceo?.address?.country??'N/A';const revenue=company?.getRevenue?.()??0;const employees=company?.getEmployees?.()??'No data';\nconsole.log(cfoCity,ceoCity,ceoCountry,revenue,employees);", [["Unknown", "Berlin", "N/A", 5000000, "No data"]], "Optional chaining yo‘q property va methodlarda xatoni to‘xtatadi; ?? mos fallbacklarni beradi. Mavjud city va revenue asl qiymatda qoladi.", "destructuring-spread", 7),
+  makeTelegramChallengeSeed("3256", "123. Arrow va nested this salomlashuvi", "const obj={name:'Nikola',greetArrow:()=>`Hello, ${this?.name??'stranger'}!`,greetRegular(){return `Hello, ${this.name}!`;},greetNested(){const inner=()=>`Hi, ${this.name}!`;return inner();}};\nconsole.log(obj.greetArrow());console.log(obj.greetRegular());console.log(obj.greetNested());", ["Hello, stranger!", "Hello, Nikola!", "Hi, Nikola!"], "Yuqori arrow obj thisini olmaydi va stranger fallback ishlaydi. Regular method hamda uning ichki arrowi obj thisini ko‘radi.", "core-this-arrow-deep", 7)
+];
+
+const thirdTelegramChallengeSeedsC = [
+  makeTelegramChallengeSeed("3258", "124. BigInt va Number tengligi", "const a=9007199254740991n;const b=BigInt(Number.MAX_SAFE_INTEGER);\nconsole.log(a===b);console.log(a+1n);console.log(typeof a);console.log(a===9007199254740991);", [true, { "$bigint": "9007199254740992" }, "bigint", false], "BigIntdan yaratilgan b aynan a ga teng. a+1n aniq hisoblanadi; BigInt va Number qat’iy tenglikda turlari boshqa bo‘lgani uchun false.", "symbol-bigint", 8),
+  makeTelegramChallengeSeed("3260", "125. Nullish coalescing qiymatlarni saqlashi", "const config={timeout:0,retries:null,host:'',port:undefined,debug:false};\nconst timeout=config.timeout??3000;const retries=config.retries??5;const host=config.host??'localhost';const port=config.port??8080;const debug=config.debug??true;\nconsole.log(timeout,retries,host,port,debug);", [[0, 5, "", 8080, false]], "?? 0, bo‘sh string va false ni saqlaydi; faqat null va undefined uchun fallback tanlaydi.", "truthy-falsy", 6),
+  makeTelegramChallengeSeed("3263", "126. Getter-only propertyga strict assignment", "'use strict';\nfunction createCounter(){let count=0;return{increment(){count++;},get value(){return count;},toString(){return `Counter: ${count}`;}};}\nconst counter=createCounter();counter.increment();counter.increment();counter.increment();\ntry{counter.value=99;}catch(e){console.log(`${e.constructor.name}: ${counter}`);}", ["TypeError: Counter: 3"], "value faqat getterga ega. Strict mode assignmentni jim e’tiborsiz qoldirmay TypeError qiladi; closure count 3 bo‘lib qoladi va toString shuni ko‘rsatadi.", "strict-mode-asi", 8),
+  makeTelegramChallengeSeed("3266", "127. Prototype inheritance va override", "function Animal(name){this.name=name;}Animal.prototype.speak=function(){return `${this.name} makes a sound.`;};\nfunction Dog(name,breed){Animal.call(this,name);this.breed=breed;}Dog.prototype=Object.create(Animal.prototype);Dog.prototype.constructor=Dog;Dog.prototype.speak=function(){return `${this.name} barks!`;};\nconst dog=new Dog('Rex','Labrador');console.log(dog.speak());console.log(dog instanceof Dog);console.log(dog instanceof Animal);console.log(Object.getPrototypeOf(dog)===Animal.prototype);", ["Rex barks!", true, true, false], "Dog.speak ota metodni override qiladi. dog ikkala constructor zanjiriga kiradi, ammo uning bevosita prototipi Dog.prototype, Animal.prototype emas.", "prototypes", 8),
+  makeTelegramChallengeSeed("3269", "128. Detached method va arrow this", "const person={name:'Marcus',greet:function(){const inner=()=>`Hello, I am ${this.name}`;return inner();},greetArrow:()=>`Hello, I am ${this.name}`};\nconst detached=person.greet;console.log(person.greet());console.log(person.greetArrow());console.log(detached?.());", ["Hello, I am Marcus", "Hello, I am undefined", "Hello, I am undefined"], "person.greet obj thisini ichki arrowga beradi. Yuqori arrow va detached oddiy chaqiruv objga bog‘lanmagan, shu sabab name undefined.", "this-keyword", 7),
+  makeTelegramChallengeSeed("3271", "129. Reduce bilan moliyaviy summary", "const transactions=[{type:'credit',amount:200,category:'salary'},{type:'debit',amount:50,category:'food'},{type:'debit',amount:30,category:'food'},{type:'credit',amount:100,category:'bonus'},{type:'debit',amount:70,category:'transport'}];\nconst summary=transactions.reduce((acc,{type,amount,category})=>{acc.balance+=type==='credit'?amount:-amount;acc.byCategory[category]=(acc.byCategory[category]??0)+amount;acc.count[type]=(acc.count[type]??0)+1;return acc;},{balance:0,byCategory:{},count:{}});\nconsole.log(summary.balance);console.log(JSON.stringify(summary.byCategory));console.log(JSON.stringify(summary.count));", [150, "{\"salary\":200,\"food\":80,\"bonus\":100,\"transport\":70}", "{\"credit\":2,\"debit\":3}"], "Creditlar qo‘shilib debitlar ayirilganda balans 150. Category summalari va type sonlari bitta reduce accumulatorida yangilanadi.", "array-methods", 7),
+  makeTelegramChallengeSeed("3274", "130. Stateful Pipeline va log", "class Pipeline{#value;#log=[];constructor(value){this.#value=value;}map(fn){this.#value=fn(this.#value);this.#log.push(`map:${this.#value}`);return this;}filter(fn){if(Array.isArray(this.#value)){this.#value=this.#value.filter(fn);this.#log.push(`filter:${this.#value}`);}return this;}reduce(fn,init){this.#value=this.#value.reduce(fn,init);this.#log.push(`reduce:${this.#value}`);return this;}result(){console.log(this.#log.join(' | '));return this.#value;}}\nconst output=new Pipeline([1,2,3,4,5,6]).filter(x=>x%2===0).map(a=>a.map(x=>x**2)).reduce((a,x)=>a+x,0).result();console.log(output);", ["filter:2,4,6 | map:4,16,36 | reduce:56", 56], "Pipeline har qadamda private value ni yangilaydi va log yozadi. Juftlar kvadratlari 4+16+36=56.", "design-patterns", 9),
+  makeTelegramChallengeSeed("3236", "131. Tagged template square formatter", "const tag=(strings,...values)=>strings.reduce((result,str,i)=>{const value=values[i-1];const transformed=typeof value==='number'?`[${value**2}]`:`{${value}}`;return result+transformed+str;});\nconst name='Sofia',score=4,level='gold';console.log(tag`Player: ${name}, Score: ${score}, Rank: ${level}`);", ["Player: {Sofia}, Score: [16], Rank: {gold}"], "Matn qiymatlar {} ichida, son score esa kvadrat qilinib [16] ko‘rinishida joylashtiriladi.", "strings", 8),
+  makeTelegramChallengeSeed("3239", "132. Computed method nomlari", "const prefix='get',suffix='Name';\nconst registry={[`${prefix}Full${suffix}`]:function(){return `${this.first} ${this.last}`;},[`${prefix}Short${suffix}`]:function(){return this.first[0]+'. '+this.last;}};\nconst person={first:'Leonardo',last:'Fibonacci',...registry};const key=['Full','Short'][1];console.log(person[`${prefix}${key}${suffix}`]());", ["L. Fibonacci"], "Computed kalit getShortName ni hosil qiladi. Method person orqali chaqirilgani uchun this.first va this.last to‘g‘ri o‘qiladi.", "objects-basics", 7),
+  makeTelegramChallengeSeed("3242", "133. Object.freeze va seal shallow", "const config={db:{host:'localhost',port:5432},cache:{ttl:300}};Object.freeze(config);config.debug=true;config.db.port=9999;config.cache={ttl:600};\nconst sealed=Object.seal({version:'1.0',meta:{build:42}});sealed.version='2.0';sealed.author='devteam';sealed.meta.build=99;\nconsole.log(config.debug,config.db.port,config.cache.ttl,sealed.version,sealed.author,sealed.meta.build);", [[{ "$undefined": true }, 9999, 300, "2.0", { "$undefined": true }, 99]], "freeze va seal shallow. Yangi/replacement propertylar bloklanadi, ammo ichki db va meta obyektlari o‘zgaradi; sealed mavjud versionni yangilashga ruxsat beradi.", "object-descriptors", 8),
+  makeTelegramChallengeSeed("3245", "134. Bitmask permission tekshiruvi", "const flags={READ:1,WRITE:2,EXECUTE:4,DELETE:8};const userPermissions=flags.READ|flags.WRITE|flags.EXECUTE;const adminPermissions=userPermissions|flags.DELETE;const canDelete=(adminPermissions&flags.DELETE)!==0;const canExecute=(userPermissions&flags.EXECUTE)!==0;const readOnly=userPermissions^flags.WRITE;console.log(canDelete,canExecute,readOnly,adminPermissions>>1);", [[true, true, 5, 7]], "Admin 15 barcha flaglarni oladi. AND delete/execute mavjudligini ko‘rsatadi, XOR write bitini o‘chirib 5, 15>>1 esa 7 beradi.", "mdn-operators-deep", 8),
+  makeTelegramChallengeSeed("3247", "135. map callbackidagi this", "const team={name:'Alpha',members:['Carlos','Diana','Eve'],listMembers(){return this.members.map(function(member){return `${this.name}: ${member}`;});},listMembersArrow(){return this.members.map(member=>`${this.name}: ${member}`);}};\nconsole.log(team.listMembers()[0]);console.log(team.listMembersArrow()[0]);", ["undefined: Carlos", "Alpha: Carlos"], "Oddiy map callback alohida chaqiriladi va team thisini olmaydi. Arrow tashqi listMembersArrow thisini lexical saqlab Alpha ni ko‘radi.", "core-this-arrow-deep", 7),
+  makeTelegramChallengeSeed("3249", "136. Chained closure counter", "function makeCounter(start=0,step=1){let count=start;const history=[];return{increment(){count+=step;history.push(count);return this;},decrement(){count-=step;history.push(count);return this;},getHistory:()=>history,getCount:()=>count};}\nconst counter=makeCounter(10,3);counter.increment().increment().decrement();console.log(counter.getCount());console.log(counter.getHistory());", [13, [13, 16, 13]], "Methodlar this qaytargani uchun chaining ishlaydi. Closure count va historyni tashqaridan yashirib, 13 va [13,16,13] ni saqlaydi.", "closures", 7),
+  makeTelegramChallengeSeed("3251", "137. Map filter va value upgrade", "const inventory=new Map([['sword',{qty:3,value:150}],['shield',{qty:1,value:200}],['potion',{qty:5,value:30}]]);\nconst upgraded=new Map([...inventory.entries()].filter(([,item])=>item.value>=100).map(([key,item])=>[key,{...item,value:item.value*2}]));\nconsole.log(upgraded.size);console.log(upgraded.get('sword').value);console.log(upgraded.has('potion'));console.log([...upgraded.keys()].join(', '));", [2, 300, false, "sword, shield"], "Faqat value>=100 elementlar qoladi va qiymati ikki baravar qilinadi. potion filtrdan o‘tmaydi; Map insertion tartibini saqlaydi.", "map-set", 8),
+  makeTelegramChallengeSeed("3253", "138. Proxy get/set log tartibi", "const log=[];const handler={set(target,key,value){log.push(`set:${key}=${value}`);target[key]=value;return true;},get(target,key){log.push(`get:${key}`);return target[key];}};const state=new Proxy({},handler);state.count=0;state.count=state.count+1;state.count=state.count+1;console.log(log.join(' | '));", ["set:count=0 | get:count | set:count=1 | get:count | set:count=2"], "Birinchi assignment faqat set. Har keyingi count=count+1 avval get, keyin set trapini chaqiradi.", "proxy-reflect", 9),
+  makeTelegramChallengeSeed("3217", "139. Proxy square set va hidden has", "const handler={get(target,prop,receiver){if(prop in target){const value=Reflect.get(target,prop,receiver);return typeof value==='number'?value*2:value;}return `Property \"${prop}\" not found`;},set(target,prop,value){if(typeof value!=='number')throw new TypeError('Only numbers allowed');Reflect.set(target,prop,value**2);return true;},has(target,prop){return prop.startsWith('_')?false:prop in target;}};\nconst store=new Proxy({_secret:99,score:5},handler);store.level=3;console.log(store.score);console.log(store.level);console.log('_secret' in store);console.log('score' in store);console.log(store._secret);", [10, 18, false, true, 198], "set levelni 9 qilib saqlaydi, get sonlarni ikki baravar ko‘rsatadi. has _secretni yashiradi, ammo direct get baribir 198 qaytaradi.", "proxy-reflect", 10),
+  makeTelegramChallengeSeed("3219", "140. Custom Range iterator", "class Range{constructor(start,end,step=1){this.start=start;this.end=end;this.step=step;}[Symbol.iterator](){let current=this.start;const{end,step}=this;return{next(){if(current<=end){const value=current;current+=step;return{value,done:false};}return{value:undefined,done:true};}};}}\nconst range=new Range(1,10,3);const result=[...range].map(n=>n**2);console.log(result);", [[1, 16, 49, 100]], "Iterator 1,4,7,10 qiymatlarini inclusive end bilan beradi. map ularni kvadrat qilib 1,16,49,100 qiladi.", "iterators-generators", 9),
+  makeTelegramChallengeSeed("3221", "141. Promise executor yana bir tahlil", "const p1=new Promise(resolve=>{console.log('A');resolve('B');});const p2=p1.then(val=>{console.log(val);return'C';});p2.then(val=>console.log(val));console.log('D');", ["A", "D", "B", "C"], "Executor A ni sinxron chiqaradi, D ham shu turn ichida. then callbacklari microtask sifatida B va C tartibida keladi.", "promises-async", 9, "async"),
+  makeTelegramChallengeSeed("3223", "142. Chained EventEmitter emit", "class EventEmitter{#listeners=new Map();on(event,listener){if(!this.#listeners.has(event))this.#listeners.set(event,[]);this.#listeners.get(event).push(listener);return this;}emit(event,...args){const handlers=this.#listeners.get(event)??[];handlers.forEach(fn=>fn(...args));return this;}}\nconst emitter=new EventEmitter(),log=[];emitter.on('data',v=>log.push(`A:${v}`)).on('data',v=>log.push(`B:${v*2}`)).on('end',()=>log.push('done'));emitter.emit('data',5).emit('data',3).emit('end');console.log(log.join(','));", ["A:5,B:10,A:3,B:6,done"], "on va emit this qaytargani uchun chaining ishlaydi. Har data emit listenerlarni qo‘shilgan tartibda chaqiradi; end alohida done qo‘shadi.", "design-patterns", 9),
+  makeTelegramChallengeSeed("3227", "143. IIFE WeakMap private metadata", "const createModule=(()=>{const privateCache=new WeakMap();return function(name){const state={name,version:1,active:true};privateCache.set(state,{accessCount:0});return{getInfo(){const meta=privateCache.get(state);meta.accessCount++;return `${state.name}@v${state.version}`;},getAccessCount(){return privateCache.get(state).accessCount;},upgrade(){state.version++;return this;}};};})();\nconst mod=createModule('auth');mod.upgrade().upgrade();console.log(mod.getInfo());console.log(mod.getAccessCount());", ["auth@v3", 1], "IIFE bitta yashirin WeakMap yaratadi. Ikki upgrade versionni 3 qiladi; getInfo accessCountni bir marta oshiradi.", "weakmap-weakset", 9),
+  makeTelegramChallengeSeed("3230", "144. String pipeline va reverse reduce", "const str='JavaScript is Awesome!';const result=str.split(' ').map((word,i)=>i%2===0?word.toUpperCase():word.toLowerCase()).join('-');const reversed=result.split('').reduce((acc,char)=>char+acc,'');console.log(reversed);", ["!EMOSEWA-si-TPIRCSAVAJ"], "So‘zlar JAVASCRIPT-is-AWESOME! ga aylanadi. reduce har belgini accumulator boshiga qo‘shib butun matnni teskari qiladi.", "strings", 7),
+  makeTelegramChallengeSeed("3233", "145. Async generator va Promise.all", "const delay=(ms,val)=>new Promise(res=>setTimeout(res,ms,val));async function* asyncGen(){yield await delay(10,'alpha');yield await delay(10,'beta');yield await delay(10,'gamma');}\nasync function run(){const results=[];const gen=asyncGen();const[first,,third]=await Promise.all([gen.next(),gen.next(),gen.next()]);results.push(first.value,third.value);const p1=Promise.resolve('x').then(v=>v+'1');const p2=Promise.reject('err').catch(e=>e+'2');results.push(...await Promise.all([p1,p2]));console.log(results);}run();", [["alpha", "gamma", "x1", "err2"]], "Async generator next chaqiruvlarini navbat bilan bajaradi; destructuring beta ni tashlab ketadi. Keyingi ikki Promise x1 va catch orqali err2 beradi.", "dynamic-import-async-iteration", 10, "async"),
+  makeTelegramChallengeSeed("3211", "146. Pipeline result logi", "class Pipeline{#value;#log=[];constructor(value){this.#value=value;}map(fn){this.#value=fn(this.#value);this.#log.push(`map:${this.#value}`);return this;}filter(fn){if(Array.isArray(this.#value)){this.#value=this.#value.filter(fn);this.#log.push(`filter:${this.#value}`);}return this;}reduce(fn,init){if(Array.isArray(this.#value)){this.#value=this.#value.reduce(fn,init);this.#log.push(`reduce:${this.#value}`);}return this;}result(){console.log(this.#log.join(' | '));return this.#value;}}\nnew Pipeline([1,2,3,4,5,6]).filter(n=>n%2===0).map(a=>a.map(n=>n**2)).reduce((a,n)=>a+n,0).result();", ["filter:2,4,6 | map:4,16,36 | reduce:56"], "Pipeline juftlarni tanlaydi, kvadratlaydi va 56 ga yig‘adi. result barcha private log qadamlarini bajarilish tartibida chiqaradi.", "design-patterns", 9),
+  makeTelegramChallengeSeed("3214", "147. Object shorthand getter va method call", "const name='Taylor',age=28,role='engineer';const user={name,age,role,greet(){return `Hi, I'm ${this.name}, age ${this.age}`;},get info(){return `${this.role.toUpperCase()} @ ${this.age}`;}};const{name:userName,info,greet}=user;console.log(userName);console.log(info);console.log(greet.call({name:'Jordan',age:35}));", ["Taylor", "ENGINEER @ 28", "Hi, I'm Jordan, age 35"], "Destructuring getter info ni darhol hisoblaydi, greet esa funksiya reference. call yangi this berib Jordan va 35 ni ishlatadi.", "objects-basics", 7)
+];
+
+const thirdTelegramChallenges = [...thirdTelegramChallengeSeedsA, ...thirdTelegramChallengeSeedsB, ...thirdTelegramChallengeSeedsC].map((seed, index) => ({
+  id: `tg-javascript-${seed.id}`,
+  kind: "telegram",
+  stage: seed.stage,
+  title: seed.title,
+  runtime: seed.runtime,
+  level: seed.stage >= 9 ? "O‘rta+" : seed.stage >= 7 ? "O‘rta" : "Asosiy+",
+  source: { name: "@javascript", url: `https://t.me/javascript/${seed.id}` },
+  prompt: "Kodni ishlatmasdan natijani toping. Har bir operator, funksiya chaqiruvi va bajarilish tartibini yozib chiqing.",
+  code: seed.code,
+  expected: seed.expected,
+  explain: seed.rule,
+  walkthrough: [
+    `1-qadam — asosiy qoida: ${seed.rule}`,
+    "2-qadam — joriy qiymatlarni qatorlar yoniga yozing; callback, closure yoki this bo‘lsa qayerdan olinganini belgilang.",
+    `3-qadam — console.log natijasini tekshiring: ${JSON.stringify(seed.expected)}.`
+  ],
+  checks: [
+    { text: "Natijani kodni ishlatmasdan oldin yozdim", lesson: seed.lesson },
+    { text: "Natijaning sababini qadamlar bilan tushuntirdim", lesson: seed.lesson }
+  ],
+  modify: "Koddagi bitta kirish qiymatini o‘zgartiring va yangi natijani avval mustaqil hisoblang.",
+  modifyAnswer: `Yangi natijada ham shu qoida qo‘llanadi: ${seed.rule}`,
+  hint: `Avval ${seed.lesson} darsidagi qoidani takrorlang; keyin kodni yuqoridan pastga kuzating.`,
+  batchOrder70: index + 1
+}));
+
+const fourthTelegramChallengeSeeds = [
+  makeTelegramChallengeSeed("3156", "148. Static factory va class merosi", "class Animal{constructor(name,sound){this.name=name;this.sound=sound;}speak(){return `${this.name}:${this.sound}`;}static create(...args){return new this(...args);}}class Dog extends Animal{constructor(name){super(name,'woof');}}const d=Dog.create('Rex');console.log(d.speak(),d instanceof Animal,d instanceof Dog);", [["Rex:woof",true,true]], "new this static metod chaqirilgan Dog klassini yaratadi; prototype zanjiri sabab ikkala instanceof ham true.", "class-private", 9),
+  makeTelegramChallengeSeed("3159", "149. Nullish assignment", "const p={score:0,nick:null,bio:undefined};p.score??=100;p.nick??='Anon';p.bio??='Empty';console.log(p.score,p.nick,p.bio);", [[0,"Anon","Empty"]], "??= faqat null va undefined ni almashtiradi; 0 haqiqiy qiymat bo‘lib saqlanadi.", "mdn-operators-deep", 7),
+  makeTelegramChallengeSeed("3162", "150. Closure counter tarixi", "const c=(()=>{let n=0,h=[];return{add(x){n+=x;h.push(n);return this;},value:()=>n,history:()=>h};})();c.add(5).add(3).add(-2);console.log(c.value(),c.history());", [[6,[5,8,6]]], "n va h closure ichida saqlanadi; this qaytishi method chainingni ishlatadi.", "closures", 7),
+  makeTelegramChallengeSeed("3165", "151. Partial application", "const partial=(fn,...a)=>(...b)=>fn(...a,...b);const tax=(rate,price)=>price+price*rate/100;const vat=partial(tax,20);console.log(vat(100),partial(tax,10)(50));", [[120,55]], "partial oldindan berilgan argumentlarni closureda saqlab, keyingi argumentlar bilan birlashtiradi.", "currying", 8),
+  makeTelegramChallengeSeed("3168", "152. Number maxsus qiymatlari", "console.log((0.1+0.2).toFixed(2),Number.isNaN(NaN),Number.isFinite(Infinity),Object.is(-0,0));", [["0.30",true,false,false]], "Formatlash floating xatoni yashiradi; NaN aniqlanadi, Infinity finite emas va Object.is -0 ni 0 dan ajratadi.", "numbers-math", 8),
+  makeTelegramChallengeSeed("3171", "153. Async generator sahifalari", "async function* pages(a){for(let i=0;i<a.length;i+=2)yield a.slice(i,i+2);}async function run(){const out=[];for await(const p of pages([10,20,30,40]))out.push(p.reduce((a,b)=>a+b));console.log(out);}run();", [[30,70]], "Async generator ikki elementli sahifalar beradi; for await ularni ketma-ket yig‘adi.", "dynamic-import-async-iteration", 10, "async"),
+  makeTelegramChallengeSeed("3174", "154. Custom Error zanjiri", "class ValidationError extends Error{}class NetworkError extends ValidationError{}const e=new NetworkError('404');console.log(e instanceof NetworkError,e instanceof ValidationError,e instanceof Error,e instanceof TypeError);", [[true,true,true,false]], "instanceof prototype zanjirini kuzatadi; TypeError bu meros daraxtiga kirmaydi.", "common-pitfalls", 8),
+  makeTelegramChallengeSeed("3177", "155. yield* delegatsiyasi", "function* range(a,b){for(let i=a;i<=b;i++)yield i;}function* all(){yield* range(1,3);yield'bridge';yield* range(7,9);}console.log([...all()]);", [[1,2,3,"bridge",7,8,9]], "yield* ichki generator qiymatlarini tashqi generator oqimiga to‘g‘ridan-to‘g‘ri uzatadi.", "iterators-generators", 9),
+  makeTelegramChallengeSeed("3179", "156. freeze shallow ishlaydi", "const c={port:3000,db:{max:10}};Object.freeze(c);c.port=9;c.db.max=99;c.x=1;console.log(c.port,c.db.max,c.x);", [[3000,99,{"$undefined":true}]], "freeze faqat tashqi qatlamni muzlatadi; ichki db obyekti o‘zgarishda davom etadi.", "object-descriptors", 8),
+  makeTelegramChallengeSeed("3181", "157. allSettled statuslari", "Promise.allSettled([Promise.resolve(10),Promise.reject('x'),Promise.resolve(30)]).then(r=>console.log(r.map(x=>x.status).join(',')));", ["fulfilled,rejected,fulfilled"], "allSettled rejection sabab umumiy Promise rad etilmaydi va natijalar kirish tartibida qoladi.", "promise-combinators", 10, "async"),
+  makeTelegramChallengeSeed("3184", "158. EventEmitter chaining", "class E{m=new Map();on(k,f){this.m.set(k,[...(this.m.get(k)||[]),f]);return this;}emit(k,v){(this.m.get(k)||[]).forEach(f=>f(v));return this;}}const e=new E(),log=[];e.on('d',v=>log.push(`A${v}`)).on('d',v=>log.push(`B${v}`));e.emit('d',1).emit('d',2);console.log(log.join(','));", ["A1,B1,A2,B2"], "Listenerlar qo‘shilish tartibida ishlaydi; on va emit this qaytargani uchun zanjirlanadi.", "design-patterns", 9),
+  makeTelegramChallengeSeed("3186", "159. Private field va super", "class V{#speed=0;go(n){this.#speed+=n;return this;}toString(){return `${this.#speed}km`;}}class Car extends V{gear=1;up(){this.gear++;return this;}toString(){return `${super.toString()}/g${this.gear}`;}}const c=new Car();c.go(60).go(40).up().up();console.log(c.toString());", ["100km/g3"], "Private speed ota klass ichida yangilanadi; super.toString shu qiymatni oladi, gear esa 3 ga chiqadi.", "class-private", 9),
+  makeTelegramChallengeSeed("3188", "160. Ketma-ket async pipeline", "const pipe=(...fns)=>async x=>{for(const fn of fns)x=await fn(x);return x;};pipe(async x=>x*2,async x=>x+10,async x=>x**2)(3).then(console.log);", [256], "Har await oldingi natijani keyingi funksiyaga beradi: 3→6→16→256.", "promises-async", 10, "async"),
+  makeTelegramChallengeSeed("3190", "161. Map inventory reduce", "const m=new Map([['sword',{q:3,w:15}],['potion',{q:10,w:2}],['bow',{q:2,w:8}]]);const total=[...m.values()].reduce((s,x)=>s+x.q*x.w,0);console.log(m.size,total);", [[3,81]], "Map values reduce orqali 45+20+16 ni yig‘adi; Mapda uchta yozuv bor.", "map-set", 8),
+  makeTelegramChallengeSeed("3192", "162. Funksional pipeline", "const pipe=(...f)=>x=>f.reduce((a,fn)=>fn(a),x);const t=pipe(x=>x*2,x=>x+10,x=>x/2,x=>x-3);console.log([5,0,-4].map(t));", [[7,2,-2]], "Amallar algebraik ravishda x+2 ga teng; map uni uch kirishga qo‘llaydi.", "functions-as-values", 8),
+  makeTelegramChallengeSeed("3194", "163. Number aniqligi", "console.log(Number.isInteger(0.1+0.2),(42.6789).toPrecision(4),Number.MAX_SAFE_INTEGER);", [[false,"42.68",9007199254740991]], "0.1+0.2 butun son emas; toPrecision to‘rtta muhim raqam qaytaradi; safe integer chegarasi aniq konstanta.", "numbers-math", 8),
+  makeTelegramChallengeSeed("3135", "164. catchdan keyingi then", "Promise.resolve(8).then(x=>x*2).then(x=>{if(x>10)throw Error('large');return x;}).catch(e=>e.message).then(x=>console.log(x.toUpperCase()));", ["LARGE"], "catch xatoni oddiy qiymatga aylantiradi, shuning uchun keyingi then zanjirni davom ettiradi.", "promises-async", 9, "async"),
+  makeTelegramChallengeSeed("3138", "165. Proxy traplari", "const p=new Proxy({score:5},{get:(t,k)=>k in t?t[k]*2:`${k} missing`,set:(t,k,v)=>(t[k]=v+10,true)});p.level=3;console.log(p.score,p.level,p.rank);", [[10,26,"rank missing"]], "set qiymatga 10 qo‘shib saqlaydi, get mavjud sonni ikki baravar qiladi va yo‘q kalitga matn beradi.", "proxy-reflect", 9),
+  makeTelegramChallengeSeed("3141", "166. Curry arity", "const curry=fn=>function c(...a){return a.length>=fn.length?fn(...a):(...b)=>c(...a,...b);};const v=curry((a,b,c)=>a*b*c);console.log(typeof v(5),typeof v(5)(3),v(5)(3)(2));", [["function","function",30]], "fn.length uch bo‘lgani uchun uch argument yig‘ilmaguncha funksiya qaytadi.", "currying", 9),
+  makeTelegramChallengeSeed("3143", "167. typeof va TDZ", "console.log(typeof neverDeclared);try{console.log(typeof later);}catch(e){console.log(e.name);}let later=1;", ["undefined","ReferenceError"], "E’lon qilinmagan nom typeof bilan xavfsiz, ammo TDZdagi let binding ReferenceError beradi.", "hoisting-tdz", 8),
+  makeTelegramChallengeSeed("3145", "168. String transform", "const [a,b]=' Hello, World! '.trim().split(', ');console.log(a.toUpperCase(),b.replace('!','').split('').reverse().join('')+'?');", [["HELLO","dlroW?"]], "trim va split ikki so‘zni ajratadi; ikkinchi so‘zdan ! olib tashlanib teskari qilinadi.", "strings", 7),
+  makeTelegramChallengeSeed("3147", "169. Promise bajarilish tartibi", "const p=new Promise(r=>{console.log('A');r('B');});p.then(console.log).then(()=>console.log('C'));console.log('D');", ["A","D","B","C"], "Executor va D sinxron; then callbacklari keyingi microtasklarda tartib bilan ishlaydi.", "event-loop", 9, "async"),
+  makeTelegramChallengeSeed("3150", "170. Computed property nomi", "const prefix='user',id=42;const o={[`${prefix}_${id}`]:'Marcus',[`${prefix}Count`]:3,[Symbol.iterator]:null};console.log(o.user_42,o.userCount*id,Object.keys(o).length);", [["Marcus",126,2]], "Computed string kalitlar runtime da yaratiladi; Symbol kalit Object.keys ro‘yxatiga kirmaydi.", "objects-basics", 7),
+  makeTelegramChallengeSeed("3153", "171. -0 va NaN tekshiruvi", "console.log(Object.is(-0,-0),-0===0,Number.isNaN(NaN),Number.isFinite(Infinity));", [[true,true,true,false]], "Object.is -0 ni aniq taniydi, === esa 0 bilan tenglaydi; NaN va Infinity alohida tekshiriladi.", "numbers-math", 7),
+  makeTelegramChallengeSeed("3117", "172. Prototype merosi", "function V(){this.speed=0;}V.prototype.go=function(n){this.speed+=n;return this;};function EV(){V.call(this);}EV.prototype=Object.create(V.prototype);EV.prototype.constructor=EV;const c=new EV();c.go(60).go(40);console.log(c.speed,c instanceof EV,c instanceof V,c.constructor===EV);", [[100,true,true,true]], "call instance state beradi, Object.create prototype metodlarini meros qiladi, constructor esa qo‘lda tiklanadi.", "prototypes", 9),
+  makeTelegramChallengeSeed("3120", "173. Default parametr bog‘liqligi", "function user(name,role='viewer',permissions=[role],meta={level:permissions.length}){return{role,permissions,meta};}const a=user('A'),b=user('B','admin',['r','w']);console.log(a.role,a.permissions,a.meta.level,b.meta.level);", [["viewer",["viewer"],1,2]], "Default parametrlar chapdan o‘ngga baholanadi va oldingi parametr qiymatidan foydalana oladi.", "functions", 7),
+  makeTelegramChallengeSeed("3123", "174. Getter va call", "const p={name:'Carlos',score:95,greet(){return this.name;},get rank(){return this.score>=90?'Gold':'Silver';}};const{rank,greet}=p;console.log(rank,greet.call({name:'Diana'}));", [["Gold","Diana"]], "Destructuring getter qiymatini oladi, method reference esa call orqali yangi this bilan ishlaydi.", "this-keyword", 7),
+  makeTelegramChallengeSeed("3126", "175. Frozen ichki obyekt", "const c={port:3000,db:{tries:5}};Object.freeze(c);c.port=9;c.db.tries=99;console.log(c.port,c.db.tries);", [[3000,99]], "Object.freeze shallow: tashqi port bloklanadi, ichki db esa muzlatilmagan.", "object-descriptors", 8),
+  makeTelegramChallengeSeed("3129", "176. Memoize cache", "let calls=0;const memo=fn=>{const m=new Map();return x=>m.has(x)?m.get(x):(m.set(x,fn(x)),m.get(x));};const sq=memo(x=>(calls++,x*x));console.log(sq(3),sq(3),sq(4),calls);", [[9,9,16,2]], "Bir xil argument cache dan olinadi; asl funksiya faqat 3 va 4 uchun ishlaydi.", "closures", 8),
+  makeTelegramChallengeSeed("3131", "177. seal va nested array", "const c={version:1,tags:['a']};Object.seal(c);c.version=2;c.extra=1;delete c.tags;c.tags.push('b');console.log(c.version,c.extra,c.tags);", [[2,{"$undefined":true},["a","b"]]], "seal mavjud propertyni o‘zgartiradi, add/delete ni bloklaydi; ichki array o‘zgaradi.", "object-descriptors", 8),
+  makeTelegramChallengeSeed("3133", "178. Getter snapshot", "let n=3;const o={get value(){return n;},reset(){n=0;}};const{value,reset}=o;reset();console.log(o.value,value);", [[0,3]], "Getter destructuring paytida 3 ni primitive snapshot sifatida beradi; reset faqat closuredagi n ni o‘zgartiradi.", "closures", 7),
+  makeTelegramChallengeSeed("3097", "179. Reduce pipeline qiymati", "const pipe=(...f)=>x=>f.reduce((a,fn)=>fn(a),x);console.log(pipe(x=>x*2,x=>x+10,x=>x/2,x=>x-3)(5));", [7], "reduce qiymatni 5→10→20→10→7 tartibida uzatadi.", "functions-as-values", 7),
+  makeTelegramChallengeSeed("3099", "180. thissiz closure metodlari", "function counter(){let n=2;return{get(){return n;},reset(){n=0;}};}const c=counter();const{get,reset}=c;reset();console.log(get(),c.get());", [[0,0]], "Methodlar this emas closure n ni o‘qiydi, shuning uchun destructuringdan keyin ham ishlaydi.", "closures", 7),
+  makeTelegramChallengeSeed("3101", "181. Arrow lexical this", "const o={name:'Q',regular(){return this.name;},arrow:()=>this?.name,nested(){return(()=>this.name)();}};console.log(o.regular(),o.arrow(),o.nested());", [["Q",{"$undefined":true},"Q"]], "Method thisni oladi; yuqori arrow olmaydi; method ichidagi arrow tashqi thisni saqlaydi.", "core-this-arrow-deep", 7),
+  makeTelegramChallengeSeed("3103", "182. Curry natijalari", "const curry=f=>function c(...a){return a.length>=f.length?f(...a):(...b)=>c(...a,...b);};const v=curry((a,b,c)=>a*b*c);console.log(v(5)(3)(4),v(2)(6)(7));", [[60,84]], "Closure argumentlarni uchta bo‘lguncha yig‘adi, so‘ng ko‘paytiradi.", "currying", 8),
+  makeTelegramChallengeSeed("3105", "183. Tagged template", "function tag(s,...v){return s.reduce((r,x,i)=>r+(i?(typeof v[i-1]==='number'?v[i-1]*2:String(v[i-1]).toUpperCase()):'')+x,'');}console.log(tag`Lang:${'js'} Year:${2015}`);", ["Lang:JS Year:4030"], "Tag matn qiymatni uppercase, sonni ikki baravar qilib string bo‘laklari orasiga joylaydi.", "strings", 8),
+  makeTelegramChallengeSeed("3107", "184. Proxy absolute qiymat", "const p=new Proxy({gold:10},{set:(t,k,v)=>(t[k]=Math.abs(v),true),get:(t,k)=>k in t?t[k]*2:`Missing:${k}`});p.bronze=-42;console.log(p.gold,p.bronze,p.silver);", [[20,84,"Missing:silver"]], "set modul qiymatni saqlaydi; get sonlarni ikki baravar ko‘rsatadi va yo‘q kalitni belgilaydi.", "proxy-reflect", 9),
+  makeTelegramChallengeSeed("3109", "185. Generator take", "function* range(a,b){while(a<b)yield a++;}function* take(n,it){let i=0;for(const x of it){if(i++>=n)return;yield x;}}console.log([...take(3,range(1,10))]);", [[1,2,3]], "take iteratorning faqat dastlabki uch qiymatini yield qiladi va return bilan to‘xtaydi.", "iterators-generators", 8),
+  makeTelegramChallengeSeed("3112", "186. allSettled summary", "Promise.allSettled([Promise.resolve('a'),Promise.reject('x'),Promise.resolve('b')]).then(r=>console.log(r.map(x=>x.status==='fulfilled'?`ok:${x.value}`:`fail:${x.reason}`).join('|')));", ["ok:a|fail:x|ok:b"], "Har natija statusiga qarab qiymat yoki sababga aylantiriladi; tartib o‘zgarmaydi.", "promise-combinators", 9, "async"),
+  makeTelegramChallengeSeed("3114", "187. String map va reverse", "console.log(' Hello, World! '.trim().split(', ').map((w,i)=>i?w.toLowerCase().replace('!','@'):w.toUpperCase()).reverse().join(' | '));", ["world@ | HELLO"], "map registr va belgini o‘zgartiradi, reverse so‘zlar tartibini almashtiradi.", "strings", 7),
+  makeTelegramChallengeSeed("3073", "188. Error klassini ajratish", "class AppError extends Error{}class ValidationError extends AppError{}for(const e of[new ValidationError(),new AppError(),new Error()])console.log(e instanceof ValidationError?'validation':e instanceof AppError?'app':'other');", ["validation","app","other"], "Eng maxsus subclass tekshiruvi avval bo‘lsa har Error to‘g‘ri guruhga tushadi.", "common-pitfalls", 8),
+  makeTelegramChallengeSeed("3077", "189. Promise microtask navbati", "Promise.resolve('B').then(console.log).then(()=>console.log('C'));console.log('A');", ["A","B","C"], "Sinxron A microtasklardan oldin chiqadi; thenlar zanjir tartibida B va C ni beradi.", "event-loop", 9, "async"),
+  makeTelegramChallengeSeed("3080", "190. Constructor prototype", "function V(year){this.year=year;}V.prototype.age=function(now){return now-this.year;};const v=new V(2005);console.log(v.age(2025),v.constructor===V,Object.getPrototypeOf(v)===V.prototype);", [[20,true,true]], "new instance prototypeini V.prototype ga ulaydi va prototype metodi year bilan 20 ni hisoblaydi.", "prototypes", 8),
+  makeTelegramChallengeSeed("3083", "191. WeakSet identity", "const a={name:'sensor'},b={name:'sensor'},set=new WeakSet([a]);console.log(set.has(a),set.has(b),set.has({name:'sensor'}));", [[true,false,false]], "WeakSet obyekt mazmunini emas, reference identityni tekshiradi.", "weakmap-weakset", 8),
+  makeTelegramChallengeSeed("3086", "192. Symbol.toPrimitive", "const t={n:22,[Symbol.toPrimitive](hint){return hint==='string'?`${this.n}C`:hint==='number'?this.n:this.n+273;}};console.log(`${t}`,t+0,t*2,+t);", [["22C",295,44,22]], "String, default va number hintlari turli primitive qaytarib, operator natijasini o‘zgartiradi.", "common-pitfalls", 9),
+  makeTelegramChallengeSeed("3089", "193. BigInt bo‘lish", "console.log(typeof 1000n,5n/2n,10n===BigInt(10));", [["bigint",{"$bigint":"2"},true]], "BigInt division kasrni tashlaydi va BigInt bilan yaratilgan 10 qiymati 10n ga strict teng.", "common-pitfalls", 8),
+  makeTelegramChallengeSeed("3091", "194. compose va pipe", "const compose=(...f)=>x=>f.reduceRight((a,fn)=>fn(a),x),pipe=(...f)=>x=>f.reduce((a,fn)=>fn(a),x);const d=x=>x*2,a=x=>x+10,s=x=>x*x,n=x=>-x;console.log(compose(n,s,a,d)(3),pipe(n,s,a,d)(3));", [[-256,38]], "compose o‘ngdan chapga -256, pipe chapdan o‘ngga 38 beradi.", "functions-as-values", 8),
+  makeTelegramChallengeSeed("3094", "195. Nested this", "const o={name:'Orion',arrow(){return(()=>this.name)();},regular(){return(function(){return this?.name;})();}};console.log(o.arrow(),o.regular());", [["Orion",{"$undefined":true}]], "Ichki arrow tashqi method thisini saqlaydi; oddiy funksiya mustaqil chaqirilib thisni yo‘qotadi.", "core-this-arrow-deep", 7),
+  makeTelegramChallengeSeed("3053", "196. Truthy Object.entries", "const p={name:'Laptop',price:1299,stock:42,discount:0};const f=Object.fromEntries(Object.entries(p).filter(([,v])=>v));console.log(Object.keys(f),Object.values(f).includes(0));", [[['name','price','stock'],false]], "0 falsy bo‘lgani uchun discount filtrdan chiqadi; qolgan entrylar obyektga qayta yig‘iladi.", "objects-basics", 7),
+  makeTelegramChallengeSeed("3055", "197. filter map reduce", "const t=[{type:'credit',n:200},{type:'debit',n:50},{type:'credit',n:150},{type:'credit',n:100}];console.log(t.filter(x=>x.type==='credit').map(x=>x.n*1.1).reduce((a,b)=>a+b,0).toFixed(2));", ["495.00"], "Credit summasi 450, 10% qo‘shilgach 495; toFixed matn qaytaradi.", "array-methods", 7),
+  makeTelegramChallengeSeed("3057", "198. Error turlari", "function f(v){if(v===null)throw Error('null');if(typeof v!=='number')throw TypeError('type');if(v<0)throw RangeError('range');return v*2;}console.log([42,null,'x',-1].map(v=>{try{return f(v);}catch(e){return e.constructor.name;}}));", [[84,"Error","TypeError","RangeError"]], "Har input alohida throw tarmog‘iga tushadi; catch constructor nomini qaytaradi.", "common-pitfalls", 8),
+  makeTelegramChallengeSeed("3060", "199. Inventory transform", "const i={apples:5,bananas:12,cherries:0,dates:8};const v=Object.values(i).filter(x=>x>0).map(x=>x*2);console.log(v.length,v.reduce((a,b)=>a+b));", [[3,50]], "0 olib tashlanadi; qolgan 5,12,8 ikki baravar bo‘lib 50 ga yig‘iladi.", "objects-basics", 7),
+  makeTelegramChallengeSeed("3062", "200. Proxy virtual property", "const p=new Proxy({first:' Clara ',last:' Oswald ',_x:1},{get(t,k){return k==='full'?`${t.first.trim()} ${t.last.trim()}`:t[k];},has(t,k){return !k.startsWith('_')&&k in t;}});console.log(p.full,'_x' in p,Reflect.ownKeys(p).length);", [["Clara Oswald",false,3]], "get virtual full qiymat yasaydi, has maxfiy kalitni yashiradi, ownKeys esa real kalitlarni sanaydi.", "proxy-reflect", 9),
+  makeTelegramChallengeSeed("3064", "201. So‘zlarni teskari qilish", "console.log('JavaScript is Awesome!'.split(' ').map((w,i)=>(i%2?w.toLowerCase():w.toUpperCase()).split('').reverse().join('')).join('-'));", ["TPIRCSAVAJ-si-!EMOSEWA"], "Har so‘z registri indeksga qarab o‘zgaradi, so‘ng so‘z ichidagi belgilar teskari qilinadi.", "strings", 7),
+  makeTelegramChallengeSeed("3066", "202. Shallow clone reference", "const p={name:'Carlos',scores:[10,20,30]},c={...p};c.name='Diana';c.scores.push(40);console.log(p.name,p.scores.length,c.name,c.scores===p.scores);", [["Carlos",4,"Diana",true]], "Spread tashqi obyektni ajratadi, ammo ichki scores array reference umumiy qoladi.", "object-reference", 7),
+  makeTelegramChallengeSeed("3069", "203. Closure reset", "function c(){let n=0;return{inc(){n++;},get:()=>n,reset:()=>n=0};}const x=c();x.inc();x.inc();const{get,reset}=x;console.log(get());reset();console.log(x.get());", [2,0], "Destructured funksiyalar thisga emas closure n ga tayanadi, shu sabab ishlashda davom etadi.", "closures", 7),
+  makeTelegramChallengeSeed("3071", "204. Promise qiymat uzatish", "Promise.resolve('X').then(v=>{console.log('B');return v+'Y';}).then(v=>console.log('C',v));console.log('A');", ["A","B",["C","XY"]], "A sinxron; birinchi microtask XY yaratadi, ikkinchisi uni chiqaradi.", "event-loop", 9, "async"),
+  makeTelegramChallengeSeed("3035", "205. Optional method call", "const u={profile:{name:()=> 'Marcus'},settings:null};console.log(u.profile?.name?.(),u.settings?.theme?.()??'dark',u.address?.locale?.()??'en-US');", [["Marcus","dark","en-US"]], "Optional call mavjud metodni ishlatadi; uzilgan yo‘llar undefined bo‘lib ?? defaultni tanlaydi.", "destructuring-spread", 7),
+  makeTelegramChallengeSeed("3038", "206. Block shadowing", "let x='global';function f(){console.log(x);if(true){let x='block';var y='function';console.log(x);}console.log(x,y);}f();", ["global","block",["global","function"]], "let faqat blockni shadow qiladi; var y function scope sabab if tashqarisida ham bor.", "scope", 7),
+  makeTelegramChallengeSeed("3042", "207. Nested destructuring", "const team=[{name:'Zara',age:28},{name:'Leo',age:34}];const[{name:first},{age:secondAge}]=team;console.log(first,secondAge);", [["Zara",34]], "Array va object patternlari birga ishlatilib ikki turli elementdan kerakli propertylar olinadi.", "destructuring-spread", 7),
+  makeTelegramChallengeSeed("3045", "208. BigInt loose va strict equality", "console.log(10n==10,10n===10,10n**3n,5n/2n);", [[true,false,{"$bigint":"1000"},{"$bigint":"2"}]], "Loose equality son qiymatini solishtiradi, strict equality tur farqini saqlaydi; BigInt arifmetika BigInt qaytaradi.", "common-pitfalls", 8),
+  makeTelegramChallengeSeed("3048", "209. Static bloklar tartibi", "class R{static count=0;static{this.count++;console.log('one',this.count);}static{this.count+=2;console.log('two',this.count);}}console.log(R.count);", [["one",1],["two",3],3], "Static bloklar class aniqlanishida yuqoridan pastga bir marta ishlaydi.", "class-private", 8),
+  makeTelegramChallengeSeed("3051", "210. Detached method this", "const e={type:'V8',info(){return this?.type;}};const f=e.info;console.log(e.info(),f());", [["V8",{"$undefined":true}]], "Method orqali chaqiruv this=e, detached oddiy chaqiruv esa obyekt kontekstini yo‘qotadi.", "this-keyword", 7),
+  makeTelegramChallengeSeed("3016", "211. Object keys values entries", "const u={name:'Sarah',age:25,greet(){}};console.log(Object.keys(u).length,Object.values(u).includes('Sarah'),Object.entries(u)[2][0]);", [[3,true,"greet"]], "Uch enumerable property insertion tartibida keys, values va entries ko‘rinishlariga aylanadi.", "objects-basics", 6),
+  makeTelegramChallengeSeed("3018", "212. Optional chaining", "const u={profile:{settings:{theme:'dark'}}},c={profile:null};console.log(u.profile?.settings?.theme,c.profile?.settings?.theme,c.profile?.settings?.theme??'light');", [["dark",{"$undefined":true},"light"]], "Null yo‘l optional chain bilan undefined beradi, ?? esa light defaultini tanlaydi.", "destructuring-spread", 6),
+  makeTelegramChallengeSeed("3020", "213. var va let scope", "function f(){var x='outer';let y='outer';if(true){var x='inner';let y='inner';console.log(x,y);}console.log(x,y);}f();", [["inner","inner"],["inner","outer"]], "var function scope, let block scope; shu sabab x inner bo‘lib qoladi, tashqi y outer qoladi.", "scope", 7),
+  makeTelegramChallengeSeed("3023", "214. extends va super", "class V{describe(){return'I am a car';}}class C extends V{describe(){return`${super.describe()} by Toyota`;}}const c=new C();console.log(c.describe(),c instanceof C,c instanceof V,Object.getPrototypeOf(C)===V);", [["I am a car by Toyota",true,true,true]], "extends instance va constructor prototype zanjirini quradi; super ota metodini chaqiradi.", "class-private", 8),
+  makeTelegramChallengeSeed("3026", "215. compose pipe yo‘nalishi", "const compose=(...f)=>x=>f.reduceRight((a,fn)=>fn(a),x),pipe=(...f)=>x=>f.reduce((a,fn)=>fn(a),x);const d=x=>x*2,a=x=>x+10,s=x=>x*x,n=x=>-x;console.log(compose(n,s,a,d)(3),pipe(n,s,a,d)(3));", [[-256,38]], "reduceRight o‘ngdan chapga, reduce chapdan o‘ngga bajarilib turli natija beradi.", "functions-as-values", 8),
+  makeTelegramChallengeSeed("3029", "216. WeakSet xususiyatlari", "const a={},b={},w=new WeakSet([a,b]);console.log(w.has(a));w.delete(b);console.log(w.has(b),w.size);", [true,[false,{"$undefined":true}]], "WeakSet reference tekshiradi va enumerable emas; shu sabab size property mavjud emas.", "weakmap-weakset", 8),
+  makeTelegramChallengeSeed("3032", "217. Truthy inventory summary", "const i={apples:5,bananas:0,cherries:12,dates:undefined,berries:null};const s=Object.fromEntries(Object.entries(i).filter(([,v])=>v).map(([k,v])=>[k,v*2]));console.log(Object.keys(s).length,Object.values(s).every(v=>v>=10),Object.keys(i).length===Object.keys(s).length);", [[2,true,false]], "Faqat 5 va 12 truthy; ular 10 va 24 bo‘ladi, summary kalitlari originaldan kam.", "objects-basics", 7)
+];
+
+const fourthTelegramChallenges = fourthTelegramChallengeSeeds.map((seed, index) => ({
+  id: `tg-javascript-${seed.id}`,
+  kind: "telegram",
+  stage: seed.stage,
+  title: seed.title,
+  runtime: seed.runtime,
+  level: seed.stage >= 9 ? "O‘rta+" : seed.stage >= 7 ? "O‘rta" : "Asosiy+",
+  source: { name: "@javascript", url: `https://t.me/javascript/${seed.id}` },
+  prompt: "Kodni ishlatmasdan natijani toping va sababini qadam-baqadam tushuntiring.",
+  code: seed.code,
+  expected: seed.expected,
+  explain: seed.rule,
+  walkthrough: [`1-qadam — qoida: ${seed.rule}`, "2-qadam — har bir oraliq qiymat, this yoki async navbatni kod yoniga yozing.", `3-qadam — natijani tekshiring: ${JSON.stringify(seed.expected)}.`],
+  checks: [{ text: "Natijani oldindan yozdim", lesson: seed.lesson }, { text: "Sababini qadamlar bilan tushuntirdim", lesson: seed.lesson }],
+  modify: "Bitta boshlang‘ich qiymatni o‘zgartirib, yangi natijani avval qo‘lda hisoblang.",
+  modifyAnswer: `Yangi qiymatda ham shu qoida ishlaydi: ${seed.rule}`,
+  hint: `Avval ${seed.lesson} darsidagi asosiy qoidani eslang.`,
+  batchOrder70b: index + 1
+}));
+
 window.interviewQuestions = [
   {
     "id": "q-mdn-equality-sameness",
@@ -21367,6 +22201,10 @@ window.readingChallenges = [
 
 // Public channel challenges, reviewed with original post attribution.
 window.telegramChallenges = [
+  ...addedTelegramChallenges,
+  ...additionalTelegramChallenges,
+  ...thirdTelegramChallenges,
+  ...fourthTelegramChallenges,
   {
     "id": "tg-javascript-3616",
     "kind": "telegram",

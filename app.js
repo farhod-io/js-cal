@@ -872,6 +872,8 @@ function loadChallengeDrafts() {
 const challengeDrafts = loadChallengeDrafts();
 function formatChallengeValue(value) {
   if (value && typeof value === 'object' && value.$undefined === true) return 'undefined';
+  if (value && typeof value === 'object' && typeof value.$number === 'string') return value.$number;
+  if (value && typeof value === 'object' && typeof value.$bigint === 'string') return value.$bigint + 'n';
   if (Array.isArray(value)) return '[' + value.map(formatChallengeValue).join(', ') + ']';
   return JSON.stringify(value);
 }
